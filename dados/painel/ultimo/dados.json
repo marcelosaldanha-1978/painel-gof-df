@@ -3,7 +3,7 @@
   "versao_motor": "0.4",
   "regra_vinculo": "2.0",
   "base_b1": "liquido",
-  "hoje": "2026-11-28",
+  "hoje": "2026-11-29",
   "fase": "A",
   "fontes": [
    {
@@ -172,7 +172,7 @@
     "texto": "Data-limite para a UGE emitir NE (a UGR pode prorrogar, em caráter excepcional) e nomear em BI quem indica RPNP",
     "vencido": true,
     "dias_uteis": 0,
-    "dias_corridos": -3
+    "dias_corridos": -4
    },
    {
     "data": "2026-11-26",
@@ -180,7 +180,7 @@
     "texto": "A UGR recolhe todo o crédito que restar em tela",
     "vencido": true,
     "dias_uteis": 0,
-    "dias_corridos": -2
+    "dias_corridos": -3
    },
    {
     "data": "2026-12-03",
@@ -188,7 +188,7 @@
     "texto": "Data-limite de NE dos créditos remanejados",
     "vencido": false,
     "dias_uteis": 4,
-    "dias_corridos": 5
+    "dias_corridos": 4
    },
    {
     "data": "2026-12-04",
@@ -196,7 +196,7 @@
     "texto": "Última NC do EME ou da UGR",
     "vencido": false,
     "dias_uteis": 5,
-    "dias_corridos": 6
+    "dias_corridos": 5
    },
    {
     "data": "2026-12-15",
@@ -204,7 +204,7 @@
     "texto": "Fase interna das demandas do PCA 2027 concluída",
     "vencido": false,
     "dias_uteis": 12,
-    "dias_corridos": 17
+    "dias_corridos": 16
    },
    {
     "data": "2026-12-23",
@@ -212,7 +212,7 @@
     "texto": "Fim da indicação no SIAFI das NE a inscrever em RPNP (início em 01/12) e desbloqueio de RPNP de 2024",
     "vencido": false,
     "dias_uteis": 18,
-    "dias_corridos": 25
+    "dias_corridos": 24
    },
    {
     "data": "2026-12-30",
@@ -220,7 +220,7 @@
     "texto": "Liquidar RPNP inscrito até 2023; ordens bancárias até 14h; anular NE não indicadas",
     "vencido": false,
     "dias_uteis": 22,
-    "dias_corridos": 32
+    "dias_corridos": 31
    }
   ],
   "feriados_considerados": [
@@ -6372,10 +6372,10 @@
        "cod": "FORA",
        "nivel": 5,
        "cor": "red",
-       "rotulo": "Fora da Portaria há 2 dias",
+       "rotulo": "Fora da Portaria há 3 dias",
        "valor": 93530.0,
        "material": false,
-       "dias": 2
+       "dias": 3
       }
      },
      "167336": {
@@ -6423,10 +6423,10 @@
      "cod": "FORA",
      "nivel": 5,
      "cor": "red",
-     "rotulo": "Fora da Portaria há 2 dias",
+     "rotulo": "Fora da Portaria há 3 dias",
      "valor": 93530.0,
      "material": false,
-     "dias": 2,
+     "dias": 3,
      "n_ug": 1,
      "de_ug": 2
     }
@@ -6454,10 +6454,10 @@
        "cod": "FORA",
        "nivel": 5,
        "cor": "red",
-       "rotulo": "Fora da Portaria há 2 dias",
+       "rotulo": "Fora da Portaria há 3 dias",
        "valor": 140.0,
        "material": false,
-       "dias": 2
+       "dias": 3
       }
      },
      "167285": {
@@ -6481,10 +6481,10 @@
        "cod": "FORA",
        "nivel": 5,
        "cor": "red",
-       "rotulo": "Fora da Portaria há 2 dias",
+       "rotulo": "Fora da Portaria há 3 dias",
        "valor": 140.06,
        "material": false,
-       "dias": 2
+       "dias": 3
       }
      }
     },
@@ -6506,10 +6506,10 @@
      "cod": "FORA",
      "nivel": 5,
      "cor": "red",
-     "rotulo": "Fora da Portaria há 2 dias",
+     "rotulo": "Fora da Portaria há 3 dias",
      "valor": 280.06,
      "material": false,
-     "dias": 2,
+     "dias": 3,
      "n_ug": 2,
      "de_ug": 2
     }
@@ -6537,10 +6537,10 @@
        "cod": "FORA",
        "nivel": 5,
        "cor": "red",
-       "rotulo": "Fora da Portaria há 2 dias",
+       "rotulo": "Fora da Portaria há 3 dias",
        "valor": 361.0,
        "material": false,
-       "dias": 2
+       "dias": 3
       }
      },
      "167529": {
@@ -6564,10 +6564,10 @@
        "cod": "FORA",
        "nivel": 5,
        "cor": "red",
-       "rotulo": "Fora da Portaria há 2 dias",
+       "rotulo": "Fora da Portaria há 3 dias",
        "valor": 49412.48,
        "material": false,
-       "dias": 2
+       "dias": 3
       }
      }
     },
@@ -6589,10 +6589,10 @@
      "cod": "FORA",
      "nivel": 5,
      "cor": "red",
-     "rotulo": "Fora da Portaria há 2 dias",
+     "rotulo": "Fora da Portaria há 3 dias",
      "valor": 49773.48,
      "material": false,
-     "dias": 2,
+     "dias": 3,
      "n_ug": 2,
      "de_ug": 2
     }
