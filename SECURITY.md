@@ -31,7 +31,7 @@
 |---|---|---|
 | **CPF de pessoa física** | dado pessoal; o que for publicado fica no histórico público do git | mascarado duas vezes (ponte e motor) e barrado pelo verificador antes de publicar |
 | **Favorecido** (nome e CNPJ), gestor e fiscais | dado de gestão que a DF decidiu mostrar | só nos detalhes que o config autoriza; gestor e fiscais só com nome e BI |
-| **Integridade dos números** | a página orienta decisões do encerramento | recálculo independente e travas ao centavo contra o Tesouro Gerencial |
+| **Integridade dos números** | a página orienta decisões do encerramento e das contratações | recálculo independente e travas ao centavo contra o Tesouro Gerencial; limite de vigência dos contratos pela natureza conferida contrato a contrato |
 | **Credenciais** | dão acesso ao Drive privado e ao repositório | duas chaves só de leitura no GitHub; o token de disparo fora dele |
 | **Disponibilidade** | a página é consultada no celular, antes do expediente | página anterior fica no ar se algo falhar; agenda de reserva; vigia |
 
@@ -186,7 +186,7 @@ A CI roda, em ordem, zizmor, ruff, pytest e a montagem de prova (recálculo, ver
 | Destino | Para quê | Observação |
 |---|---|---|
 | Google Drive (API) | ler a pasta privada da ponte | só leitura, pela conta de serviço |
-| `contratos.comprasnet.gov.br` | contratos vigentes e responsáveis | API pública; TLS limitado a X25519, P-256 e P-384 (`contexto_tls()` em `motor/gof_http.py`), porque o servidor derruba a troca pós-quântica do OpenSSL 3.5 |
+| `contratos.comprasnet.gov.br` | contratos vigentes, histórico de termos e responsáveis | API pública; TLS limitado a X25519, P-256 e P-384 (`contexto_tls()` em `motor/gof_http.py`), porque o servidor derruba a troca pós-quântica do OpenSSL 3.5 |
 | Portal da Transparência | reserva do B1 | chave de API de consulta |
 | `api.github.com` | zizmor e vigia; e o disparo da montagem | no runner, com o `GITHUB_TOKEN` do próprio workflow; o disparo sai do Apps Script, com o token de disparo |
 | PyPI e download do Playwright | instalar as dependências e o navegador dos portões | nos jobs que rodam os portões: a CI e o job de montagem |
@@ -201,6 +201,7 @@ A página publicada **não faz nenhum pedido externo**: o portão 6 reprova se o
 |---|---|---|
 | Token de disparo sem validade | a montagem por evento publica em minutos; a agenda atrasa horas | tabela do token, acima |
 | Favorecido no histórico público do git | transparência igual à do Portal da Transparência | «Pontos de atenção», acima |
+| Natureza do contrato (contínuo ou escopo) classificada fora da API | o Contratos.gov.br não a informa, e um erro na tabela muda o limite mostrado; a tabela foi conferida por auditor independente, os casos de dúvida trazem «Conferir» no cartão e o contrato novo sai «a classificar», sem teto | `config/contratos_natureza.json`; README, «Contratos» |
 | Corte da emissão do B1 por posição de coluna | segue o layout atual da assinatura; se o TG mudar, revisar a ponte; o verificador ainda barra CPF inteiro | «Pontos de atenção», acima |
 
 **Fora do escopo deste modelo:** o comprometimento da conta Google ou da conta GitHub do responsável; a segurança do Tesouro Gerencial, do SIAFI e das APIs públicas; a indisponibilidade prolongada do GitHub. Nesses casos vale a resposta a incidente abaixo.

@@ -27,7 +27,7 @@
 <a href="#as-três-omds-cada-uma-com-duas-ug">OMDS</a> ·
 <a href="#um-dia-de-carga">Dia de carga</a> ·
 <a href="#-os-avisos-do-encerramento">Avisos</a> ·
-<a href="#-contratos-gestor-e-fiscais">Contratos</a> ·
+<a href="#-contratos-lei-prazo-e-fiscais">Contratos</a> ·
 <a href="#portões-antes-de-publicar">Portões</a> ·
 <a href="#como-saber-todo-dia-que-está-funcionando">Saúde</a> ·
 <a href="#automação">Automação</a> ·
@@ -47,7 +47,7 @@
 </tr>
 <tr>
 <td width="25%" align="center"><h3>🚦</h3><b>O que pede ação agora?</b><br><sub>Avisos do encerramento por OMDS e UG; os avisos por NE abrem a lista das NE</sub></td>
-<td width="25%" align="center"><h3>📑</h3><b>Quais contratos vencem?</b><br><sub>Contratos vigentes em 90, 180 e 365 dias, com o valor global como teto</sub></td>
+<td width="25%" align="center"><h3>📑</h3><b>Quais contratos vencem?</b><br><sub>Contratos vigentes em 90, 180 e 365 dias, com a lei, o termo vigente e o limite legal do prazo</sub></td>
 <td width="25%" align="center"><h3>👤</h3><b>Quem fiscaliza?</b><br><sub>Gestor, fiscal técnico e fiscal administrativo de cada contrato, com o BI</sub></td>
 <td width="25%" align="center"><h3>🛡️</h3><b>Posso confiar no número?</b><br><sub>A página só sai se o recálculo independente fechar ao centavo com o extrato</sub></td>
 </tr>
@@ -94,7 +94,7 @@ A cadeia atravessa **três ambientes**, cada um com um dono e um limite: a conta
 
 ## As regras que o painel aplica
 
-<p align="center"><img src="docs/img/regras.svg" alt="Figura animada com oito regras: B1 ao centavo, idade do dado, crédito em tela fora do prazo, saldo a liquidar há mais de 60 dias, saldo residual, avisos que entram e saem, fonte fora do ar e lacuna de fiscal" width="100%"></p>
+<p align="center"><img src="docs/img/regras.svg" alt="Figura animada com oito regras: B1 ao centavo, idade do dado, crédito em tela fora do prazo, saldo a liquidar há mais de 60 dias, saldo residual, avisos que entram e saem, fonte fora do ar e contrato no limite legal ou sem fiscal" width="100%"></p>
 
 | Regra | Quando muda | O que a página mostra |
 |---|---|---|
@@ -105,7 +105,7 @@ A cadeia atravessa **três ambientes**, cada um com um dono e um limite: a conta
 | **Saldo residual** | menos de R$ 100 a liquidar numa NE | o aviso 6: cancelar o saldo |
 | **Avisos vivos** | a situação aparece ou se resolve | o aviso entra ou sai sozinho, na montagem seguinte |
 | **Fonte fora do ar** | TG, régua, RPNP, aviso 8 ou Contratos.gov.br falham | só aquele bloco fica com o arquivo anterior |
-| **Lacuna de fiscal** | contrato sem gestor ou sem fiscal técnico titular | a linha fixa em vermelho; sem administrativo, em cinza |
+| **Contrato: limite e fiscal** | ao fim do termo vigente, o contrato só tem a prorrogação excepcional ou a contratação nova; ou falta gestor ou fiscal técnico titular | a linha «Limite» em laranja, ou em vermelho a 180 dias ou menos do fim ou além do limite legal, e o contador «No limite legal de vigência»; a linha do gestor ou do fiscal técnico em vermelho |
 
 ---
 
@@ -157,6 +157,7 @@ O motor é o mesmo do [painel GOF-BaApLog](https://github.com/marcelosaldanha-19
 | **Restos a pagar por ano** nas duas UG de cada OMDS, inclusive a UG zerada | ✅ | `motor/gof_rp_por_ano.py` e `motor/gof_painel_v24.js` |
 | **A liquidar por favorecido**, agrupado por OMDS e UG | ✅ nome e CNPJ; CPF mascarado | `motor/gof_painel_v24.js` (`listaNE`) |
 | **Contratos vigentes** com fornecedor, prazo e valor global como teto | ✅ | `motor/gof_contratos.py` |
+| **Lei, termo vigente, vigência e limite legal** de cada contrato | ✅ natureza conferida contrato a contrato | `motor/gof_vigencia.py` e `config/contratos_natureza.json` |
 | **Gestor e fiscais** de cada contrato, sem CPF, com o BI | ✅ | `gof_contratos.responsaveis()` |
 | Carteira GCALC, atas do PNCP, capacidade em atas, dispensa e vínculo NE → pregão | ⛔ retirados em 30/11/2026 | blocos só do painel-mãe; o código e os workflows saíram deste repositório e ficam no histórico do git |
 
@@ -187,21 +188,61 @@ O arquivo do aviso 8 só é regravado se a soma das contas 622920101 e 622920102
 
 ---
 
-## 👤 Contratos, gestor e fiscais
+## 👤 Contratos: lei, prazo e fiscais
 
-<p align="center"><img src="docs/img/contratos.svg" alt="Maquete das três linhas fixas e a situação das designações por OMDS em 30/11/2026" width="100%"></p>
+<p align="center"><img src="docs/img/contratos.svg" alt="Figura animada: maquete do cartão de um contrato com as linhas Lei, Termo vigente, Vigência e Limite, e a régua de um serviço contínuo da Lei 8.666 em que cada aditivo empurra o fim até os 60 meses e a excepcional; embaixo, lei, designações e contadores por OMDS" width="100%"></p>
 
-A fonte é a API pública do Contratos.gov.br (`/contrato/{id}/responsaveis`), e só entram as designações **ativas**, na ordem de gestor, fiscal técnico, fiscal administrativo, fiscal setorial e fiscal requisitante (Decreto nº 11.246/2022, arts. 21 a 24). Cada contrato tem três linhas fixas, para a lacuna ficar à vista:
+A fonte é a API pública do Contratos.gov.br: o contrato, o histórico de termos (`/contrato/{id}/historico`) e os responsáveis (`/contrato/{id}/responsaveis`). Na lista de cada OMDS, cada contrato mostra sempre as mesmas linhas, na mesma ordem: quatro sobre o prazo e três sobre quem fiscaliza (estas, com o favorecido liberado no config, como na DF). O rótulo vem em cinza, o dado na cor do texto, sem negrito, e as notas embaixo em cinza mais claro; **negrito e cor só nos alertas**, inclusive no prazo de vencimento.
+
+### Lei, termo vigente, vigência e limite
+
+| Linha | O que mostra | Como se apura |
+|---|---|---|
+| **Lei** | 8.666/93 ou 14.133/21, a natureza do objeto e, embaixo, de onde veio a lei (o artigo do amparo) | pelo amparo legal cadastrado; pregão (Lei 10.520 ou Decreto 10.024) segue a 8.666; sem amparo, o contrato assinado antes de 01/04/2021 segue a 8.666 (Lei 14.133, art. 190); sem amparo e assinado a partir de 01/04/2021, «lei não informada» |
+| **Termo vigente** | «Contrato original», ou o último termo aditivo ou apostila que estendeu o fim, com a data | pelo histórico do contrato; a marca «vigência» do cadastro não é usada, porque erra nos dois sentidos |
+| **Vigência** | desde dd/mm/aaaa · meses corridos de meses no total | pelo início e pelo fim cadastrados |
+| **Limite** | até onde o prazo pode ir, a situação e a base legal | pela lei e pela natureza, na tabela abaixo |
+
+| Natureza | Limite | Base legal | Quando o cartão avisa |
+|---|---|---|---|
+| **Serviço contínuo, Lei 8.666** | 60 meses, mais a prorrogação excepcional de até 12 | art. 57, II e §4º; IN SEGES 5/2017, Anexo IX, itens 3 e 6 | o fim do termo chega aos 60 meses, ou fica a 31 dias ou menos deles: depois, só a excepcional ou contratação nova; o contrato já está na excepcional; ou a vigência cadastrada passa de 72 meses |
+| **Serviço contínuo, Lei 14.133** | 10 anos, sem excepcional | arts. 106 e 107; IN SEGES/ME 98/2022, art. 1º, que aplica a IN 5/2017 no que couber | o fim do termo chega aos 10 anos, ou fica a 31 dias ou menos deles: depois, só contratação nova; ou a vigência cadastrada passa de 10 anos. Sem aviso, a situação termina em «conferir» se o contrato inicial passou de 5 anos (art. 106) |
+| **Escopo** | sem teto fixo: vale o prazo para concluir o objeto | Lei 8.666, art. 57, §1º (IN 5/2017, Anexo IX, item 2); Lei 14.133, art. 111 | não avisa |
+| **Escopo do art. 108** | 10 anos | Lei 14.133, arts. 108 e 111 | não avisa; a situação diz «conferir» se passar de 10 anos |
+| **Monopólio** | prazo indeterminado | Lei 14.133, art. 109 (com créditos comprovados a cada exercício); na 8.666, só se justificado no processo (art. 57, §3º; IN 5/2017, Anexo IX, item 1.1) | não avisa |
+
+O aviso pinta a linha «Limite» de **laranja**, ou de **vermelho** quando faltam 180 dias ou menos para o fim do termo ou quando a vigência cadastrada já passa de 72 meses (8.666) ou de 10 anos (14.133), e entra no contador «No limite legal de vigência» do cartão da OMDS.
+
+O Contratos.gov.br não informa se o objeto é contínuo ou de escopo, e a categoria e a marca «prorrogável» do cadastro erram nos dois sentidos. Por isso a natureza de cada contrato está em `config/contratos_natureza.json`, lida no objeto, no amparo e nos aditivos, e conferida por auditor independente. **Contrato que entrar depois sai «natureza a classificar», sem teto**, até a tabela ser atualizada. Os casos de dúvida anotados na tabela trazem uma nota «Conferir» no próprio cartão (21 em 30/11/2026; por exemplo, vigência cadastrada meses depois da assinatura).
+
+Duas linhas em vermelho, à parte, pedem conferência: amparo da Lei 8.666 ou da 10.520 (pregão) num contrato assinado depois de 30/12/2023, quando elas já estavam revogadas (Lei 14.133, art. 193, II), o que pode ser erro de cadastro ou a opção do art. 191 (sem data de assinatura, vale o início da vigência); e amparo legal não cadastrado num contrato assinado a partir de 01/04/2021.
+
+### Gestor e fiscais
+
+Entram só as designações **ativas**, na ordem de gestor, fiscal técnico, fiscal administrativo, fiscal setorial e fiscal requisitante (Decreto nº 11.246/2022, arts. 21 a 24). Três linhas são fixas, para a lacuna ficar à vista:
 
 | Linha | Quando não há titular |
 |---|---|
 | **Gestor** · nome (subst. nome) · BI | 🔴 «não cadastrado», ou «sem titular» quando só há substituto |
 | **Fiscal técnico** · nome (subst. nome) · BI | 🔴 idem; o «Fiscal» sem tipo ocupa esta linha como «Fiscal (tipo não informado)» |
-| **Fiscal administrativo** · nome · BI | ⚪ em cinza: a figura pesa nos serviços com mão de obra dedicada |
+| **Fiscal administrativo** · nome · BI | «não cadastrado» na cor do texto, sem alerta: a figura pesa nos serviços com mão de obra dedicada |
 
-O fiscal setorial e o requisitante aparecem só quando existem. O nome vem sem CPF: descarta-se o que a API põe antes do « - » (o CPF). O cartão de cada OMDS conta os contratos **sem fiscal titular ativo**.
+O fiscal setorial e o requisitante aparecem só quando existem. O nome vem sem CPF: descarta-se o que a API põe antes do « - » (o CPF). O cartão da OMDS conta os contratos **sem fiscal titular ativo**: aqueles em que nenhum fiscal, de nenhum tipo, tem titular. Contador zerado não aparece no cartão.
 
-**Em 30/11/2026** havia 128 contratos vigentes: 17 da DF, 59 do AGR e 52 do AGSP. Têm gestor titular e fiscal titular na linha do técnico (o «Fiscal» sem tipo entra nessa linha) 4 da DF, 1 do AGR e nenhum do AGSP; com o tipo «Fiscal técnico» explícito, só 1 da DF. Não têm designação nenhuma 3 da DF, 40 do AGR e 37 do AGSP. Nenhum dos 128 tem os três agentes titulares ao mesmo tempo.
+### Os números de 30/11/2026
+
+| | DF | AGR | AGSP | Total |
+|---|---:|---:|---:|---:|
+| Contratos vigentes | 17 | 59 | 52 | **128** |
+| Lei 14.133 · Lei 8.666 | 10 · 7 | 47 · 12 | 34 · 18 | 91 · 37 |
+| Contínuo · escopo · monopólio | 9 · 8 · 0 | 13 · 44 · 2 | 30 · 21 · 1 | 52 · 73 · 3 |
+| **No limite legal de vigência** | 0 | 1 | 17 | **18** |
+| Amparo da 8.666 ou da 10.520 depois da revogação | 0 | 6 | 1 | 7 |
+| Gestor titular e fiscal titular (linha do técnico) | 4 | 1 | 0 | 5 |
+| Nenhuma designação ativa | 3 | 40 | 37 | 80 |
+| **Sem fiscal titular ativo** | 10 | 44 | 50 | **104** |
+
+Na DF, o escopo inclui o contrato do art. 108. Dos 18 no limite, 16 chegam aos 60 meses ao fim do termo vigente (6 a 180 dias ou menos do fim), 1 já está em prorrogação excepcional (AGSP) e 1 passa de 72 meses e pede conferência (AGR, gás canalizado). Em 52 contratos o amparo foi cadastrado sem o artigo. Na linha do técnico, o «Fiscal» sem tipo conta como fiscal; com o tipo «Fiscal técnico» explícito e nome, só 2 contratos, 1 da DF e 1 do AGR. Nenhum dos 128 tem os três agentes titulares ao mesmo tempo.
 
 ---
 
@@ -239,7 +280,7 @@ Na montagem a ordem é 7, 2 e 1; depois a coleta das fontes; então 0, a montage
 - **B1 (empenho e liquidação):** o líquido tem de conferir **ao centavo** com o item 23 (empenhado) do TG; senão, fica o extrato anterior.
 - **RPNP por ano:** a soma por UG tem de bater **ao centavo** com o item 43 da régua do mesmo dia, e a soma das contas 531 tem de igualar a das contas 631 em cada NE.
 - **Aviso 8:** soma por UG igual ao item 24 da régua, ao centavo; senão, fica o arquivo anterior.
-- **Contratos:** se a API falhar numa OMDS, ela sai com ressalva; se falhar em todas, fica o arquivo anterior.
+- **Contratos:** se a API falhar numa OMDS, ela sai com ressalva; se falhar em todas, fica o arquivo anterior. Se o histórico de um contrato não vier, o termo vigente sai como «contrato original» e a ressalva avisa.
 
 ---
 
@@ -285,7 +326,7 @@ O runner do GitHub usa o Python 3.14, com o OpenSSL 3.5. Essa versão oferece po
 - `encerramento/regua.json`: crédito em tela e RPNP por UG (régua do TG).
 - `encerramento/rp_por_ano.json`: RPNP por UG e ano de inscrição.
 - `encerramento/vedados_rpnp.json`: o que não pode ir a RPNP (diárias, ajuda de custo, indenização de transporte, ressarcimento de passagens e suprimento de fundos), por NE, sem pessoa.
-- `contratos/contratos.json`: contratos vigentes e responsáveis (nome sem CPF e BI).
+- `contratos/contratos.json`: contratos vigentes, com lei, termo vigente, vigência e limite, e responsáveis (nome sem CPF e BI).
 - `portal/`: extrato do Portal da Transparência, reserva do B1.
 - `painel/<data>/`: a última montagem de cada dia (dados.json, index.html e SHA256SUMS); `painel/ultimo/` é a vigente.
 
