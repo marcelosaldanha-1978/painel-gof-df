@@ -17,8 +17,20 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 192581.16,
      "situacao_api": "Ativo",
+     "id_api": 175960,
      "fornecedor": "SANT'COSTA LIMPEZA E TERCEIRIZACAO LTDA",
-     "documento": "22.774.230/0001-40"
+     "documento": "22.774.230/0001-40",
+     "responsaveis": [
+      {
+       "nome": "Jose Giseldo Florencio Lins",
+       "bi": "ADT 01 AO BI NR 029 DE 11/04/2024",
+       "papel": "Gestor",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Sem fiscal ativo"
+     ]
     },
     {
      "numero": "00004/2023",
@@ -30,8 +42,26 @@
      "faixa": "91 a 180 dias",
      "valor_global_teto": 14286153.3,
      "situacao_api": "Ativo",
+     "id_api": 219272,
      "fornecedor": "IDV BRASIL LTDA.",
-     "documento": "60.055.695/0001-30"
+     "documento": "60.055.695/0001-30",
+     "responsaveis": [
+      {
+       "nome": "Alessandro Cardoso Brites",
+       "bi": "BI NR 78 DE 11/10/2023 DA DF.",
+       "papel": "Gestor",
+       "subst": []
+      },
+      {
+       "nome": "Iasmin Camargo Mathias",
+       "bi": "BI NR 47, DE 30/06/2026",
+       "papel": "Fiscal técnico substituto",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Fiscal só substituto, sem titular"
+     ]
     },
     {
      "numero": "00002/2023",
@@ -43,8 +73,32 @@
      "faixa": "91 a 180 dias",
      "valor_global_teto": 700007.0,
      "situacao_api": "Ativo",
+     "id_api": 192861,
      "fornecedor": "AIRES TURISMO LTDA",
-     "documento": "06.064.175/0001-49"
+     "documento": "06.064.175/0001-49",
+     "responsaveis": [
+      {
+       "nome": "Matheus Ferreira Quintão",
+       "bi": "BI NR 80 DE 21/10/2025",
+       "papel": "Gestor substituto",
+       "subst": []
+      },
+      {
+       "nome": "Rodrigo Verissimo Moura",
+       "bi": "BI NR 60, DE 03 DE MAIO DE 2023",
+       "papel": "Fiscal",
+       "subst": []
+      },
+      {
+       "nome": "Matheus Ferreira Quintão",
+       "bi": "BI NR 80 DE 21/10/2025",
+       "papel": "Fiscal",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Gestor só substituto, sem titular"
+     ]
     },
     {
      "numero": "00003/2023",
@@ -56,8 +110,26 @@
      "faixa": "91 a 180 dias",
      "valor_global_teto": 300006.0,
      "situacao_api": "Ativo",
+     "id_api": 192873,
      "fornecedor": "IDEIAS TURISMO LTDA",
-     "documento": "02.676.310/0001-56"
+     "documento": "02.676.310/0001-56",
+     "responsaveis": [
+      {
+       "nome": "Matheus Ferreira Quintão",
+       "bi": "BI NR 80 DE 21/10/2025",
+       "papel": "Gestor substituto",
+       "subst": []
+      },
+      {
+       "nome": "Matheus Ferreira Quintão",
+       "bi": "BI NR 80",
+       "papel": "Fiscal",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Gestor só substituto, sem titular"
+     ]
     },
     {
      "numero": "00002/2025",
@@ -69,8 +141,13 @@
      "faixa": "91 a 180 dias",
      "valor_global_teto": 60142.12,
      "situacao_api": "Ativo",
+     "id_api": 561708,
      "fornecedor": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTIVOS E AGRICOLAS LTDA",
-     "documento": "13.754.000/0001-29"
+     "documento": "13.754.000/0001-29",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00006/2024",
@@ -82,8 +159,28 @@
      "faixa": "181 a 365 dias",
      "valor_global_teto": 5501.0,
      "situacao_api": "Ativo",
+     "id_api": 313391,
      "fornecedor": "W P SISTEMAS REPROGRAFICOS E IMPRESSAO LTDA",
-     "documento": "03.951.766/0001-40"
+     "documento": "03.951.766/0001-40",
+     "responsaveis": [
+      {
+       "nome": "Nildo Duarte da Silva",
+       "bi": "BI NR 66, DE 27/08/2024.",
+       "papel": "Gestor",
+       "subst": [
+        "Fernando Augusto dos Santos Mota"
+       ]
+      },
+      {
+       "nome": "Fernando Augusto dos Santos Mota",
+       "bi": "BI NR 66, DE 27/08/2024.",
+       "papel": "Fiscal",
+       "subst": [
+        "Nildo Duarte da Silva"
+       ]
+      }
+     ],
+     "alertas_resp": []
     },
     {
      "numero": "00002/2026",
@@ -95,8 +192,26 @@
      "faixa": "181 a 365 dias",
      "valor_global_teto": 40159.5,
      "situacao_api": "Ativo",
+     "id_api": 1025141,
      "fornecedor": "PLANALTO TRANSPORTES LTDA",
-     "documento": "95.592.077/0001-04"
+     "documento": "95.592.077/0001-04",
+     "responsaveis": [
+      {
+       "nome": "Cinthia da Silva Goncalves Henrique",
+       "bi": "BI NR 79, DE 22/10/2026",
+       "papel": "Gestor substituto",
+       "subst": []
+      },
+      {
+       "nome": "Cinthia da Silva Goncalves Henrique",
+       "bi": "BI NR  79, DE 22/10/2026.",
+       "papel": "Fiscal",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Gestor só substituto, sem titular"
+     ]
     },
     {
      "numero": "00002/2012",
@@ -108,8 +223,28 @@
      "faixa": "181 a 365 dias",
      "valor_global_teto": 41476007.76,
      "situacao_api": "Ativo",
+     "id_api": 74063,
      "fornecedor": "AVIBRAS DIVISAO AEREA E NAVAL S/A",
-     "documento": "00.435.091/0001-98"
+     "documento": "00.435.091/0001-98",
+     "responsaveis": [
+      {
+       "nome": "Raquel Fernandesfickelscherer Gaio",
+       "bi": "ADITAMNETO 1/2022 AO BI 4 DE 27 DE JANEIRO DE 2022 DA DIRETORIA DE FABRICAÇÃO",
+       "papel": "Gestor",
+       "subst": [
+        "Gustavo de Oliveira Menezes"
+       ]
+      },
+      {
+       "nome": "Raquel Fernandesfickelscherer Gaio",
+       "bi": "BI 43 DE 30 DE JUNHO DE 2022 DA DIRETORIA DE FABRICAÇÃO",
+       "papel": "Fiscal técnico substituto",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Fiscal só substituto, sem titular"
+     ]
     },
     {
      "numero": "00001/2023",
@@ -121,8 +256,13 @@
      "faixa": "mais de 365 dias",
      "valor_global_teto": 51177319.25,
      "situacao_api": "Ativo",
+     "id_api": 191003,
      "fornecedor": "ARES AEROESPACIAL E DEFESA S.A.",
-     "documento": "33.966.391/0001-52"
+     "documento": "33.966.391/0001-52",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00004/2012",
@@ -134,8 +274,21 @@
      "faixa": "mais de 365 dias",
      "valor_global_teto": 288914869.54,
      "situacao_api": "Ativo",
+     "id_api": 74243,
      "fornecedor": "AVIBRAS DIVISAO AEREA E NAVAL S/A",
-     "documento": "00.435.091/0001-98"
+     "documento": "00.435.091/0001-98",
+     "responsaveis": [
+      {
+       "nome": "Raquel Fernandesfickelscherer Gaio",
+       "bi": "BI NR 47, DE 30/06/2026",
+       "papel": "Gestor substituto",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Gestor só substituto, sem titular",
+      "Sem fiscal ativo"
+     ]
     },
     {
      "numero": "00003/2022",
@@ -147,8 +300,21 @@
      "faixa": "mais de 365 dias",
      "valor_global_teto": 74889505.78,
      "situacao_api": "Ativo",
+     "id_api": 150584,
      "fornecedor": "CONSORCIO FORCA TERRESTRE",
-     "documento": "46.694.942/0001-18"
+     "documento": "46.694.942/0001-18",
+     "responsaveis": [
+      {
+       "nome": "Gustavo de Oliveira Menezes",
+       "bi": "BI NR 47, DE 30/06/2026",
+       "papel": "Fiscal administrativo substituto",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Sem gestor ativo",
+      "Fiscal só substituto, sem titular"
+     ]
     },
     {
      "numero": "00006/2020",
@@ -160,8 +326,26 @@
      "faixa": "mais de 365 dias",
      "valor_global_teto": 17855292.38,
      "situacao_api": "Ativo",
+     "id_api": 74340,
      "fornecedor": "SERVICO NACIONAL DE APRENDIZAGEM INDUSTRIAL SENAI",
-     "documento": "03.848.688/0001-52"
+     "documento": "03.848.688/0001-52",
+     "responsaveis": [
+      {
+       "nome": "Rodolfo Romualdo da Silva",
+       "bi": "BI NR 26, DE 04/04/2023, DA DIRETORIA DE FABRICAÇÃO",
+       "papel": "Gestor",
+       "subst": []
+      },
+      {
+       "nome": "Gustavo Carpejani Raimundo",
+       "bi": "BI NR 47, DE 30/06/2026",
+       "papel": "Fiscal técnico",
+       "subst": [
+        "Rodolfo Romualdo da Silva"
+       ]
+      }
+     ],
+     "alertas_resp": []
     },
     {
      "numero": "00007/2024",
@@ -173,8 +357,26 @@
      "faixa": "mais de 365 dias",
      "valor_global_teto": 4000.0,
      "situacao_api": "Ativo",
+     "id_api": 357841,
      "fornecedor": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
-     "documento": "34.028.316/0002-94"
+     "documento": "34.028.316/0002-94",
+     "responsaveis": [
+      {
+       "nome": "Thiago Novaes dos Santos",
+       "bi": "BI 41 DF DE 03/06/2025",
+       "papel": "Gestor",
+       "subst": [
+        "Sabrina Alba Ribeiro da Silva"
+       ]
+      },
+      {
+       "nome": "Sabrina Alba Ribeiro da Silva",
+       "bi": "BI NR 09 DE 30/01/2025",
+       "papel": "Fiscal",
+       "subst": []
+      }
+     ],
+     "alertas_resp": []
     },
     {
      "numero": "00001/2026",
@@ -186,8 +388,13 @@
      "faixa": "mais de 365 dias",
      "valor_global_teto": 2635431.98,
      "situacao_api": "Ativo",
+     "id_api": 843928,
      "fornecedor": "SERVICO NACIONAL DE APRENDIZAGEM INDUSTRIAL SENAI",
-     "documento": "03.848.688/0001-52"
+     "documento": "03.848.688/0001-52",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00001/2025",
@@ -199,8 +406,28 @@
      "faixa": "mais de 365 dias",
      "valor_global_teto": 55945.2,
      "situacao_api": "Ativo",
+     "id_api": 508498,
      "fornecedor": "CLARO S.A.",
-     "documento": "40.432.544/0001-47"
+     "documento": "40.432.544/0001-47",
+     "responsaveis": [
+      {
+       "nome": "Fernando Augusto dos Santos Mota",
+       "bi": "BI NR 35 DE 13/05/2025",
+       "papel": "Gestor",
+       "subst": [
+        "Lorrana de Sousa Cardoso"
+       ]
+      },
+      {
+       "nome": "Lorrana de Sousa Cardoso",
+       "bi": "BI NR 33 DE 06/05/2025",
+       "papel": "Fiscal",
+       "subst": [
+        "Fernando Augusto dos Santos Mota"
+       ]
+      }
+     ],
+     "alertas_resp": []
     },
     {
      "numero": "00003/2024",
@@ -212,8 +439,21 @@
      "faixa": "mais de 365 dias",
      "valor_global_teto": 38781686.39,
      "situacao_api": "Ativo",
+     "id_api": 275136,
      "fornecedor": "EMBRAER S.A.",
-     "documento": "07.689.002/0008-55"
+     "documento": "07.689.002/0008-55",
+     "responsaveis": [
+      {
+       "nome": "Alexandre Lyrioviana de Melo",
+       "bi": "BI NR 78 DE 08/10/2024 DA DF.",
+       "papel": "Gestor substituto",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Gestor só substituto, sem titular",
+      "Sem fiscal ativo"
+     ]
     },
     {
      "numero": "00005/2024",
@@ -225,8 +465,20 @@
      "faixa": "mais de 365 dias",
      "valor_global_teto": 1445036995.22,
      "situacao_api": "Ativo",
+     "id_api": 287727,
      "fornecedor": "IDV BRASIL LTDA.",
-     "documento": "60.055.695/0001-30"
+     "documento": "60.055.695/0001-30",
+     "responsaveis": [
+      {
+       "nome": "Marcio Nascimento de Souza Leao",
+       "bi": "BI NR 53, DE 11/07/2024.",
+       "papel": "Gestor",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Sem fiscal ativo"
+     ]
     }
    ],
    "quantidade": 17,
@@ -251,8 +503,20 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 335263.0,
      "situacao_api": "Ativo",
+     "id_api": 250594,
      "fornecedor": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
-     "documento": "40.357.735/0001-91"
+     "documento": "40.357.735/0001-91",
+     "responsaveis": [
+      {
+       "nome": "Douglas de Souza Tavares",
+       "bi": "BI Nº 25, DE 05/02/2024",
+       "papel": "Fiscal",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Sem gestor ativo"
+     ]
     },
     {
      "numero": "00044/2025",
@@ -264,8 +528,21 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 375467.4,
      "situacao_api": "Ativo",
+     "id_api": 754189,
      "fornecedor": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
-     "documento": "02.241.899/0001-60"
+     "documento": "02.241.899/0001-60",
+     "responsaveis": [
+      {
+       "nome": "Thallyo Yuri Caetano Pereira",
+       "bi": "BI Nº 201 DE 04/11/2025",
+       "papel": "Fiscal substituto",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Sem gestor ativo",
+      "Fiscal só substituto, sem titular"
+     ]
     },
     {
      "numero": "00016/2026",
@@ -277,8 +554,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 29634.0,
      "situacao_api": "Ativo",
+     "id_api": 854988,
      "fornecedor": "MARINE METALURGICA LTDA",
-     "documento": "07.560.240/0001-90"
+     "documento": "07.560.240/0001-90",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00053/2025",
@@ -290,8 +572,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 83381.28,
      "situacao_api": "Ativo",
+     "id_api": 767025,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
-     "documento": "41.569.982/0001-14"
+     "documento": "41.569.982/0001-14",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00055/2025",
@@ -303,8 +590,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 76495.93,
      "situacao_api": "Ativo",
+     "id_api": 787993,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
-     "documento": "41.569.982/0001-14"
+     "documento": "41.569.982/0001-14",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00050/2025",
@@ -316,8 +608,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 29800.0,
      "situacao_api": "Ativo",
+     "id_api": 828098,
      "fornecedor": "ATELIER MARIO PITANGUY LTDA",
-     "documento": "43.960.588/0001-38"
+     "documento": "43.960.588/0001-38",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00010/2026",
@@ -329,8 +626,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 2156940.0,
      "situacao_api": "Ativo",
+     "id_api": 831216,
      "fornecedor": "ENGEFISI CONSTRUCAO, MANUTENCAO, PROJETO E REFORMA LTDA",
-     "documento": "21.893.408/0001-00"
+     "documento": "21.893.408/0001-00",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00059/2025",
@@ -342,8 +644,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 21900.0,
      "situacao_api": "Ativo",
+     "id_api": 767469,
      "fornecedor": "ATELIER MARIO PITANGUY LTDA",
-     "documento": "43.960.588/0001-38"
+     "documento": "43.960.588/0001-38",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00121/2023",
@@ -355,8 +662,28 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 12000.0,
      "situacao_api": "Ativo",
+     "id_api": 242157,
      "fornecedor": "ELEVADORES IVIMAIA LTDA",
-     "documento": "05.531.749/0001-89"
+     "documento": "05.531.749/0001-89",
+     "responsaveis": [
+      {
+       "nome": "Jones Arraes de Almeida Junior",
+       "bi": "BI Nº 07 DE 10/01/2024",
+       "papel": "Fiscal técnico",
+       "subst": []
+      },
+      {
+       "nome": "Gilson Naime B. de Araújo",
+       "bi": "BI Nº 07 DE 10/01/2024",
+       "papel": "Fiscal",
+       "subst": [
+        "Hamilton Ferreira de Araújo Junior"
+       ]
+      }
+     ],
+     "alertas_resp": [
+      "Sem gestor ativo"
+     ]
     },
     {
      "numero": "00019/2025",
@@ -368,8 +695,21 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 709500.0,
      "situacao_api": "Ativo",
+     "id_api": 502004,
      "fornecedor": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
-     "documento": "02.241.899/0001-60"
+     "documento": "02.241.899/0001-60",
+     "responsaveis": [
+      {
+       "nome": "Elson Luiz Barbosa Filho",
+       "bi": "BI NR 156, DE 01/09/2025",
+       "papel": "Fiscal substituto",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Sem gestor ativo",
+      "Fiscal só substituto, sem titular"
+     ]
     },
     {
      "numero": "00061/2025",
@@ -381,8 +721,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 123979.02,
      "situacao_api": "Ativo",
+     "id_api": 770651,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
-     "documento": "41.569.982/0001-14"
+     "documento": "41.569.982/0001-14",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00016/2025",
@@ -394,8 +739,22 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 94628.1,
      "situacao_api": "Ativo",
+     "id_api": 501937,
      "fornecedor": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
-     "documento": "40.357.735/0001-91"
+     "documento": "40.357.735/0001-91",
+     "responsaveis": [
+      {
+       "nome": "Ana Carolina Accioly Monteiro",
+       "bi": "BI Nº 54 DE 25/03/2025",
+       "papel": "Fiscal",
+       "subst": [
+        "Lucas Frota Grangeiro"
+       ]
+      }
+     ],
+     "alertas_resp": [
+      "Sem gestor ativo"
+     ]
     },
     {
      "numero": "00017/2026",
@@ -407,8 +766,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 24249.0,
      "situacao_api": "Ativo",
+     "id_api": 855044,
      "fornecedor": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
-     "documento": "40.357.735/0001-91"
+     "documento": "40.357.735/0001-91",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00021/2025",
@@ -420,8 +784,21 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 5295680.0,
      "situacao_api": "Ativo",
+     "id_api": 576744,
      "fornecedor": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
-     "documento": "02.241.899/0001-60"
+     "documento": "02.241.899/0001-60",
+     "responsaveis": [
+      {
+       "nome": "Ana Carolina Accioly Monteiro",
+       "bi": "BI Nº 71 DE 24/04/2025",
+       "papel": "Fiscal substituto",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Sem gestor ativo",
+      "Fiscal só substituto, sem titular"
+     ]
     },
     {
      "numero": "00043/2025",
@@ -433,8 +810,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 3073910.0,
      "situacao_api": "Ativo",
+     "id_api": 679448,
      "fornecedor": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
-     "documento": "27.497.726/0001-38"
+     "documento": "27.497.726/0001-38",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00103/2023",
@@ -446,8 +828,22 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 994242.0,
      "situacao_api": "Ativo",
+     "id_api": 234812,
      "fornecedor": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
-     "documento": "40.357.735/0001-91"
+     "documento": "40.357.735/0001-91",
+     "responsaveis": [
+      {
+       "nome": "Francisco dos Santos Gama de Araújo Junior",
+       "bi": "BI Nº 220 DE 13/12/2023",
+       "papel": "Fiscal",
+       "subst": [
+        "Renato Martins Abreu"
+       ]
+      }
+     ],
+     "alertas_resp": [
+      "Sem gestor ativo"
+     ]
     },
     {
      "numero": "00011/2026",
@@ -459,8 +855,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 45870.0,
      "situacao_api": "Ativo",
+     "id_api": 908631,
      "fornecedor": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
-     "documento": "27.497.726/0001-38"
+     "documento": "27.497.726/0001-38",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00026/2026",
@@ -472,8 +873,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 640000.0,
      "situacao_api": "Ativo",
+     "id_api": 908650,
      "fornecedor": "ENGEFISI CONSTRUCAO, MANUTENCAO, PROJETO E REFORMA LTDA",
-     "documento": "21.893.408/0001-00"
+     "documento": "21.893.408/0001-00",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00045/2025",
@@ -485,8 +891,22 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 36051.3,
      "situacao_api": "Ativo",
+     "id_api": 667910,
      "fornecedor": "FUNDACAO GETULIO VARGAS",
-     "documento": "33.641.663/0001-44"
+     "documento": "33.641.663/0001-44",
+     "responsaveis": [
+      {
+       "nome": "Ana Carolina Accioly Monteiro",
+       "bi": "BI NR 175, DE 29/09/2025,",
+       "papel": "Fiscal",
+       "subst": [
+        "Daniel Neri Nogueira do Nascimento"
+       ]
+      }
+     ],
+     "alertas_resp": [
+      "Sem gestor ativo"
+     ]
     },
     {
      "numero": "00004/2026",
@@ -498,8 +918,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 244546.0,
      "situacao_api": "Ativo",
+     "id_api": 801937,
      "fornecedor": "VENTRALIS TECNICA COMERCIAL LTDA",
-     "documento": "28.374.039/0001-98"
+     "documento": "28.374.039/0001-98",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00056/2025",
@@ -511,8 +936,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 57304.92,
      "situacao_api": "Ativo",
+     "id_api": 787999,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
-     "documento": "41.569.982/0001-14"
+     "documento": "41.569.982/0001-14",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00057/2025",
@@ -524,8 +954,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 42091.18,
      "situacao_api": "Ativo",
+     "id_api": 801047,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
-     "documento": "41.569.982/0001-14"
+     "documento": "41.569.982/0001-14",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00046/2025",
@@ -537,8 +972,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 139888.0,
      "situacao_api": "Ativo",
+     "id_api": 766951,
      "fornecedor": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
-     "documento": "40.357.735/0001-91"
+     "documento": "40.357.735/0001-91",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00063/2025",
@@ -550,8 +990,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 68537.7,
      "situacao_api": "Ativo",
+     "id_api": 840321,
      "fornecedor": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
-     "documento": "02.241.899/0001-60"
+     "documento": "02.241.899/0001-60",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00014/2024",
@@ -563,8 +1008,20 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 121680.0,
      "situacao_api": "Ativo",
+     "id_api": 244618,
      "fornecedor": "CHADA COMERCIO E SERVICOS LTDA",
-     "documento": "02.478.800/0001-48"
+     "documento": "02.478.800/0001-48",
+     "responsaveis": [
+      {
+       "nome": "Maycon Ferreira Mendes",
+       "bi": "BI Nº 22 DE 31/01/2024",
+       "papel": "Fiscal",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Sem gestor ativo"
+     ]
     },
     {
      "numero": "00013/2026",
@@ -576,8 +1033,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 850000.0,
      "situacao_api": "Ativo",
+     "id_api": 792112,
      "fornecedor": "MARINE METALURGICA LTDA",
-     "documento": "07.560.240/0001-90"
+     "documento": "07.560.240/0001-90",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00060/2025",
@@ -589,8 +1051,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 121076.16,
      "situacao_api": "Ativo",
+     "id_api": 792178,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
-     "documento": "41.569.982/0001-14"
+     "documento": "41.569.982/0001-14",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00052/2025",
@@ -602,8 +1069,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 66293.38,
      "situacao_api": "Ativo",
+     "id_api": 794902,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
-     "documento": "41.569.982/0001-14"
+     "documento": "41.569.982/0001-14",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00054/2025",
@@ -615,8 +1087,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 255391.59,
      "situacao_api": "Ativo",
+     "id_api": 801042,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
-     "documento": "41.569.982/0001-14"
+     "documento": "41.569.982/0001-14",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00048/2025",
@@ -628,8 +1105,21 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 180720.0,
      "situacao_api": "Ativo",
+     "id_api": 754278,
      "fornecedor": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
-     "documento": "27.497.726/0001-38"
+     "documento": "27.497.726/0001-38",
+     "responsaveis": [
+      {
+       "nome": "Rafael Guimaraes Ribeiro",
+       "bi": "BI Nº 199 DE 31/10/2025",
+       "papel": "Fiscal substituto",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Sem gestor ativo",
+      "Fiscal só substituto, sem titular"
+     ]
     },
     {
      "numero": "01954/2025",
@@ -641,8 +1131,22 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 45527.54,
      "situacao_api": "Ativo",
+     "id_api": 507760,
      "fornecedor": "LIGHT SERVICOS DE ELETRICIDADE S A",
-     "documento": "60.444.437/0001-46"
+     "documento": "60.444.437/0001-46",
+     "responsaveis": [
+      {
+       "nome": "Jones Arraes de Almeida Junior",
+       "bi": "BI Nº 52 DE 21/03/2025",
+       "papel": "Fiscal",
+       "subst": [
+        "Isaac Marins Sidaco"
+       ]
+      }
+     ],
+     "alertas_resp": [
+      "Sem gestor ativo"
+     ]
     },
     {
      "numero": "00029/2026",
@@ -654,8 +1158,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 45870.0,
      "situacao_api": "Ativo",
+     "id_api": 950003,
      "fornecedor": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
-     "documento": "27.497.726/0001-38"
+     "documento": "27.497.726/0001-38",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00032/2026",
@@ -667,8 +1176,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 2700.0,
      "situacao_api": "Ativo",
+     "id_api": 1023493,
      "fornecedor": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA",
-     "documento": "54.620.460/0001-41"
+     "documento": "54.620.460/0001-41",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00033/2026",
@@ -680,8 +1194,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 7292.0,
      "situacao_api": "Ativo",
+     "id_api": 1023482,
      "fornecedor": "HOPE RIO DISTRIBUIDORA LTDA",
-     "documento": "47.292.532/0001-03"
+     "documento": "47.292.532/0001-03",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00042/2025",
@@ -693,8 +1212,22 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 1289080.0,
      "situacao_api": "Ativo",
+     "id_api": 702240,
      "fornecedor": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
-     "documento": "02.241.899/0001-60"
+     "documento": "02.241.899/0001-60",
+     "responsaveis": [
+      {
+       "nome": "Jose Jordival de Matos Júnior",
+       "bi": "BI NR 176, DE 30/09/2025",
+       "papel": "Fiscal",
+       "subst": [
+        "Roberto Hudson Varanda da Silva"
+       ]
+      }
+     ],
+     "alertas_resp": [
+      "Sem gestor ativo"
+     ]
     },
     {
      "numero": "00020/2026",
@@ -706,8 +1239,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 201514.9,
      "situacao_api": "Ativo",
+     "id_api": 828171,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
-     "documento": "41.569.982/0001-14"
+     "documento": "41.569.982/0001-14",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00045/2023",
@@ -719,8 +1257,20 @@
      "faixa": "91 a 180 dias",
      "valor_global_teto": 38159.28,
      "situacao_api": "Ativo",
+     "id_api": 225479,
      "fornecedor": "DELURB AMBIENTAL LTDA",
-     "documento": "24.219.106/0001-49"
+     "documento": "24.219.106/0001-49",
+     "responsaveis": [
+      {
+       "nome": "Gabriel Correia Barbieri dos Santos",
+       "bi": "BI Nº 196 DE 06/11/2023",
+       "papel": "Fiscal",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Sem gestor ativo"
+     ]
     },
     {
      "numero": "00033/2025",
@@ -732,8 +1282,22 @@
      "faixa": "91 a 180 dias",
      "valor_global_teto": 1697594.0,
      "situacao_api": "Ativo",
+     "id_api": 707885,
      "fornecedor": "VENTRALIS TECNICA COMERCIAL LTDA",
-     "documento": "28.374.039/0001-98"
+     "documento": "28.374.039/0001-98",
+     "responsaveis": [
+      {
+       "nome": "Victor Hugo Lima de Oliveira",
+       "bi": "BI Nº 103 DE 11/06/2025",
+       "papel": "Fiscal",
+       "subst": [
+        "Douglas Gabry Filho"
+       ]
+      }
+     ],
+     "alertas_resp": [
+      "Sem gestor ativo"
+     ]
     },
     {
      "numero": "00022/2025",
@@ -745,8 +1309,22 @@
      "faixa": "91 a 180 dias",
      "valor_global_teto": 1418760.0,
      "situacao_api": "Ativo",
+     "id_api": 545287,
      "fornecedor": "VENTRALIS TECNICA COMERCIAL LTDA",
-     "documento": "28.374.039/0001-98"
+     "documento": "28.374.039/0001-98",
+     "responsaveis": [
+      {
+       "nome": "Ana Carolina Accioly Monteiro",
+       "bi": "BI Nº 71 DE 24/04/2025",
+       "papel": "Fiscal",
+       "subst": [
+        "Jose Jordival de Matos Júnior"
+       ]
+      }
+     ],
+     "alertas_resp": [
+      "Sem gestor ativo"
+     ]
     },
     {
      "numero": "00024/2026",
@@ -758,8 +1336,13 @@
      "faixa": "91 a 180 dias",
      "valor_global_teto": 28179.26,
      "situacao_api": "Ativo",
+     "id_api": 855234,
      "fornecedor": "CARIOCA SOLUTION LTDA",
-     "documento": "22.567.346/0001-09"
+     "documento": "22.567.346/0001-09",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00018/2026",
@@ -771,8 +1354,13 @@
      "faixa": "91 a 180 dias",
      "valor_global_teto": 127094.4,
      "situacao_api": "Ativo",
+     "id_api": 855124,
      "fornecedor": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
-     "documento": "02.241.899/0001-60"
+     "documento": "02.241.899/0001-60",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00022/2026",
@@ -784,8 +1372,13 @@
      "faixa": "91 a 180 dias",
      "valor_global_teto": 51492.0,
      "situacao_api": "Ativo",
+     "id_api": 855194,
      "fornecedor": "VENTRALIS TECNICA COMERCIAL LTDA",
-     "documento": "28.374.039/0001-98"
+     "documento": "28.374.039/0001-98",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00025/2026",
@@ -797,8 +1390,13 @@
      "faixa": "91 a 180 dias",
      "valor_global_teto": 295050.75,
      "situacao_api": "Ativo",
+     "id_api": 904116,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
-     "documento": "41.569.982/0001-14"
+     "documento": "41.569.982/0001-14",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00035/2026",
@@ -810,8 +1408,13 @@
      "faixa": "91 a 180 dias",
      "valor_global_teto": 844020000.0,
      "situacao_api": "Ativo",
+     "id_api": 1020278,
      "fornecedor": "ENGEFISI CONSTRUCAO, MANUTENCAO, PROJETO E REFORMA LTDA",
-     "documento": "21.893.408/0001-00"
+     "documento": "21.893.408/0001-00",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00034/2026",
@@ -823,8 +1426,13 @@
      "faixa": "91 a 180 dias",
      "valor_global_teto": 534055.66,
      "situacao_api": "Ativo",
+     "id_api": 1032250,
      "fornecedor": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
-     "documento": "27.497.726/0001-38"
+     "documento": "27.497.726/0001-38",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00019/2026",
@@ -836,8 +1444,13 @@
      "faixa": "91 a 180 dias",
      "valor_global_teto": 13800.0,
      "situacao_api": "Ativo",
+     "id_api": 855146,
      "fornecedor": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
-     "documento": "31.540.818/0001-20"
+     "documento": "31.540.818/0001-20",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00051/2023",
@@ -849,8 +1462,13 @@
      "faixa": "181 a 365 dias",
      "valor_global_teto": 300005.0,
      "situacao_api": "Ativo",
+     "id_api": 200177,
      "fornecedor": "IDEIAS TURISMO LTDA",
-     "documento": "02.676.310/0001-56"
+     "documento": "02.676.310/0001-56",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00038/2026",
@@ -862,8 +1480,13 @@
      "faixa": "181 a 365 dias",
      "valor_global_teto": 161040.0,
      "situacao_api": "Ativo",
+     "id_api": 1072386,
      "fornecedor": "DEBRIN BRASIL LTDA",
-     "documento": "00.658.540/0001-67"
+     "documento": "00.658.540/0001-67",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00009/2026",
@@ -875,8 +1498,20 @@
      "faixa": "181 a 365 dias",
      "valor_global_teto": 1995000.0,
      "situacao_api": "Ativo",
+     "id_api": 928279,
      "fornecedor": "ARES AEROESPACIAL E DEFESA S.A.",
-     "documento": "33.966.391/0001-52"
+     "documento": "33.966.391/0001-52",
+     "responsaveis": [
+      {
+       "nome": "Jonatha Tavares Goncalves",
+       "bi": "BI NR 9, DE 14/01/2026, DO AGR",
+       "papel": "Fiscal",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Sem gestor ativo"
+     ]
     },
     {
      "numero": "00028/2026",
@@ -888,8 +1523,13 @@
      "faixa": "181 a 365 dias",
      "valor_global_teto": 4994.0,
      "situacao_api": "Ativo",
+     "id_api": 988007,
      "fornecedor": "C C S COMANDO COMERCIO SERVICOS LTDA",
-     "documento": "00.773.768/0001-06"
+     "documento": "00.773.768/0001-06",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00053/2023",
@@ -901,8 +1541,13 @@
      "faixa": "181 a 365 dias",
      "valor_global_teto": 300005.0,
      "situacao_api": "Ativo",
+     "id_api": 201616,
      "fornecedor": "AIRES TURISMO LTDA",
-     "documento": "06.064.175/0001-49"
+     "documento": "06.064.175/0001-49",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00027/2026",
@@ -914,8 +1559,13 @@
      "faixa": "181 a 365 dias",
      "valor_global_teto": 36898.0,
      "situacao_api": "Ativo",
+     "id_api": 985491,
      "fornecedor": "BISCHOFF & CIA LTDA",
-     "documento": "08.022.270/0001-05"
+     "documento": "08.022.270/0001-05",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00031/2026",
@@ -927,8 +1577,13 @@
      "faixa": "181 a 365 dias",
      "valor_global_teto": 2499.45,
      "situacao_api": "Ativo",
+     "id_api": 968833,
      "fornecedor": "IDV BRASIL LTDA.",
-     "documento": "60.055.695/0001-30"
+     "documento": "60.055.695/0001-30",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00030/2026",
@@ -940,8 +1595,20 @@
      "faixa": "mais de 365 dias",
      "valor_global_teto": 64167.83,
      "situacao_api": "Ativo",
+     "id_api": 962449,
      "fornecedor": "MCR SISTEMAS E CONSULTORIA LTDA",
-     "documento": "04.198.254/0001-17"
+     "documento": "04.198.254/0001-17",
+     "responsaveis": [
+      {
+       "nome": "Jones Arraes de Almeida Junior",
+       "bi": "BI NR 132, DE 27/07/2026 DO AGR",
+       "papel": "Fiscal",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Sem gestor ativo"
+     ]
     },
     {
      "numero": "51299/2024",
@@ -953,8 +1620,26 @@
      "faixa": "mais de 365 dias",
      "valor_global_teto": 17975.75,
      "situacao_api": "Ativo",
+     "id_api": 330135,
      "fornecedor": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
-     "documento": "34.028.316/0002-94"
+     "documento": "34.028.316/0002-94",
+     "responsaveis": [
+      {
+       "nome": "Yan Surigue Uzeda Ferreira",
+       "bi": "BI DO AGR",
+       "papel": "Gestor",
+       "subst": [
+        "Raoni de Aguiar Francischelli"
+       ]
+      },
+      {
+       "nome": "Jorge Luis de Santanna Tirre",
+       "bi": "BI DO AGR",
+       "papel": "Fiscal",
+       "subst": []
+      }
+     ],
+     "alertas_resp": []
     },
     {
      "numero": "00039/2025",
@@ -966,8 +1651,13 @@
      "faixa": "mais de 365 dias",
      "valor_global_teto": 110111.44,
      "situacao_api": "Ativo",
+     "id_api": 794254,
      "fornecedor": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
-     "documento": "17.858.631/0001-49"
+     "documento": "17.858.631/0001-49",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00036/2025",
@@ -979,8 +1669,26 @@
      "faixa": "mais de 365 dias",
      "valor_global_teto": 1118.61,
      "situacao_api": "Ativo",
+     "id_api": 671686,
      "fornecedor": "EMPRESA BRASIL DE COMUNICACAO S.A. - EBC",
-     "documento": "09.168.704/0001-42"
+     "documento": "09.168.704/0001-42",
+     "responsaveis": [
+      {
+       "nome": "Isaac Marins Sidaco",
+       "bi": "BI Nº 166 DE 15/09/2025",
+       "papel": "Fiscal",
+       "subst": []
+      },
+      {
+       "nome": "Jorge Luis de Santanna Tirre",
+       "bi": "BI Nº 166 DE 15/09/2025",
+       "papel": "Fiscal",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Sem gestor ativo"
+     ]
     },
     {
      "numero": "00037/2025",
@@ -992,8 +1700,13 @@
      "faixa": "mais de 365 dias",
      "valor_global_teto": 62999.99,
      "situacao_api": "Ativo",
+     "id_api": 801087,
      "fornecedor": "COMPANHIA DISTRIBUIDORA DE GAS DO RIO DE JANEIRO - CEG",
-     "documento": "33.938.119/0002-40"
+     "documento": "33.938.119/0002-40",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00015/2017",
@@ -1005,8 +1718,13 @@
      "faixa": "mais de 365 dias",
      "valor_global_teto": 60041.16,
      "situacao_api": "Ativo",
+     "id_api": 74186,
      "fornecedor": "COMPANHIA DISTRIBUIDORA DE GAS DO RIO DE JANEIRO - CEG",
-     "documento": "33.938.119/0002-40"
+     "documento": "33.938.119/0002-40",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     }
    ],
    "quantidade": 59,
@@ -1031,8 +1749,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 870.0,
      "situacao_api": "Ativo",
+     "id_api": 811776,
      "fornecedor": "SOLAR RAY SOLUCOES EM ENERGIA LTDA",
-     "documento": "45.789.986/0001-69"
+     "documento": "45.789.986/0001-69",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00033/2025",
@@ -1044,8 +1767,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 1503.45,
      "situacao_api": "Ativo",
+     "id_api": 813754,
      "fornecedor": "K7 SOLUCOES - LTDA",
-     "documento": "47.436.319/0001-28"
+     "documento": "47.436.319/0001-28",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00048/2025",
@@ -1057,8 +1785,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 34346.0,
      "situacao_api": "Ativo",
+     "id_api": 811830,
      "fornecedor": "PARTS LUB DISTRIBUIDORA E SERVICOS LTDA",
-     "documento": "19.116.488/0001-45"
+     "documento": "19.116.488/0001-45",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00050/2025",
@@ -1070,8 +1803,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 56769.95,
      "situacao_api": "Ativo",
+     "id_api": 814128,
      "fornecedor": "LAP FERRAMENTARIA E USINAGEM LTDA",
-     "documento": "28.496.801/0001-09"
+     "documento": "28.496.801/0001-09",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00006/2021",
@@ -1083,8 +1821,20 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 400000.0,
      "situacao_api": "Ativo",
+     "id_api": 136187,
      "fornecedor": "CLINIC SPOT SERVICOS MEDICOS LTDA",
-     "documento": "24.737.913/0001-53"
+     "documento": "24.737.913/0001-53",
+     "responsaveis": [
+      {
+       "nome": "Daniel Guedelha da Silveira",
+       "bi": "BI Nº 82/2023 AGSP",
+       "papel": "Gestor",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Sem fiscal ativo"
+     ]
     },
     {
      "numero": "00011/2022",
@@ -1096,8 +1846,20 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 600000.0,
      "situacao_api": "Ativo",
+     "id_api": 144710,
      "fornecedor": "CLINICA CIRURGICA JANDIRA LTDA",
-     "documento": "59.054.098/0001-02"
+     "documento": "59.054.098/0001-02",
+     "responsaveis": [
+      {
+       "nome": "Daniel Guedelha da Silveira",
+       "bi": "B.I./AGSP 82, DE 08/05/2023",
+       "papel": "Gestor",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Sem fiscal ativo"
+     ]
     },
     {
      "numero": "00012/2022",
@@ -1109,8 +1871,20 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 600000.0,
      "situacao_api": "Ativo",
+     "id_api": 159818,
      "fornecedor": "RALPH CARE ATENDIMENTO DOMICILIAR LTDA",
-     "documento": "27.829.335/0001-73"
+     "documento": "27.829.335/0001-73",
+     "responsaveis": [
+      {
+       "nome": "Daniel Guedelha da Silveira",
+       "bi": "BI Nº 82/2023 AGSP",
+       "papel": "Gestor",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Sem fiscal ativo"
+     ]
     },
     {
      "numero": "00014/2021",
@@ -1122,8 +1896,20 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 1800000.0,
      "situacao_api": "Ativo",
+     "id_api": 148844,
      "fornecedor": "TRANSDUSON MÉDICOS ASSOCIADOS LTDA",
-     "documento": "64.160.302/0001-00"
+     "documento": "64.160.302/0001-00",
+     "responsaveis": [
+      {
+       "nome": "Daniel Guedelha da Silveira",
+       "bi": "BI Nº 82/2023 AGSP",
+       "papel": "Gestor",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Sem fiscal ativo"
+     ]
     },
     {
      "numero": "00015/2022",
@@ -1135,8 +1921,20 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 200000.0,
      "situacao_api": "Ativo",
+     "id_api": 147910,
      "fornecedor": "MATHIAS E SALINA CLINICA DE SERVICOS MEDICOS S/S",
-     "documento": "13.272.309/0001-82"
+     "documento": "13.272.309/0001-82",
+     "responsaveis": [
+      {
+       "nome": "Daniel Guedelha da Silveira",
+       "bi": "BI Nº 82/2023 AGSP",
+       "papel": "Gestor",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Sem fiscal ativo"
+     ]
     },
     {
      "numero": "00044/2025",
@@ -1148,8 +1946,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 11844.0,
      "situacao_api": "Ativo",
+     "id_api": 811765,
      "fornecedor": "BIGI LAVANDERIA LTDA",
-     "documento": "26.544.849/0001-10"
+     "documento": "26.544.849/0001-10",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00054/2025",
@@ -1161,8 +1964,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 14172.1,
      "situacao_api": "Ativo",
+     "id_api": 814295,
      "fornecedor": "THADIG INDUSTRIA MECANICA LTDA",
-     "documento": "00.593.602/0001-08"
+     "documento": "00.593.602/0001-08",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00055/2025",
@@ -1174,8 +1982,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 18576.58,
      "situacao_api": "Ativo",
+     "id_api": 820795,
      "fornecedor": "THADIG INDUSTRIA MECANICA LTDA",
-     "documento": "00.593.602/0001-08"
+     "documento": "00.593.602/0001-08",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "2026NE000149",
@@ -1187,8 +2000,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 181869.2,
      "situacao_api": "Ativo",
+     "id_api": 853749,
      "fornecedor": "COOPERATIVA DE AGRICULTORES FAMILIARES DE ITARARE - AGROINDUSTRIAL",
-     "documento": "11.858.978/0001-05"
+     "documento": "11.858.978/0001-05",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00002/2022",
@@ -1200,8 +2018,20 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 328191.56,
      "situacao_api": "Ativo",
+     "id_api": 136489,
      "fornecedor": "COMPANHIA DE SANEAMENTO BASICO DO ESTADO DE SAO PAULO - SABESP",
-     "documento": "43.776.517/0001-80"
+     "documento": "43.776.517/0001-80",
+     "responsaveis": [
+      {
+       "nome": "Daniel Guedelha da Silveira",
+       "bi": "BI NR 82/2023 AGSP",
+       "papel": "Gestor",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Sem fiscal ativo"
+     ]
     },
     {
      "numero": "00049/2025",
@@ -1213,8 +2043,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 17500.0,
      "situacao_api": "Ativo",
+     "id_api": 814092,
      "fornecedor": "PROATIVA COMERCIO DE PECAS E ACESSORIOS AUTOMOTORES LTDA",
-     "documento": "13.365.229/0001-71"
+     "documento": "13.365.229/0001-71",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00056/2025",
@@ -1226,8 +2061,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 173440.0,
      "situacao_api": "Ativo",
+     "id_api": 820864,
      "fornecedor": "R. C. COMERCIO DE PRODUTOS METALURGICOS FERROVIARIOS LTDA",
-     "documento": "31.189.504/0001-25"
+     "documento": "31.189.504/0001-25",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00057/2025",
@@ -1239,8 +2079,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 107211.0,
      "situacao_api": "Ativo",
+     "id_api": 822329,
      "fornecedor": "TORCMETAL COMERCIO E SERVICOS DE MAQUINAS EQUIPAMENTOS LTDA",
-     "documento": "07.453.141/0001-09"
+     "documento": "07.453.141/0001-09",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00043/2025",
@@ -1252,8 +2097,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 6630.0,
      "situacao_api": "Ativo",
+     "id_api": 811756,
      "fornecedor": "SIMPRO PUBLICACOES E TELEPROCESSAMENTO LTDA",
-     "documento": "52.704.921/0001-39"
+     "documento": "52.704.921/0001-39",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00047/2025",
@@ -1265,8 +2115,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 41958.0,
      "situacao_api": "Ativo",
+     "id_api": 811821,
      "fornecedor": "EMPRESA BRASIL DE COMUNICACAO S.A. - EBC",
-     "documento": "09.168.704/0001-42"
+     "documento": "09.168.704/0001-42",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00058/2025",
@@ -1278,8 +2133,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 45390.0,
      "situacao_api": "Ativo",
+     "id_api": 822672,
      "fornecedor": "ERM COMERCIO E DISTRIBUICAO LTDA",
-     "documento": "29.791.171/0001-68"
+     "documento": "29.791.171/0001-68",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00003/2021",
@@ -1291,8 +2151,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 480000.0,
      "situacao_api": "Ativo",
+     "id_api": 102500,
      "fornecedor": "CENTRO DE APOIO AO AUTISTA DE OSASCO LTDA",
-     "documento": "33.417.101/0001-11"
+     "documento": "33.417.101/0001-11",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00051/2025",
@@ -1304,8 +2169,13 @@
      "faixa": "até 90 dias",
      "valor_global_teto": 2760.0,
      "situacao_api": "Ativo",
+     "id_api": 814175,
      "fornecedor": "BIOSFERA CONTROLE E IMUNIZACAO LTDA",
-     "documento": "02.415.173/0001-04"
+     "documento": "02.415.173/0001-04",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00006/2026",
@@ -1317,8 +2187,20 @@
      "faixa": "91 a 180 dias",
      "valor_global_teto": 82860.0,
      "situacao_api": "Ativo",
+     "id_api": 850687,
      "fornecedor": "COOPERATIVA DE MULHERES DA AGRICULTURA FAMILIAR DE PILAR DO SUL E REGIAO",
-     "documento": "59.585.354/0001-98"
+     "documento": "59.585.354/0001-98",
+     "responsaveis": [
+      {
+       "nome": "Renato Sanatana Cordeiro",
+       "bi": "NBI N° 41 - FISC ADM 3, DE 10 MAR 26",
+       "papel": "Fiscal",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Sem gestor ativo"
+     ]
     },
     {
      "numero": "00008/2026",
@@ -1330,8 +2212,13 @@
      "faixa": "91 a 180 dias",
      "valor_global_teto": 131564.93,
      "situacao_api": "Ativo",
+     "id_api": 854686,
      "fornecedor": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S.A.",
-     "documento": "61.695.227/0001-93"
+     "documento": "61.695.227/0001-93",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00003/2026",
@@ -1343,8 +2230,13 @@
      "faixa": "91 a 180 dias",
      "valor_global_teto": 15835.49,
      "situacao_api": "Ativo",
+     "id_api": 850493,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
-     "documento": "41.569.982/0001-14"
+     "documento": "41.569.982/0001-14",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00010/2026",
@@ -1356,8 +2248,13 @@
      "faixa": "91 a 180 dias",
      "valor_global_teto": 18458.64,
      "situacao_api": "Ativo",
+     "id_api": 855149,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
-     "documento": "41.569.982/0001-14"
+     "documento": "41.569.982/0001-14",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00011/2026",
@@ -1369,8 +2266,13 @@
      "faixa": "91 a 180 dias",
      "valor_global_teto": 149994.46,
      "situacao_api": "Ativo",
+     "id_api": 855349,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
-     "documento": "41.569.982/0001-14"
+     "documento": "41.569.982/0001-14",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "2025NE000650",
@@ -1382,8 +2284,13 @@
      "faixa": "91 a 180 dias",
      "valor_global_teto": 149988.82,
      "situacao_api": "Ativo",
+     "id_api": 854986,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
-     "documento": "41.569.982/0001-14"
+     "documento": "41.569.982/0001-14",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00008/2025",
@@ -1395,8 +2302,13 @@
      "faixa": "91 a 180 dias",
      "valor_global_teto": 122904.0,
      "situacao_api": "Ativo",
+     "id_api": 727734,
      "fornecedor": "NXT SAUDE LTDA",
-     "documento": "51.242.235/0001-20"
+     "documento": "51.242.235/0001-20",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00012/2026",
@@ -1408,8 +2320,13 @@
      "faixa": "91 a 180 dias",
      "valor_global_teto": 1325.67,
      "situacao_api": "Ativo",
+     "id_api": 868093,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
-     "documento": "41.569.982/0001-14"
+     "documento": "41.569.982/0001-14",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00013/2026",
@@ -1421,8 +2338,13 @@
      "faixa": "91 a 180 dias",
      "valor_global_teto": 29456592.92,
      "situacao_api": "Ativo",
+     "id_api": 868780,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
-     "documento": "41.569.982/0001-14"
+     "documento": "41.569.982/0001-14",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00004/2023",
@@ -1434,8 +2356,13 @@
      "faixa": "91 a 180 dias",
      "valor_global_teto": 304164.01,
      "situacao_api": "Ativo",
+     "id_api": 277330,
      "fornecedor": "CLARO S.A.",
-     "documento": "40.432.544/0001-47"
+     "documento": "40.432.544/0001-47",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00004/2026",
@@ -1447,8 +2374,13 @@
      "faixa": "91 a 180 dias",
      "valor_global_teto": 10200.0,
      "situacao_api": "Ativo",
+     "id_api": 909909,
      "fornecedor": "MINERVA ENGENHARIA LTDA",
-     "documento": "35.147.368/0001-61"
+     "documento": "35.147.368/0001-61",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00014/2026",
@@ -1460,8 +2392,13 @@
      "faixa": "91 a 180 dias",
      "valor_global_teto": 24600.0,
      "situacao_api": "Ativo",
+     "id_api": 909860,
      "fornecedor": "FABIANE KROLOW LTDA",
-     "documento": "35.798.947/0001-74"
+     "documento": "35.798.947/0001-74",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00008/2024",
@@ -1473,8 +2410,13 @@
      "faixa": "181 a 365 dias",
      "valor_global_teto": 100000.01,
      "situacao_api": "Ativo",
+     "id_api": 277835,
      "fornecedor": "AIRES TURISMO LTDA",
-     "documento": "06.064.175/0001-49"
+     "documento": "06.064.175/0001-49",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00020/2022",
@@ -1486,8 +2428,26 @@
      "faixa": "181 a 365 dias",
      "valor_global_teto": 1500000.0,
      "situacao_api": "Ativo",
+     "id_api": 150092,
      "fornecedor": "T.K.S. SISTEMAS HOSPITALARES E CONSULTORIOS MEDICOS LTDA.",
-     "documento": "02.162.577/0001-25"
+     "documento": "02.162.577/0001-25",
+     "responsaveis": [
+      {
+       "nome": "Daniel Guedelha da Silveira",
+       "bi": "BI NR 82/2023 AGSP",
+       "papel": "Gestor",
+       "subst": []
+      },
+      {
+       "nome": "Rodrigo Pires da Silva",
+       "bi": "BI NR 82/2023 AGSP",
+       "papel": "Fiscal administrativo substituto",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Fiscal só substituto, sem titular"
+     ]
     },
     {
      "numero": "00021/2022",
@@ -1499,8 +2459,20 @@
      "faixa": "181 a 365 dias",
      "valor_global_teto": 900000.0,
      "situacao_api": "Ativo",
+     "id_api": 150082,
      "fornecedor": "DAX SERVIÇOS MÉDICOS LTDA",
-     "documento": "30.738.327/0001-26"
+     "documento": "30.738.327/0001-26",
+     "responsaveis": [
+      {
+       "nome": "Daniel Guedelha da Silveira",
+       "bi": "BI Nº 82/2023 AGSP",
+       "papel": "Gestor",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Sem fiscal ativo"
+     ]
     },
     {
      "numero": "00023/2022",
@@ -1512,8 +2484,20 @@
      "faixa": "181 a 365 dias",
      "valor_global_teto": 500000.0,
      "situacao_api": "Ativo",
+     "id_api": 150090,
      "fornecedor": "CLINICA DE OFTALMOLOGIA DE OSASCO LTDA",
-     "documento": "01.624.743/0001-03"
+     "documento": "01.624.743/0001-03",
+     "responsaveis": [
+      {
+       "nome": "Daniel Guedelha da Silveira",
+       "bi": "BI Nº 82/2023 AGSP",
+       "papel": "Gestor",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Sem fiscal ativo"
+     ]
     },
     {
      "numero": "00019/2022",
@@ -1525,8 +2509,24 @@
      "faixa": "181 a 365 dias",
      "valor_global_teto": 980000.0,
      "situacao_api": "Ativo",
+     "id_api": 152788,
      "fornecedor": "HUMANIZZARE LTDA",
-     "documento": "32.465.401/0002-94"
+     "documento": "32.465.401/0002-94",
+     "responsaveis": [
+      {
+       "nome": "Daniel Guedelha da Silveira",
+       "bi": "BI Nº 82/2023 AGSP",
+       "papel": "Gestor",
+       "subst": []
+      },
+      {
+       "nome": "Igor Vechiato Betoni",
+       "bi": "82/2023",
+       "papel": "Fiscal administrativo",
+       "subst": []
+      }
+     ],
+     "alertas_resp": []
     },
     {
      "numero": "00015/2026",
@@ -1538,8 +2538,13 @@
      "faixa": "181 a 365 dias",
      "valor_global_teto": 32184.08,
      "situacao_api": "Ativo",
+     "id_api": 954676,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
-     "documento": "41.569.982/0001-14"
+     "documento": "41.569.982/0001-14",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00016/2026",
@@ -1551,8 +2556,13 @@
      "faixa": "181 a 365 dias",
      "valor_global_teto": 59979.17,
      "situacao_api": "Ativo",
+     "id_api": 954729,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
-     "documento": "41.569.982/0001-14"
+     "documento": "41.569.982/0001-14",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00024/2022",
@@ -1564,8 +2574,20 @@
      "faixa": "181 a 365 dias",
      "valor_global_teto": 1500000.0,
      "situacao_api": "Ativo",
+     "id_api": 156653,
      "fornecedor": "SAUDE SANTA CELINA ASSISTENCIA MEDICA S.A.",
-     "documento": "10.257.164/0001-52"
+     "documento": "10.257.164/0001-52",
+     "responsaveis": [
+      {
+       "nome": "Daniel Guedelha da Silveira",
+       "bi": "BI Nº 82/2023 AGSP",
+       "papel": "Gestor",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Sem fiscal ativo"
+     ]
     },
     {
      "numero": "00018/2026",
@@ -1577,8 +2599,13 @@
      "faixa": "181 a 365 dias",
      "valor_global_teto": 242966.48,
      "situacao_api": "Ativo",
+     "id_api": 1017499,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
-     "documento": "41.569.982/0001-14"
+     "documento": "41.569.982/0001-14",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00017/2026",
@@ -1590,8 +2617,13 @@
      "faixa": "181 a 365 dias",
      "valor_global_teto": 76200.82,
      "situacao_api": "Ativo",
+     "id_api": 1012712,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
-     "documento": "41.569.982/0001-14"
+     "documento": "41.569.982/0001-14",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00028/2022",
@@ -1603,8 +2635,20 @@
      "faixa": "181 a 365 dias",
      "valor_global_teto": 1000000.0,
      "situacao_api": "Ativo",
+     "id_api": 160199,
      "fornecedor": "HQI SAUDE - SERVICOS MEDICOS LTDA",
-     "documento": "09.009.524/0001-18"
+     "documento": "09.009.524/0001-18",
+     "responsaveis": [
+      {
+       "nome": "Daniel Guedelha da Silveira",
+       "bi": "BI Nº 82/2023 AGSP",
+       "papel": "Gestor",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Sem fiscal ativo"
+     ]
     },
     {
      "numero": "00020/2026",
@@ -1616,8 +2660,13 @@
      "faixa": "181 a 365 dias",
      "valor_global_teto": 26181.59,
      "situacao_api": "Ativo",
+     "id_api": 1034807,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
-     "documento": "41.569.982/0001-14"
+     "documento": "41.569.982/0001-14",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00029/2022",
@@ -1629,8 +2678,20 @@
      "faixa": "181 a 365 dias",
      "valor_global_teto": 1500000.0,
      "situacao_api": "Ativo",
+     "id_api": 167818,
      "fornecedor": "STATUS SOLUCOES EM SAUDE LTDA",
-     "documento": "24.690.945/0001-40"
+     "documento": "24.690.945/0001-40",
+     "responsaveis": [
+      {
+       "nome": "Daniel Guedelha da Silveira",
+       "bi": "BI Nº 82/2023 AGSP",
+       "papel": "Gestor",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Sem fiscal ativo"
+     ]
     },
     {
      "numero": "00050/2022",
@@ -1642,8 +2703,20 @@
      "faixa": "181 a 365 dias",
      "valor_global_teto": 1500000.0,
      "situacao_api": "Ativo",
+     "id_api": 168050,
      "fornecedor": "HRAA SERVICOS MEDICOS LTDA",
-     "documento": "19.958.364/0001-07"
+     "documento": "19.958.364/0001-07",
+     "responsaveis": [
+      {
+       "nome": "Daniel Guedelha da Silveira",
+       "bi": "BI Nº 82/2023 AGSP",
+       "papel": "Gestor",
+       "subst": []
+      }
+     ],
+     "alertas_resp": [
+      "Sem fiscal ativo"
+     ]
     },
     {
      "numero": "00004/2024",
@@ -1655,8 +2728,13 @@
      "faixa": "mais de 365 dias",
      "valor_global_teto": 1500000.0,
      "situacao_api": "Ativo",
+     "id_api": 329470,
      "fornecedor": "NOTRE DAME INTERMEDICA SAUDE S.A.",
-     "documento": "44.649.812/0258-07"
+     "documento": "44.649.812/0258-07",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00012/2023",
@@ -1668,8 +2746,13 @@
      "faixa": "mais de 365 dias",
      "valor_global_teto": 1500000.0,
      "situacao_api": "Ativo",
+     "id_api": 283985,
      "fornecedor": "FRUI VITA CLINICA MULTIDISCIPLINAR LTDA",
-     "documento": "45.970.166/0001-79"
+     "documento": "45.970.166/0001-79",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00014/2025",
@@ -1681,8 +2764,13 @@
      "faixa": "mais de 365 dias",
      "valor_global_teto": 30000.0,
      "situacao_api": "Ativo",
+     "id_api": 584111,
      "fornecedor": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
-     "documento": "34.028.316/0031-29"
+     "documento": "34.028.316/0031-29",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     },
     {
      "numero": "00016/2025",
@@ -1694,8 +2782,13 @@
      "faixa": "mais de 365 dias",
      "valor_global_teto": 1567128.0,
      "situacao_api": "Ativo",
+     "id_api": 672226,
      "fornecedor": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
-     "documento": "17.858.631/0001-49"
+     "documento": "17.858.631/0001-49",
+     "responsaveis": [],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ]
     }
    ],
    "quantidade": 52,

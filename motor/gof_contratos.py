@@ -62,6 +62,66 @@ def fornecedor(c, modo_cpf):
             cfg.mascarar_cpf(str(f.get("cnpj_cpf_idgener") or "").strip(), modo_cpf))
 
 
+ORDEM_PAPEL = [("gestor", 1, "Gestor"), ("fiscal tecnico", 2, "Fiscal técnico"), ("fiscal técnico", 2, "Fiscal técnico"),
+               ("fiscal administrativo", 3, "Fiscal administrativo"), ("fiscal setorial", 4, "Fiscal setorial"),
+               ("fiscal requisitante", 5, "Fiscal requisitante"), ("fiscal", 6, "Fiscal")]
+PARTICULAS = {"de", "da", "do", "das", "dos", "e"}
+
+
+def papel(funcao):
+    """'Fiscal Técnico Substituto' -> (2, 'Fiscal técnico', True); None se não for gestor nem fiscal (Dec. 11.246, arts. 21 a 24)."""
+    f = str(funcao or "").strip().lower()
+    for chave, ordem, rotulo in ORDEM_PAPEL:
+        if f.startswith(chave):
+            return ordem, rotulo, "substitut" in f
+    return None
+
+
+def nome_sem_cpf(usuario):
+    """'***.123.456-** - FULANO DE TAL' -> 'Fulano de Tal' (nunca grava dígito nem asterisco)."""
+    n = str(usuario or "").split(" - ", 1)[-1]
+    n = " ".join(w for w in n.replace("*", " ").split() if not any(ch.isdigit() for ch in w))
+    return " ".join(w.lower() if w.lower() in PARTICULAS and i else w.capitalize() for i, w in enumerate(n.split()))
+
+
+def responsaveis(lista):
+    """Designações ativas de gestor e fiscais -> (linhas em ordem decrescente, alertas). Substituto na linha do titular."""
+    if not isinstance(lista, list):
+        raise ValueError("responsáveis fora do formato")
+    tit, sub = {}, {}
+    for r in lista:
+        if not isinstance(r, dict) or str(r.get("situacao") or "").lower() != "ativo":
+            continue
+        pp = papel(r.get("funcao_id"))
+        nome = nome_sem_cpf(r.get("usuario"))
+        if not pp or not nome:
+            continue
+        item = {"nome": nome, "bi": str(r.get("portaria") or "").strip()[:80]}
+        (sub if pp[2] else tit).setdefault(pp[:2], []).append(item)
+    linhas = []
+    for chave in sorted(set(tit) | set(sub)):
+        ts, ss = tit.get(chave, []), sub.get(chave, [])
+        if ts:
+            for i, x in enumerate(ts):
+                linhas.append(dict(x, papel=chave[1], subst=[s["nome"] for s in ss] if i == 0 else []))
+        else:
+            linhas += [dict(s, papel=chave[1] + " substituto", subst=[]) for s in ss]
+    gest = [k for k in set(tit) | set(sub) if k[0] == 1]
+    fisc = [k for k in set(tit) | set(sub) if k[0] > 1]
+    if not tit and not sub:
+        return linhas, ["Sem gestor nem fiscal cadastrado"]
+    alertas = []
+    if not gest:
+        alertas.append("Sem gestor ativo")
+    elif not any(k in tit for k in gest):
+        alertas.append("Gestor só substituto, sem titular")
+    if not fisc:
+        alertas.append("Sem fiscal ativo")
+    elif not any(k in tit for k in fisc):
+        alertas.append("Fiscal só substituto, sem titular")
+    return linhas, alertas
+
+
 def vigentes(lista, hoje, pessoais=None):
     """Registros da API -> contratos de despesa vigentes em `hoje`, só com os campos da v2.4, por fim de vigência."""
     if not isinstance(lista, list):
@@ -86,7 +146,7 @@ def vigentes(lista, hoje, pessoais=None):
             "numero": c.get("numero"), "tipo": c.get("tipo"), "objeto": objeto,
             "vigencia_inicio": (c.get("vigencia_inicio") or "")[:10] or None, "vigencia_fim": fim.isoformat(),
             "dias_para_vencer": dias, "faixa": faixa(dias), "valor_global_teto": round(cap.num(c.get("valor_global")), 2),
-            "situacao_api": c.get("situacao"),
+            "situacao_api": c.get("situacao"), "id_api": c.get("id"),
         }
         if pessoais["favorecido"]:
             reg["fornecedor"], reg["documento"] = fornecedor(c, pessoais["cpf"])
@@ -98,8 +158,17 @@ def coletar(ug):
     return cap.http(cap.CTR + "/contrato/ug/%s" % ug, tentativas=TENTATIVAS)
 
 
-def montar(hoje, ler=coletar, config=None):
-    """-> dict de contratos.json; `ler(ug)` devolve a lista da API (trocável nos testes)."""
+def coletar_resp(id_api):
+    return cap.http(cap.CTR + "/contrato/%s/responsaveis" % id_api, tentativas=TENTATIVAS)
+
+
+def montar(hoje, ler=coletar, config=None, ler_resp=None):
+    """-> dict de contratos.json; `ler(ug)` devolve a lista da API (trocável nos testes).
+    Responsáveis (gestor e fiscais, sem CPF) só com o favorecido liberado no config; `ler_resp(id)` trocável nos testes."""
+    if ler_resp is None and ler is coletar:
+        ler_resp = coletar_resp
+    if not cfg.dados_pessoais(config)["favorecido"]:
+        ler_resp = None
     por_omds, ressalvas = [], []
     for o in cfg.omds(config):
         base = {"omds": o["chave"], "rotulo": o["rotulo"], "ug": o["ug160"]}
@@ -109,6 +178,15 @@ def montar(hoje, ler=coletar, config=None):
             por_omds.append(dict(base, indisponivel=True, contratos=[]))
             ressalvas.append("%s: API do Contratos.gov.br não respondeu (%s)" % (o["rotulo"], str(e)[-80:]))
             continue
+        if ler_resp:
+            falhas = 0
+            for c in cs:
+                try:
+                    c["responsaveis"], c["alertas_resp"] = responsaveis(ler_resp(c["id_api"]))
+                except (RuntimeError, OSError, ValueError, TypeError, AttributeError):
+                    falhas += 1
+            if falhas:
+                ressalvas.append("%s: responsáveis de %d contrato(s) não lidos" % (o["rotulo"], falhas))
         por_omds.append(dict(base, indisponivel=False, contratos=cs, quantidade=len(cs),
                              teto_total=round(sum(c["valor_global_teto"] for c in cs), 2),
                              vencem_90=sum(c["dias_para_vencer"] <= 90 for c in cs),
