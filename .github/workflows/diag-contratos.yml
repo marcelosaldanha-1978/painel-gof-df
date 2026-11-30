@@ -1,0 +1,29 @@
+# Diagnóstico manual do acesso à API do Contratos.gov.br a partir do GitHub Actions (somente leitura; nada grava).
+# Mostra código HTTP, cabeçalhos de borda (Cloudflare, redirecionamento) e o começo do corpo, com variações de cliente.
+name: diag-contratos
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: IP de saída do runner
+        run: curl -s --max-time 20 https://api.ipify.org; echo
+      - name: Variações de host e cliente
+        run: |
+          set +e
+          UA_NAV="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          for URL in https://contratos.comprasnet.gov.br/api/contrato/ug/160336 https://contratos.sistema.gov.br/api/contrato/ug/160336; do
+            for UA in "painel-gof-baaplog" "curl/8" "$UA_NAV"; do
+              echo "=== $URL | UA=$UA"
+              curl -s -o /tmp/b -D /tmp/h --max-time 60 -A "$UA" -H "accept: application/json" -w "http=%{http_code} ip=%{remote_ip} final=%{url_effective} t=%{time_total}\n" -L "$URL"
+              grep -i -E "^(server|cf-ray|cf-mitigated|location|content-type|retry-after)" /tmp/h | tr -d '\r'
+              head -c 200 /tmp/b | tr -d '\n'; echo; echo
+            done
+          done
+          echo "=== IPv4 forçado"; curl -4 -s -o /dev/null -w "http=%{http_code} ip=%{remote_ip}\n" --max-time 60 https://contratos.comprasnet.gov.br/api/contrato/ug/160336
+          echo "=== IPv6 forçado"; curl -6 -s -o /dev/null -w "http=%{http_code} ip=%{remote_ip}\n" --max-time 60 https://contratos.comprasnet.gov.br/api/contrato/ug/160336
+          echo "=== DNS"; getent ahosts contratos.comprasnet.gov.br | head -4; getent ahosts contratos.sistema.gov.br | head -4
