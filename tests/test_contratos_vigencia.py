@@ -23,7 +23,8 @@ def termo(tipo, numero, assin, fim):
 
 
 def test_lei_pelo_amparo_pregao_e_data():
-    assert V.lei(ctr(amparo_legal="LEI 14.133/2021 - Artigo: 74"))[:3] == ("14133", "Lei 14.133/21", "amparo legal")
+    assert V.lei(ctr(amparo_legal="LEI 14.133/2021 - Artigo: 75 - Inciso: IV - Alinea: F"))[:3] == ("14133", "Lei 14.133/21", "amparo: art. 75, IV, f")
+    assert V.lei(ctr(amparo_legal="LEI 14.133/2021"))[2] == "amparo cadastrado sem artigo"
     assert V.lei(ctr(amparo_legal="LEI 10.520 / 2002 - Artigo: 1"))[0] == "8666"
     assert V.lei(ctr(amparo_legal="DECRETO 10.024/2019 - Artigo: 1"))[0] == "8666"
     cod, _, como, al = V.lei(ctr())
@@ -82,7 +83,7 @@ def test_limite_8666_continuo_estados():
     assert v["acao"] == "excepcional"
     c = ctr(amparo_legal="LEI 10.520 / 2002 - Artigo: 1", vigencia_inicio="2022-12-29", vigencia_fim="2026-12-28")
     v = V.enquadrar(c, [], HOJE, "continuo")
-    assert v["acao"] is None and v["situacao"] == "cabe prorrogação até 28/12/2027"
+    assert v["acao"] is None and v["situacao"] == "cabe prorrogação ordinária" and "28/12/2027" in v["limite"]
 
 
 def test_limite_14133_e_escopo_e_sem_tabela():

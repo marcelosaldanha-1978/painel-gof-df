@@ -26,6 +26,7 @@ montada pela leitura do objeto e dos aditivos; contrato fora da tabela aparece �
 import calendar
 import datetime as dt
 import json
+import re
 from pathlib import Path
 
 TABELA = Path(__file__).resolve().parents[1] / "config" / "contratos_natureza.json"
@@ -57,17 +58,30 @@ def tabela(caminho=None):
     return json.loads(p.read_text(encoding="utf-8"))
 
 
+def artigo(a):
+    """'LEI 8.666 / 1993 - Artigo: 25 - Inciso: II' -> 'amparo: art. 25, II' (o cadastro às vezes só traz a lei)."""
+    m = re.search(r"ARTIGO:\s*(\w+)", a)
+    if not m:
+        return "amparo cadastrado sem artigo"
+    partes = ["art. %s" % m.group(1)]
+    for rot in ("INCISO", "ALINEA"):
+        x = re.search(rot + r":\s*(\w+)", a)
+        if x and x.group(1) != "CAPUT":
+            partes.append(x.group(1).lower() if rot == "ALINEA" else x.group(1))
+    return "amparo: " + ", ".join(partes)
+
+
 def lei(c):
     """-> (codigo, rotulo, como_se_sabe, alerta). `codigo` é "8666", "14133" ou None."""
     a = str(c.get("amparo_legal") or "").upper()
     ass = str(c.get("data_assinatura") or c.get("vigencia_inicio") or "")[:10]
     alerta = None
     if "14.133" in a:
-        cod, como = "14133", "amparo legal"
+        cod, como = "14133", artigo(a)
     elif "8.666" in a:
-        cod, como = "8666", "amparo legal"
+        cod, como = "8666", artigo(a)
     elif "10.520" in a or "10.024" in a:
-        cod, como = "8666", "pregão da Lei 10.520 (contrato regido pela 8.666)"
+        cod, como = "8666", "pregão (Lei 10.520); o contrato segue a 8.666"
     elif ass and ass < INICIO_14133:
         cod, como = "8666", "assinado antes da Lei 14.133 (art. 190)"
     else:
@@ -100,7 +114,7 @@ def termo_vigente(c, hist):
 
 
 NATUREZA = {"continuo": "serviço contínuo", "escopo": "escopo", "monopolio": "serviço público em monopólio",
-            "art108": "prazo de até 10 anos (art. 108)"}
+            "art108": "escopo (art. 108)"}
 
 
 def limite(cod, nat, ini, fim, hoje, fim_original=None):
@@ -111,11 +125,11 @@ def limite(cod, nat, ini, fim, hoje, fim_original=None):
         return r
     if nat == "escopo":
         if cod == "8666":
-            r.update(limite="sem teto fixo (escopo)", base="Lei 8.666, art. 57, §1º; IN 5/2017, Anexo IX, item 2",
-                     situacao="prorroga só pelos motivos do §1º, pelo prazo necessário à conclusão")
+            r.update(limite="sem teto fixo", base="Lei 8.666, art. 57, §1º; IN 5/2017, Anexo IX, item 2",
+                     situacao="prorrogação só pelos motivos do §1º, pelo prazo necessário à conclusão")
         else:
-            r.update(limite="sem teto fixo (escopo)", base="Lei 14.133, art. 111",
-                     situacao="prorroga automaticamente se o objeto não for concluído no prazo")
+            r.update(limite="sem teto fixo", base="Lei 14.133, art. 111",
+                     situacao="prorrogação automática enquanto o objeto não for concluído")
         return r
     if nat == "monopolio":
         if cod == "14133":
@@ -145,7 +159,7 @@ def limite(cod, nat, ini, fim, hoje, fim_original=None):
             r.update(situacao="60 meses ao fim deste termo: depois, só a excepcional (até 12 meses) ou contratação nova",
                      acao="excepcional")
         else:
-            r["situacao"] = "cabe prorrogação até %s" % br(teto)
+            r["situacao"] = "cabe prorrogação ordinária"
     else:
         teto = mais_meses(ini, 120)
         r.update(limite="10 anos em %s" % br(teto), base="Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017")
@@ -155,7 +169,7 @@ def limite(cod, nat, ini, fim, hoje, fim_original=None):
             r.update(situacao="10 anos ao fim deste termo: depois, só contratação nova (a 14.133 não tem excepcional)",
                      acao="nova")
         else:
-            r["situacao"] = "cabe prorrogação até %s" % br(teto)
+            r["situacao"] = "cabe prorrogação ordinária"
         if fim_original and (fim_original - ini).days > 5 * 365.25 + 1:
             r["situacao"] += "; contrato inicial acima de 5 anos (art. 106): conferir"
     if r["acao"]:
