@@ -22,6 +22,7 @@ from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parent))
 import gof_config as cfg  # noqa: E402
 import gof_http as cap  # noqa: E402  (http com 429 e num pt-BR)
+import gof_vigencia as vig  # noqa: E402  (lei, limite de vigência e termo vigente, 30/11/2026)
 
 # CPF e CNPJ, com ou sem máscara, que apareçam no texto do objeto (dado de pessoa não vai à página)
 RE_DOC = re.compile(r"\b\d{2}\.?\d{3}\.?\d{3}/?\d{4}-?\d{2}\b|\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b")
@@ -164,6 +165,9 @@ def vigentes(lista, hoje, pessoais=None):
         }
         if pessoais["favorecido"]:
             reg["fornecedor"], reg["documento"] = fornecedor(c, pessoais["cpf"])
+        # campos da API que o enquadramento usa; saem antes de gravar (montar)
+        reg["_api"] = {k: c.get(k) for k in ("tipo", "numero", "amparo_legal", "data_assinatura", "vigencia_inicio",
+                                              "vigencia_fim")}
         out.append(reg)
     return sorted(out, key=lambda x: (x["vigencia_fim"], x["numero"] or ""))
 
@@ -176,11 +180,17 @@ def coletar_resp(id_api):
     return cap.http(cap.CTR + "/contrato/%s/responsaveis" % id_api, tentativas=TENTATIVAS)
 
 
-def montar(hoje, ler=coletar, config=None, ler_resp=None):
+def coletar_hist(id_api):
+    return cap.http(cap.CTR + "/contrato/%s/historico" % id_api, tentativas=TENTATIVAS)
+
+
+def montar(hoje, ler=coletar, config=None, ler_resp=None, ler_hist=None):
     """-> dict de contratos.json; `ler(ug)` devolve a lista da API (trocável nos testes).
     Responsáveis (gestor e fiscais, sem CPF) só com o favorecido liberado no config; `ler_resp(id)` trocável nos testes."""
     if ler_resp is None and ler is coletar:
         ler_resp = coletar_resp
+    if ler_hist is None and ler is coletar:
+        ler_hist = coletar_hist
     if not cfg.dados_pessoais(config)["favorecido"]:
         ler_resp = None
     por_omds, ressalvas = [], []
@@ -201,6 +211,21 @@ def montar(hoje, ler=coletar, config=None, ler_resp=None):
                     falhas += 1
             if falhas:
                 ressalvas.append("%s: responsáveis de %d contrato(s) não lidos" % (o["rotulo"], falhas))
+        falhas = 0
+        for c in cs:
+            api = c.pop("_api")
+            hist = []
+            if ler_hist:
+                try:
+                    hist = ler_hist(c["id_api"])
+                except (RuntimeError, OSError, ValueError, TypeError, AttributeError):
+                    falhas += 1
+            try:
+                c["vigencia"] = vig.enquadrar(api, hist, hoje)
+            except (ValueError, TypeError) as e:
+                ressalvas.append("%s: enquadramento do contrato %s falhou (%s)" % (o["rotulo"], c["numero"], str(e)[-60:]))
+        if falhas:
+            ressalvas.append("%s: histórico de %d contrato(s) não lido (termo vigente pode faltar)" % (o["rotulo"], falhas))
         por_omds.append(dict(base, indisponivel=False, contratos=cs, quantidade=len(cs),
                              teto_total=round(sum(c["valor_global_teto"] for c in cs), 2),
                              vencem_90=sum(c["dias_para_vencer"] <= 90 for c in cs),
