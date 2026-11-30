@@ -9,14 +9,14 @@ CAB = ('Titulo FICTICIO\n\nFiltro do relatório:\n(Conta = "531110100"; ...)\n\n
        ' \t\t \t \t"= INSCRITOS"\t"= REINSCRICAO"\t"= A LIQUIDAR"\t"= LIQ A PAGAR"\t"= PAGO"\t"= BLOQ"\t"= CANC"\n'
        ' \t\t \t"NE - Dia Emissão"\t"Movim. Líquido"\t"Movim. Líquido"\t"Movim. Líquido"\t"Movim. Líquido"\t"Movim. Líquido"'
        '\t"Movim. Líquido"\t"Movim. Líquido"\n')
-# 160321 (ECT): NE 2025 inscrita 1.000,00 (600 pago, 400 a liquidar); NE 2023 reinscrita 500 (200 cancelado, 300 bloq.)
-# 167321 (ECT): NE 2024 reinscrita 100 (100 a liquidar), com um estorno «(1959.88)» compensado na mesma NE
-LINHAS = ('"160321"\t"ECT"\t"160321000012025NE000001"\t"NAO SE APLICA"\t"1.000,00"\t""\t"400,00"\t"0,00"\t"600,00"\t""\t""\n'
-          '"160321"\t"ECT"\t"160321000012023NE000009"\t"NAO SE APLICA"\t""\t"500,00"\t"0,00"\t""\t""\t"300,00"\t"200,00"\n'
-          '"167321"\t"ECT"\t"167321000012024NE000002"\t"NAO SE APLICA"\t""\t"2.059,88"\t"100,00"\t"1959.88"\t""\t""\t""\n'
-          '"167321"\t"ECT"\t"167321000012024NE000002"\t"10/01/2024"\t""\t""\t""\t"(1959.88)"\t"1959.88"\t""\t""\n')
+# 160285 (AGR): NE 2025 inscrita 1.000,00 (600 pago, 400 a liquidar); NE 2023 reinscrita 500 (200 cancelado, 300 bloq.)
+# 167285 (AGR): NE 2024 reinscrita 100 (100 a liquidar), com um estorno «(1959.88)» compensado na mesma NE
+LINHAS = ('"160285"\t"AGR"\t"160285000012025NE000001"\t"NAO SE APLICA"\t"1.000,00"\t""\t"400,00"\t"0,00"\t"600,00"\t""\t""\n'
+          '"160285"\t"AGR"\t"160285000012023NE000009"\t"NAO SE APLICA"\t""\t"500,00"\t"0,00"\t""\t""\t"300,00"\t"200,00"\n'
+          '"167285"\t"AGR"\t"167285000012024NE000002"\t"NAO SE APLICA"\t""\t"2.059,88"\t"100,00"\t"1959.88"\t""\t""\t""\n'
+          '"167285"\t"AGR"\t"167285000012024NE000002"\t"10/01/2024"\t""\t""\t""\t"(1959.88)"\t"1959.88"\t""\t""\n')
 REGUA = {"data_dado": "2026-11-23",
-         "por_omds": {"ECT": {"por_ug": {"160321": {"rpnp_a_liquidar": 400.0}, "167321": {"rpnp_a_liquidar": 100.0}}}}}
+         "por_omds": {"AGR": {"por_ug": {"160285": {"rpnp_a_liquidar": 400.0}, "167285": {"rpnp_a_liquidar": 100.0}}}}}
 
 
 def csv(cab=CAB, linhas=LINHAS, enc="cp1252"):
@@ -34,7 +34,7 @@ def test_ler_agrega_por_ne_e_ano():
     ls, avisos = R.ler(csv())
     por = {x["ne"]: x for x in ls}
     assert len(por) == 3 and avisos == {}
-    x = por["167321000012024NE000002"]
+    x = por["167285000012024NE000002"]
     assert x["ano"] == 2024 and round(x["contas"]["631300000"], 2) == 0.0 and x["contas"]["631400000"] == 1959.88
 
 
@@ -46,21 +46,21 @@ def test_utf16_e_coluna_ausente_vale_zero():
 def test_agregacao_indice_datas_e_alerta():
     res = R.agregar(R.ler(csv())[0], exercicio=2026)
     u = {(x["ug"], x["ano"]): x for x in res["por_ug"]}
-    a = u[("160321", 2025)]
+    a = u[("160285", 2025)]
     assert (a["inscrito"], a["liquidado"], a["a_liquidar"], a["indice"]) == (1000.0, 600.0, 400.0, 60.0)
-    b = u[("160321", 2023)]
+    b = u[("160285", 2023)]
     assert (b["cancelado"], b["bloqueado"], b["indice"]) == (200.0, 300.0, 40.0)
     assert b["bloqueio"] == "2025-06-30" and b["cancelamento"] == "2026-12-31"
-    tot = next(x for x in res["por_omds"] if x["omds"] == "ECT" and x["ano"] == "total")
+    tot = next(x for x in res["por_omds"] if x["omds"] == "AGR" and x["ano"] == "total")
     assert tot["inscrito"] == 3559.88 and tot["a_liquidar"] == 500.0
     al = [x for x in res["alertas"] if x["evento"] == "cancelamento"]
-    assert [(x["ug"], x["ano"], x["saldo"]) for x in al] == [("160321", 2023, 300.0)]
+    assert [(x["ug"], x["ano"], x["saldo"]) for x in al] == [("160285", 2023, 300.0)]
     assert res["nao_fecham"] == []
 
 
 def test_excetuado_nao_entra_no_alerta():
     cab = CAB.replace('"631980000"\n', '"631980000"\t"631810000"\n', 1)
-    linha = '"160321"\t"ECT"\t"160321000012022NE000003"\t"NAO SE APLICA"\t""\t"700,00"\t""\t""\t""\t""\t""\t"700,00"\n'
+    linha = '"160285"\t"AGR"\t"160285000012022NE000003"\t"NAO SE APLICA"\t""\t"700,00"\t""\t""\t""\t""\t""\t"700,00"\n'
     res = R.agregar(R.ler(csv(cab=cab, linhas=linha))[0], exercicio=2026)
     assert res["por_ug"][0]["excetuado"] == 700.0 and res["alertas"] == []
 
@@ -69,7 +69,7 @@ def test_portao_p_rp_1_passa_e_reprova_por_um_centavo():
     r = R.calcular(csv(), REGUA, "2026-11-23")
     assert r["nes"] == 3 and "por_ug" in r and "nao_fecham" not in r
     ruim = {"data_dado": "2026-11-23",
-            "por_omds": {"ECT": {"por_ug": {"160321": {"rpnp_a_liquidar": 400.01}, "167321": {"rpnp_a_liquidar": 100.0}}}}}
+            "por_omds": {"AGR": {"por_ug": {"160285": {"rpnp_a_liquidar": 400.01}, "167285": {"rpnp_a_liquidar": 100.0}}}}}
     with pytest.raises(ValueError, match="P-RP-1"):
         R.calcular(csv(), ruim, "2026-11-23")
 
@@ -81,7 +81,7 @@ def test_portao_p_rp_3_regua_de_outro_dia():
 
 def test_portao_p_rp_4_favorecido_recusado():
     cab = CAB.replace('"NE CCor"\t', '"NE CCor"\t"NE CCor - Favorecido"\t', 1)
-    linha = '"160321"\t"ECT"\t"160321000012025NE000001"\t"EMPRESA FICTICIA"\t"NAO SE APLICA"\t"1,00"\t""\t"1,00"\t""\t""\t""\t""\n'
+    linha = '"160285"\t"AGR"\t"160285000012025NE000001"\t"EMPRESA FICTICIA"\t"NAO SE APLICA"\t"1,00"\t""\t"1,00"\t""\t""\t""\t""\n'
     with pytest.raises(ValueError, match="P-RP-4"):
         R.ler(csv(cab=cab, linhas=linha))
     ls, _ = R.ler(csv(cab=cab, linhas=linha), permitir_favorecido=True)  # só a conferência local
@@ -89,8 +89,8 @@ def test_portao_p_rp_4_favorecido_recusado():
 
 
 def test_portao_p_rp_5_ne_que_nao_fecha():
-    linha = '"160321"\t"ECT"\t"160321000012025NE000001"\t"NAO SE APLICA"\t"1.000,00"\t""\t"399,99"\t""\t"600,00"\t""\t""\n'
-    reg = {"data_dado": "2026-11-23", "por_omds": {"ECT": {"por_ug": {"160321": {"rpnp_a_liquidar": 399.99}}}}}
+    linha = '"160285"\t"AGR"\t"160285000012025NE000001"\t"NAO SE APLICA"\t"1.000,00"\t""\t"399,99"\t""\t"600,00"\t""\t""\n'
+    reg = {"data_dado": "2026-11-23", "por_omds": {"AGR": {"por_ug": {"160285": {"rpnp_a_liquidar": 399.99}}}}}
     with pytest.raises(ValueError, match="P-RP-5"):
         R.calcular(csv(linhas=linha), reg, "2026-11-23")
 
@@ -98,13 +98,13 @@ def test_portao_p_rp_5_ne_que_nao_fecha():
 def test_conta_desconhecida_e_ne_de_outra_ug():
     with pytest.raises(ValueError, match="sem papel"):
         R.ler(csv(cab=CAB.replace('"631980000"', '"639990000"', 1)))
-    linha = '"160321"\t"ECT"\t"160329000012025NE000001"\t"NAO SE APLICA"\t"1,00"\t""\t"1,00"\t""\t""\t""\t""\n'
+    linha = '"160285"\t"AGR"\t"160329000012025NE000001"\t"NAO SE APLICA"\t"1,00"\t""\t"1,00"\t""\t""\t""\t""\n'
     with pytest.raises(ValueError, match="na linha de outra UG"):
         R.ler(csv(linhas=linha))
 
 
 def test_linha_sem_ne_com_valor_e_acusada():
-    linha = LINHAS + '"160321"\t"ECT"\t"-9"\t"NAO SE APLICA"\t"5,00"\t""\t"5,00"\t""\t""\t""\t""\n'
+    linha = LINHAS + '"160285"\t"AGR"\t"-9"\t"NAO SE APLICA"\t"5,00"\t""\t"5,00"\t""\t""\t""\t""\n'
     _, avisos = R.ler(csv(linhas=linha))
     assert avisos == {"linhas sem NE válida (com valor)": 1}
 
@@ -115,7 +115,7 @@ def test_escolher_arquivo_mais_recente():
 
 
 def test_linha_total_do_tg_e_conferida_e_nao_somada():
-    total = '"160321"\t"ECT"\t"Total"\t""\t"1.000,00"\t"500,00"\t"400,00"\t"0,00"\t"600,00"\t"300,00"\t"200,00"\n'
+    total = '"160285"\t"AGR"\t"Total"\t""\t"1.000,00"\t"500,00"\t"400,00"\t"0,00"\t"600,00"\t"300,00"\t"200,00"\n'
     ls, avisos = R.ler(csv(linhas=LINHAS + total))
     assert avisos == {} and len(ls) == 3
     ruim = total.replace('"200,00"', '"200,01"')
@@ -133,7 +133,7 @@ def test_num_estrito():
 
 
 def test_total_com_ne_e_conferido_e_nao_somado():
-    sub = '"160321"\t"ECT"\t"160321000012025NE000001"\t"Total"\t"1.000,00"\t""\t"400,00"\t"0,00"\t"600,00"\t""\t""\n'
+    sub = '"160285"\t"AGR"\t"160285000012025NE000001"\t"Total"\t"1.000,00"\t""\t"400,00"\t"0,00"\t"600,00"\t""\t""\n'
     ls, _ = R.ler(csv(linhas=LINHAS + sub))
     x = next(x for x in ls if x["ne"].endswith("NE000001"))
     assert x["contas"]["531110100"] == 1000.0
@@ -148,7 +148,7 @@ def test_linha_com_valor_sem_ug_e_recusada():
 
 
 def test_alerta_usa_a_data_legal_do_ano():
-    linha = '"160321"\t"ECT"\t"160321000012021NE000004"\t"NAO SE APLICA"\t""\t"10,00"\t"10,00"\t""\t""\t""\t""\n'
+    linha = '"160285"\t"AGR"\t"160285000012021NE000004"\t"NAO SE APLICA"\t""\t"10,00"\t"10,00"\t""\t""\t""\t""\n'
     res = R.agregar(R.ler(csv(linhas=linha))[0], exercicio=2026)
     a = res["alertas"][0]
     assert a["data"] == "2024-12-31" and "vencido" in a["texto"]

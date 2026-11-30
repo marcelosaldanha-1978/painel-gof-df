@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-gof_rp_por_ano.py (v0.1, 24nov2026) — RESTOS A PAGAR NÃO PROCESSADOS POR ANO DE INSCRIÇÃO (bloco `rp_por_ano`, v2.4).
+gof_rp_por_ano.py (v0.1, 24nov2026) — RESTOS A PAGAR NÃO PROCESSADOS POR ANO DE INSCRIÇÃO (bloco `rp_por_ano`).
 
 Entrada (assinatura do TG copiada pelo Apps Script para a pasta privada da OM; com favorecido só se o config liberar):
   <entrega>_rpnp_por_ne.csv   «<prefixo>RPNP por NE»: por UG Executora e NE, Movim. Líquido das contas 531xx (inscrição e

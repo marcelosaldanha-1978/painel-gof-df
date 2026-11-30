@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-verificar_config.py (v1.0, 24nov2026) — portão da configuração por OM (Etapa A, desenho v0.1, §7).
+verificar_config.py (v1.1, 30nov2026; v1.0 de 24nov2026 no painel-mãe) — portão 0: a configuração da OM (config/om.json).
 
 Reprova a configuração se:
   - faltar campo obrigatório do om.json, ou não houver OMDS;
@@ -35,12 +35,7 @@ TEXTOS = ("titulo_pagina", "eyebrow", "titulo")
 PAPEIS = {"UGE", "UGR", "ambos"}
 # bloco ligado -> arquivos de dados que ele exige (relativos à raiz do repositório)
 DADOS_DO_BLOCO = {
-    "carteira_gcalc": ["dados/carteira_processos.json", "dados/kpis_painel.json", "dados/pendencias_coordenador.json",
-                       "dados/pncp/ultimo.json"],
-    "pncp_atas": ["dados/pncp/ultimo.json"],
-    "capacidade": ["dados/capacidade/ultimo.json"],
-    "dispensa": ["dados/dispensa/ultimo.json"],
-    # v2.4: sem arquivo obrigatório; sem o dado, a página publica o bloco com ressalva (P-RP-3)
+    # sem arquivo obrigatório: sem o dado, a página publica o bloco com ressalva
     "rp_por_ano": [],
     "contratos": [],
     "vedados_rpnp": [],

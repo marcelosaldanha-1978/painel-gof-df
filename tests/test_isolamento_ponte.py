@@ -1,5 +1,6 @@
-"""Salvaguarda de 24/11/2026 (PAINEL GOF DF, LOG-029): a DF roda nas mesmas contas Google e GitHub da BaApLog.
-As duas cadeias não podem se cruzar: pasta do Drive e prefixo das assinaturas próprios, conferidos no portão 0."""
+"""Salvaguarda de 24/11/2026 (PAINEL GOF DF, LOG-029): a DF roda nas mesmas contas Google e GitHub do painel-mãe
+(BaApLog). As duas cadeias não podem se cruzar: pasta do Drive, prefixo das assinaturas e id próprios, conferidos no
+portão 0. Os valores da BaApLog aparecem aqui só para provar que a DF os recusa."""
 import datetime as dt
 import json
 from pathlib import Path
@@ -10,17 +11,13 @@ import pytest
 import verificar_config as vc
 
 RAIZ = Path(__file__).resolve().parent.parent
-DF = RAIZ / "config" / "exemplos" / "df" / "om.json"
-REF = RAIZ / "tests" / "dados" / "baaplog" / "om.json"
+DF = RAIZ / "config" / "om.json"
 HOJE = dt.date(2026, 11, 24)
 
 
-def test_baaplog_mantem_a_pasta_historica():
-    assert cfg.pasta_ponte(REF) == "PONTE_TG_SEM_PESSOA" == pt.PASTA
-
-
-def test_df_tem_pasta_propria():
+def test_df_tem_pasta_propria_diferente_da_historica():
     assert cfg.pasta_ponte(DF) == "PONTE_TG_SEM_PESSOA_DF"
+    assert pt.PASTA == "PONTE_TG_SEM_PESSOA" != cfg.pasta_ponte(DF)  # a histórica é a do painel-mãe
 
 
 def _df_alterado(tmp_path, **atg):
@@ -104,7 +101,3 @@ def test_id_da_baaplog_em_outra_om_reprova(tmp_path):
     p.write_text(json.dumps(om, ensure_ascii=False), encoding="utf-8")
     assert any("reservado à OM de referência" in e for e in vc.verificar(p, hoje=HOJE))
 
-
-@pytest.mark.dados_baaplog
-def test_baaplog_continua_aprovada_com_a_regra_de_isolamento():
-    assert vc.verificar(REF, hoje=HOJE) == []

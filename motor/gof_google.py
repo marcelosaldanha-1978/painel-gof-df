@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-gof_google.py (v1, 07nov2026) — token de acesso da conta de serviço SÓ DE LEITURA (D14, PLANO v2.4).
+gof_google.py (v1, 07nov2026) — token de acesso da conta de serviço SÓ DE LEITURA (papel Leitor na pasta da ponte).
 
 A chave vem do segredo `GOOGLE_SA_JSON` (conteúdo do JSON) ou, localmente, de `GOOGLE_SA_KEY_FILE` (caminho).
 Escopos: somente leitura de planilhas e do Drive. Nunca imprime nem grava a chave ou o token.

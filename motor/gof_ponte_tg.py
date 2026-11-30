@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """
-gof_ponte_tg.py (v1.0, 23nov2026) — PONTE DO TG (P-041): alimenta o B1 todo dia útil, sem PC, a partir das ASSINATURAS.
+gof_ponte_tg.py (v1.0, 23nov2026) — PONTE DO TG: alimenta o B1 todo dia útil, sem PC, a partir das ASSINATURAS.
 
-Cadeia: assinaturas do TG (e-mail do SERPRO, ~03h) -> Apps Script do GOF `v2PonteTG` (06h e 11h) grava, numa pasta
+Cadeia: assinaturas do TG (e-mail do SERPRO, ~03h) -> Apps Script «Ponte TG DF» (06h e 11h) grava, numa pasta
 PRIVADA do Drive compartilhada só com a conta de serviço de leitura, dois CSV UTF-8 com tabulação, SEM favorecido:
-    PONTE_TG_SEM_PESSOA/<AAAA-MM-DD>_emissao_sem_pessoa.tsv   (UG, nome da UG, NE, dia, 522920101/102/104, 622920101..104)
-    PONTE_TG_SEM_PESSOA/<AAAA-MM-DD>_info_complementar.tsv     (ano, UG, nome, mod. cód., mod. nome, NE, chave, descrição, item 23, total)
+    <pasta do config>/<AAAA-MM-DD>_emissao_sem_pessoa.tsv   (UG, nome da UG, NE, dia, 522920101/102/104, 622920101..104)
+    <pasta do config>/<AAAA-MM-DD>_info_complementar.tsv     (ano, UG, nome, mod. cód., mod. nome, NE, chave, descrição, item 23, total)
 (<AAAA-MM-DD> = dia da ENTREGA do e-mail; os dados vão até o dia útil anterior.)
 Este script (passo da montagem) lê o par mais recente, agrega por NE (a assinatura traz várias linhas por NE: a do dia de
 emissão e as «NAO SE APLICA» de movimentos posteriores), confere líquido 6229201xx = item 23 ao centavo e gera o extrato
@@ -25,7 +25,6 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import gcalc_transparencia as tr  # noqa: E402
 import gof_config as cfg  # noqa: E402
 import gof_extrato_tg as ext  # noqa: E402
 
@@ -101,6 +100,7 @@ def carregar_favorecidos(arquivos, entrega, tok):
 
 
 OMDS_ROTULO = cfg.rotulo_por_chave()  # config/om.json
+UG_OMDS = cfg.ug_para_chave_160_depois_167()  # UG 160 e 167 -> OMDS
 
 
 def liquidacao(em, data_exec, favorecidos=None):
@@ -115,7 +115,7 @@ def liquidacao(em, data_exec, favorecidos=None):
     por_ug = {}
     por_ne = []
     for v in em.values():
-        o = OMDS_ROTULO.get(tr.UGS.get(v["ug"], ""))
+        o = OMDS_ROTULO.get(UG_OMDS.get(v["ug"], ""))
         if not o:
             continue
         aliq, liqd = round(v["c101"] + v["c102"], 2), round(v["c103"] + v["c104"], 2)
@@ -161,7 +161,7 @@ def liquidacao(em, data_exec, favorecidos=None):
             r["por_ug"][ug] = ru
     total = {k: round(v, 2) if isinstance(v, float) else v for k, v in total.items()}
     total["pct_liquidado"] = round(100 * total["liquidado"] / total["empenhado"], 2) if total["empenhado"] else 0.0
-    r = {"data_dado": data_exec, "fonte": "TG, assinatura «Emissão 5229 x execução 6229 por NE 2026» (contas 6229201xx), pela ponte P-041",
+    r = {"data_dado": data_exec, "fonte": "TG, assinatura «Emissão 5229 x execução 6229 por NE 2026» (contas 6229201xx), pela ponte do TG",
          "regra": "a liquidar = 622920101 + 622920102; liquidado = 622920103 + 622920104; idade em dias corridos desde a emissão",
          "por_omds": por, "total": total}
     if favorecidos is not None:  # só com o favorecido liberado no config (na DF, liberado)
@@ -248,7 +248,6 @@ def listar_pasta(tok, nome=None):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--fichas", default=None, help="fichas PNCP da carteira GCALC; sem ele (OM sem o bloco), nenhum pregão")
     ap.add_argument("--saida", required=True, help="dados/execucao")
     o = ap.parse_args(argv)
     import gof_google
@@ -276,10 +275,9 @@ def main(argv=None):
         liq_omds = liquidacao(agregar_emissao(brutos["emissao_sem_pessoa"].decode("utf-8")), data_exec, favorecidos=favs)
         if fonte_fav is not None:
             liq_omds["fonte_favorecido"] = fonte_fav
-        fichas = tr.ficha_de_pncp(json.load(open(o.fichas, encoding="utf-8"))) if o.fichas else []
         origem = [{"arquivo": "%s_%s.tsv (assinatura do TG via ponte)" % (entrega, k), "sha256": hashlib.sha256(b).hexdigest()}
                   for k, b in brutos.items()]
-        extrato = ext.gerar(liquido, chaves, fichas, data_exec, origem)
+        extrato = ext.gerar(liquido, chaves, data_exec, origem)
     except (OSError, ValueError, RuntimeError, KeyError) as e:  # rede/Drive, conferência, pasta, par: segue o anterior
         print("PONTE: falhou (%s: %s); extrato vigente %s mantido" % (type(e).__name__, e, data_vigente))
         return 2

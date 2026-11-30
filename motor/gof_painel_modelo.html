@@ -191,7 +191,7 @@ if(pas.length){h+='<details><summary>'+pas.length+' prazo'+(pas.length>1?"s":"")
  pas.forEach(function(m){h+='<div class="tl past"><div class="dt">'+dbr(m.data)+'</div><div>'+esc(m.texto)+'<div class="ev">'+esc(m.evento)+'</div></div><div class="q">vencido</div></div>';});h+='</div></details>';}
 el.innerHTML=h+'</div>';})();
 
-// ---------- 2. AS 6 OMDS JUNTAS (resumo de 4 números)
+// ---------- 2. AS OMDS JUNTAS (resumo de 4 números)
 (function(){var el=document.getElementById("resumo"),h='<p class="kicker">Itens 6.a, 6.d e 6.b</p><div class="th2"><h2 id="tresumo">'+(ORDEM.length===1?'A OMDS':'As '+QNOME+' OMDS juntas')+'</h2><span class="trio">'+ORDEM.map(function(o){return brasao(o,"brt");}).join("")+'</span></div><p class="sub">Quatro números para a decisão. O detalhe de cada OMDS, UG a UG, vem logo abaixo.</p><div class="tiles">';
 if(G)h+='<div class="tile"><p class="lbl">Crédito em tela</p><div class="mid">'+mi(G.total.em_tela)+'</div><p class="note">'+(function(){var fp=G.total.fora_portaria||0,ph=0;Object.keys(G.por_omds||{}).forEach(function(o){var s=G.por_omds[o].estado;if(s&&s.cod==="PRAZO_HOJE")ph+=s.valor;});return fp>0.005?'<span class="red">fora da Portaria: '+mi(fp)+'</span><br>saldo em tela depois do prazo de recolhimento (6.a.3)':(ph>0.005?'<span class="orange">recolher hoje: '+mi(ph)+'</span><br>a UGR recolhe todo o crédito que restar em tela (6.a.3)':'<span class="red">vencido: no mínimo '+mi(G.total.vencido_piso)+'</span><br>tirar da tela; o que sobrar a UGR recolhe (6.a.3)');})()+'</p></div>';
 if(L)h+='<div class="tile"><p class="lbl">Liquidado do empenhado</p><div class="mid">'+pc(L.total.pct_liquidado)+'</div><p class="note">a liquidar '+mi(L.total.a_liquidar)+'<br>liquidar até 29/12 (evento 27)</p></div>';
@@ -248,7 +248,7 @@ document.getElementById("rodape").innerHTML=f;
   ["gray","Resíduo a recolher","menos de R$ 10 em tela."],["green","Tela zerada","cumpre a Portaria."]];
  var d=document.createElement("details");d.className="leg";d.innerHTML='<summary>Como ler as etiquetas</summary><ul>'+L.map(function(x){return '<li><span class="tag '+x[0]+'"><span class="dot"></span>'+x[1]+'</span><span>'+x[2]+'</span></li>';}).join("")+'</ul>';
  sub.parentNode.insertBefore(d,sub.nextSibling);})();
-// navegação fixa: prazos, resumo e as 6 OMDS
+// navegação fixa: prazos, resumo e as OMDS
 (function(){var nv='<a href="#prazos">Prazos</a><a href="#resumo">'+(ORDEM.length===1?'Resumo':'As '+QNOME+' juntas')+'</a>';
 ORDEM.forEach(function(o){var g=G&&G.por_omds[o];var c=g?(g.estado?g.estado.cor:({VERMELHO:"red",AMARELO:"orange",VERDE:"green"}[g.semaforo]||"")):"";
  nv+='<a href="#'+slug(o)+'">'+(c?'<span class="dot '+c+'" style="background:currentColor"></span>':'')+brasao(o,"brn")+esc(o)+'</a>';});

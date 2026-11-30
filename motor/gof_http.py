@@ -1,0 +1,66 @@
+# -*- coding: utf-8 -*-
+"""gof_http.py — cliente HTTP das APIs públicas que a montagem lê (hoje, o Contratos.gov.br).
+
+Repete com espera crescente (e respeita o Retry-After em HTTP 429), cache opcional por URL e TLS sem a troca de chaves
+pós-quântica, que o servidor do Contratos.gov.br derruba. `num()` lê número pt-BR. Saiu do antigo gof_capacidade.py
+(painel-mãe) em 30/11/2026, com o mesmo código, para o painel da DF não carregar a coleta de atas.
+"""
+import hashlib
+import json
+import os
+import ssl
+import time
+import urllib.request
+
+CTR = "https://contratos.comprasnet.gov.br/api"
+CACHE = None  # pasta de cache (opcional): cada URL respondida uma vez por coleta
+
+
+def contexto_tls():
+    """TLS sem a troca de chaves pós-quântica (X25519MLKEM768), padrão do OpenSSL 3.5 do Python 3.14 do GitHub Actions.
+    Medido em 30/11/2026 (diag-contratos.yml): com ela, o servidor do Contratos.gov.br derruba a conexão
+    («Connection reset by peer»; curl --curves X25519MLKEM768 = 000); sem ela, 200. Do PC (OpenSSL 3.0) nunca falhou."""
+    ctx = ssl.create_default_context()
+    if hasattr(ctx, "set_groups"):
+        ctx.set_groups("X25519:P-256:P-384")
+    else:
+        ctx.set_ecdh_curve("prime256v1")
+    return ctx
+
+
+TLS = contexto_tls()
+
+
+def http(url, tentativas=8):
+    if CACHE:
+        arq = os.path.join(CACHE, hashlib.sha256(url.encode()).hexdigest() + ".json")
+        if os.path.exists(arq):
+            return json.load(open(arq, encoding="utf-8"))
+    for i in range(tentativas):
+        try:
+            req = urllib.request.Request(url, headers={"accept": "application/json", "user-agent": "painel-gof-df"})
+            with urllib.request.urlopen(req, timeout=120, context=TLS) as r:
+                d = json.loads(r.read().decode("utf-8"))
+            if CACHE:
+                with open(arq, "w", encoding="utf-8") as fo:
+                    json.dump(d, fo, ensure_ascii=False)
+            return d
+        except Exception as e:  # noqa: BLE001 (rede pública instável; repete com espera)
+            if i == tentativas - 1:
+                raise RuntimeError("falha em %s: %s" % (url, e)) from e
+            espera = 2 * (i + 1)
+            if getattr(e, "code", None) == 429:  # limite de taxa da API: respeita Retry-After ou espera crescente
+                ra = (getattr(e, "headers", None) or {}).get("Retry-After")
+                espera = int(ra) if ra and str(ra).isdigit() else 15 * (i + 1)
+            time.sleep(espera)
+
+
+def num(v):
+    if v is None or v == "":
+        return 0.0
+    if isinstance(v, (int, float)):
+        return float(v)
+    s = str(v).strip()
+    neg = s.startswith("-")
+    s = s.lstrip("-").replace(".", "").replace(",", ".")
+    return -float(s) if neg else float(s)

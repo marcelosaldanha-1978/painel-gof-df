@@ -32,24 +32,31 @@ def test_faixas_teto_e_objeto_curto():
         "até 90 dias", "91 a 180 dias", "91 a 180 dias", "181 a 365 dias", "181 a 365 dias", "mais de 365 dias"]
 
 
-def test_sem_fornecedor_cnpj_nem_empenhado_na_saida():
+def test_na_df_fornecedor_sim_empenhado_nunca():
+    r = C.montar(HOJE, ler=lambda ug: [reg("3/2025", "2027-12-31")], ler_resp=lambda i: [])
+    chaves = {k for x in r["por_omds"] for c in x["contratos"] for k in c}
+    assert {"fornecedor", "documento"} <= chaves
+    assert not chaves & {"cnpj", "empenhado", "empenhado_ano", "links"}
+
+
+def test_sem_fornecedor_cnpj_nem_empenhado_se_o_config_desliga(sem_favorecido):
     r = C.montar(HOJE, ler=lambda ug: [reg("3/2025", "2027-12-31")])
     s = json.dumps(r, ensure_ascii=False)
     assert "EMPRESA FICTICIA" not in s and "0001-00" not in s
     chaves = {k for x in r["por_omds"] for c in x["contratos"] for k in c}
-    assert not chaves & {"fornecedor", "cnpj", "empenhado", "empenhado_ano", "links"}
+    assert not chaves & {"fornecedor", "cnpj", "documento", "empenhado", "empenhado_ano", "links"}
 
 
 def test_api_fora_numa_omds_vira_ressalva():
     def ler(ug):
-        if ug == "160321":
+        if ug == "160285":
             raise RuntimeError("falha em ...: HTTP 503")
         return [reg("3/2025", "2027-06-01")]
 
     r = C.montar(HOJE, ler=ler)
-    ect = next(x for x in r["por_omds"] if x["ug"] == "160321")
-    assert ect["indisponivel"] and ect["contratos"] == [] and len(r["ressalvas"]) == 1
-    outra = next(x for x in r["por_omds"] if x["ug"] != "160321")
+    agr = next(x for x in r["por_omds"] if x["ug"] == "160285")
+    assert agr["indisponivel"] and agr["contratos"] == [] and len(r["ressalvas"]) == 1
+    outra = next(x for x in r["por_omds"] if x["ug"] != "160285")
     assert outra["quantidade"] == 1 and outra["vencem_90"] == 0 and outra["vencem_365"] == 1
 
 
@@ -75,5 +82,5 @@ def test_cpf_cnpj_no_objeto_sao_apagados_e_pf_omite_objeto():
 
 
 def test_resposta_fora_do_formato_vira_ressalva():
-    r = C.montar(HOJE, ler=lambda ug: {"erro": "x"} if ug == "160321" else [None, reg("3/2025", "2027-12-31")])
+    r = C.montar(HOJE, ler=lambda ug: {"erro": "x"} if ug == "160285" else [None, reg("3/2025", "2027-12-31")])
     assert len(r["ressalvas"]) == 1 and all(x["indisponivel"] or x["quantidade"] == 1 for x in r["por_omds"])

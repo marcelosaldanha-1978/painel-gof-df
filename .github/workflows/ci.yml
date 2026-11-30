@@ -1,8 +1,7 @@
 # painel-gof-df — CI como PORTAO: a cada push ou pull request roda zizmor, ruff, a suite,
 # uma montagem com os dados versionados, o recalculo independente, o verificador de saida (sem dado pessoal) e o navegador
 # headless. A publicacao (montagem.yml) refaz os mesmos portoes antes de publicar; aqui o objetivo e barrar o push ruim.
-# v2.3: o job «replica» prova a copia para outra OM (config de exemplo da DF, dados/ vazio) a cada push; numa copia sem
-# extrato do TG ainda, a montagem de prova usa o extrato vazio e valido (tests/dados/extrato_vazio.json).
+# Sem extrato do TG ainda, a montagem de prova usa o extrato vazio e valido (tests/dados/extrato_vazio.json).
 # Padrao: actions por SHA, entradas por env, permissao minima, persist-credentials: false.
 name: CI (portao)
 
@@ -38,7 +37,7 @@ jobs:
         run: zizmor --min-severity low --min-confidence low .github/workflows
       - name: Lint (ruff)
         run: ruff check motor tests
-      - name: 1 e 2. Suite (vinculo, leitor, motor, extrato publico)
+      - name: 1 e 2. Suite (motor, ponte, blocos e portoes)
         run: python -m pytest tests -q -rs
       - name: 3, 4 e 5. Montagem de prova com os dados versionados + recalculo + verificador
         run: |

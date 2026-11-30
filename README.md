@@ -126,7 +126,7 @@ O motor é o mesmo do [painel GOF-BaApLog](https://github.com/marcelosaldanha-19
 | **A liquidar por favorecido**, agrupado por OMDS e UG | ✅ nome e CNPJ; CPF mascarado | `motor/gof_painel_v24.js` (`listaNE`) |
 | **Contratos vigentes** com fornecedor, prazo e valor global como teto | ✅ | `motor/gof_contratos.py` |
 | **Gestor e fiscais** de cada contrato, sem CPF, com o BI | ✅ | `gof_contratos.responsaveis()` |
-| Carteira GCALC, atas do PNCP, capacidade e dispensa | ⛔ desligados no config | `capacidade.yml`, `conferencia.yml` e `fichas-pncp.yml` pulam o job; atas e dispensa não têm workflow próprio |
+| Carteira GCALC, atas do PNCP, capacidade em atas, dispensa e vínculo NE → pregão | ⛔ retirados em 30/11/2026 | blocos só do painel-mãe; o código e os workflows saíram deste repositório e ficam no histórico do git |
 
 ---
 
@@ -232,15 +232,14 @@ O calendário fica em `config/calendario/encerramento_2026.json`. As datas dos a
 | | Workflow | Quando (Brasília) | O que faz |
 |---|---|---|---|
 | 🟢 | `montagem.yml` | por evento da ponte (06h e 11h); agenda 07:33 e 12:33, todos os dias; manual | ponte do TG, régua, RPNP, aviso 8, contratos, Portal, portões e publicação; resumo da execução |
-| 🔵 | `ci.yml` | push na `main`, pull request e manual | portões 1, 2 e 7, montagem de prova com recálculo, verificador e navegador, e a prova de cópia do motor para outra OM (job `replica`) |
+| 🔵 | `ci.yml` | push na `main`, pull request e manual | portões 1, 2 e 7, montagem de prova com recálculo, verificador e navegador |
 | 🟡 | `vigia.yml` | segunda e quinta 08:41; 1º de outubro | abre issue se a cadeia parar ou se a ponte não acionar a montagem; lembra das assinaturas do TG |
 | ⚪ | `diag-contratos.yml` | só manual | diagnóstico, só de leitura, da conexão com o Contratos.gov.br a partir do GitHub |
-| ⚫ | `capacidade.yml`, `conferencia.yml`, `fichas-pncp.yml` | segunda-feira | herdados do motor; **pulam o job** porque os blocos estão desligados no config da DF |
 
 <details>
 <summary><b>🔧 30/11/2026: por que a coleta de contratos falhava na nuvem</b></summary>
 
-O runner do GitHub usa o Python 3.14, com o OpenSSL 3.5. Essa versão oferece por padrão a troca de chaves pós-quântica X25519MLKEM768. O servidor `contratos.comprasnet.gov.br` derruba essa conexão («Connection reset by peer»). No computador local, com o OpenSSL 3.0, a chave nova não é oferecida e a coleta funcionava. O `diag-contratos.yml` testa as três UG 160 com e sem a chave nova. A correção (`contexto_tls()` em `motor/gof_capacidade.py`) limita os grupos a X25519, P-256 e P-384. A montagem de 30/11 coletou os 128 contratos na nuvem, sem ressalva.
+O runner do GitHub usa o Python 3.14, com o OpenSSL 3.5. Essa versão oferece por padrão a troca de chaves pós-quântica X25519MLKEM768. O servidor `contratos.comprasnet.gov.br` derruba essa conexão («Connection reset by peer»). No computador local, com o OpenSSL 3.0, a chave nova não é oferecida e a coleta funcionava. O `diag-contratos.yml` testa as três UG 160 com e sem a chave nova. A correção (`contexto_tls()` em `motor/gof_http.py`) limita os grupos a X25519, P-256 e P-384. A montagem de 30/11 coletou os 128 contratos na nuvem, sem ressalva.
 
 </details>
 

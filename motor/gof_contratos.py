@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """
-gof_contratos.py (v0.1, 24nov2026) — CONTRATOS VIGENTES por OMDS (bloco `contratos`, mínimo, release v2.4).
+gof_contratos.py (v0.1, 24nov2026) — CONTRATOS VIGENTES por OMDS (bloco `contratos`).
 
 Fonte: API pública do Contratos.gov.br, `/contrato/ug/{ug}` (sem login), pela UG 160 de cada OMDS do config.
-Reusa `http()` (repetição e espera em HTTP 429, cache opcional) e `num()` de gof_capacidade.py, sem alterá-lo.
+Usa `http()` (repetição e espera em HTTP 429, cache opcional, TLS ajustado) e `num()` de gof_http.py.
 
-Regras da v2.4 (especificação P-003 v0.1):
+Regras (especificação P-003 do PAINEL GOF DF):
   - vigente = `vigencia_fim` >= hoje (não `situacao == "Ativo"`: «ativo» não é «vigente»);
   - só despesa; campos exibidos: número, tipo, objeto (200 car.), vigência, dias para vencer, faixa, valor global
     «como teto» (o valor do instrumento, não o que foi executado);
@@ -20,8 +20,8 @@ import sys as _sys
 from pathlib import Path as _Path
 
 _sys.path.insert(0, str(_Path(__file__).resolve().parent))
-import gof_capacidade as cap  # noqa: E402  (http com 429 e num pt-BR)
 import gof_config as cfg  # noqa: E402
+import gof_http as cap  # noqa: E402  (http com 429 e num pt-BR)
 
 # CPF e CNPJ, com ou sem máscara, que apareçam no texto do objeto (dado de pessoa não vai à página)
 RE_DOC = re.compile(r"\b\d{2}\.?\d{3}\.?\d{3}/?\d{4}-?\d{2}\b|\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b")
@@ -137,7 +137,7 @@ def responsaveis(lista):
 
 
 def vigentes(lista, hoje, pessoais=None):
-    """Registros da API -> contratos de despesa vigentes em `hoje`, só com os campos da v2.4, por fim de vigência."""
+    """Registros da API -> contratos de despesa vigentes em `hoje`, só com os campos publicados, por fim de vigência."""
     if not isinstance(lista, list):
         raise ValueError("resposta da API fora do formato (esperada lista de contratos)")
     pessoais = pessoais or {"favorecido": False, "cpf": "mascarado"}

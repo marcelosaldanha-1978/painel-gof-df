@@ -8,7 +8,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "motor"))
-import gof_capacidade as cap  # noqa: E402
+import gof_http as cap  # noqa: E402
 
 print(sys.argv[1] if len(sys.argv) > 1 else "-", ssl.OPENSSL_VERSION,
       "com set_groups" if hasattr(ssl.SSLContext, "set_groups") else "sem set_groups")

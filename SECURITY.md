@@ -2,8 +2,8 @@
 
 <p align="center">
   <img alt="Segredos" src="https://img.shields.io/badge/segredos-2%20de%20leitura%20%2B%201%20token%20de%20disparo-ff9f0a">
-  <img alt="Actions" src="https://img.shields.io/badge/actions-23%2F23%20fixadas%20por%20SHA-0a84ff">
-  <img alt="Permissões" src="https://img.shields.io/badge/permiss%C3%B5es-contents%3A%20read%20no%20topo%20(7%2F7)-6e6e73">
+  <img alt="Actions" src="https://img.shields.io/badge/actions-12%2F12%20fixadas%20por%20SHA-0a84ff">
+  <img alt="Permissões" src="https://img.shields.io/badge/permiss%C3%B5es-contents%3A%20read%20no%20topo%20(4%2F4)-6e6e73">
   <img alt="CPF" src="https://img.shields.io/badge/CPF-sempre%20mascarado-30d158">
 </p>
 
@@ -54,7 +54,7 @@ O motor é o mesmo do [painel GOF-BaApLog](https://github.com/marcelosaldanha-19
 
 | Segredo (GitHub) | O que é | Alcance | Usado em |
 |---|---|---|---|
-| `GOOGLE_SA_JSON` | chave da conta de serviço `painel-df-leitura` (projeto Google Cloud `painel-df`) | **Leitor** da pasta `PONTE_TG_SEM_PESSOA_DF`; sem papel no projeto | `montagem.yml` e `conferencia.yml` (esta pula o job na DF) |
+| `GOOGLE_SA_JSON` | chave da conta de serviço `painel-df-leitura` (projeto Google Cloud `painel-df`) | **Leitor** da pasta `PONTE_TG_SEM_PESSOA_DF`; sem papel no projeto | `montagem.yml` |
 | `PORTAL_TRANSPARENCIA_API_KEY` | chave da API do Portal da Transparência | consulta pública (reserva do B1) | `montagem.yml` |
 
 **Nunca aqui:** token pessoal do GitHub, conta de serviço com escrita ou a chave de qualquer recurso da BaApLog. A API do Contratos.gov.br é pública e não usa credencial.
@@ -77,10 +77,10 @@ O motor é o mesmo do [painel GOF-BaApLog](https://github.com/marcelosaldanha-19
 
 | Regra | Estado conferido em 30/11/2026 |
 |---|---|
-| Actions fixadas por SHA de 40 caracteres | **23 de 23** |
-| `permissions: contents: read` no topo | **7 de 7** workflows |
-| Escrita só no job que grava | `contents: write` só nos jobs que gravam (montagem, capacidade, conferência e fichas); `pages: write` e `id-token: write` (OIDC do deploy) só na publicação; `issues: write` só no vigia |
-| `persist-credentials: false` no checkout | **11 de 11** checkouts |
+| Actions fixadas por SHA de 40 caracteres | **12 de 12** |
+| `permissions: contents: read` no topo | **4 de 4** workflows |
+| Escrita só no job que grava | `contents: write` só no job da montagem, que grava o histórico; `pages: write` e `id-token: write` (OIDC do deploy) só na publicação; `issues: write` só no vigia |
+| `persist-credentials: false` no checkout | **5 de 5** checkouts |
 | `zizmor` na CI (push na `main` e pull request) e de novo na montagem, com severidade e confiança mínimas «low» | portão 7: zizmor reprovado **impede a publicação**. Em 30/11 reprovou o novo `diag-contratos.yml`, que foi corrigido no mesmo dia (`persist-credentials: false`) |
 | Regra da `main` (ruleset 28172897) | **bloqueia force push e exclusão** da branch; não exige status check, para não travar os commits do bot da montagem |
 

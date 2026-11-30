@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # portao.sh <pasta_saida> [hoje] — monta o painel da DF com os dados versionados e roda os portoes 0, 3, 4 e 5.
 # Usado pelo CI (prova) e pela montagem diaria (antes de publicar). Sai com erro em qualquer portao reprovado.
-# Se existir dados/portal/extrato_portal.json, passa-o ao motor como reserva do B1 (D17); o recalculo confere contra a
+# Se existir dados/portal/extrato_portal.json, passa-o ao motor como reserva do B1; o recalculo confere contra a
 # fonte que o motor declarou em meta.fonte_b1.
 # O extrato do TG vem de PORTAO_EXTRATO (padrao dados/execucao/ultimo.json); sem ele o portao reprova
 # com mensagem clara e nada e publicado.
@@ -26,5 +26,5 @@ FONTE="$(python -c "import json;print(json.load(open('$SAIDA/dados.json'))['meta
 EXTRATO="$EXTRATO_TG"
 if [ "$FONTE" = "portal" ]; then EXTRATO=dados/portal/extrato_portal.json; fi
 echo "fonte do B1: $FONTE ($EXTRATO)"
-python motor/recalculo_independente.py --dados "$SAIDA/dados.json" --extrato "$EXTRATO" --hoje "$HOJE"
+python motor/recalculo_independente.py --dados "$SAIDA/dados.json" --extrato "$EXTRATO"
 python motor/verificar_saida.py --saida "$SAIDA"

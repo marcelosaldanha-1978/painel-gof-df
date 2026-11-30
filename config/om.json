@@ -40,13 +40,8 @@
       "nota_ug": "Arsenal de Guerra de São Paulo (UASG 160529)"
     }
   ],
-  "ugs_alvo_extras": [],
   "referencia_regional": null,
   "blocos": {
-    "carteira_gcalc": false,
-    "pncp_atas": false,
-    "capacidade": false,
-    "dispensa": false,
     "rp_por_ano": true,
     "contratos": true,
     "vedados_rpnp": true

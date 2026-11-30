@@ -1,5 +1,5 @@
 """Ordem do usuário de 24/11/2026 (PAINEL GOF DF, LOG-033): na DF, a página mostra para quem os recursos vão.
-Só o config da OM libera (dados_pessoais); a BaApLog continua sem favorecido. CPF mascarado salvo «completo»."""
+Só o config da OM libera (dados_pessoais); com o favorecido desligado, nada de pessoa sai. CPF sempre mascarado."""
 import copy
 import datetime as dt
 import json
@@ -15,17 +15,20 @@ from test_contratos import HOJE, reg
 from test_rp_por_ano import LINHAS, REGUA
 
 RAIZ = Path(__file__).resolve().parent.parent
-REF = cfg.carregar(RAIZ / "tests" / "dados" / "baaplog" / "om.json")
-DF = RAIZ / "config" / "exemplos" / "df" / "om.json"
-REF_P = RAIZ / "tests" / "dados" / "baaplog" / "om.json"
+DF = RAIZ / "config" / "om.json"
+SEM_FAV = copy.deepcopy(cfg.carregar(DF))
+SEM_FAV["dados_pessoais"] = {"favorecido": False, "cpf": "mascarado"}  # o mesmo config com o favorecido desligado
 
 
-def _df_cfg(tmp_path, dados_pessoais, prefixo=None):
+def _df_cfg(tmp_path, dados_pessoais, prefixo=None, oid=None):
     om = json.loads(DF.read_text(encoding="utf-8"))
+    if oid is not None:
+        om["id"] = oid
     if dados_pessoais is not None:
         om["dados_pessoais"] = dados_pessoais
     if prefixo is not None:
         om["assinaturas_tg"]["prefixo_assunto"] = prefixo
+    tmp_path.mkdir(parents=True, exist_ok=True)
     p = tmp_path / "om.json"
     p.write_text(json.dumps(om, ensure_ascii=False), encoding="utf-8")
     for nome in ("calendario", "metas", "brasoes"):
@@ -37,7 +40,7 @@ def _df_cfg(tmp_path, dados_pessoais, prefixo=None):
 
 
 def _com(favorecido=True, cpf="mascarado"):
-    om = copy.deepcopy(REF)
+    om = copy.deepcopy(SEM_FAV)
     om["dados_pessoais"] = {"favorecido": favorecido, "cpf": cpf}
     return om
 
@@ -51,7 +54,8 @@ def test_mascara_cpf_e_preserva_cnpj():
 
 
 def test_padrao_sem_favorecido_e_df_com():
-    assert cfg.dados_pessoais(REF) == {"favorecido": False, "cpf": "mascarado"}
+    sem_chave = {k: v for k, v in SEM_FAV.items() if k != "dados_pessoais"}
+    assert cfg.dados_pessoais(sem_chave) == {"favorecido": False, "cpf": "mascarado"}  # o padrão do motor é desligado
     assert cfg.dados_pessoais(DF) == {"favorecido": True, "cpf": "mascarado"}
 
 
@@ -89,15 +93,15 @@ def _com_favorecido():
 def test_rp_por_ano_detalhe_por_ne_com_favorecido():
     r = R.calcular(_com_favorecido(), REGUA, "2026-11-23", config=_com())
     det = {d["ne"]: d for d in r["por_ne"]}
-    assert set(det) == {"160321000012025NE000001", "167321000012024NE000002"}  # só NE com saldo a liquidar
-    assert det["160321000012025NE000001"]["favorecido"] == "PESSOA FICTICIA ***.456.789-**"
-    assert det["160321000012025NE000001"]["a_liquidar"] == 400.0
+    assert set(det) == {"160285000012025NE000001", "167285000012024NE000002"}  # só NE com saldo a liquidar
+    assert det["160285000012025NE000001"]["favorecido"] == "PESSOA FICTICIA ***.456.789-**"
+    assert det["160285000012025NE000001"]["a_liquidar"] == 400.0
     assert "12345678901" not in json.dumps(r, ensure_ascii=False)
 
 
 def test_rp_por_ano_sem_permissao_recusa_favorecido():
     with pytest.raises(ValueError, match="P-RP-4"):
-        R.calcular(_com_favorecido(), REGUA, "2026-11-23", config=REF)
+        R.calcular(_com_favorecido(), REGUA, "2026-11-23", config=SEM_FAV)
 
 
 def _saida(tmp_path, dados):
@@ -111,14 +115,14 @@ def _saida(tmp_path, dados):
     return str(tmp_path)
 
 
-@pytest.mark.parametrize("config,doc,ok", [
-    (DF, "***.456.789-**", True),          # DF: favorecido e CPF mascarado passam
-    (DF, "123.456.789-01", False),         # DF: CPF inteiro reprova
-    (None, "***.456.789-**", False),       # referência: nem mascarado
+@pytest.mark.parametrize("ligado,doc,ok", [
+    (True, "***.456.789-**", True),        # DF: favorecido e CPF mascarado passam
+    (True, "123.456.789-01", False),       # DF: CPF inteiro reprova
+    (False, "***.456.789-**", False),      # favorecido desligado: nem mascarado
 ])
-def test_verificar_saida_segue_o_config(tmp_path, monkeypatch, config, doc, ok):
-    if config:
-        monkeypatch.setenv("GOF_CONFIG", str(config))
+def test_verificar_saida_segue_o_config(tmp_path, monkeypatch, ligado, doc, ok):
+    config = DF if ligado else _df_cfg(tmp_path / "cfg", {"favorecido": False, "cpf": "mascarado"})
+    monkeypatch.setenv("GOF_CONFIG", str(config))
     dados = {"liquidacao": {"por_ne": [{"favorecido": "PESSOA FICTICIA", "documento": doc}]}}
     rc = VS.main(["--saida", _saida(tmp_path, dados)])
     assert (rc == 0) == ok
@@ -127,8 +131,8 @@ def test_verificar_saida_segue_o_config(tmp_path, monkeypatch, config, doc, ok):
 def test_b1_liquidacao_com_favorecido_por_ne():
     import gof_ponte_tg as pt
     from test_ponte_tg import NE1, NE2, emissao
-    txt = emissao(["160238", "BASE", NE1, "02/01/2026", "1000,00", "0", "0", "600,00", "0", "400,00", "0"],
-                  ["160238", "BASE", NE2, "02/10/2026", "500,00", "0", "0", "0", "0", "500,00", "0"])
+    txt = emissao(["160336", "BASE", NE1, "02/01/2026", "1000,00", "0", "0", "600,00", "0", "400,00", "0"],
+                  ["160336", "BASE", NE2, "02/10/2026", "500,00", "0", "0", "0", "0", "500,00", "0"])
     favs = pt.ler_favorecidos('"%s"\t"PESSOA FICTICIA 12345678901"\t"123.456.789-01"\n' % NE1)
     r = pt.liquidacao(pt.agregar_emissao(txt), "2026-11-23", favorecidos=favs)
     assert [x["ne"] for x in r["por_ne"]] == [NE1]  # só NE com saldo a liquidar
@@ -199,11 +203,13 @@ def test_recalculo_confere_o_detalhe_do_b1(monkeypatch):
     assert any("detalhe por NE" in x for x in f) and any("CPF inteiro" in x for x in f)
 
 
-def test_prefixo_que_contem_o_da_baaplog_e_clone_fora_do_repo(tmp_path, monkeypatch):
+def test_prefixo_que_contem_o_da_baaplog_e_config_dela_aqui(tmp_path, monkeypatch):
+    # guarda de isolamento: a DF recusa o prefixo dos assuntos da BaApLog e o id do config dela neste repositório
     erros = vc.verificar(_df_cfg(tmp_path, None, prefixo="X GOF-BaApLog-CONF-"), hoje=dt.date(2026, 11, 24))
     assert any("se confunde" in e for e in erros)
     monkeypatch.setenv("GITHUB_REPOSITORY", "dono/painel-gof-df")
-    assert any("repositório que não é o dela" in e for e in vc.verificar(REF_P, hoje=dt.date(2026, 11, 24), raiz_dados=tmp_path))
+    copia = _df_cfg(tmp_path / "copia", None, oid="baaplog")
+    assert any("repositório que não é o dela" in e for e in vc.verificar(copia, hoje=dt.date(2026, 11, 24), raiz_dados=tmp_path))
 
 
 def test_favorecido_do_b1_ausente_ou_cp1252_nao_derruba(monkeypatch):

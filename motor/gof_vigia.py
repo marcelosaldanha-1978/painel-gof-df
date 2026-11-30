@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-gof_vigia.py (v1, 07nov2026) — vigia do painel (D18, PLANO v2.4).
+gof_vigia.py (v1, 07nov2026) — vigia do painel GOF-DF.
 
 Lê a última montagem publicada (`dados/painel/ultimo/dados.json`) e responde, em dias ÚTEIS (seg a sex, sem feriados):
   - há quantos dias úteis a montagem não acontece (meta.hoje);

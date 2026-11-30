@@ -1,22 +1,17 @@
 # -*- coding: utf-8 -*-
 """
-gof_extrato_tg.py (v1, 09nov2026) — extrato SEM PESSOA da execucao, versao 2: EMPENHADO LIQUIDO (P-063) e vinculo pela
-chave SIASG (P-064). LOG-181.
+gof_extrato_tg.py (v2, 30nov2026; v1 de 09nov2026 no painel-mãe) — extrato SEM PESSOA da execução, versão 2:
+EMPENHADO LÍQUIDO (contas 6229201xx = item 23 «despesas empenhadas» do TG = emissão + reforço − anulação).
 
-Por que versao 2: a conta 522920101 (versao 1) e a EMISSAO BRUTA. Medido em 09/11/2026 nas 12 UG:
-    522920101 (emissao) 64.053.671,89 + 522920102 (reforco) 4.204.930,97 - 522920104 (anulacao) 18.358.367,00
-    = 49.900.235,86 = 6229201xx (empenhos a liquidar, em liquidacao, liquidados a pagar, pagos) = item 23 «despesas
-    empenhadas» do TG, ao centavo. O B1 passa a somar o liquido; a emissao bruta fica como apoio, com rotulo proprio.
+A emissão bruta (522920101) vai junto, como apoio do B1. A ponte (gof_ponte_tg.py) monta as duas entradas a partir das
+assinaturas do TG e chama `gerar()`; a conferência líquido 6229201xx = soma do item 23 é feita aqui, ao centavo.
 
-Entradas (so onde os CSV do TG estao; nunca vao ao repositorio):
-  --liquido  CSV «Empenho por NE com NC de origem (v1.2)_sem_pessoa» (uma linha por NE: emissao, reforco, anulacao,
-             liquido 6229201, modalidade, data de emissao e descricao). A descricao so e usada aqui, para o nivel
-             SEM_CHAVE_CITA; nao sai no extrato.
-  --chaves   CSV do TG «NE Informacao Complementar» (item 23 por NE + chave SIASG). Confere: soma do item 23 = soma do liquido.
-  --fichas   dados/pncp/ultimo.json
-Saida: JSON com {"versao": 2, "data_execucao", "origem", "regra_vinculo": "2.0", "base": "liquido_6229201", "ne": [...]}
-       cada NE: documento, ug, data, valor (LIQUIDO), valor_emitido (522920101), modalidade, nivel, pregao, candidatos, chave.
-Sem favorecido, sem texto da NE (D6/D7).
+Entradas (só onde os CSV do TG estão; nunca vão ao repositório):
+  --liquido  CSV com uma linha por NE: emissão, reforço, anulação, líquido 6229201, modalidade e data de emissão.
+  --chaves   CSV do TG «NE Informação Complementar» (item 23 por NE). Confere: soma do item 23 = soma do líquido.
+Saída: JSON com {"versao": 2, "data_execucao", "origem", "base": "liquido_6229201", "total_item23", "ne": [...]}
+       cada NE: documento, ug, data, valor (LÍQUIDO), valor_emitido (522920101), modalidade.
+Sem favorecido, sem texto da NE. v2 (DF): sem o vínculo NE -> pregão da carteira GCALC do painel-mãe.
 """
 import argparse
 import csv
@@ -28,11 +23,11 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import gcalc_transparencia as tr  # noqa: E402
-import vinculo_siasg as vs  # noqa: E402
+import gof_config as cfg  # noqa: E402
 
 RE_NE = re.compile(r"^(\d{6})\d{5}\d{4}NE\d{6}$")
-CAMPOS = ("documento", "ug", "data", "valor", "valor_emitido", "modalidade", "nivel", "pregao", "candidatos", "chave")
+CAMPOS = ("documento", "ug", "data", "valor", "valor_emitido", "modalidade")
+UGS = cfg.ug_para_chave_160_depois_167()
 
 
 def num(s):
@@ -67,8 +62,7 @@ def ler_chaves(caminho):
     return out
 
 
-def gerar(liquido, chaves, fichas, data_execucao, origem):
-    idx = vs.indice_carteira(fichas)
+def gerar(liquido, chaves, data_execucao, origem):
     so_liq = sorted(set(liquido) - set(chaves))
     so_cha = sorted(d for d in set(chaves) - set(liquido) if abs(chaves[d]["item23"]) > 0.005)
     if so_liq or so_cha:
@@ -81,13 +75,11 @@ def gerar(liquido, chaves, fichas, data_execucao, origem):
     for doc in sorted(liquido):
         r = liquido[doc]
         ug = r["ug"].strip()
-        if ug not in tr.UGS:
-            raise ValueError("UG fora das 12: %s (%s)" % (ug, doc))
-        v = vs.vincular_ne(chaves[doc]["chave"], r.get("descricao"), fichas, idx=idx, cita=tr._cita_pregao)
+        if ug not in UGS:
+            raise ValueError("UG fora das %d da OM: %s (%s)" % (len(UGS), ug, doc))
         ne.append({"documento": doc, "ug": ug, "data": r["dia_emissao"].strip(), "valor": round(num(r["empenhado_liquido_6229201"]), 2),
-                   "valor_emitido": round(num(r["emissao_522920101"]), 2), "modalidade": r["modalidade"].strip(),
-                   "nivel": v["nivel"], "pregao": v["pregao"], "candidatos": v["candidatos"], "chave": v["chave"]})
-    return {"versao": 2, "data_execucao": data_execucao, "origem": origem, "regra_vinculo": vs.VERSAO_REGRA,
+                   "valor_emitido": round(num(r["emissao_522920101"]), 2), "modalidade": r["modalidade"].strip()})
+    return {"versao": 2, "data_execucao": data_execucao, "origem": origem,
             "base": "liquido_6229201", "total_item23": t_23, "campos": list(CAMPOS), "ne": ne}
 
 
@@ -95,19 +87,14 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--liquido", required=True)
     ap.add_argument("--chaves", required=True)
-    ap.add_argument("--fichas", default=None, help="fichas PNCP da carteira GCALC; sem ele (OM sem o bloco), nenhum pregão")
     ap.add_argument("--data-execucao", required=True)
     ap.add_argument("--saida", required=True)
     o = ap.parse_args(argv)
-    fichas = tr.ficha_de_pncp(json.load(open(o.fichas, encoding="utf-8"))) if o.fichas else []
     origem = [{"arquivo": Path(c).name, "sha256": hashlib.sha256(Path(c).read_bytes()).hexdigest()} for c in (o.liquido, o.chaves)]
-    ext = gerar(ler_liquido(o.liquido), ler_chaves(o.chaves), fichas, o.data_execucao, origem)
+    ext = gerar(ler_liquido(o.liquido), ler_chaves(o.chaves), o.data_execucao, origem)
     Path(o.saida).write_text(json.dumps(ext, ensure_ascii=False, indent=0), encoding="utf-8")
-    n_siasg = sum(1 for x in ext["ne"] if x["nivel"] == "SIASG")
-    print("extrato v2: %d NE, liquido R$ %.2f, emitido R$ %.2f; SIASG %d NE R$ %.2f; SEM_CHAVE_CITA %d -> %s"
-          % (len(ext["ne"]), sum(x["valor"] for x in ext["ne"]), sum(x["valor_emitido"] for x in ext["ne"]), n_siasg,
-             sum(x["valor"] for x in ext["ne"] if x["nivel"] == "SIASG"),
-             sum(1 for x in ext["ne"] if x["nivel"] == "SEM_CHAVE_CITA"), o.saida))
+    print("extrato v2: %d NE, liquido R$ %.2f, emitido R$ %.2f -> %s"
+          % (len(ext["ne"]), sum(x["valor"] for x in ext["ne"]), sum(x["valor_emitido"] for x in ext["ne"]), o.saida))
     return 0
 
 

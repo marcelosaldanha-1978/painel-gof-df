@@ -1,4 +1,4 @@
-// ---------- v2.4: blocos opcionais (config «blocos»), injetados por render_html só quando ligados
+// ---------- blocos do encerramento (config «blocos»), injetados por render_html
 // Restos a pagar por ano de inscrição (rp_por_ano) e contratos vigentes (contratos). Favorecido e NE só quando o
 // config da OM permite (dados_pessoais.favorecido); sem isso, os dados não trazem esses campos e nada aparece.
 (function(){var nv=document.getElementById("nav"),mainEl=document.querySelector("main");

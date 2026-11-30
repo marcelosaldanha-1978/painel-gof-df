@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-gof_config.py (v1.0, 24nov2026) — configuração por OM do painel (Etapa A, release v2.2-parametrizado).
+gof_config.py (v1.0, 24nov2026) — configuração da OM do painel (config/om.json): OMDS, UG, calendário, blocos e textos.
 
 Lê `config/om.json` (a OM e as suas OMDS/UG), o calendário do exercício e as metas da Diretriz que ele aponta, e entrega
 as tabelas derivadas que os módulos usavam fixas no código (inventário v1.0, §3). Nada de segredo aqui.
@@ -137,24 +137,15 @@ def ug_para_chave_intercalado(cfg=None):
 
 
 def ug_para_chave_160_depois_167(cfg=None):
-    """gcalc_transparencia.UGS: primeiro as UG 160 na ordem, depois as 167."""
+    """gof_transparencia.UGS: primeiro as UG 160 na ordem, depois as 167."""
     out = {o["ug160"]: o["chave"] for o in omds(cfg)}
     out.update({o["ug167"]: o["chave"] for o in omds(cfg) if o.get("ug167")})
     return out
 
 
-def uasg_para_rotulo_numerico(cfg=None):
-    """gof_capacidade.OMDS: UASG -> rótulo, em ordem numérica da UASG."""
-    return {o["uasg"]: o["rotulo"] for o in sorted(omds(cfg), key=lambda o: o["uasg"])}
-
-
 def ug_nome(cfg=None):
     """UGNOME do HTML: UG 160 -> nota da UG, só onde houver nota."""
     return {o["ug160"]: o["nota_ug"] for o in omds(cfg) if o.get("nota_ug")}
-
-
-def ugs_alvo_extras(cfg=None):
-    return list((cfg or carregar()).get("ugs_alvo_extras") or [])
 
 
 def exercicio(cfg=None):
@@ -215,11 +206,11 @@ def js_lista(xs):
 
 
 def main(argv=None):
-    """v2.3: os workflows e o portao.sh perguntam ao config se um bloco está ligado (imprime 1 ou 0)."""
+    """Os workflows perguntam ao config se um bloco está ligado (imprime 1 ou 0)."""
     import argparse
 
     ap = argparse.ArgumentParser(description="consulta a configuração da OM (config/om.json ou GOF_CONFIG)")
-    ap.add_argument("--bloco", required=True, help="nome do bloco em «blocos» (ex.: carteira_gcalc, capacidade)")
+    ap.add_argument("--bloco", required=True, help="nome do bloco em «blocos» (ex.: rp_por_ano, contratos)")
     o = ap.parse_args(argv)
     blocos = carregar().get("blocos") or {}
     if o.bloco not in blocos:  # nome errado não pode virar «desligado» calado

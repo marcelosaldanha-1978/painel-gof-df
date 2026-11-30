@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """
 gof_regua_tg.py (v1.0, 23nov2026) — RÉGUA DO ENCERRAMENTO todo dia útil, na nuvem: crédito em tela (e o vencido), %
-do crédito recebido e RPNP, por OMDS e por UG (160xxx e 167xxx). Porta para o painel o cálculo auditado de
-`02_EVIDENCIAS_E_REGISTROS/TG_CONFERENCIA_2026-11-18/posicao_18nov.py` (LOG-274 a 277).
+do crédito recebido e RPNP, por OMDS e por UG (160xxx e 167xxx). Porta para o painel o cálculo auditado
+na conferência do TG de 18/11/2026 (painel-mãe).
 
-Entradas (assinaturas do TG copiadas pelo Apps Script `v2PonteTG` para a pasta privada `PONTE_TG_SEM_PESSOA`):
+Entradas (assinaturas do TG copiadas pelo Apps Script «Ponte TG DF» para a pasta privada do config):
   <entrega>_regua_por_ug.csv          «Execução Crédito e RPNP por UG (v1.0)»: itens 15,16,19,23,24,25,26,28,43,45,47,48 por UG
   <entrega>_credito_por_nc.csv        «Crédito por NC» com UG Responsável, PTRES e Fonte: item 19 por NC (célula)
   <entrega>_credito_movimento.csv     «Crédito por NC movimento 2026»: item 15 por NC no ano (recolhimentos/anulações)
@@ -19,7 +19,7 @@ piso/teto fica mais larga que a do saldo por NC, mas o piso continua conservador
 
 Vencido = saldo da célula coberto por NC recebida de outra UG com prazo escrito anterior à data de referência
 (dia útil seguinte aos dados). Piso/teto porque o TG não dá saldo por NC. Ajuste de ND feito pela própria UG não é
-rastreado até a NC de origem (a auditoria do LOG-277 fez isso à mão): o piso automático é CONSERVADOR.
+rastreado até a NC de origem (a auditoria de 18/11/2026 fez isso à mão): o piso automático é CONSERVADOR.
 """
 import collections
 import csv
@@ -424,11 +424,11 @@ def main(argv=None):
               "posicao_siafi": "TG, assinaturas entregues em %s (dados até %s)" % (entrega[8:] + "/" + entrega[5:7], d.strftime("%d/%m")),
               "fonte": ("TG, assinaturas «Execução Crédito e RPNP por UG», «Crédito e empenho por UG, PI, ND e UGR» e «NC recebidas "
                         "documento», pela ponte; NC ligadas às células pelo endereço (UG, PI, grupo da ND, UGR)" if documento else
-                        "TG, assinaturas «Execução Crédito e RPNP por UG», «Crédito por NC» e «Crédito por NC movimento 2026», pela ponte P-041"),
+                        "TG, assinaturas «Execução Crédito e RPNP por UG», «Crédito por NC» e «Crédito por NC movimento 2026», pela ponte do TG"),
               "regra_vencido": "vencido = saldo da célula coberto por NC de outra UG com prazo escrito anterior a %s; NC de «empenho imediato» "
                                "conta como vencida; piso e teto porque o TG não dá saldo por NC; ajuste de ND da própria UG não é rastreado "
                                "à NC de origem (piso conservador)" % (entrega[8:] + "/" + entrega[5:7]),
-              "atualizacao": "diária (assinaturas do TG, ponte P-041)"})
+              "atualizacao": "diária (assinaturas do TG, pela ponte)"})
     if ant.get("referencia_1rm"):
         r["referencia_1rm"] = ant["referencia_1rm"]
     saida.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")

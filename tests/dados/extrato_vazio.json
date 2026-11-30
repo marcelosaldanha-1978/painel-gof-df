@@ -1,5 +1,5 @@
 {
- "_vazio": "EXTRATO VAZIO E VALIDO (v2.3): so para a prova da CI numa copia sem extrato do TG (antes do 1o par da ponte). Nunca e publicado.",
+ "_vazio": "EXTRATO VAZIO E VALIDO: so para a prova da CI sem extrato do TG (antes do 1o par da ponte). Nunca e publicado.",
  "versao": 2,
  "data_execucao": "2026-11-23",
  "origem": [
@@ -8,7 +8,6 @@
    "sha256": null
   }
  ],
- "regra_vinculo": "2.0",
  "base": "liquido_6229201",
  "total_item23": 0.0,
  "campos": [
@@ -17,11 +16,7 @@
   "data",
   "valor",
   "valor_emitido",
-  "modalidade",
-  "nivel",
-  "pregao",
-  "candidatos",
-  "chave"
+  "modalidade"
  ],
  "ne": []
 }

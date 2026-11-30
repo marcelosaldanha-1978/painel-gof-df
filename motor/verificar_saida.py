@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """
-verificar_saida.py (v1, 07nov2026) — portões 4 e 5 do PLANO v2.4 (D7 revista, D12 revista).
+verificar_saida.py (v1, 07nov2026) — portões 4 e 5 do painel GOF-DF.
 
 Verifica a saída de uma montagem antes de publicar:
-  5. nenhum dado pessoal: nenhum CPF (formatado ou só dígitos com máscara), nenhuma chave `favorecido`, nenhum
-     texto de NE (`observacao`), nenhum contato da planilha (`contato`, `telefone`, `email`);
-  4. o JSON embutido no index.html é idêntico ao dados.json e o hash do rodapé é o sha256 do JSON canônico;
-  -  a página não faz pedido externo (nenhum http:// ou https:// fora do JSON embutido) e tem menos de 2 MB.
+  - dado pessoal só onde o config libera: CPF nunca inteiro (formatado ou só dígitos), a chave `favorecido` só nos
+    detalhes por NE e nos contratos, nenhum texto de NE (`observacao`), nenhum contato (`contato`, `telefone`, `email`);
+  - o JSON embutido no index.html é idêntico ao dados.json e o hash do rodapé é o sha256 do JSON canônico;
+  - a página não faz pedido externo (nenhum http:// ou https:// fora do JSON embutido) e tem menos de 2 MB.
 Sai com código 1 em qualquer falha. Uso: python verificar_saida.py --saida <pasta com dados.json e index.html>
 """
 import argparse
