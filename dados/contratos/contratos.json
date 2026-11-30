@@ -46,7 +46,21 @@
      ],
      "alertas_resp": [
       "Sem fiscal ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
+      "inicio": "29/12/2022",
+      "meses_total": 48,
+      "meses_corridos": 47,
+      "termo": "TA 00001/2025, de 13/10/2025",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 28/12/2027 · excepcional até 28/12/2028",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00004/2023",
@@ -89,7 +103,21 @@
      ],
      "alertas_resp": [
       "Fiscal só substituto, sem titular"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 74",
+      "inicio": "20/09/2023",
+      "meses_total": 43,
+      "meses_corridos": 38,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00002/2023",
@@ -138,7 +166,21 @@
      ],
      "alertas_resp": [
       "Gestor só substituto, sem titular"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
+      "inicio": "05/05/2023",
+      "meses_total": 48,
+      "meses_corridos": 42,
+      "termo": "TA 00003/2026, de 15/04/2026",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 04/05/2028 · excepcional até 04/05/2029",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00003/2023",
@@ -181,7 +223,21 @@
      ],
      "alertas_resp": [
       "Gestor só substituto, sem titular"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
+      "inicio": "05/05/2023",
+      "meses_total": 48,
+      "meses_corridos": 42,
+      "termo": "TA 00003/2026, de 15/04/2026",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 04/05/2028 · excepcional até 04/05/2029",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00002/2025",
@@ -224,7 +280,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "13/05/2025",
+      "meses_total": 24,
+      "meses_corridos": 18,
+      "termo": "TA 00001/2026, de 29/04/2026",
+      "natureza": "serviço contínuo",
+      "limite": "10 anos em 12/05/2035",
+      "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00006/2024",
@@ -265,7 +335,21 @@
        "bi": ""
       }
      ],
-     "alertas_resp": []
+     "alertas_resp": [],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 28, I",
+      "inicio": "13/09/2024",
+      "meses_total": 36,
+      "meses_corridos": 26,
+      "termo": "TA 00002/2026, de 29/07/2026",
+      "natureza": "serviço contínuo",
+      "limite": "10 anos em 12/09/2034",
+      "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00002/2026",
@@ -308,7 +392,21 @@
      ],
      "alertas_resp": [
       "Gestor só substituto, sem titular"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 74, I",
+      "inicio": "01/10/2026",
+      "meses_total": 12,
+      "meses_corridos": 1,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "10 anos em 30/09/2036",
+      "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00002/2012",
@@ -353,7 +451,22 @@
      ],
      "alertas_resp": [
       "Fiscal só substituto, sem titular"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "amparo: art. 25, II",
+      "inicio": "01/11/2012",
+      "meses_total": 180,
+      "meses_corridos": 168,
+      "termo": "TA 00013/2026, de 30/10/2026",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 8.666, art. 57, §1º; IN 5/2017, Anexo IX, item 2",
+      "situacao": "prorrogação só pelos motivos do §1º, pelo prazo necessário à conclusão",
+      "acao": null,
+      "cor": "",
+      "conferir": "P&D (inexigibilidade, art. 25, II): escopo; o TA 00012/2025 se apoia no art. 57, §1º, II."
+     }
     },
     {
      "numero": "00001/2023",
@@ -396,7 +509,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 74",
+      "inicio": "12/04/2023",
+      "meses_total": 60,
+      "meses_corridos": 43,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00004/2012",
@@ -442,7 +569,22 @@
      "alertas_resp": [
       "Gestor só substituto, sem titular",
       "Sem fiscal ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "assinado antes da Lei 14.133 (art. 190)",
+      "inicio": "30/11/2012",
+      "meses_total": 185,
+      "meses_corridos": 167,
+      "termo": "TA 00013/2026, de 29/04/2026",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 8.666, art. 57, §1º; IN 5/2017, Anexo IX, item 2",
+      "situacao": "prorrogação só pelos motivos do §1º, pelo prazo necessário à conclusão",
+      "acao": null,
+      "cor": "",
+      "conferir": "P&D de míssil: escopo, sem teto fixo; cada prorrogação exige motivo do art. 57, §1º."
+     }
     },
     {
      "numero": "00003/2022",
@@ -488,7 +630,21 @@
      "alertas_resp": [
       "Sem gestor ativo",
       "Fiscal só substituto, sem titular"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "amparo: art. 23, I",
+      "inicio": "21/06/2022",
+      "meses_total": 72,
+      "meses_corridos": 53,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 8.666, art. 57, §1º; IN 5/2017, Anexo IX, item 2",
+      "situacao": "prorrogação só pelos motivos do §1º, pelo prazo necessário à conclusão",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00006/2020",
@@ -527,7 +683,22 @@
        "bi": ""
       }
      ],
-     "alertas_resp": []
+     "alertas_resp": [],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "assinado antes da Lei 14.133 (art. 190)",
+      "inicio": "17/11/2020",
+      "meses_total": 97,
+      "meses_corridos": 72,
+      "termo": "TA 00005/2026, de 23/09/2026",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 8.666, art. 57, §1º; IN 5/2017, Anexo IX, item 2",
+      "situacao": "prorrogação só pelos motivos do §1º, pelo prazo necessário à conclusão",
+      "acao": null,
+      "cor": "",
+      "conferir": "Sem amparo cadastrado; o próprio contrato invoca o art. 57, §1º, II (escopo). Se o inciso da dispensa for o XXVIII ou o XXXI do art. 24, vale o art. 57, V (120 meses)."
+     }
     },
     {
      "numero": "00007/2024",
@@ -566,7 +737,21 @@
        "bi": ""
       }
      ],
-     "alertas_resp": []
+     "alertas_resp": [],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 75, IX",
+      "inicio": "18/12/2024",
+      "meses_total": 60,
+      "meses_corridos": 23,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "10 anos em 17/12/2034",
+      "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00001/2026",
@@ -609,7 +794,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 74",
+      "inicio": "25/03/2026",
+      "meses_total": 48,
+      "meses_corridos": 8,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "10 anos em 24/03/2036",
+      "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00001/2025",
@@ -650,7 +849,21 @@
        "bi": ""
       }
      ],
-     "alertas_resp": []
+     "alertas_resp": [],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "27/03/2025",
+      "meses_total": 60,
+      "meses_corridos": 20,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "10 anos em 26/03/2035",
+      "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00003/2024",
@@ -696,7 +909,21 @@
      "alertas_resp": [
       "Gestor só substituto, sem titular",
       "Sem fiscal ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 74, I",
+      "inicio": "03/05/2024",
+      "meses_total": 79,
+      "meses_corridos": 30,
+      "termo": "TA 00002/2025, de 15/09/2025",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00005/2024",
@@ -737,14 +964,29 @@
      ],
      "alertas_resp": [
       "Sem fiscal ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 75, IV, f",
+      "inicio": "09/07/2024",
+      "meses_total": 120,
+      "meses_corridos": 28,
+      "termo": "contrato original",
+      "natureza": "escopo (art. 108)",
+      "limite": "10 anos em 08/07/2034",
+      "base": "Lei 14.133, arts. 108 e 111",
+      "situacao": "se a entrega atrasar, verificar a prorrogação pelo art. 111",
+      "acao": null,
+      "cor": ""
+     }
     }
    ],
    "quantidade": 17,
    "teto_total": 1976411603.58,
    "vencem_90": 1,
    "vencem_180": 5,
-   "vencem_365": 8
+   "vencem_365": 8,
+   "no_limite": 0
   },
   {
    "omds": "AGR",
@@ -791,7 +1033,22 @@
      ],
      "alertas_resp": [
       "Sem gestor ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
+      "inicio": "08/01/2024",
+      "meses_total": 35,
+      "meses_corridos": 34,
+      "termo": "TA 00011/2026, de 24/09/2026",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 8.666, art. 57, §1º; IN 5/2017, Anexo IX, item 2",
+      "situacao": "prorrogação só pelos motivos do §1º, pelo prazo necessário à conclusão",
+      "acao": null,
+      "cor": "",
+      "alerta": "Amparo da lei revogada num contrato assinado em 08/01/2024: conferir"
+     }
     },
     {
      "numero": "00044/2025",
@@ -837,7 +1094,21 @@
      "alertas_resp": [
       "Sem gestor ativo",
       "Fiscal só substituto, sem titular"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 28, I",
+      "inicio": "10/12/2025",
+      "meses_total": 12,
+      "meses_corridos": 11,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00016/2026",
@@ -880,7 +1151,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "30/03/2026",
+      "meses_total": 8,
+      "meses_corridos": 8,
+      "termo": "TA 00001/2026, de 04/10/2026",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00053/2025",
@@ -923,7 +1208,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 28, I",
+      "inicio": "16/12/2025",
+      "meses_total": 12,
+      "meses_corridos": 11,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00055/2025",
@@ -966,7 +1265,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 28, I",
+      "inicio": "17/12/2025",
+      "meses_total": 12,
+      "meses_corridos": 11,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00050/2025",
@@ -1009,7 +1322,22 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "amparo: art. 25, III",
+      "inicio": "19/12/2025",
+      "meses_total": 12,
+      "meses_corridos": 11,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 8.666, art. 57, §1º; IN 5/2017, Anexo IX, item 2",
+      "situacao": "prorrogação só pelos motivos do §1º, pelo prazo necessário à conclusão",
+      "acao": null,
+      "cor": "",
+      "alerta": "Amparo da lei revogada num contrato assinado em 19/12/2025: conferir"
+     }
     },
     {
      "numero": "00010/2026",
@@ -1052,7 +1380,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "03/03/2026",
+      "meses_total": 10,
+      "meses_corridos": 8,
+      "termo": "TA 00001/2026, de 26/06/2026",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00059/2025",
@@ -1095,7 +1437,22 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "amparo: art. 25, III",
+      "inicio": "22/12/2025",
+      "meses_total": 12,
+      "meses_corridos": 11,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 8.666, art. 57, §1º; IN 5/2017, Anexo IX, item 2",
+      "situacao": "prorrogação só pelos motivos do §1º, pelo prazo necessário à conclusão",
+      "acao": null,
+      "cor": "",
+      "alerta": "Amparo da lei revogada num contrato assinado em 22/12/2025: conferir"
+     }
     },
     {
      "numero": "00121/2023",
@@ -1144,7 +1501,21 @@
      ],
      "alertas_resp": [
       "Sem gestor ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
+      "inicio": "22/12/2023",
+      "meses_total": 36,
+      "meses_corridos": 35,
+      "termo": "TA 00002/2025, de 24/12/2025",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 21/12/2028 · excepcional até 21/12/2029",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00019/2025",
@@ -1190,7 +1561,22 @@
      "alertas_resp": [
       "Sem gestor ativo",
       "Fiscal só substituto, sem titular"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
+      "inicio": "01/04/2025",
+      "meses_total": 21,
+      "meses_corridos": 19,
+      "termo": "TA 00003/2026, de 07/07/2026",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 8.666, art. 57, §1º; IN 5/2017, Anexo IX, item 2",
+      "situacao": "prorrogação só pelos motivos do §1º, pelo prazo necessário à conclusão",
+      "acao": null,
+      "cor": "",
+      "alerta": "Amparo da lei revogada num contrato assinado em 01/04/2025: conferir"
+     }
     },
     {
      "numero": "00061/2025",
@@ -1233,7 +1619,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "29/12/2025",
+      "meses_total": 12,
+      "meses_corridos": 11,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00016/2025",
@@ -1276,7 +1676,22 @@
      ],
      "alertas_resp": [
       "Sem gestor ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
+      "inicio": "31/03/2025",
+      "meses_total": 21,
+      "meses_corridos": 20,
+      "termo": "TA 00004/2026, de 14/09/2026",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 8.666, art. 57, §1º; IN 5/2017, Anexo IX, item 2",
+      "situacao": "prorrogação só pelos motivos do §1º, pelo prazo necessário à conclusão",
+      "acao": null,
+      "cor": "",
+      "alerta": "Amparo da lei revogada num contrato assinado em 31/03/2025: conferir"
+     }
     },
     {
      "numero": "00017/2026",
@@ -1319,7 +1734,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "30/03/2026",
+      "meses_total": 9,
+      "meses_corridos": 8,
+      "termo": "TA 00001/2026, de 04/10/2026",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00021/2025",
@@ -1365,7 +1794,21 @@
      "alertas_resp": [
       "Sem gestor ativo",
       "Fiscal só substituto, sem titular"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 28, I",
+      "inicio": "18/06/2025",
+      "meses_total": 18,
+      "meses_corridos": 17,
+      "termo": "TA 00002/2026, de 29/06/2026",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00043/2025",
@@ -1408,7 +1851,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 28, I",
+      "inicio": "14/10/2025",
+      "meses_total": 15,
+      "meses_corridos": 13,
+      "termo": "TA 00002/2026, de 24/09/2026",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00103/2023",
@@ -1451,7 +1908,21 @@
      ],
      "alertas_resp": [
       "Sem gestor ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
+      "inicio": "18/12/2023",
+      "meses_total": 36,
+      "meses_corridos": 35,
+      "termo": "TA 00007/2026, de 14/08/2026",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 8.666, art. 57, §1º; IN 5/2017, Anexo IX, item 2",
+      "situacao": "prorrogação só pelos motivos do §1º, pelo prazo necessário à conclusão",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00011/2026",
@@ -1494,7 +1965,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "17/02/2026",
+      "meses_total": 10,
+      "meses_corridos": 9,
+      "termo": "TA 00001/2026, de 30/09/2026",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00026/2026",
@@ -1537,7 +2022,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "20/05/2026",
+      "meses_total": 7,
+      "meses_corridos": 6,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00045/2025",
@@ -1580,7 +2079,21 @@
      ],
      "alertas_resp": [
       "Sem gestor ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 74, III, f",
+      "inicio": "02/09/2025",
+      "meses_total": 16,
+      "meses_corridos": 14,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00004/2026",
@@ -1623,7 +2136,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 28, I",
+      "inicio": "28/01/2026",
+      "meses_total": 11,
+      "meses_corridos": 10,
+      "termo": "Apostila 00001/2026, de 15/09/2026",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00056/2025",
@@ -1666,7 +2193,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 28, I",
+      "inicio": "08/01/2026",
+      "meses_total": 12,
+      "meses_corridos": 10,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00057/2025",
@@ -1709,7 +2250,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 28, I",
+      "inicio": "08/01/2026",
+      "meses_total": 12,
+      "meses_corridos": 10,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00046/2025",
@@ -1752,7 +2307,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "19/11/2025",
+      "meses_total": 14,
+      "meses_corridos": 12,
+      "termo": "TA 00002/2026, de 14/09/2026",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00063/2025",
@@ -1795,7 +2364,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 28, I",
+      "inicio": "13/01/2026",
+      "meses_total": 12,
+      "meses_corridos": 10,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00014/2024",
@@ -1836,7 +2419,23 @@
      ],
      "alertas_resp": [
       "Sem gestor ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
+      "inicio": "19/01/2024",
+      "meses_total": 36,
+      "meses_corridos": 34,
+      "termo": "TA 00002/2025, de 15/10/2025",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 18/01/2029 · excepcional até 18/01/2030",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": "",
+      "alerta": "Amparo da lei revogada num contrato assinado em 19/01/2024: conferir",
+      "conferir": "Outsourcing de impressão tratado como serviço contínuo (60 meses); se o objeto for aluguel de equipamento, o teto é o do art. 57, IV (48 meses)."
+     }
     },
     {
      "numero": "00013/2026",
@@ -1879,7 +2478,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 74, I",
+      "inicio": "23/01/2026",
+      "meses_total": 12,
+      "meses_corridos": 10,
+      "termo": "TA 00001/2026, de 06/11/2026",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00060/2025",
@@ -1922,7 +2535,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "23/01/2026",
+      "meses_total": 12,
+      "meses_corridos": 10,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00052/2025",
@@ -1965,7 +2592,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 28, I",
+      "inicio": "26/01/2026",
+      "meses_total": 12,
+      "meses_corridos": 10,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00054/2025",
@@ -2008,7 +2649,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 28, I",
+      "inicio": "28/01/2026",
+      "meses_total": 12,
+      "meses_corridos": 10,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00048/2025",
@@ -2054,7 +2709,21 @@
      "alertas_resp": [
       "Sem gestor ativo",
       "Fiscal só substituto, sem titular"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "11/12/2025",
+      "meses_total": 14,
+      "meses_corridos": 11,
+      "termo": "TA 00002/2026, de 23/09/2026",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "01954/2025",
@@ -2097,7 +2766,21 @@
      ],
      "alertas_resp": [
       "Sem gestor ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 74, I",
+      "inicio": "13/02/2025",
+      "meses_total": 24,
+      "meses_corridos": 21,
+      "termo": "contrato original",
+      "natureza": "serviço público em monopólio",
+      "limite": "admite prazo indeterminado",
+      "base": "Lei 14.133, art. 109",
+      "situacao": "exige comprovar os créditos a cada exercício",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00029/2026",
@@ -2140,7 +2823,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "09/07/2026",
+      "meses_total": 7,
+      "meses_corridos": 4,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00032/2026",
@@ -2183,7 +2880,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "25/09/2026",
+      "meses_total": 5,
+      "meses_corridos": 2,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00033/2026",
@@ -2226,7 +2937,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "25/09/2026",
+      "meses_total": 5,
+      "meses_corridos": 2,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00042/2025",
@@ -2269,7 +2994,21 @@
      ],
      "alertas_resp": [
       "Sem gestor ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 28, I",
+      "inicio": "31/10/2025",
+      "meses_total": 16,
+      "meses_corridos": 12,
+      "termo": "TA 00001/2026, de 13/07/2026",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00020/2026",
@@ -2312,7 +3051,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "27/02/2026",
+      "meses_total": 12,
+      "meses_corridos": 9,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00045/2023",
@@ -2353,7 +3106,21 @@
      ],
      "alertas_resp": [
       "Sem gestor ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
+      "inicio": "06/11/2023",
+      "meses_total": 40,
+      "meses_corridos": 36,
+      "termo": "TA 00003/2026, de 04/03/2026",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 05/11/2028 · excepcional até 05/11/2029",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00033/2025",
@@ -2396,7 +3163,21 @@
      ],
      "alertas_resp": [
       "Sem gestor ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 28, I",
+      "inicio": "11/09/2025",
+      "meses_total": 18,
+      "meses_corridos": 14,
+      "termo": "TA 00002/2026, de 14/10/2026",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00022/2025",
@@ -2439,7 +3220,21 @@
      ],
      "alertas_resp": [
       "Sem gestor ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 28, I",
+      "inicio": "20/05/2025",
+      "meses_total": 22,
+      "meses_corridos": 18,
+      "termo": "TA 00002/2026, de 04/10/2026",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00024/2026",
@@ -2482,7 +3277,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "13/04/2026",
+      "meses_total": 12,
+      "meses_corridos": 7,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "10 anos em 12/04/2036",
+      "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00018/2026",
@@ -2525,7 +3334,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "30/03/2026",
+      "meses_total": 13,
+      "meses_corridos": 8,
+      "termo": "TA 00001/2026, de 06/08/2026",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00022/2026",
@@ -2568,7 +3391,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "09/04/2026",
+      "meses_total": 13,
+      "meses_corridos": 7,
+      "termo": "TA 00001/2026, de 03/11/2026",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00025/2026",
@@ -2611,7 +3448,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "07/05/2026",
+      "meses_total": 12,
+      "meses_corridos": 6,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00035/2026",
@@ -2654,7 +3505,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "28/09/2026",
+      "meses_total": 7,
+      "meses_corridos": 2,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00034/2026",
@@ -2697,7 +3562,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "29/09/2026",
+      "meses_total": 7,
+      "meses_corridos": 2,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00019/2026",
@@ -2740,7 +3619,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "30/03/2026",
+      "meses_total": 14,
+      "meses_corridos": 8,
+      "termo": "TA 00001/2026, de 11/08/2026",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00051/2023",
@@ -2783,7 +3676,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
+      "inicio": "22/06/2023",
+      "meses_total": 48,
+      "meses_corridos": 41,
+      "termo": "TA 00003/2026, de 19/06/2026",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 21/06/2028 · excepcional até 21/06/2029",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00038/2026",
@@ -2826,7 +3733,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "17/11/2026",
+      "meses_total": 7,
+      "meses_corridos": 0,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00009/2026",
@@ -2867,7 +3788,21 @@
      ],
      "alertas_resp": [
       "Sem gestor ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 74, I",
+      "inicio": "20/02/2026",
+      "meses_total": 16,
+      "meses_corridos": 9,
+      "termo": "TA 00001/2026, de 09/09/2026",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00028/2026",
@@ -2910,7 +3845,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "03/07/2026",
+      "meses_total": 12,
+      "meses_corridos": 4,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "10 anos em 02/07/2036",
+      "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00053/2023",
@@ -2953,7 +3902,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
+      "inicio": "06/07/2023",
+      "meses_total": 48,
+      "meses_corridos": 40,
+      "termo": "TA 00003/2026, de 16/06/2026",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 05/07/2028 · excepcional até 05/07/2029",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00027/2026",
@@ -2996,7 +3959,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "13/07/2026",
+      "meses_total": 12,
+      "meses_corridos": 4,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "10 anos em 12/07/2036",
+      "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00031/2026",
@@ -3039,7 +4016,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "05/08/2026",
+      "meses_total": 12,
+      "meses_corridos": 3,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00030/2026",
@@ -3080,7 +4071,21 @@
      ],
      "alertas_resp": [
       "Sem gestor ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "28/07/2026",
+      "meses_total": 36,
+      "meses_corridos": 4,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "10 anos em 27/07/2036",
+      "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "51299/2024",
@@ -3119,7 +4124,21 @@
        "bi": ""
       }
      ],
-     "alertas_resp": []
+     "alertas_resp": [],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 74, I",
+      "inicio": "02/09/2024",
+      "meses_total": 60,
+      "meses_corridos": 26,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "10 anos em 01/09/2034",
+      "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00039/2025",
@@ -3162,7 +4181,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 28, I",
+      "inicio": "01/01/2026",
+      "meses_total": 48,
+      "meses_corridos": 10,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "10 anos em 31/12/2035",
+      "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00036/2025",
@@ -3209,7 +4242,21 @@
      ],
      "alertas_resp": [
       "Sem gestor ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 74, I",
+      "inicio": "01/10/2025",
+      "meses_total": 60,
+      "meses_corridos": 13,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "10 anos em 30/09/2035",
+      "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00037/2025",
@@ -3252,7 +4299,22 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 74, I",
+      "inicio": "06/11/2025",
+      "meses_total": 60,
+      "meses_corridos": 12,
+      "termo": "contrato original",
+      "natureza": "serviço público em monopólio",
+      "limite": "admite prazo indeterminado",
+      "base": "Lei 14.133, art. 109",
+      "situacao": "exige comprovar os créditos a cada exercício",
+      "acao": null,
+      "cor": "",
+      "conferir": "Concessionária de gás: a 14.133 admite prazo indeterminado (art. 109) se comprovados os créditos a cada exercício."
+     }
     },
     {
      "numero": "00015/2017",
@@ -3295,14 +4357,30 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "assinado antes da Lei 14.133 (art. 190)",
+      "inicio": "03/07/2017",
+      "meses_total": 990,
+      "meses_corridos": 112,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 02/07/2022 · excepcional até 02/07/2023",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "vigência além de 72 meses: conferir",
+      "acao": "nova",
+      "cor": "red",
+      "conferir": "Gás canalizado com fim em 31/12/2099: o art. 57, §3º, veda prazo indeterminado, e o gás não está no item 1.1 do Anexo IX da IN 5/2017; tratado como contínuo. Verificar se o contrato 00037/2025 o substituiu."
+     }
     }
    ],
    "quantidade": 59,
    "teto_total": 869239545.98,
    "vencem_90": 36,
    "vencem_180": 46,
-   "vencem_365": 53
+   "vencem_365": 53,
+   "no_limite": 1
   },
   {
    "omds": "AGSP",
@@ -3351,7 +4429,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 75, II",
+      "inicio": "10/12/2025",
+      "meses_total": 12,
+      "meses_corridos": 11,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "10 anos em 09/12/2035",
+      "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00033/2025",
@@ -3394,7 +4486,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "19/12/2025",
+      "meses_total": 12,
+      "meses_corridos": 11,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00048/2025",
@@ -3437,7 +4543,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "19/12/2025",
+      "meses_total": 12,
+      "meses_corridos": 11,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "10 anos em 18/12/2035",
+      "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00050/2025",
@@ -3480,7 +4600,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "19/12/2025",
+      "meses_total": 12,
+      "meses_corridos": 11,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00006/2021",
@@ -3521,7 +4655,21 @@
      ],
      "alertas_resp": [
       "Sem fiscal ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "amparo: art. 25",
+      "inicio": "31/12/2021",
+      "meses_total": 60,
+      "meses_corridos": 58,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 30/12/2026 · excepcional até 30/12/2027",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "60 meses ao fim deste termo: depois, só a excepcional (até 12 meses) ou contratação nova",
+      "acao": "excepcional",
+      "cor": "red"
+     }
     },
     {
      "numero": "00011/2022",
@@ -3562,7 +4710,22 @@
      ],
      "alertas_resp": [
       "Sem fiscal ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "amparo: art. 25",
+      "inicio": "31/12/2021",
+      "meses_total": 60,
+      "meses_corridos": 58,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 30/12/2026 · excepcional até 30/12/2027",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "60 meses ao fim deste termo: depois, só a excepcional (até 12 meses) ou contratação nova",
+      "acao": "excepcional",
+      "cor": "red",
+      "conferir": "Assinado em 28/06/2021, com vigência cadastrada a partir de 31/12/2021: se a execução começou na assinatura, os 60 meses vencem antes. Conferir."
+     }
     },
     {
      "numero": "00012/2022",
@@ -3603,7 +4766,21 @@
      ],
      "alertas_resp": [
       "Sem fiscal ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "amparo: art. 25",
+      "inicio": "31/12/2021",
+      "meses_total": 60,
+      "meses_corridos": 58,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 30/12/2026 · excepcional até 30/12/2027",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "60 meses ao fim deste termo: depois, só a excepcional (até 12 meses) ou contratação nova",
+      "acao": "excepcional",
+      "cor": "red"
+     }
     },
     {
      "numero": "00014/2021",
@@ -3644,7 +4821,22 @@
      ],
      "alertas_resp": [
       "Sem fiscal ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "amparo: art. 25",
+      "inicio": "31/12/2021",
+      "meses_total": 60,
+      "meses_corridos": 58,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 30/12/2026 · excepcional até 30/12/2027",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "60 meses ao fim deste termo: depois, só a excepcional (até 12 meses) ou contratação nova",
+      "acao": "excepcional",
+      "cor": "red",
+      "conferir": "Assinado em 16/11/2021, com vigência cadastrada a partir de 31/12/2021: se a execução começou na assinatura, os 60 meses vencem antes. Conferir."
+     }
     },
     {
      "numero": "00015/2022",
@@ -3685,7 +4877,22 @@
      ],
      "alertas_resp": [
       "Sem fiscal ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "amparo: art. 25",
+      "inicio": "31/12/2021",
+      "meses_total": 60,
+      "meses_corridos": 58,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 30/12/2026 · excepcional até 30/12/2027",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "60 meses ao fim deste termo: depois, só a excepcional (até 12 meses) ou contratação nova",
+      "acao": "excepcional",
+      "cor": "red",
+      "conferir": "Assinado em 01/03/2021, com vigência cadastrada a partir de 31/12/2021: se a execução começou na assinatura, os 60 meses vencem antes. Conferir."
+     }
     },
     {
      "numero": "00044/2025",
@@ -3728,7 +4935,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 75, II",
+      "inicio": "31/12/2025",
+      "meses_total": 12,
+      "meses_corridos": 10,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "10 anos em 30/12/2035",
+      "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00054/2025",
@@ -3771,7 +4992,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "31/12/2025",
+      "meses_total": 12,
+      "meses_corridos": 10,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00055/2025",
@@ -3814,7 +5049,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "31/12/2025",
+      "meses_total": 12,
+      "meses_corridos": 10,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "2026NE000149",
@@ -3857,7 +5106,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "04/03/2026",
+      "meses_total": 10,
+      "meses_corridos": 8,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00002/2022",
@@ -3898,7 +5161,22 @@
      ],
      "alertas_resp": [
       "Sem fiscal ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "amparo: art. 25",
+      "inicio": "05/01/2022",
+      "meses_total": 60,
+      "meses_corridos": 58,
+      "termo": "TA 00001/2023, de 04/01/2023",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 04/01/2027 · excepcional até 04/01/2028",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "60 meses ao fim deste termo: depois, só a excepcional (até 12 meses) ou contratação nova",
+      "acao": "excepcional",
+      "cor": "red",
+      "conferir": "Água e esgoto: o item 1.1 do Anexo IX da IN 5/2017 admite prazo indeterminado se justificado no processo, mas o contrato fixou 60 meses; tratado como contínuo."
+     }
     },
     {
      "numero": "00049/2025",
@@ -3941,7 +5219,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "06/01/2026",
+      "meses_total": 12,
+      "meses_corridos": 10,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "10 anos em 05/01/2036",
+      "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00056/2025",
@@ -3984,7 +5276,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "06/01/2026",
+      "meses_total": 12,
+      "meses_corridos": 10,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00057/2025",
@@ -4027,7 +5333,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "06/01/2026",
+      "meses_total": 12,
+      "meses_corridos": 10,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00043/2025",
@@ -4070,7 +5390,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 74, I",
+      "inicio": "19/01/2026",
+      "meses_total": 12,
+      "meses_corridos": 10,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "10 anos em 18/01/2036",
+      "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00047/2025",
@@ -4113,7 +5447,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 74, I",
+      "inicio": "27/01/2026",
+      "meses_total": 12,
+      "meses_corridos": 10,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "10 anos em 26/01/2036",
+      "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00058/2025",
@@ -4156,7 +5504,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "02/02/2026",
+      "meses_total": 12,
+      "meses_corridos": 9,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00003/2021",
@@ -4199,7 +5561,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "amparo: art. 25",
+      "inicio": "04/02/2021",
+      "meses_total": 72,
+      "meses_corridos": 69,
+      "termo": "TA 00001/2026, de 29/01/2026",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 03/02/2026 · excepcional até 03/02/2027",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "em prorrogação excepcional: ao fim, só contratação nova",
+      "acao": "nova",
+      "cor": "red"
+     }
     },
     {
      "numero": "00051/2025",
@@ -4242,7 +5618,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 75, II",
+      "inicio": "05/02/2026",
+      "meses_total": 12,
+      "meses_corridos": 9,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "10 anos em 04/02/2036",
+      "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00006/2026",
@@ -4283,7 +5673,21 @@
      ],
      "alertas_resp": [
       "Sem gestor ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "05/03/2026",
+      "meses_total": 12,
+      "meses_corridos": 8,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00008/2026",
@@ -4326,7 +5730,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 74, I",
+      "inicio": "10/03/2026",
+      "meses_total": 12,
+      "meses_corridos": 8,
+      "termo": "contrato original",
+      "natureza": "serviço público em monopólio",
+      "limite": "admite prazo indeterminado",
+      "base": "Lei 14.133, art. 109",
+      "situacao": "exige comprovar os créditos a cada exercício",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00003/2026",
@@ -4369,7 +5787,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "12/03/2026",
+      "meses_total": 12,
+      "meses_corridos": 8,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00010/2026",
@@ -4412,7 +5844,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "01/04/2026",
+      "meses_total": 12,
+      "meses_corridos": 7,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00011/2026",
@@ -4455,7 +5901,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "01/04/2026",
+      "meses_total": 12,
+      "meses_corridos": 7,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "2025NE000650",
@@ -4498,7 +5958,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "01/04/2026",
+      "meses_total": 12,
+      "meses_corridos": 7,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00008/2025",
@@ -4541,7 +6015,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "08/04/2025",
+      "meses_total": 24,
+      "meses_corridos": 19,
+      "termo": "TA 00003/2026, de 07/04/2026",
+      "natureza": "serviço contínuo",
+      "limite": "10 anos em 07/04/2035",
+      "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00012/2026",
@@ -4584,7 +6072,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "17/04/2026",
+      "meses_total": 12,
+      "meses_corridos": 7,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00013/2026",
@@ -4627,7 +6129,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "20/04/2026",
+      "meses_total": 12,
+      "meses_corridos": 7,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00004/2023",
@@ -4670,7 +6186,22 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
+      "inicio": "25/10/2023",
+      "meses_total": 42,
+      "meses_corridos": 37,
+      "termo": "TA 00004/2026, de 24/04/2026",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 24/10/2028 · excepcional até 24/10/2029",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": "",
+      "conferir": "Assinado em 24/08/2023, com vigência cadastrada a partir de 25/10/2023: se a execução começou na assinatura, os 60 meses vencem antes. Conferir."
+     }
     },
     {
      "numero": "00004/2026",
@@ -4713,7 +6244,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 75, I",
+      "inicio": "06/05/2026",
+      "meses_total": 12,
+      "meses_corridos": 6,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00014/2026",
@@ -4756,7 +6301,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "18/05/2026",
+      "meses_total": 12,
+      "meses_corridos": 6,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00008/2024",
@@ -4799,7 +6358,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 28, I",
+      "inicio": "31/05/2024",
+      "meses_total": 36,
+      "meses_corridos": 29,
+      "termo": "TA 00001/2026, de 17/03/2026",
+      "natureza": "serviço contínuo",
+      "limite": "10 anos em 30/05/2034",
+      "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00020/2022",
@@ -4842,7 +6415,22 @@
      ],
      "alertas_resp": [
       "Fiscal só substituto, sem titular"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "amparo: art. 25",
+      "inicio": "22/06/2022",
+      "meses_total": 60,
+      "meses_corridos": 53,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 21/06/2027 · excepcional até 21/06/2028",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "60 meses ao fim deste termo: depois, só a excepcional (até 12 meses) ou contratação nova",
+      "acao": "excepcional",
+      "cor": "orange",
+      "conferir": "Assinado em 16/03/2022, com vigência cadastrada a partir de 22/06/2022: se a execução começou na assinatura, os 60 meses vencem antes. Conferir."
+     }
     },
     {
      "numero": "00021/2022",
@@ -4883,7 +6471,22 @@
      ],
      "alertas_resp": [
       "Sem fiscal ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "amparo: art. 25",
+      "inicio": "22/06/2022",
+      "meses_total": 60,
+      "meses_corridos": 53,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 21/06/2027 · excepcional até 21/06/2028",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "60 meses ao fim deste termo: depois, só a excepcional (até 12 meses) ou contratação nova",
+      "acao": "excepcional",
+      "cor": "orange",
+      "conferir": "Assinado em 16/09/2021, com vigência cadastrada a partir de 22/06/2022: se a execução começou na assinatura, os 60 meses vencem antes. Conferir."
+     }
     },
     {
      "numero": "00023/2022",
@@ -4924,7 +6527,22 @@
      ],
      "alertas_resp": [
       "Sem fiscal ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "amparo: art. 25",
+      "inicio": "22/06/2022",
+      "meses_total": 60,
+      "meses_corridos": 53,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 21/06/2027 · excepcional até 21/06/2028",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "60 meses ao fim deste termo: depois, só a excepcional (até 12 meses) ou contratação nova",
+      "acao": "excepcional",
+      "cor": "orange",
+      "conferir": "Assinado em 16/03/2022, com vigência cadastrada a partir de 22/06/2022: se a execução começou na assinatura, os 60 meses vencem antes. Conferir."
+     }
     },
     {
      "numero": "00019/2022",
@@ -4961,7 +6579,22 @@
        "subst": []
       }
      ],
-     "alertas_resp": []
+     "alertas_resp": [],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "amparo: art. 25",
+      "inicio": "15/07/2022",
+      "meses_total": 60,
+      "meses_corridos": 52,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 14/07/2027 · excepcional até 14/07/2028",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "60 meses ao fim deste termo: depois, só a excepcional (até 12 meses) ou contratação nova",
+      "acao": "excepcional",
+      "cor": "orange",
+      "conferir": "Assinado em 16/03/2022, com vigência cadastrada a partir de 15/07/2022: se a execução começou na assinatura, os 60 meses vencem antes. Conferir."
+     }
     },
     {
      "numero": "00015/2026",
@@ -5004,7 +6637,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "15/07/2026",
+      "meses_total": 12,
+      "meses_corridos": 4,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00016/2026",
@@ -5047,7 +6694,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "15/07/2026",
+      "meses_total": 12,
+      "meses_corridos": 4,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00024/2022",
@@ -5088,7 +6749,22 @@
      ],
      "alertas_resp": [
       "Sem fiscal ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "amparo: art. 25",
+      "inicio": "15/08/2022",
+      "meses_total": 60,
+      "meses_corridos": 51,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 14/08/2027 · excepcional até 14/08/2028",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "60 meses ao fim deste termo: depois, só a excepcional (até 12 meses) ou contratação nova",
+      "acao": "excepcional",
+      "cor": "orange",
+      "conferir": "Assinado em 06/06/2022, com vigência cadastrada a partir de 15/08/2022: se a execução começou na assinatura, os 60 meses vencem antes. Conferir."
+     }
     },
     {
      "numero": "00018/2026",
@@ -5131,7 +6807,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "24/08/2026",
+      "meses_total": 12,
+      "meses_corridos": 3,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00017/2026",
@@ -5174,7 +6864,22 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "26/08/2026",
+      "meses_total": 12,
+      "meses_corridos": 3,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "10 anos em 25/08/2036",
+      "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": "",
+      "conferir": "Manutenção e reparo de vidros: tratado como contínuo (sob demanda); conferir no termo de referência."
+     }
     },
     {
      "numero": "00028/2022",
@@ -5215,7 +6920,21 @@
      ],
      "alertas_resp": [
       "Sem fiscal ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "amparo: art. 25",
+      "inicio": "08/09/2022",
+      "meses_total": 60,
+      "meses_corridos": 50,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 07/09/2027 · excepcional até 07/09/2028",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "60 meses ao fim deste termo: depois, só a excepcional (até 12 meses) ou contratação nova",
+      "acao": "excepcional",
+      "cor": "orange"
+     }
     },
     {
      "numero": "00020/2026",
@@ -5258,7 +6977,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "28/09/2026",
+      "meses_total": 12,
+      "meses_corridos": 2,
+      "termo": "contrato original",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00029/2022",
@@ -5299,7 +7032,22 @@
      ],
      "alertas_resp": [
       "Sem fiscal ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "amparo: art. 25",
+      "inicio": "10/11/2022",
+      "meses_total": 60,
+      "meses_corridos": 48,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 09/11/2027 · excepcional até 09/11/2028",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "60 meses ao fim deste termo: depois, só a excepcional (até 12 meses) ou contratação nova",
+      "acao": "excepcional",
+      "cor": "orange",
+      "conferir": "Assinado em 01/08/2022, com vigência cadastrada a partir de 10/11/2022: se a execução começou na assinatura, os 60 meses vencem antes. Conferir."
+     }
     },
     {
      "numero": "00050/2022",
@@ -5340,7 +7088,22 @@
      ],
      "alertas_resp": [
       "Sem fiscal ativo"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "amparo: art. 25",
+      "inicio": "10/11/2022",
+      "meses_total": 60,
+      "meses_corridos": 48,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 09/11/2027 · excepcional até 09/11/2028",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "60 meses ao fim deste termo: depois, só a excepcional (até 12 meses) ou contratação nova",
+      "acao": "excepcional",
+      "cor": "orange",
+      "conferir": "Assinado em 03/10/2022, com vigência cadastrada a partir de 10/11/2022: se a execução começou na assinatura, os 60 meses vencem antes. Conferir."
+     }
     },
     {
      "numero": "00004/2024",
@@ -5383,7 +7146,22 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "amparo: art. 25",
+      "inicio": "27/12/2023",
+      "meses_total": 60,
+      "meses_corridos": 35,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 26/12/2028 · excepcional até 26/12/2029",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "60 meses ao fim deste termo: depois, só a excepcional (até 12 meses) ou contratação nova",
+      "acao": "excepcional",
+      "cor": "orange",
+      "conferir": "Credenciamento (edital 1/2020) com contrato assinado em 27/12/2023: conferir o regime do credenciamento."
+     }
     },
     {
      "numero": "00012/2023",
@@ -5426,7 +7204,23 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "amparo: art. 25, I",
+      "inicio": "15/05/2024",
+      "meses_total": 60,
+      "meses_corridos": 30,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 14/05/2029 · excepcional até 14/05/2030",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "60 meses ao fim deste termo: depois, só a excepcional (até 12 meses) ou contratação nova",
+      "acao": "excepcional",
+      "cor": "orange",
+      "alerta": "Amparo da lei revogada num contrato assinado em 15/05/2024: conferir",
+      "conferir": "Amparo da 8.666 com vigência iniciada em 15/05/2024: conferir a data do ato autorizativo (art. 191)."
+     }
     },
     {
      "numero": "00014/2025",
@@ -5469,7 +7263,21 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 74, I",
+      "inicio": "25/06/2025",
+      "meses_total": 60,
+      "meses_corridos": 17,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "10 anos em 24/06/2035",
+      "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+      "situacao": "cabe prorrogação ordinária",
+      "acao": null,
+      "cor": ""
+     }
     },
     {
      "numero": "00016/2025",
@@ -5512,14 +7320,29 @@
      ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
-     ]
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "18/06/2025",
+      "meses_total": 66,
+      "meses_corridos": 17,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "10 anos em 17/06/2035",
+      "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+      "situacao": "cabe prorrogação ordinária; contrato inicial acima de 5 anos (art. 106): conferir",
+      "acao": null,
+      "cor": ""
+     }
     }
    ],
    "quantidade": 52,
    "teto_total": 50106160.93,
    "vencem_90": 22,
    "vencem_180": 34,
-   "vencem_365": 48
+   "vencem_365": 48,
+   "no_limite": 17
   }
  ],
  "ressalvas": [],
