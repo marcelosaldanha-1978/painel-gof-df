@@ -10,7 +10,7 @@ var RP=D.rp_por_ano;
 if(RP!==undefined){var el=sec("rpano","trpano");
  var h='<p class="kicker">Restos a pagar · Diretriz e Dec. 93.872/1986, art. 68</p><h2 id="trpano">Restos a pagar por ano de inscrição</h2>';
  if(!RP||RP.ausente){h+='<div class="card"><p class="note orange">'+esc((RP&&RP.ressalva)||"Leitura do TG por NE ainda não disponível.")+'</p></div>';}
- else{h+='<p class="sub">Dados do TG até '+dbr(RP.data_dado)+'. Índice = (liquidado + cancelado) ÷ (inscrito + reinscrito). Conferido: soma por NE = restos a pagar da régua, UG a UG. Cada ano abre nas UG da OMDS (160xxx e 167xxx); a UG que não aparece não tem restos a pagar daquele ano.</p>';
+ else{h+='<p class="sub">Dados do TG até '+dbr(RP.data_dado)+'. Índice = (liquidado + cancelado) ÷ (inscrito + reinscrito). Conferido: soma por NE = restos a pagar da régua, UG a UG. Cada ano abre nas duas UG da OMDS (160 e 167); a UG sem restos a pagar no ano aparece zerada.</p>';
   function alertaRP(a){return '<p class="note '+(a.evento==="cancelamento"?"red":"orange")+'" style="margin:16px 0 0"><b>UG '+esc(a.ug)+' · '+esc(a.ano)+':</b> '+esc(a.texto)+' — '+rs(a.saldo)+'</p>';}  // alerta vai ao fim do quadro da própria OM (26/11)
   // com os avisos do encerramento (gof_avisos) o alerta antigo sairia em dobro: só aparece se eles faltarem (26/11)
   var AL=(D.avisos&&D.avisos.por_omds)?[]:(RP.alertas||[]);
