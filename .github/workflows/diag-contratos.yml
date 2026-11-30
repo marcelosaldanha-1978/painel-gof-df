@@ -27,3 +27,4 @@ jobs:
           cd motor
           python ../tests/diag_contratos_tls.py padrao
           OPENSSL_CONF=/tmp/ossl.cnf python ../tests/diag_contratos_tls.py sem_mlkem
+          python ../tests/diag_contratos_tls.py corrigido

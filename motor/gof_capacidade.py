@@ -30,6 +30,7 @@ import hashlib
 import json
 import os
 import re
+import ssl
 import sys
 import time
 import urllib.parse
@@ -47,6 +48,21 @@ OMDS = cfg.uasg_para_rotulo_numerico()  # config/om.json
 CACHE = None  # pasta de cache (opcional): cada URL respondida uma vez por coleta
 
 
+def contexto_tls():
+    """TLS sem a troca de chaves pós-quântica (X25519MLKEM768), padrão do OpenSSL 3.5 do Python 3.14 do GitHub Actions.
+    Medido em 30/11/2026 (diag-contratos.yml): com ela, o servidor do Contratos.gov.br derruba a conexão
+    («Connection reset by peer»; curl --curves X25519MLKEM768 = 000); sem ela, 200. Do PC (OpenSSL 3.0) nunca falhou."""
+    ctx = ssl.create_default_context()
+    if hasattr(ctx, "set_groups"):
+        ctx.set_groups("X25519:P-256:P-384")
+    else:
+        ctx.set_ecdh_curve("prime256v1")
+    return ctx
+
+
+TLS = contexto_tls()
+
+
 def http(url, tentativas=8):
     if CACHE:
         arq = os.path.join(CACHE, hashlib.sha256(url.encode()).hexdigest() + ".json")
@@ -55,7 +71,7 @@ def http(url, tentativas=8):
     for i in range(tentativas):
         try:
             req = urllib.request.Request(url, headers={"accept": "application/json", "user-agent": "painel-gof-baaplog"})
-            with urllib.request.urlopen(req, timeout=120) as r:
+            with urllib.request.urlopen(req, timeout=120, context=TLS) as r:
                 d = json.loads(r.read().decode("utf-8"))
             if CACHE:
                 with open(arq, "w", encoding="utf-8") as fo:
