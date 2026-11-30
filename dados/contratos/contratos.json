@@ -26,6 +26,22 @@
        "bi": "ADT 01 AO BI NR 029 DE 11/04/2024",
        "papel": "Gestor",
        "subst": []
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -53,10 +69,22 @@
        "subst": []
       },
       {
-       "nome": "Iasmin Camargo Mathias",
-       "bi": "BI NR 47, DE 30/06/2026",
-       "papel": "Fiscal técnico substituto",
-       "subst": []
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "sem titular",
+       "subst": [
+        "Iasmin Camargo Mathias"
+       ],
+       "bi": "BI NR 47, DE 30/06/2026"
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -78,22 +106,34 @@
      "documento": "06.064.175/0001-49",
      "responsaveis": [
       {
-       "nome": "Matheus Ferreira Quintão",
-       "bi": "BI NR 80 DE 21/10/2025",
-       "papel": "Gestor substituto",
-       "subst": []
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "sem titular",
+       "subst": [
+        "Matheus Ferreira Quintão"
+       ],
+       "bi": "BI NR 80 DE 21/10/2025"
       },
       {
        "nome": "Rodrigo Verissimo Moura",
        "bi": "BI NR 60, DE 03 DE MAIO DE 2023",
-       "papel": "Fiscal",
+       "papel": "Fiscal (tipo não informado)",
        "subst": []
       },
       {
        "nome": "Matheus Ferreira Quintão",
        "bi": "BI NR 80 DE 21/10/2025",
-       "papel": "Fiscal",
+       "papel": "Fiscal (tipo não informado)",
        "subst": []
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -115,16 +155,28 @@
      "documento": "02.676.310/0001-56",
      "responsaveis": [
       {
-       "nome": "Matheus Ferreira Quintão",
-       "bi": "BI NR 80 DE 21/10/2025",
-       "papel": "Gestor substituto",
-       "subst": []
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "sem titular",
+       "subst": [
+        "Matheus Ferreira Quintão"
+       ],
+       "bi": "BI NR 80 DE 21/10/2025"
       },
       {
        "nome": "Matheus Ferreira Quintão",
        "bi": "BI NR 80",
-       "papel": "Fiscal",
+       "papel": "Fiscal (tipo não informado)",
        "subst": []
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -144,7 +196,32 @@
      "id_api": 561708,
      "fornecedor": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTIVOS E AGRICOLAS LTDA",
      "documento": "13.754.000/0001-29",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -174,10 +251,18 @@
       {
        "nome": "Fernando Augusto dos Santos Mota",
        "bi": "BI NR 66, DE 27/08/2024.",
-       "papel": "Fiscal",
+       "papel": "Fiscal (tipo não informado)",
        "subst": [
         "Nildo Duarte da Silva"
        ]
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": []
@@ -197,16 +282,28 @@
      "documento": "95.592.077/0001-04",
      "responsaveis": [
       {
-       "nome": "Cinthia da Silva Goncalves Henrique",
-       "bi": "BI NR 79, DE 22/10/2026",
-       "papel": "Gestor substituto",
-       "subst": []
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "sem titular",
+       "subst": [
+        "Cinthia da Silva Goncalves Henrique"
+       ],
+       "bi": "BI NR 79, DE 22/10/2026"
       },
       {
        "nome": "Cinthia da Silva Goncalves Henrique",
        "bi": "BI NR  79, DE 22/10/2026.",
-       "papel": "Fiscal",
+       "papel": "Fiscal (tipo não informado)",
        "subst": []
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -236,10 +333,22 @@
        ]
       },
       {
-       "nome": "Raquel Fernandesfickelscherer Gaio",
-       "bi": "BI 43 DE 30 DE JUNHO DE 2022 DA DIRETORIA DE FABRICAÇÃO",
-       "papel": "Fiscal técnico substituto",
-       "subst": []
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "sem titular",
+       "subst": [
+        "Raquel Fernandesfickelscherer Gaio"
+       ],
+       "bi": "BI 43 DE 30 DE JUNHO DE 2022 DA DIRETORIA DE FABRICAÇÃO"
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -259,7 +368,32 @@
      "id_api": 191003,
      "fornecedor": "ARES AEROESPACIAL E DEFESA S.A.",
      "documento": "33.966.391/0001-52",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -279,10 +413,30 @@
      "documento": "00.435.091/0001-98",
      "responsaveis": [
       {
-       "nome": "Raquel Fernandesfickelscherer Gaio",
-       "bi": "BI NR 47, DE 30/06/2026",
-       "papel": "Gestor substituto",
-       "subst": []
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "sem titular",
+       "subst": [
+        "Raquel Fernandesfickelscherer Gaio"
+       ],
+       "bi": "BI NR 47, DE 30/06/2026"
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -305,10 +459,30 @@
      "documento": "46.694.942/0001-18",
      "responsaveis": [
       {
-       "nome": "Gustavo de Oliveira Menezes",
-       "bi": "BI NR 47, DE 30/06/2026",
-       "papel": "Fiscal administrativo substituto",
-       "subst": []
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "sem titular",
+       "subst": [
+        "Gustavo de Oliveira Menezes"
+       ],
+       "bi": "BI NR 47, DE 30/06/2026"
       }
      ],
      "alertas_resp": [
@@ -343,6 +517,14 @@
        "subst": [
         "Rodolfo Romualdo da Silva"
        ]
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": []
@@ -372,8 +554,16 @@
       {
        "nome": "Sabrina Alba Ribeiro da Silva",
        "bi": "BI NR 09 DE 30/01/2025",
-       "papel": "Fiscal",
+       "papel": "Fiscal (tipo não informado)",
        "subst": []
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": []
@@ -391,7 +581,32 @@
      "id_api": 843928,
      "fornecedor": "SERVICO NACIONAL DE APRENDIZAGEM INDUSTRIAL SENAI",
      "documento": "03.848.688/0001-52",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -421,10 +636,18 @@
       {
        "nome": "Lorrana de Sousa Cardoso",
        "bi": "BI NR 33 DE 06/05/2025",
-       "papel": "Fiscal",
+       "papel": "Fiscal (tipo não informado)",
        "subst": [
         "Fernando Augusto dos Santos Mota"
        ]
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": []
@@ -444,10 +667,30 @@
      "documento": "07.689.002/0008-55",
      "responsaveis": [
       {
-       "nome": "Alexandre Lyrioviana de Melo",
-       "bi": "BI NR 78 DE 08/10/2024 DA DF.",
-       "papel": "Gestor substituto",
-       "subst": []
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "sem titular",
+       "subst": [
+        "Alexandre Lyrioviana de Melo"
+       ],
+       "bi": "BI NR 78 DE 08/10/2024 DA DF."
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -474,6 +717,22 @@
        "bi": "BI NR 53, DE 11/07/2024.",
        "papel": "Gestor",
        "subst": []
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -508,10 +767,26 @@
      "documento": "40.357.735/0001-91",
      "responsaveis": [
       {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
        "nome": "Douglas de Souza Tavares",
        "bi": "BI Nº 25, DE 05/02/2024",
-       "papel": "Fiscal",
+       "papel": "Fiscal (tipo não informado)",
        "subst": []
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -533,10 +808,30 @@
      "documento": "02.241.899/0001-60",
      "responsaveis": [
       {
-       "nome": "Thallyo Yuri Caetano Pereira",
-       "bi": "BI Nº 201 DE 04/11/2025",
-       "papel": "Fiscal substituto",
-       "subst": []
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal (tipo não informado)",
+       "nome": null,
+       "falta": "red",
+       "motivo": "sem titular",
+       "subst": [
+        "Thallyo Yuri Caetano Pereira"
+       ],
+       "bi": "BI Nº 201 DE 04/11/2025"
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -557,7 +852,32 @@
      "id_api": 854988,
      "fornecedor": "MARINE METALURGICA LTDA",
      "documento": "07.560.240/0001-90",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -575,7 +895,32 @@
      "id_api": 767025,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
      "documento": "41.569.982/0001-14",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -593,7 +938,32 @@
      "id_api": 787993,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
      "documento": "41.569.982/0001-14",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -611,7 +981,32 @@
      "id_api": 828098,
      "fornecedor": "ATELIER MARIO PITANGUY LTDA",
      "documento": "43.960.588/0001-38",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -629,7 +1024,32 @@
      "id_api": 831216,
      "fornecedor": "ENGEFISI CONSTRUCAO, MANUTENCAO, PROJETO E REFORMA LTDA",
      "documento": "21.893.408/0001-00",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -647,7 +1067,32 @@
      "id_api": 767469,
      "fornecedor": "ATELIER MARIO PITANGUY LTDA",
      "documento": "43.960.588/0001-38",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -667,6 +1112,14 @@
      "documento": "05.531.749/0001-89",
      "responsaveis": [
       {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
        "nome": "Jones Arraes de Almeida Junior",
        "bi": "BI Nº 07 DE 10/01/2024",
        "papel": "Fiscal técnico",
@@ -675,10 +1128,18 @@
       {
        "nome": "Gilson Naime B. de Araújo",
        "bi": "BI Nº 07 DE 10/01/2024",
-       "papel": "Fiscal",
+       "papel": "Fiscal (tipo não informado)",
        "subst": [
         "Hamilton Ferreira de Araújo Junior"
        ]
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -700,10 +1161,30 @@
      "documento": "02.241.899/0001-60",
      "responsaveis": [
       {
-       "nome": "Elson Luiz Barbosa Filho",
-       "bi": "BI NR 156, DE 01/09/2025",
-       "papel": "Fiscal substituto",
-       "subst": []
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal (tipo não informado)",
+       "nome": null,
+       "falta": "red",
+       "motivo": "sem titular",
+       "subst": [
+        "Elson Luiz Barbosa Filho"
+       ],
+       "bi": "BI NR 156, DE 01/09/2025"
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -724,7 +1205,32 @@
      "id_api": 770651,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
      "documento": "41.569.982/0001-14",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -744,12 +1250,28 @@
      "documento": "40.357.735/0001-91",
      "responsaveis": [
       {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
        "nome": "Ana Carolina Accioly Monteiro",
        "bi": "BI Nº 54 DE 25/03/2025",
-       "papel": "Fiscal",
+       "papel": "Fiscal (tipo não informado)",
        "subst": [
         "Lucas Frota Grangeiro"
        ]
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -769,7 +1291,32 @@
      "id_api": 855044,
      "fornecedor": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
      "documento": "40.357.735/0001-91",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -789,10 +1336,30 @@
      "documento": "02.241.899/0001-60",
      "responsaveis": [
       {
-       "nome": "Ana Carolina Accioly Monteiro",
-       "bi": "BI Nº 71 DE 24/04/2025",
-       "papel": "Fiscal substituto",
-       "subst": []
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal (tipo não informado)",
+       "nome": null,
+       "falta": "red",
+       "motivo": "sem titular",
+       "subst": [
+        "Ana Carolina Accioly Monteiro"
+       ],
+       "bi": "BI Nº 71 DE 24/04/2025"
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -813,7 +1380,32 @@
      "id_api": 679448,
      "fornecedor": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
      "documento": "27.497.726/0001-38",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -833,12 +1425,28 @@
      "documento": "40.357.735/0001-91",
      "responsaveis": [
       {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
        "nome": "Francisco dos Santos Gama de Araújo Junior",
        "bi": "BI Nº 220 DE 13/12/2023",
-       "papel": "Fiscal",
+       "papel": "Fiscal (tipo não informado)",
        "subst": [
         "Renato Martins Abreu"
        ]
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -858,7 +1466,32 @@
      "id_api": 908631,
      "fornecedor": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
      "documento": "27.497.726/0001-38",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -876,7 +1509,32 @@
      "id_api": 908650,
      "fornecedor": "ENGEFISI CONSTRUCAO, MANUTENCAO, PROJETO E REFORMA LTDA",
      "documento": "21.893.408/0001-00",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -896,12 +1554,28 @@
      "documento": "33.641.663/0001-44",
      "responsaveis": [
       {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
        "nome": "Ana Carolina Accioly Monteiro",
        "bi": "BI NR 175, DE 29/09/2025,",
-       "papel": "Fiscal",
+       "papel": "Fiscal (tipo não informado)",
        "subst": [
         "Daniel Neri Nogueira do Nascimento"
        ]
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -921,7 +1595,32 @@
      "id_api": 801937,
      "fornecedor": "VENTRALIS TECNICA COMERCIAL LTDA",
      "documento": "28.374.039/0001-98",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -939,7 +1638,32 @@
      "id_api": 787999,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
      "documento": "41.569.982/0001-14",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -957,7 +1681,32 @@
      "id_api": 801047,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
      "documento": "41.569.982/0001-14",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -975,7 +1724,32 @@
      "id_api": 766951,
      "fornecedor": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
      "documento": "40.357.735/0001-91",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -993,7 +1767,32 @@
      "id_api": 840321,
      "fornecedor": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
      "documento": "02.241.899/0001-60",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1013,10 +1812,26 @@
      "documento": "02.478.800/0001-48",
      "responsaveis": [
       {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
        "nome": "Maycon Ferreira Mendes",
        "bi": "BI Nº 22 DE 31/01/2024",
-       "papel": "Fiscal",
+       "papel": "Fiscal (tipo não informado)",
        "subst": []
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -1036,7 +1851,32 @@
      "id_api": 792112,
      "fornecedor": "MARINE METALURGICA LTDA",
      "documento": "07.560.240/0001-90",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1054,7 +1894,32 @@
      "id_api": 792178,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
      "documento": "41.569.982/0001-14",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1072,7 +1937,32 @@
      "id_api": 794902,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
      "documento": "41.569.982/0001-14",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1090,7 +1980,32 @@
      "id_api": 801042,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
      "documento": "41.569.982/0001-14",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1110,10 +2025,30 @@
      "documento": "27.497.726/0001-38",
      "responsaveis": [
       {
-       "nome": "Rafael Guimaraes Ribeiro",
-       "bi": "BI Nº 199 DE 31/10/2025",
-       "papel": "Fiscal substituto",
-       "subst": []
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal (tipo não informado)",
+       "nome": null,
+       "falta": "red",
+       "motivo": "sem titular",
+       "subst": [
+        "Rafael Guimaraes Ribeiro"
+       ],
+       "bi": "BI Nº 199 DE 31/10/2025"
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -1136,12 +2071,28 @@
      "documento": "60.444.437/0001-46",
      "responsaveis": [
       {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
        "nome": "Jones Arraes de Almeida Junior",
        "bi": "BI Nº 52 DE 21/03/2025",
-       "papel": "Fiscal",
+       "papel": "Fiscal (tipo não informado)",
        "subst": [
         "Isaac Marins Sidaco"
        ]
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -1161,7 +2112,32 @@
      "id_api": 950003,
      "fornecedor": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
      "documento": "27.497.726/0001-38",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1179,7 +2155,32 @@
      "id_api": 1023493,
      "fornecedor": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA",
      "documento": "54.620.460/0001-41",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1197,7 +2198,32 @@
      "id_api": 1023482,
      "fornecedor": "HOPE RIO DISTRIBUIDORA LTDA",
      "documento": "47.292.532/0001-03",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1217,12 +2243,28 @@
      "documento": "02.241.899/0001-60",
      "responsaveis": [
       {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
        "nome": "Jose Jordival de Matos Júnior",
        "bi": "BI NR 176, DE 30/09/2025",
-       "papel": "Fiscal",
+       "papel": "Fiscal (tipo não informado)",
        "subst": [
         "Roberto Hudson Varanda da Silva"
        ]
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -1242,7 +2284,32 @@
      "id_api": 828171,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
      "documento": "41.569.982/0001-14",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1262,10 +2329,26 @@
      "documento": "24.219.106/0001-49",
      "responsaveis": [
       {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
        "nome": "Gabriel Correia Barbieri dos Santos",
        "bi": "BI Nº 196 DE 06/11/2023",
-       "papel": "Fiscal",
+       "papel": "Fiscal (tipo não informado)",
        "subst": []
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -1287,12 +2370,28 @@
      "documento": "28.374.039/0001-98",
      "responsaveis": [
       {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
        "nome": "Victor Hugo Lima de Oliveira",
        "bi": "BI Nº 103 DE 11/06/2025",
-       "papel": "Fiscal",
+       "papel": "Fiscal (tipo não informado)",
        "subst": [
         "Douglas Gabry Filho"
        ]
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -1314,12 +2413,28 @@
      "documento": "28.374.039/0001-98",
      "responsaveis": [
       {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
        "nome": "Ana Carolina Accioly Monteiro",
        "bi": "BI Nº 71 DE 24/04/2025",
-       "papel": "Fiscal",
+       "papel": "Fiscal (tipo não informado)",
        "subst": [
         "Jose Jordival de Matos Júnior"
        ]
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -1339,7 +2454,32 @@
      "id_api": 855234,
      "fornecedor": "CARIOCA SOLUTION LTDA",
      "documento": "22.567.346/0001-09",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1357,7 +2497,32 @@
      "id_api": 855124,
      "fornecedor": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
      "documento": "02.241.899/0001-60",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1375,7 +2540,32 @@
      "id_api": 855194,
      "fornecedor": "VENTRALIS TECNICA COMERCIAL LTDA",
      "documento": "28.374.039/0001-98",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1393,7 +2583,32 @@
      "id_api": 904116,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
      "documento": "41.569.982/0001-14",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1411,7 +2626,32 @@
      "id_api": 1020278,
      "fornecedor": "ENGEFISI CONSTRUCAO, MANUTENCAO, PROJETO E REFORMA LTDA",
      "documento": "21.893.408/0001-00",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1429,7 +2669,32 @@
      "id_api": 1032250,
      "fornecedor": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
      "documento": "27.497.726/0001-38",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1447,7 +2712,32 @@
      "id_api": 855146,
      "fornecedor": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
      "documento": "31.540.818/0001-20",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1465,7 +2755,32 @@
      "id_api": 200177,
      "fornecedor": "IDEIAS TURISMO LTDA",
      "documento": "02.676.310/0001-56",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1483,7 +2798,32 @@
      "id_api": 1072386,
      "fornecedor": "DEBRIN BRASIL LTDA",
      "documento": "00.658.540/0001-67",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1503,10 +2843,26 @@
      "documento": "33.966.391/0001-52",
      "responsaveis": [
       {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
        "nome": "Jonatha Tavares Goncalves",
        "bi": "BI NR 9, DE 14/01/2026, DO AGR",
-       "papel": "Fiscal",
+       "papel": "Fiscal (tipo não informado)",
        "subst": []
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -1526,7 +2882,32 @@
      "id_api": 988007,
      "fornecedor": "C C S COMANDO COMERCIO SERVICOS LTDA",
      "documento": "00.773.768/0001-06",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1544,7 +2925,32 @@
      "id_api": 201616,
      "fornecedor": "AIRES TURISMO LTDA",
      "documento": "06.064.175/0001-49",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1562,7 +2968,32 @@
      "id_api": 985491,
      "fornecedor": "BISCHOFF & CIA LTDA",
      "documento": "08.022.270/0001-05",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1580,7 +3011,32 @@
      "id_api": 968833,
      "fornecedor": "IDV BRASIL LTDA.",
      "documento": "60.055.695/0001-30",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1600,10 +3056,26 @@
      "documento": "04.198.254/0001-17",
      "responsaveis": [
       {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
        "nome": "Jones Arraes de Almeida Junior",
        "bi": "BI NR 132, DE 27/07/2026 DO AGR",
-       "papel": "Fiscal",
+       "papel": "Fiscal (tipo não informado)",
        "subst": []
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -1635,8 +3107,16 @@
       {
        "nome": "Jorge Luis de Santanna Tirre",
        "bi": "BI DO AGR",
-       "papel": "Fiscal",
+       "papel": "Fiscal (tipo não informado)",
        "subst": []
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": []
@@ -1654,7 +3134,32 @@
      "id_api": 794254,
      "fornecedor": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
      "documento": "17.858.631/0001-49",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1674,16 +3179,32 @@
      "documento": "09.168.704/0001-42",
      "responsaveis": [
       {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
        "nome": "Isaac Marins Sidaco",
        "bi": "BI Nº 166 DE 15/09/2025",
-       "papel": "Fiscal",
+       "papel": "Fiscal (tipo não informado)",
        "subst": []
       },
       {
        "nome": "Jorge Luis de Santanna Tirre",
        "bi": "BI Nº 166 DE 15/09/2025",
-       "papel": "Fiscal",
+       "papel": "Fiscal (tipo não informado)",
        "subst": []
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -1703,7 +3224,32 @@
      "id_api": 801087,
      "fornecedor": "COMPANHIA DISTRIBUIDORA DE GAS DO RIO DE JANEIRO - CEG",
      "documento": "33.938.119/0002-40",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1721,7 +3267,32 @@
      "id_api": 74186,
      "fornecedor": "COMPANHIA DISTRIBUIDORA DE GAS DO RIO DE JANEIRO - CEG",
      "documento": "33.938.119/0002-40",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1752,7 +3323,32 @@
      "id_api": 811776,
      "fornecedor": "SOLAR RAY SOLUCOES EM ENERGIA LTDA",
      "documento": "45.789.986/0001-69",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1770,7 +3366,32 @@
      "id_api": 813754,
      "fornecedor": "K7 SOLUCOES - LTDA",
      "documento": "47.436.319/0001-28",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1788,7 +3409,32 @@
      "id_api": 811830,
      "fornecedor": "PARTS LUB DISTRIBUIDORA E SERVICOS LTDA",
      "documento": "19.116.488/0001-45",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1806,7 +3452,32 @@
      "id_api": 814128,
      "fornecedor": "LAP FERRAMENTARIA E USINAGEM LTDA",
      "documento": "28.496.801/0001-09",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1830,6 +3501,22 @@
        "bi": "BI Nº 82/2023 AGSP",
        "papel": "Gestor",
        "subst": []
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -1855,6 +3542,22 @@
        "bi": "B.I./AGSP 82, DE 08/05/2023",
        "papel": "Gestor",
        "subst": []
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -1880,6 +3583,22 @@
        "bi": "BI Nº 82/2023 AGSP",
        "papel": "Gestor",
        "subst": []
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -1905,6 +3624,22 @@
        "bi": "BI Nº 82/2023 AGSP",
        "papel": "Gestor",
        "subst": []
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -1930,6 +3665,22 @@
        "bi": "BI Nº 82/2023 AGSP",
        "papel": "Gestor",
        "subst": []
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -1949,7 +3700,32 @@
      "id_api": 811765,
      "fornecedor": "BIGI LAVANDERIA LTDA",
      "documento": "26.544.849/0001-10",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1967,7 +3743,32 @@
      "id_api": 814295,
      "fornecedor": "THADIG INDUSTRIA MECANICA LTDA",
      "documento": "00.593.602/0001-08",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -1985,7 +3786,32 @@
      "id_api": 820795,
      "fornecedor": "THADIG INDUSTRIA MECANICA LTDA",
      "documento": "00.593.602/0001-08",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2003,7 +3829,32 @@
      "id_api": 853749,
      "fornecedor": "COOPERATIVA DE AGRICULTORES FAMILIARES DE ITARARE - AGROINDUSTRIAL",
      "documento": "11.858.978/0001-05",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2027,6 +3878,22 @@
        "bi": "BI NR 82/2023 AGSP",
        "papel": "Gestor",
        "subst": []
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -2046,7 +3913,32 @@
      "id_api": 814092,
      "fornecedor": "PROATIVA COMERCIO DE PECAS E ACESSORIOS AUTOMOTORES LTDA",
      "documento": "13.365.229/0001-71",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2064,7 +3956,32 @@
      "id_api": 820864,
      "fornecedor": "R. C. COMERCIO DE PRODUTOS METALURGICOS FERROVIARIOS LTDA",
      "documento": "31.189.504/0001-25",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2082,7 +3999,32 @@
      "id_api": 822329,
      "fornecedor": "TORCMETAL COMERCIO E SERVICOS DE MAQUINAS EQUIPAMENTOS LTDA",
      "documento": "07.453.141/0001-09",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2100,7 +4042,32 @@
      "id_api": 811756,
      "fornecedor": "SIMPRO PUBLICACOES E TELEPROCESSAMENTO LTDA",
      "documento": "52.704.921/0001-39",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2118,7 +4085,32 @@
      "id_api": 811821,
      "fornecedor": "EMPRESA BRASIL DE COMUNICACAO S.A. - EBC",
      "documento": "09.168.704/0001-42",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2136,7 +4128,32 @@
      "id_api": 822672,
      "fornecedor": "ERM COMERCIO E DISTRIBUICAO LTDA",
      "documento": "29.791.171/0001-68",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2154,7 +4171,32 @@
      "id_api": 102500,
      "fornecedor": "CENTRO DE APOIO AO AUTISTA DE OSASCO LTDA",
      "documento": "33.417.101/0001-11",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2172,7 +4214,32 @@
      "id_api": 814175,
      "fornecedor": "BIOSFERA CONTROLE E IMUNIZACAO LTDA",
      "documento": "02.415.173/0001-04",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2192,10 +4259,26 @@
      "documento": "59.585.354/0001-98",
      "responsaveis": [
       {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
        "nome": "Renato Sanatana Cordeiro",
        "bi": "NBI N° 41 - FISC ADM 3, DE 10 MAR 26",
-       "papel": "Fiscal",
+       "papel": "Fiscal (tipo não informado)",
        "subst": []
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -2215,7 +4298,32 @@
      "id_api": 854686,
      "fornecedor": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S.A.",
      "documento": "61.695.227/0001-93",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2233,7 +4341,32 @@
      "id_api": 850493,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
      "documento": "41.569.982/0001-14",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2251,7 +4384,32 @@
      "id_api": 855149,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
      "documento": "41.569.982/0001-14",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2269,7 +4427,32 @@
      "id_api": 855349,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
      "documento": "41.569.982/0001-14",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2287,7 +4470,32 @@
      "id_api": 854986,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
      "documento": "41.569.982/0001-14",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2305,7 +4513,32 @@
      "id_api": 727734,
      "fornecedor": "NXT SAUDE LTDA",
      "documento": "51.242.235/0001-20",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2323,7 +4556,32 @@
      "id_api": 868093,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
      "documento": "41.569.982/0001-14",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2341,7 +4599,32 @@
      "id_api": 868780,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
      "documento": "41.569.982/0001-14",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2359,7 +4642,32 @@
      "id_api": 277330,
      "fornecedor": "CLARO S.A.",
      "documento": "40.432.544/0001-47",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2377,7 +4685,32 @@
      "id_api": 909909,
      "fornecedor": "MINERVA ENGENHARIA LTDA",
      "documento": "35.147.368/0001-61",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2395,7 +4728,32 @@
      "id_api": 909860,
      "fornecedor": "FABIANE KROLOW LTDA",
      "documento": "35.798.947/0001-74",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2413,7 +4771,32 @@
      "id_api": 277835,
      "fornecedor": "AIRES TURISMO LTDA",
      "documento": "06.064.175/0001-49",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2439,10 +4822,22 @@
        "subst": []
       },
       {
-       "nome": "Rodrigo Pires da Silva",
-       "bi": "BI NR 82/2023 AGSP",
-       "papel": "Fiscal administrativo substituto",
-       "subst": []
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "sem titular",
+       "subst": [
+        "Rodrigo Pires da Silva"
+       ],
+       "bi": "BI NR 82/2023 AGSP"
       }
      ],
      "alertas_resp": [
@@ -2468,6 +4863,22 @@
        "bi": "BI Nº 82/2023 AGSP",
        "papel": "Gestor",
        "subst": []
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -2493,6 +4904,22 @@
        "bi": "BI Nº 82/2023 AGSP",
        "papel": "Gestor",
        "subst": []
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -2520,6 +4947,14 @@
        "subst": []
       },
       {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
        "nome": "Igor Vechiato Betoni",
        "bi": "82/2023",
        "papel": "Fiscal administrativo",
@@ -2541,7 +4976,32 @@
      "id_api": 954676,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
      "documento": "41.569.982/0001-14",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2559,7 +5019,32 @@
      "id_api": 954729,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
      "documento": "41.569.982/0001-14",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2583,6 +5068,22 @@
        "bi": "BI Nº 82/2023 AGSP",
        "papel": "Gestor",
        "subst": []
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -2602,7 +5103,32 @@
      "id_api": 1017499,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
      "documento": "41.569.982/0001-14",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2620,7 +5146,32 @@
      "id_api": 1012712,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
      "documento": "41.569.982/0001-14",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2644,6 +5195,22 @@
        "bi": "BI Nº 82/2023 AGSP",
        "papel": "Gestor",
        "subst": []
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -2663,7 +5230,32 @@
      "id_api": 1034807,
      "fornecedor": "CAMALEAO ENGENHARIA LTDA",
      "documento": "41.569.982/0001-14",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2687,6 +5279,22 @@
        "bi": "BI Nº 82/2023 AGSP",
        "papel": "Gestor",
        "subst": []
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -2712,6 +5320,22 @@
        "bi": "BI Nº 82/2023 AGSP",
        "papel": "Gestor",
        "subst": []
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
       }
      ],
      "alertas_resp": [
@@ -2731,7 +5355,32 @@
      "id_api": 329470,
      "fornecedor": "NOTRE DAME INTERMEDICA SAUDE S.A.",
      "documento": "44.649.812/0258-07",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2749,7 +5398,32 @@
      "id_api": 283985,
      "fornecedor": "FRUI VITA CLINICA MULTIDISCIPLINAR LTDA",
      "documento": "45.970.166/0001-79",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2767,7 +5441,32 @@
      "id_api": 584111,
      "fornecedor": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
      "documento": "34.028.316/0031-29",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]
@@ -2785,7 +5484,32 @@
      "id_api": 672226,
      "fornecedor": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
      "documento": "17.858.631/0001-49",
-     "responsaveis": [],
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ]

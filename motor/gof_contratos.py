@@ -98,14 +98,28 @@ def responsaveis(lista):
             continue
         item = {"nome": nome, "bi": str(r.get("portaria") or "").strip()[:80]}
         (sub if pp[2] else tit).setdefault(pp[:2], []).append(item)
-    linhas = []
-    for chave in sorted(set(tit) | set(sub)):
+    def bloco(chave, rotulo, falta):
         ts, ss = tit.get(chave, []), sub.get(chave, [])
         if ts:
-            for i, x in enumerate(ts):
-                linhas.append(dict(x, papel=chave[1], subst=[s["nome"] for s in ss] if i == 0 else []))
-        else:
-            linhas += [dict(s, papel=chave[1] + " substituto", subst=[]) for s in ss]
+            return [dict(x, papel=rotulo, subst=[s["nome"] for s in ss] if i == 0 else []) for i, x in enumerate(ts)]
+        if ss:  # só substituto designado: a linha diz que falta o titular
+            return [{"papel": rotulo, "nome": None, "falta": falta, "motivo": "sem titular",
+                     "subst": [s["nome"] for s in ss], "bi": ss[0]["bi"]}]
+        return []
+
+    def vazio(rotulo, falta):
+        return [{"papel": rotulo, "nome": None, "falta": falta, "motivo": "não cadastrado", "subst": [], "bi": ""}]
+
+    # Linhas fixas (30/11/2026): gestor e fiscal técnico obrigatórios (vermelho); administrativo em cinza,
+    # porque só pesa nos serviços com mão de obra dedicada. «Fiscal» sem tipo ocupa a linha do técnico.
+    G, T, A, S, Q, F = ((1, "Gestor"), (2, "Fiscal técnico"), (3, "Fiscal administrativo"),
+                        (4, "Fiscal setorial"), (5, "Fiscal requisitante"), (6, "Fiscal"))
+    linhas = bloco(G, "Gestor", "red") or vazio("Gestor", "red")
+    tec = bloco(T, "Fiscal técnico", "red")
+    gen = bloco(F, "Fiscal (tipo não informado)", "red")
+    linhas += (tec + gen) if tec else (gen or vazio("Fiscal técnico", "red"))
+    linhas += bloco(A, "Fiscal administrativo", "grey") or vazio("Fiscal administrativo", "grey")
+    linhas += bloco(S, "Fiscal setorial", "grey") + bloco(Q, "Fiscal requisitante", "grey")
     gest = [k for k in set(tit) | set(sub) if k[0] == 1]
     fisc = [k for k in set(tit) | set(sub) if k[0] > 1]
     if not tit and not sub:

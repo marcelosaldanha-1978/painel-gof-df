@@ -34,9 +34,22 @@ def test_alertas_sem_fiscal_e_so_substituto():
     _, A = C.responsaveis([r("Gestor", "***.1-** - A B")])
     assert A == ["Sem fiscal ativo"]
     L, A = C.responsaveis([r("Gestor", "x - A B"), r("Fiscal Técnico Substituto", "x - C D")])
-    assert A == ["Fiscal só substituto, sem titular"] and L[1]["papel"] == "Fiscal técnico substituto"
-    _, A = C.responsaveis([])
+    assert A == ["Fiscal só substituto, sem titular"]
+    assert L[1]["papel"] == "Fiscal técnico" and L[1]["nome"] is None and L[1]["motivo"] == "sem titular" and L[1]["subst"] == ["C D"]
+    L, A = C.responsaveis([])
     assert A == ["Sem gestor nem fiscal cadastrado"]
+    assert [(x["papel"], x["falta"], x["motivo"]) for x in L] == [
+        ("Gestor", "red", "não cadastrado"), ("Fiscal técnico", "red", "não cadastrado"),
+        ("Fiscal administrativo", "grey", "não cadastrado")]
+
+
+def test_linhas_fixas_fiscal_sem_tipo_ocupa_a_linha_do_tecnico():
+    L, _ = C.responsaveis([r("Fiscal", "x - E F")])
+    assert [x["papel"] for x in L] == ["Gestor", "Fiscal (tipo não informado)", "Fiscal administrativo"]
+    assert L[1]["nome"] == "E F" and L[0]["falta"] == "red" and L[2]["falta"] == "grey"
+    L, _ = C.responsaveis([r("Fiscal Técnico", "x - A B"), r("Fiscal", "x - E F"), r("Fiscal Setorial", "x - G H")])
+    assert [x["papel"] for x in L] == ["Gestor", "Fiscal técnico", "Fiscal (tipo não informado)",
+                                       "Fiscal administrativo", "Fiscal setorial"]
 
 
 def test_montar_com_ler_resp_e_sem_favorecido_nao_le():
