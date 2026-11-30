@@ -80,7 +80,7 @@ def montar(hoje, exercicio, regua=None, liquidacao=None, rp=None, calendario=Non
     def add(omds, a):
         por.setdefault(omds, []).append(a)
 
-    # 1, 2 e 7 · restos a pagar por ano de inscrição
+    # 1 e 7 · restos a pagar por ano de inscrição (numeração do README)
     for x in ((rp or {}).get("por_ug") or []) if not (rp or {}).get("ausente") else []:
         ano, ug, o = x["ano"], x["ug"], x["omds"]
         saldo = (x.get("a_liquidar") or 0) + (x.get("em_liquidacao") or 0)
@@ -116,7 +116,7 @@ def montar(hoje, exercicio, regua=None, liquidacao=None, rp=None, calendario=Non
                        "Será reinscrito em 31/12/%d e bloqueado em 30/06/%d se não for liquidado. Ultimar a liquidação."
                        % (exercicio, exercicio + 1), saldo, "Dtz 6.b.3; Dec. 93.872, art. 68, § 2º", det=("rp", ano, "a_liquidar")))
 
-    # 3 · NE do exercício a liquidar: indicação para RPNP · 6 · mais de 60 dias
+    # 2 · NE do exercício a liquidar: indicação para RPNP · 5 · mais de 60 dias (numeração do README)
     for o, r in ((liquidacao or {}).get("por_omds") or {}).items():
         for ug, x in (r.get("por_ug") or {}).items():
             al = x.get("a_liquidar") or 0
@@ -140,7 +140,7 @@ def montar(hoje, exercicio, regua=None, liquidacao=None, rp=None, calendario=Non
                            "Avaliar novo fornecedor, devolução do crédito ou anulação, e se cabe inscrever em restos a pagar.",
                            m60, "Dtz 6.d.1 e 6.e.1", det=("liq", "mais60")))
 
-    # 5 · saldos residuais de NE (só quando a lista por NE existe)
+    # 6 · saldos residuais de NE (só quando a lista por NE existe)
     resid = {}
     for x in (liquidacao or {}).get("por_ne") or []:
         v = x.get("a_liquidar") or 0
@@ -153,7 +153,7 @@ def montar(hoje, exercicio, regua=None, liquidacao=None, rp=None, calendario=Non
         add(o, _av(ug, "gray", ("%d NE com saldo residual" % nn) if nn != 1 else "1 NE com saldo residual",
                    "Saldo abaixo de R$ 100 por NE: cancelar.", v, "Dtz 6.d.2", det=("liq", "resid")))
 
-    # 4 · crédito em tela com prazo da NC · 3 · liquidado a pagar
+    # 4 · crédito em tela com prazo da NC · 3 · liquidado a pagar (numeração do README)
     d_rec = data_recolhimento
     for o, r in ((regua or {}).get("por_omds") or {}).items():
         for ug, x in (r.get("por_ug") or {}).items():

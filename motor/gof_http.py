@@ -19,7 +19,9 @@ CACHE = None  # pasta de cache (opcional): cada URL respondida uma vez por colet
 def contexto_tls():
     """TLS sem a troca de chaves pós-quântica (X25519MLKEM768), padrão do OpenSSL 3.5 do Python 3.14 do GitHub Actions.
     Medido em 30/11/2026 (diag-contratos.yml): com ela, o servidor do Contratos.gov.br derruba a conexão
-    («Connection reset by peer»; curl --curves X25519MLKEM768 = 000); sem ela, 200. Do PC (OpenSSL 3.0) nunca falhou."""
+    («Connection reset by peer»; curl --curves X25519MLKEM768 = 000); sem ela, 200. Do PC (OpenSSL 3.0) nunca falhou.
+    Onde o Python tem set_groups, os grupos ficam X25519, P-256 e P-384; sem ele (Python 3.14 do runner, medido no
+    diag-contratos de 30/11/2026), set_ecdh_curve deixa só P-256. A verificação do certificado segue ligada."""
     ctx = ssl.create_default_context()
     if hasattr(ctx, "set_groups"):
         ctx.set_groups("X25519:P-256:P-384")
