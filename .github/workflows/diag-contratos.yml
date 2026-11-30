@@ -14,25 +14,42 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.14'
-      - name: Mesmo cliente da montagem (urllib), UG a UG, com o erro exato
+      - name: Hipótese TLS pós-quântico (OpenSSL 3.5 manda X25519MLKEM768; firewall do servidor derruba)
         run: |
+          set +e
+          U=https://contratos.comprasnet.gov.br/api/contrato/ug/160336
+          curl --version | head -2
+          echo "curl padrao:"; curl -s -o /dev/null -w "http=%{http_code}
+" --max-time 40 $U
+          echo "curl com MLKEM:"; curl -s -o /dev/null -w "http=%{http_code}
+" --max-time 40 --curves X25519MLKEM768 $U
+          echo "curl sem MLKEM:"; curl -s -o /dev/null -w "http=%{http_code}
+" --max-time 40 --curves X25519:prime256v1 $U
+          printf 'openssl_conf = oi
+[oi]
+ssl_conf = ss
+[ss]
+system_default = sd
+[sd]
+Groups = X25519:P-256:P-384
+' > /tmp/ossl.cnf
           cd motor
-          python - <<'PY'
-          import time, urllib.request, json, ssl
+          cat > /tmp/t.py <<'PY'
+          import time, urllib.request, json, ssl, sys
           import gof_capacidade as cap
-          print("openssl:", ssl.OPENSSL_VERSION)
+          print(sys.argv[1], ssl.OPENSSL_VERSION, "set_groups" if hasattr(ssl.SSLContext, "set_groups") else "sem set_groups")
           for ug in ("160336", "160285", "160529"):
-              url = cap.CTR + "/contrato/ug/%s" % ug
               t0 = time.time()
               try:
-                  req = urllib.request.Request(url, headers={"accept": "application/json", "user-agent": "painel-gof-baaplog"})
-                  with urllib.request.urlopen(req, timeout=120) as r:
-                      b = r.read()
-                  d = json.loads(b.decode("utf-8"))
-                  print(ug, "ok", len(d), "contratos", len(b), "bytes", round(time.time() - t0, 1), "s")
+                  req = urllib.request.Request(cap.CTR + "/contrato/ug/%s" % ug, headers={"accept": "application/json", "user-agent": "painel-gof-baaplog"})
+                  with urllib.request.urlopen(req, timeout=60) as r:
+                      d = json.loads(r.read().decode("utf-8"))
+                  print(" ", ug, "ok", len(d), round(time.time() - t0, 1), "s")
               except Exception as e:
-                  print(ug, "ERRO", type(e).__name__, str(e)[:300], round(time.time() - t0, 1), "s")
+                  print(" ", ug, "ERRO", str(e)[:120], round(time.time() - t0, 1), "s")
           PY
+          python /tmp/t.py padrao
+          OPENSSL_CONF=/tmp/ossl.cnf python /tmp/t.py sem_mlkem
       - name: IP de saída do runner
         run: curl -s --max-time 20 https://api.ipify.org; echo
       - name: Variações de host e cliente
