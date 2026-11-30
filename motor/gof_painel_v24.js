@@ -45,10 +45,10 @@ if(CT!==undefined){var ec=sec("contratos","tcontratos");
   (CT.ressalvas||[]).forEach(function(r){c+='<p class="note orange">'+esc(r)+'</p>';});
   (CT.por_omds||[]).forEach(function(o){c+='<div class="card"><h3 class="cb">'+brasao(o.omds||o.rotulo,"brm")+'<span>'+esc(o.rotulo)+' <span class="un">· UG '+esc(o.ug)+'</span></span></h3>';
    if(o.indisponivel){c+='<p class="note orange">Fonte indisponível na coleta.</p></div>';return;}
-   c+='<div class="kv"><span>Vigentes</span><b>'+n(o.quantidade)+'<small>teto '+mi(o.teto_total)+'</small></b></div><div class="kv"><span>Vencem em até 90 · 180 · 365 dias</span><b>'+n(o.vencem_90)+' · '+n(o.vencem_180)+' · '+n(o.vencem_365)+'</b></div>';
-   if(o.contratos&&o.contratos.length){c+='<details><summary>Ver os '+n(o.contratos.length)+' contratos</summary><div style="overflow-x:auto"><table '+tb+'><thead><tr><th '+tl+'>Número</th><th '+tl+'>Objeto</th>'+(o.contratos[0].fornecedor!==undefined?'<th '+tl+'>Contratado</th><th '+tl+'>CNPJ/CPF</th>':'')+'<th '+th+'>Fim</th><th '+th+'>Dias</th><th '+th+'>Valor global (teto)</th></tr></thead><tbody>';
-    o.contratos.forEach(function(k){var cor=k.dias_para_vencer<=90?"red":(k.dias_para_vencer<=180?"orange":"");c+='<tr><td '+tl+'>'+esc(k.numero)+'</td><td '+tl+'>'+esc(k.objeto)+'</td>'+(k.fornecedor!==undefined?'<td '+tl+'>'+esc(k.fornecedor)+'</td><td '+tl+'>'+esc(k.documento)+'</td>':'')+'<td '+td+'>'+esc(String(k.vigencia_fim).split("-").reverse().join("/"))+'</td><td '+td+'><span class="'+cor+'">'+n(k.dias_para_vencer)+'</span></td><td '+td+'>'+rs(k.valor_global_teto)+'</td></tr>';});
-    c+='</tbody></table></div></details>';}
+   c+='<div class="kv"><span>Vigentes</span><b>'+n(o.quantidade)+'<small>teto '+mi(o.teto_total)+'</small></b></div>'+'<p class="lbl ctl">Vencem em até</p><div class="ctv">'+[[o.vencem_90,'90 dias','red'],[o.vencem_180,'180 dias','orange'],[o.vencem_365,'365 dias','']].map(function(z){return '<div><b class="'+(z[0]>0?z[2]:'')+'">'+n(z[0])+'</b><span>'+z[1]+'</span></div>';}).join('')+'</div>';
+   if(o.contratos&&o.contratos.length){c+='<details><summary>Ver os '+n(o.contratos.length)+' contratos</summary><div class="avd ctr">';
+    o.contratos.forEach(function(k){var d=k.dias_para_vencer,cor=d<=90?"red":(d<=180?"orange":"");var fim=String(k.vigencia_fim).split("-").reverse().join("/");var quem=[k.fornecedor,k.documento].filter(function(s){return s;}).map(esc).join(' · ');c+='<details class="ctc"><summary><div class="cth"><span class="ne">'+esc(k.tipo||'Contrato')+' '+esc(k.numero)+'</span><span class="vl">'+rs(k.valor_global_teto)+'</span></div>'+(quem?'<small>'+quem+'</small>':'')+'<small class="'+cor+'">vence em '+esc(fim)+' · '+(d<0?'vencido':'faltam\u00a0'+n(d)+'\u00a0dias')+'</small>'+'<small class="cto">'+esc(k.objeto)+'</small></summary></details>';});
+    c+='</div></details>';}
    c+='</div>';});}
  ec.innerHTML=c;if(nv)nv.innerHTML+='<a href="#contratos">Contratos</a>';}
 })();
