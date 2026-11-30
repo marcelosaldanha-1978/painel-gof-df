@@ -86,7 +86,7 @@ O motor é o mesmo do [painel GOF-BaApLog](https://github.com/marcelosaldanha-19
 | **Adulteração** | action trocada num workflow; force push na `main`; número alterado | actions por SHA de 40 caracteres e zizmor (portão 7); ruleset 28172897; recálculo independente (portão 3) | quem tiver o token de disparo pode alterar o código e, com ele, a montagem (ver «Token de disparo») |
 | **Repúdio** | não saber quem publicou o quê | cada montagem que muda dados grava um commit do bot com o id da execução; `SHA256SUMS` por dia em `dados/painel/<data>/`; resumo da execução no Actions | os commits não são assinados; o `SHA256SUMS` prova integridade, não autoria, porque fica no mesmo repositório; o resumo some com a retenção dos logs |
 | **Vazamento** | CPF inteiro na página; segredo no código; chave lida por código malicioso | máscara na ponte e no motor; `verificar_saida.py` (portão 5); varredura de segredos do GitHub com bloqueio no push | o favorecido autorizado fica no histórico público, por decisão do responsável; dependência comprometida no job da montagem (ver «Riscos aceitos») |
-| **Indisponibilidade** | TG, Drive, Contratos.gov.br ou GitHub fora do ar | fonte que falha mantém o arquivo anterior; portão reprovado mantém a página anterior; agenda de reserva; vigia abre issue | a agenda do GitHub atrasa horas, e o vigia ainda não executou nenhuma vez (até 30/11/2026); a página pode ficar com dado de dias atrás, sempre com a data à vista |
+| **Indisponibilidade** | TG, Drive, Contratos.gov.br ou GitHub fora do ar | fonte que falha mantém o arquivo anterior; portão reprovado mantém a página anterior; agenda de reserva; vigia abre issue | a agenda do GitHub atrasa horas, e a do vigia ainda não tinha rodado até 30/11/2026 (o caminho do alerta foi provado à mão nesse dia); a página pode ficar com dado de dias atrás, sempre com a data à vista |
 | **Elevação de privilégio** | workflow ganhando escrita que não precisa | `contents: read` no topo dos 4 workflows; escrita só nos jobs que gravam; `persist-credentials: false`; a CI não recebe os segredos do repositório | o job que grava também instala as dependências e roda os portões (ver «Pontos em aberto») |
 
 ---
@@ -226,7 +226,7 @@ A página publicada **não faz nenhum pedido externo**: o portão 6 reprova se o
 
 ## 🧩 Pontos em aberto
 
-Lacunas conhecidas, levantadas na auditoria independente de 30/11/2026. Ainda **não decididas** pelo responsável; ficam aqui para o leitor saber o que existe e o que não existe.
+Lacunas conhecidas, levantadas na auditoria independente de 30/11/2026 (a prova manual do vigia, também levantada ali, foi feita no mesmo dia). As demais ainda **não foram decididas** pelo responsável; ficam aqui para o leitor saber o que existe e o que não existe.
 
 | Lacuna | O que mudaria | Custo | Benefício |
 |---|---|---|---|
@@ -236,7 +236,6 @@ Lacunas conhecidas, levantadas na auditoria independente de 30/11/2026. Ainda **
 | Análise de código | CodeQL na configuração padrão (gratuito em repositório público) | quase nenhum | médio |
 | Proveniência e marcos | atestação do que se publica (`actions/attest`), regra para as tags | baixo | médio, para o Repúdio |
 | Política de conteúdo da página | `Content-Security-Policy` por `<meta>`, com o hash do script | baixo | médio: «sem pedido externo» vira regra do navegador |
-| Vigia sem execução | disparo manual de prova, com data simulada | quase nenhum | alto: prova o caminho da issue |
 | Verificador só na página e no `dados.json` | rodar a busca de CPF inteiro em tudo o que o commit da montagem grava | baixo | médio |
 
 ---
