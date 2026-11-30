@@ -47,17 +47,20 @@ if(RP!==undefined){var el=sec("rpano","trpano");
    function linhas(x,cl){return cam.map(function(c){return '<div class="avr'+cl+'"><span>'+c[0]+'</span><span class="vl">'+rs(val(x,c[1]))+'</span></div>';}).join('')+'<div class="avr'+cl+'"><span>Índice</span><span class="vl">'+(x.indice==null?"—":pc(x.indice))+'</span></div>';}
    function vazio(){return {inscrito:0,liquidado:0,cancelado:0,a_liquidar:0,em_liquidacao:0,bloqueado:0,indice:null};}
    var T=L.filter(function(x){return x.ano==="total";})[0],A=L.filter(function(x){return x.ano!=="total";});
-   // régua única (30/11): vermelho se o cancelamento cai em até 90 dias com saldo, laranja até 180
-   function corA(x){var al=val(x,null);if(x.ano==="total"||al<0.005||!x.cancelamento)return '';var d=Math.round((new Date(x.cancelamento+"T00:00:00")-hoje)/864e5);return d<=90?'red':(d<=180?'orange':'');}
-   function dt(v){return esc(String(v).split("-").reverse().join("/"));}
-   if(T){var opc=function(lbl,v){return v>0.005?'<div class="kv"><span>'+lbl+'</span><b>'+rs(v)+'</b></div>':'';};
-    h+='<div class="rpm"><div class="kv"><span>A liquidar</span><b>'+rs(val(T,null))+'<small>de '+mi(T.inscrito)+' inscritos</small></b></div>'
-     +'<div class="kv"><span>Índice</span><b>'+(T.indice==null?"—":pc(T.indice))+'<small>liquidado '+mi(T.liquidado)+'</small></b></div>'+opc('Cancelado',T.cancelado)+opc('Bloqueado',T.bloqueado)
-     +'<p class="lbl ctl">A liquidar por ano de inscrição (R$)</p><div class="ctv">'+A.map(function(x){var c=corA(x);var v=val(x,null);return '<div><b class="'+(v<0.005?'zero':c)+'">'+(v<0.005?'zerado':mi(v).replace('R$\u00a0',''))+'</b><span>'+esc(x.ano)+' · '+(x.indice==null?"—":pc(x.indice))+'</span></div>';}).join('')+'</div>';
+   if(T){h+='<div class="rpm">'+cam.map(function(c){return '<div class="kv"><span>'+c[0]+'</span><b>'+rs(val(T,c[1]))+'</b></div>';}).join('')+'<div class="kv"><span>Índice</span><b>'+(T.indice==null?"—":pc(T.indice))+'</b></div>';
+    // o que abre no toque (reanálise de 30/11): cada ano só com o prazo e as UG que têm saldo, sem repetir o total do ano;
+    // a UG sem restos no ano fica numa linha; o total por UG só aparece quando o saldo está em mais de uma UG
+    function corA(x){if(val(x,null)<0.005||!x.cancelamento)return '';var d=Math.round((new Date(x.cancelamento+"T00:00:00")-hoje)/864e5);return d<=90?'red':(d<=180?'orange':'');}
+    function dt(v){return esc(String(v).split("-").reverse().join("/"));}
+    function tem(u){return u.inscrito>0.005||val(u,null)>0.005;}
+    function blocoUG(par){return tem(par[1])?'<p class="rpu">UG '+esc(par[0])+'</p>'+linhas(par[1],' rps'):'<p class="rpu">UG '+esc(par[0])+' <i>· sem restos a pagar</i></p>';}
     h+='<details class="rpd"><summary>Ver por ano e por UG</summary><div class="avd ctr">';
-    A.concat([T]).forEach(function(x){var tot=x.ano==="total",c=corA(x);
-     var us=ugs.map(function(g){var u=tot?somaUG(g):(U.filter(function(z){return z.ano===x.ano&&z.ug===g;})[0]||vazio());if(!tot)u.indice=ix(u);return u.inscrito<0.005&&val(u,null)<0.005?'<p class="rpu">UG '+esc(g)+' <i>· sem restos a pagar</i></p>':'<p class="rpu">UG '+esc(g)+'</p>'+linhas(u,' rps');}).join('');
-     h+='<details class="ctc"><summary><div class="cth"><span class="ne">'+(tot?'Total':esc(x.ano))+'</span><span class="vl">'+rs(val(x,null))+'</span></div><small>a liquidar · índice '+(x.indice==null?"—":pc(x.indice))+'</small>'+(tot?'':'<small class="'+c+'">cancelamento em '+dt(x.cancelamento)+'</small>')+'</summary><div class="ctb">'+(tot?'':linhas(x,'')+'<div class="avr"><span>Prazo legal</span><span class="vl">bloq. '+dt(x.bloqueio)+'<br>canc. '+dt(x.cancelamento)+'</span></div>')+us+'</div></details>';});
+    A.forEach(function(x){var c=corA(x);
+     var P=ugs.map(function(g){var u=U.filter(function(z){return z.ano===x.ano&&z.ug===g;})[0]||vazio();u.indice=ix(u);return [g,u];});
+     h+='<details class="ctc"><summary><div class="cth"><span class="ne">'+esc(x.ano)+'</span><span class="vl">'+rs(val(x,null))+'</span></div><small>a liquidar · índice '+(x.indice==null?"—":pc(x.indice))+'</small><small class="'+c+'">cancelamento em '+dt(x.cancelamento)+'</small></summary><div class="ctb"><div class="avr"><span>Bloqueio</span><span class="vl">'+dt(x.bloqueio)+'</span></div>'+P.filter(function(z){return tem(z[1]);}).concat(P.filter(function(z){return !tem(z[1]);})).map(blocoUG).join('')+'</div></details>';});
+    var PT=ugs.map(function(g){var u=somaUG(g);return [g,u];}),comT=PT.filter(function(z){return tem(z[1]);});
+    if(comT.length>1)h+='<details class="ctc"><summary><div class="cth"><span class="ne">Total por UG</span><span class="vl">'+rs(val(T,null))+'</span></div><small>a liquidar · índice '+(T.indice==null?"—":pc(T.indice))+'</small></summary><div class="ctb">'+PT.map(blocoUG).join('')+'</div></details>';
+    else if(comT.length===1)h+='<p class="rpn">Todo o saldo da OM está na UG '+esc(comT[0][0])+(PT.length>1?'; a UG '+PT.filter(function(z){return !tem(z[1]);}).map(function(z){return esc(z[0]);}).join(', ')+' não tem restos a pagar':'')+'.</p>';
     h+='</div></details></div>';}
    h+=(L.some(function(x){return x.excetuado>0.005;})?'<p class="note">Inclui saldo excetuado do cancelamento (Lei 14.133/2021, art. 105).</p>':'')+AL.filter(function(a){return a.omds===o;}).map(alertaRP).join("")+'</div>';});
   if(RP.por_ne&&RP.por_ne.length){h+='<div class="card"><details><summary>Restos a pagar a liquidar por NE e favorecido ('+n(RP.por_ne.length)+' NE)</summary>'+listaNE(RP.por_ne,function(x){return {ne:x.ne,v:x.a_liquidar,l1:[esc(x.favorecido)],l2:['inscrito em '+esc(x.ano)]};})+'</details></div>';}}
