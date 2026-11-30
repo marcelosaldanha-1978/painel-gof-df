@@ -3,12 +3,13 @@
 gof_google.py (v1, 07nov2026) — token de acesso da conta de serviço SÓ DE LEITURA (papel Leitor na pasta da ponte).
 
 A chave vem do segredo `GOOGLE_SA_JSON` (conteúdo do JSON) ou, localmente, de `GOOGLE_SA_KEY_FILE` (caminho).
-Escopos: somente leitura de planilhas e do Drive. Nunca imprime nem grava a chave ou o token.
+Escopo: somente leitura do Drive (30/11/2026: saiu o de planilhas, herdado do painel-mãe e sem uso na DF).
+Nunca imprime nem grava a chave ou o token.
 """
 import json
 import os
 
-ESCOPOS = ("https://www.googleapis.com/auth/spreadsheets.readonly", "https://www.googleapis.com/auth/drive.readonly")
+ESCOPOS = ("https://www.googleapis.com/auth/drive.readonly",)
 
 
 def credencial():
