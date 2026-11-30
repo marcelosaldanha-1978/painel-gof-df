@@ -1,7 +1,6 @@
 {
  "meta": {
-  "versao_motor": "0.4",
-  "regra_vinculo": "2.0",
+  "versao_motor": "0.5",
   "base_b1": "liquido",
   "hoje": "2026-11-30",
   "fase": "A",
@@ -11,7 +10,7 @@
     "arquivo": "ultimo.json",
     "sha256": "4eadc8704edcd6d803a0a744780824d51041d57f02d02b228efbc0ee9f3f4139",
     "data_dado": "2026-11-27",
-    "nota": "extrato sem pessoa; vínculo v2.0"
+    "nota": "extrato sem pessoa"
    },
    {
     "nome": "liquidacao",
@@ -48,7 +47,6 @@
   "idade_b1_dias_uteis": 1,
   "b1_fresco": true,
   "dias_uteis_fresco": 2,
-  "dias_pendencias_amarelo": 14,
   "fonte_b1_motivo": "TG fresco (1 dias uteis)",
   "data_portal": "2026-11-25",
   "data_tg": "2026-11-27"
@@ -153,16 +151,8 @@
    "ne_emitidas": 1976,
    "ne_anuladas": 257,
    "nota": "Líquido = emissão + reforço − anulação. A emissão bruta não soma os reforços nem desconta as anulações (inclusive de NE anuladas e reemitidas). O ritmo mensal usa o mês de emissão da NE."
-  },
-  "vinculo_gcalc": {
-   "regra": "chave SIASG da NE (v2.0): UASG + modalidade 05 + número/ano do pregão da carteira",
-   "pregoes": [],
-   "ne": 0,
-   "valor": 0
   }
  },
- "b3": null,
- "b4": null,
  "encerramento": {
   "norma": "Portaria SEF/C Ex nº 399, de 24/09/2026 (EB90-D-08.001)",
   "marcos": [
@@ -233,8 +223,6 @@
   "credito_por_ugr": null,
   "vedadas": null
  },
- "capacidade": null,
- "dispensa": null,
  "liquidacao": {
   "data_dado": "2026-11-27",
   "fonte": "TG, assinatura «Emissão 5229 x execução 6229 por NE 2026» (contas 6229201xx), pela ponte P-041",
