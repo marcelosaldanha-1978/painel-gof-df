@@ -53,8 +53,8 @@ def test_calcular_vencido_piso_e_teto():
                        '"PRAZO DE EMPENHO 30 DEZ 26"', '"DESC"', '"20/11/2026"', '"50,00"']) + "\n")
     mov = ('T\n\n' + "\t".join(['"Emitente - UG"', '""', '"UG Executora"', '""', '"NC"', '"NC - Descrição"', '"NC - Operação (Tipo)"',
                                  '"NC - Dia Emissão"', '"15"']) + "\n")
-    regua_so_ect = REGUA.replace('"167285","AGR","100,00","","","100,00","","100,00","","100,00","","","",""\n', "")
-    out = R.calcular(utf16(regua_so_ect), cred.encode("cp1252"), mov.encode("cp1252"), dt.date(2026, 11, 23))
+    regua_so_160285 = REGUA.replace('"167285","AGR","100,00","","","100,00","","100,00","","100,00","","","",""\n', "")
+    out = R.calcular(utf16(regua_so_160285), cred.encode("cp1252"), mov.encode("cp1252"), dt.date(2026, 11, 23))
     u = out["por_omds"]["AGR"]["por_ug"]["160285"]
     assert u["celulas_em_tela"] == 200.0
     assert u["vencido_piso"] == 150.0 and u["vencido_teto"] == 150.0
