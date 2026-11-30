@@ -16,7 +16,7 @@ for ug in ("160336", "160285", "160529"):
     t0 = time.time()
     try:
         req = urllib.request.Request(cap.CTR + "/contrato/ug/%s" % ug,
-                                     headers={"accept": "application/json", "user-agent": "painel-gof-baaplog"})
+                                     headers={"accept": "application/json", "user-agent": "painel-gof-df"})
         with urllib.request.urlopen(req, timeout=60, context=cap.TLS if sys.argv[1:] == ["corrigido"] else None) as r:
             d = json.loads(r.read().decode("utf-8"))
         print(" ", ug, "ok", len(d), round(time.time() - t0, 1), "s")

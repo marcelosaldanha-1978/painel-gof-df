@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="__TITULO__">
 <title>__TITULO__</title>
 <style>
-/* Painel GOF-BaApLog — v2 «Encerramento do exercício» (23/11/2026). Ordem = Portaria SEF/C Ex nº 399/2026:
+/* Painel GOF-DF — «Encerramento do exercício» de 2026 da DF, do AGR e do AGSP. Ordem = Portaria SEF/C Ex nº 399/2026:
    prazos (Calendário) -> crédito em tela (6.a) -> liquidação (6.d) -> restos a pagar (6.b). Cada OMDS uma a uma, UG 160 e 167.
    Padrão visual: tipografia do sistema, hierarquia por tamanho e peso, espaço, cor só para estado e sempre com texto. */
 :root{--bg:#f5f5f7;--card:#fff;--grp:#f5f5f7;--ink:#1d1d1f;--sec:#6e6e73;--ter:#6e6e73;--sep:#e5e5ea;--fill:#e8e8ed;
@@ -67,8 +67,6 @@ h2{font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.03em;margin:0
 .oh .tag{margin-left:auto}
 .ot{display:flex;align-items:center;gap:14px;min-width:0}
 img.br{width:auto;height:56px;flex:none}
-.mini-br{display:inline-flex;gap:4px;vertical-align:middle;margin-left:6px}
-img.brs{width:auto;height:20px;vertical-align:-4px}
 img.brh{display:block;width:auto;height:64px;margin:0 0 16px}img.brn{width:auto;height:18px;flex:none}
 .th2{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}.trio{display:flex;gap:10px;align-items:center}img.brt{width:auto;height:44px;flex:none}
 h3.cb{display:flex;align-items:center;gap:12px;margin:0 0 14px}img.brm{width:auto;height:36px;flex:none}
@@ -214,7 +212,7 @@ ORDEM.forEach(function(o){var g=G&&G.por_omds[o],l=L&&L.por_omds[o],e=b1[o];if(!
  ugs.forEach(function(u){var gu=g&&g.por_ug&&g.por_ug[u],lu=l&&l.por_ug&&l.por_ug[u],is160=u.slice(0,3)==="160";
   var emp=lu?lu.empenhado:(e?(is160?e.valor160:e.valor167):0),nne=e?(is160?e.ne160:e.ne167):null;
   function val(v,cls){return Math.abs(v||0)<0.005?'<b class="zero">—</b>':'<b'+(cls?' class="'+cls+'"':'')+'>'+rs(v);}
-  h+='<div class="ug"><h4>UG <b>'+esc(u)+'</b>'+(UGNOME[u]?' <span class="un">· '+esc(UGNOME[u])+'</span><span class="mini-br">'+brasao("Cia Cmdo","brs")+brasao("HCmp","brs")+'</span>':'')+'</h4>';
+  h+='<div class="ug"><h4>UG <b>'+esc(u)+'</b>'+(UGNOME[u]?' <span class="un">· '+esc(UGNOME[u])+'</span>':'')+'</h4>';
   // 1º o que a Portaria cobra agora (6.a): crédito em tela e o vencido
   if(gu&&gu.estado){var es=gu.estado,cv={red:"red",orange:"orange",amber:"amber",green:"green"}[es.cor]||"",vv=es.material?'<b>'+rs(es.valor)+'</b>':rs(es.valor),
     fx=es.faixa?(Math.abs(es.faixa[0]-es.faixa[1])<0.01?rs(es.faixa[1]):rs(es.faixa[0])+' a '+rs(es.faixa[1])):'',

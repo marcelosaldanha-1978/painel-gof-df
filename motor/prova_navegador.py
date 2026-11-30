@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gof_config as cfg  # noqa: E402
 
-# UG esperadas no bloco das OMDS: as duas de cada OMDS da OM (config/om.json); 12 na BaApLog
+# UG esperadas no bloco das OMDS: as duas de cada OMDS da OM (config/om.json); 6 na DF
 N_UG = len(cfg.ug_para_chave_intercalado())
 N_OMDS = len(cfg.chaves_omds())
 

@@ -3,11 +3,11 @@
 gof_avisos.py (v1.0, 26nov2026) — AVISOS DO ENCERRAMENTO por OMDS e UG (decisão do usuário de 26/11/2026, opção B).
 
 Recalculado em toda montagem a partir dos dados do dia: o aviso some quando a situação se resolve, entra quando aparece
-e muda de cor conforme a data da Portaria se aproxima. Só agregado por UG (nenhuma NE, nenhuma pessoa na saída).
+e muda de cor conforme a data da Portaria se aproxima. Agregado por UG; cada aviso por NE leva a lista das NE (até 60), com o favorecido onde o config libera (CPF mascarado).
 
 Fontes da regra (proposta auditada às cegas em 26/11, /mnt/project-files/df-avisos/avisos_encerramento_proposta_v1.md):
   Portaria SEF/C Ex nº 399/2026 (Diretriz «Dtz» e Calendário «ev.»); Decreto 93.872/1986, art. 68 (texto vigente no
-  Planalto em 24/11/2026). As datas vêm de `datas_avisos` do calendário do exercício (config/calendario/...json).
+  Planalto em 24/11/2026). As datas vêm do PADRAO abaixo; a chave opcional `datas_avisos` do calendário do exercício pode trocá-las.
 
 Entradas (todas opcionais; o aviso que depende de uma entrada ausente simplesmente não sai):
   regua       dados/encerramento/regua.json (com `estado` de gof_estado_tela; itens 26 e 45 desde a v1.1 da régua)

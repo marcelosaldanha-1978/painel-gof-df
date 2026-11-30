@@ -34,7 +34,7 @@ def montar(textos, dados, evento, resultado):
     b1 = (dados or {}).get("b1", {}) or {}
     rg = (dados or {}).get("regua", {}) or {}
     ok = resultado == "success"
-    out = ["### %s Montagem do painel GOF-BaApLog" % ("✅" if ok else "⛔"), "",
+    out = ["### %s Montagem do painel GOF-DF" % ("✅" if ok else "⛔"), "",
            "| Item | Resultado |", "|---|---|",
            "| Origem | %s |" % ORIGEM.get(evento or "", evento or "—"),
            "| Publicação | %s |" % ("liberada (todos os portões passaram)" if ok else "não publicada; fica a versão anterior"),

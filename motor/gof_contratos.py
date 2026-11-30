@@ -9,8 +9,8 @@ Regras da v2.4 (especificação P-003 v0.1):
   - vigente = `vigencia_fim` >= hoje (não `situacao == "Ativo"`: «ativo» não é «vigente»);
   - só despesa; campos exibidos: número, tipo, objeto (200 car.), vigência, dias para vencer, faixa, valor global
     «como teto» (o valor do instrumento, não o que foi executado);
-  - SEM fornecedor e SEM CNPJ (aguarda decisão do Diretor/OD sobre a página pública); nenhum dado de pessoa: CPF/CNPJ
-    no texto do objeto é apagado e, se o contratado for pessoa física, o objeto inteiro é omitido (auditoria de 24/11);
+  - fornecedor e CNPJ só com o favorecido liberado no config (na DF, liberado; CPF de pessoa física mascarado); sem a
+    liberação, CPF/CNPJ no texto do objeto é apagado e, se o contratado for pessoa física, o objeto inteiro é omitido;
   - o empenhado que a API informa NÃO é exibido (indício; diverge do TG). Contratos × execução virá do TG.
 Falha da API numa OMDS -> a OMDS sai com `indisponivel` e ressalva; as demais seguem. Falha em todas -> nada escrito.
 """

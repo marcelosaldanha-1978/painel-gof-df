@@ -68,8 +68,8 @@ _RE_CPF = re.compile(r"(?<![\d*])(\d{3})" + SEP_CPF + r"(\d{3})" + SEP_CPF + r"(
 
 
 def dados_pessoais(caminho=None):
-    """O que a OM mostra de favorecido (campo `dados_pessoais` do config). Sem o campo (BaApLog): nada, o corte
-    histórico. `favorecido`: nome e documento de quem recebe; `cpf`: «mascarado» (***.456.789-**, padrão do Portal da
+    """O que a OM mostra de favorecido (campo `dados_pessoais` do config). Sem o campo: nada, o corte
+    na origem. Na DF o favorecido está liberado. `favorecido`: nome e documento de quem recebe; `cpf`: «mascarado» (***.456.789-**, padrão do Portal da
     Transparência) ou «completo» (só com a página fora da internet aberta; decisão do usuário, LOG-033 do PAINEL GOF DF)."""
     om = caminho if isinstance(caminho, dict) else carregar(caminho)
     d = om.get("dados_pessoais") or {}
@@ -88,8 +88,8 @@ def mascarar_cpf(texto, modo="mascarado"):
 def pasta_ponte(caminho=None):
     """Nome da pasta privada do Drive que a ponte do TG grava e a montagem lê (`assinaturas_tg.pasta_drive`).
 
-    Sem o campo, vale o nome histórico da BaApLog. Outra OM na mesma conta Google deve ter pasta própria, para que
-    as duas cadeias não se cruzem (verificar_config reprova o nome padrão fora da BaApLog)."""
+    Sem o campo, vale o nome padrão, que é o da pasta do painel-mãe (BaApLog). Por isso a DF, que roda na mesma conta
+    Google, declara pasta própria, e o verificar_config reprova o nome padrão: as duas cadeias não se cruzam."""
     om = caminho if isinstance(caminho, dict) else carregar(caminho)
     return (om.get("assinaturas_tg") or {}).get("pasta_drive") or PASTA_PONTE_PADRAO
 
@@ -141,11 +141,6 @@ def ug_para_chave_160_depois_167(cfg=None):
     out = {o["ug160"]: o["chave"] for o in omds(cfg)}
     out.update({o["ug167"]: o["chave"] for o in omds(cfg) if o.get("ug167")})
     return out
-
-
-def uasg_para_chave(cfg=None):
-    """gof_conferencia.UASGS: UASG -> chave, na ordem."""
-    return {o["uasg"]: o["chave"] for o in omds(cfg)}
 
 
 def uasg_para_rotulo_numerico(cfg=None):

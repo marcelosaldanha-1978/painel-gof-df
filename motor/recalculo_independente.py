@@ -4,7 +4,7 @@ recalculo_independente.py (v2, 09nov2026; v1 de 07nov2026) — portão 3 do PLAN
 
 Recalcula, SEM importar o motor, os números que o `dados.json` publica, a partir das mesmas fontes brutas
 (extrato sem pessoa, carteira em JSON e atas), e compara com tolerância de R$ 0,01. Se um número não bater,
-sai com código 1 e a publicação não acontece (CI do `painel-gof-baaplog`).
+sai com código 1 e a publicação não acontece (CI e montagem do `painel-gof-df`).
 
 O que se recalcula:
   B1  total e nº de NE das 6 OMDS; por OMDS, UG 160 e 167; soma dos meses = total da OMDS.

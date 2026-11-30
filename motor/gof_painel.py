@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-gof_painel.py (v0.3, 07nov2026; v0.2 e v0.1 de 07nov2026) — motor do painel GOF-BaApLog, FASE A (PLANO v2.4; D11, LOG-132).
+gof_painel.py (v0.3, 07nov2026; v0.2 e v0.1 de 07nov2026) — motor do painel GOF-DF (motor herdado do painel-mãe GOF-BaApLog em 26/11/2026).
 
 Python deterministico: le as fontes, calcula os blocos e grava um `dados.json` e um `index.html` unico, com os dados
 embutidos, sem pedido externo. O navegador so desenha e calcula a idade do dado (frescor); nenhum numero nasce no navegador.
@@ -24,7 +24,7 @@ inteiro saem da contagem. Vinculo NE -> pregao pela chave SIASG (regra 2.0, `vin
 favorecido) so vale para o extrato do Portal (reserva) e como conferencia. Extrato versao 1 e CSV do R1 continuam lidos,
 com a base declarada («emissao bruta») no rotulo do B1.
 
-v0.3 (PLANO v2.4, LOG-141): repositorio proprio `painel-gof-baaplog` (D8). Faixa com a fonte do B1 e a idade em DIAS UTEIS
+v0.3: repositorio proprio (hoje `painel-gof-df`). Faixa com a fonte do B1 e a idade em DIAS UTEIS
 (D17 revista: ate 2 dias uteis = fresco); `fonte_b1` fica em meta (so "tg" ate o Portal entrar no runner, passo 5).
 Pendencias do coordenador com a data da ultima edicao (D20): o JSON e {"editado_em": "AAAA-MM-DD", "itens": [...]};
 a lista nua continua aceita (data desconhecida, marcada).
@@ -300,7 +300,7 @@ def coletar_atas(processos, buscar=None):
     if buscar is None:
         def buscar(cnpj, ano, seq):
             r = requests.get("https://pncp.gov.br/api/pncp/v1/orgaos/%s/compras/%s/%s/atas" % (cnpj, ano, seq),
-                             timeout=40, headers={"User-Agent": "GOF-BaApLog painel"})
+                             timeout=40, headers={"User-Agent": "painel-gof-df"})
             if r.status_code in (204, 404):
                 return []
             r.raise_for_status()
@@ -450,7 +450,7 @@ def render_html(dados):
         fim = modelo.rindex("})();\n</script>")
         modelo = modelo[:fim] + js + modelo[fim:]
         # texto livre dos blocos novos (objeto de contrato) não pode casar com marcador nem abrir tag: os dados entram
-        # por último, numa passada só, com «<» escapado no JSON (só neste caminho; a saída da BaApLog não muda)
+        # por último, numa passada só, com «<» escapado no JSON (só neste caminho)
         modelo = (modelo.replace("__BRASOES__", brasoes).replace("__HASH__", h)
                   .replace("__TITULO__", html.escape(cfg.texto("titulo_pagina"))))
         return modelo.replace("__DADOS__", corpo.replace("<", "\\u003c"))
@@ -470,7 +470,7 @@ def ler_carteira_json(caminho):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Motor do painel GOF-BaApLog, fase A")
+    ap = argparse.ArgumentParser(description="Motor do painel GOF-DF")
     ex = ap.add_mutually_exclusive_group(required=True)
     ex.add_argument("--execucao", help="glob dos CSV do TG (um por OMDS); so onde o CSV com pessoa estiver")
     ex.add_argument("--extrato", help="extrato SEM PESSOA da execucao (JSON de gerar_extrato); e o que roda na nuvem")

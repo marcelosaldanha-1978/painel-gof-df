@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Testes do motor do painel GOF-BaApLog, fase A (gof_painel v0.1, 07/11/2026; PLANO v2.1, passo 7).
+Testes do motor do painel GOF-DF (herdados do painel-mãe), fase A (gof_painel v0.1, 07/11/2026; PLANO v2.1, passo 7).
 
 O que se trava aqui:
 - B1 soma por OMDS com UG 160 e 167 separadas e ritmo mensal; NE repetida na entrada aborta;

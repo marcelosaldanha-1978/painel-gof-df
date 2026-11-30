@@ -70,7 +70,7 @@ def http(url, tentativas=8):
             return json.load(open(arq, encoding="utf-8"))
     for i in range(tentativas):
         try:
-            req = urllib.request.Request(url, headers={"accept": "application/json", "user-agent": "painel-gof-baaplog"})
+            req = urllib.request.Request(url, headers={"accept": "application/json", "user-agent": "painel-gof-df"})
             with urllib.request.urlopen(req, timeout=120, context=TLS) as r:
                 d = json.loads(r.read().decode("utf-8"))
             if CACHE:

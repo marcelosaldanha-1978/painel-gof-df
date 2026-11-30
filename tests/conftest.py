@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Torna motor/ importavel pelos testes (CI do painel-gof-baaplog)."""
+"""Torna motor/ importavel pelos testes (CI do painel-gof-df)."""
 import json
 import os
 import sys

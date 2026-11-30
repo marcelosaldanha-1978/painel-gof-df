@@ -1,8 +1,8 @@
-# painel-gof-baaplog — MONTAGEM e PUBLICACAO diaria (PLANO v2.4: D8, D12, D15, D17, D18).
-# Dois horarios por dia fora da hora cheia (D18) + disparo manual + disparo por evento (repository_dispatch, opcional, D16/D18).
-# Sequencia: portoes (suite, montagem com atas do PNCP, recalculo independente, verificador sem dado pessoal, navegador)
+# painel-gof-df — MONTAGEM e PUBLICACAO diaria do painel da DF (DF, AGR e AGSP).
+# Disparo por evento da ponte do TG (repository_dispatch csv-chegou) + agenda 07:33 e 12:33 como reserva + manual.
+# Sequencia: portoes 7, 2 e 1 -> fontes (TG, regua, RPNP, aviso 8, contratos, Portal) -> portoes 0, 3, 4, 5 e 6
 # -> grava a montagem em dados/painel/<data> e dados/painel/ultimo (historico, sem force push) -> publica no GitHub Pages.
-# Nada e publicado se um portao reprovar. Somente leitura nas fontes; usa os dois segredos da D14 (GOOGLE_SA_JSON e PORTAL_TRANSPARENCIA_API_KEY), ambos de leitura.
+# Nada e publicado se um portao reprovar. Somente leitura nas fontes; usa os dois segredos (GOOGLE_SA_JSON e PORTAL_TRANSPARENCIA_API_KEY), ambos de leitura.
 name: Montagem e publicacao
 
 on:
@@ -43,11 +43,6 @@ jobs:
           python-version: '3.14'
       - name: Dependencias
         run: pip install -r requirements.txt
-      - name: Blocos ligados no config da OM (v2.3; a mesma montagem serve a qualquer OM)
-        id: blocos
-        run: |
-          v="$(python motor/gof_config.py --bloco carteira_gcalc)"  # falha do Python derruba o passo (bash -e)
-          echo "gcalc=$v" >> "$GITHUB_OUTPUT"
       - name: Portoes 1, 2 e 7 (suite, lint, zizmor)
         env:
           GH_TOKEN: ${{ github.token }}  # so para listar tags das actions (zizmor)
@@ -55,21 +50,13 @@ jobs:
           zizmor --min-severity low --min-confidence low .github/workflows
           ruff check motor tests
           python -m pytest tests -q
-      - name: Ler a planilha GCALC (conta de servico so de leitura, D14); falha mantem o JSON versionado
-        if: steps.blocos.outputs.gcalc == '1'
-        env:
-          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
-        run: cd motor && python gof_planilha.py --saida ../dados || echo "::warning::planilha nao lida; segue com o JSON versionado"
       - name: Ponte do TG (P-041) - B1 das assinaturas via Drive; falha mantem o extrato anterior
         env:
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
-          GCALC: ${{ steps.blocos.outputs.gcalc }}
         run: |
           cd motor
           set -o pipefail
-          fichas=()
-          if [ "$GCALC" = "1" ]; then fichas=(--fichas ../dados/pncp/ultimo.json); fi
-          python gof_ponte_tg.py "${fichas[@]}" --saida ../dados/execucao 2>&1 | tee -a ../resumo_etapas.log || echo "::warning::ponte do TG sem extrato novo; segue com o vigente"
+          python gof_ponte_tg.py --saida ../dados/execucao 2>&1 | tee -a ../resumo_etapas.log || echo "::warning::ponte do TG sem extrato novo; segue com o vigente"
       - name: Ponte do TG - regua (credito em tela, vencido, RPNP) por UG; falha mantem a regua anterior
         env:
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
@@ -112,14 +99,12 @@ jobs:
         env:
           PORTAL_TRANSPARENCIA_API_KEY: ${{ secrets.PORTAL_TRANSPARENCIA_API_KEY }}
           PORTAL_DESDE: ${{ inputs.portal_desde }}
-          GCALC: ${{ steps.blocos.outputs.gcalc }}
         run: |
           cd motor
           extra=""
           if [ -n "${PORTAL_DESDE:-}" ]; then extra="--desde ${PORTAL_DESDE}"; fi
-          if [ "$GCALC" = "1" ]; then extra="$extra --fichas ../dados/pncp/ultimo.json"; fi
           python gof_portal.py --saida ../dados/portal $extra || echo "::warning::Portal nao coletado; segue com o extrato anterior"
-      - name: Portoes 3, 4 e 5 (montagem com atas do PNCP, recalculo independente, verificador)
+      - name: Portoes 0, 3, 4 e 5 (config, montagem, recalculo independente, verificador)
         id: portao
         run: |
           set -euo pipefail
@@ -140,12 +125,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           mkdir -p "dados/painel/$hoje" dados/painel/ultimo
           cp saida/dados.json saida/index.html "dados/painel/$hoje/"
-          if [ -f "saida/atas_pncp_${hoje}.json" ]; then cp "saida/atas_pncp_${hoje}.json" "dados/painel/$hoje/"; fi
           cp saida/dados.json saida/index.html dados/painel/ultimo/
           (cd "dados/painel/$hoje" && sha256sum ./* > SHA256SUMS)
-          # v2.3: so o que existe (OM sem carteira GCALC nao tem carteira, KPI nem atas)
+          # so o que existe
           git add dados/painel
-          for p in dados/carteira_processos.json dados/kpis_painel.json dados/execucao dados/liquidacao dados/encerramento/regua.json dados/encerramento/rp_por_ano.json dados/encerramento/vedados_rpnp.json dados/contratos dados/portal; do
+          for p in dados/execucao dados/liquidacao dados/encerramento/regua.json dados/encerramento/rp_por_ano.json dados/encerramento/vedados_rpnp.json dados/contratos dados/portal; do
             if [ -e "$p" ]; then git add "$p"; fi
           done
           if git diff --cached --quiet; then echo "sem mudanca"; exit 0; fi

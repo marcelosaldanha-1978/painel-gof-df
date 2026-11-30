@@ -1,4 +1,4 @@
-# Lint do painel-gof-baaplog: mesmas regras do claude-projects (pyproject.toml da raiz), sem a herança por caminho.
+# Lint do painel-gof-df.
 line-length = 120
 target-version = "py310"
 

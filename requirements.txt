@@ -1,5 +1,5 @@
-# painel-gof-baaplog — dependencias do motor e do portao (CI). Instalar: pip install -r requirements.txt
-requests>=2.31.0      # PNCP e Compras.gov (fichas e atas); Portal da Transparencia (passo 5)
+# painel-gof-df — dependencias do motor e do portao (CI). Instalar: pip install -r requirements.txt
+requests>=2.31.0      # Portal da Transparencia (reserva do B1)
 pytest>=8.0           # suite (portoes 1 e 2)
 ruff>=0.17.4,<0.19   # lint (faixa fixada: regra nova nao pode barrar a montagem sem revisao)
 zizmor>=1.0           # auditoria dos workflows (portao 7, D12)

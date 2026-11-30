@@ -22,8 +22,6 @@ V21_PONTE_ROTULO = {"BaApLog": "Cmdo BaApLog", "BCMS": "BCMS", "BMSA": "BMSA", "
                     "1oDSup": "1º D Sup"}
 V21_CAPACIDADE = {"160238": "Cmdo BaApLog", "160246": "DC Mun", "160304": "BMSA", "160307": "1º D Sup", "160321": "ECT",
                   "160329": "BCMS"}
-V21_CONFERENCIA = {"160238": "BaApLog", "160329": "BCMS", "160304": "BMSA", "160321": "ECT", "160246": "DCMun",
-                   "160307": "1oDSup"}
 V21_TR_UGS = {"160238": "BaApLog", "160329": "BCMS", "160304": "BMSA", "160321": "ECT", "160246": "DCMun",
               "160307": "1oDSup", "167238": "BaApLog", "167329": "BCMS", "167304": "BMSA", "167321": "ECT",
               "167246": "DCMun", "167307": "1oDSup"}
@@ -48,7 +46,6 @@ def test_tabelas_derivadas_iguais_as_da_v21():
     assert cfg.rotulos_curtos_diferentes() == V21_PAINEL_ROTULO
     assert _itens(cfg.rotulo_por_chave()) == _itens(V21_PONTE_ROTULO)
     assert _itens(cfg.uasg_para_rotulo_numerico()) == _itens(V21_CAPACIDADE)
-    assert _itens(cfg.uasg_para_chave()) == _itens(V21_CONFERENCIA)
     assert _itens(cfg.ug_para_chave_160_depois_167()) == _itens(V21_TR_UGS)
     assert cfg.feriados() == V21_FERIADOS
     assert cfg.feriados_ano() == V21_FER_ANO
@@ -64,7 +61,6 @@ def test_grafia_js_identica_ao_modelo_v21():
 def test_modulos_usam_o_config():
     import gcalc_transparencia as tr
     import gof_capacidade as cap
-    import gof_conferencia as conf
     import gof_painel as gp
     import gof_ponte_tg as ponte
     import gof_regua_tg as regua
@@ -74,7 +70,6 @@ def test_modulos_usam_o_config():
     assert gp.OMDS == V21_PAINEL_OMDS and gp.ROTULO_OMDS == V21_PAINEL_ROTULO and gp.FERIADOS == V21_FERIADOS
     assert ponte.OMDS_ROTULO == V21_PONTE_ROTULO
     assert cap.OMDS == V21_CAPACIDADE
-    assert conf.UASGS == V21_CONFERENCIA
     assert _itens(tr.UGS) == _itens(V21_TR_UGS)
 
 

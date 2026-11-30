@@ -164,7 +164,7 @@ def liquidacao(em, data_exec, favorecidos=None):
     r = {"data_dado": data_exec, "fonte": "TG, assinatura «Emissão 5229 x execução 6229 por NE 2026» (contas 6229201xx), pela ponte P-041",
          "regra": "a liquidar = 622920101 + 622920102; liquidado = 622920103 + 622920104; idade em dias corridos desde a emissão",
          "por_omds": por, "total": total}
-    if favorecidos is not None:  # só na OM que mostra favorecido; a saída da BaApLog não muda
+    if favorecidos is not None:  # só com o favorecido liberado no config (na DF, liberado)
         r["por_ne"] = sorted(por_ne, key=lambda x: (-x["a_liquidar"], x["ne"]))
         sem = sum(1 for x in por_ne if not x["favorecido"])
         if sem:
