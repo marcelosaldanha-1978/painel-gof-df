@@ -132,3 +132,10 @@ def test_lista_de_contratos_a_classificar(tmp_path):
     p = tmp_path / "c.json"
     p.write_text(json.dumps(dados), encoding="utf-8")
     assert [(x["numero"], x["presumida"]) for x in L.main(p)] == [("1/2026", "escopo")]
+
+
+def test_regua_unica_de_cor_do_limite():
+    ini = dt.date(2021, 1, 1)
+    teto = V.mais_meses(ini, 60)
+    assert V.limite("8666", "continuo", ini, teto, teto - dt.timedelta(120))["cor"] == "orange"
+    assert V.limite("8666", "continuo", ini, teto, teto - dt.timedelta(90))["cor"] == "red"

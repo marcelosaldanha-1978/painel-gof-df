@@ -222,7 +222,7 @@ def limite(cod, nat, ini, fim, hoje, fim_original=None):
             r["situacao"] += "; contrato inicial acima de 5 anos (art. 106): conferir"
     if r["acao"]:
         alem = "além" in r["situacao"]  # limite legal já vencido: vermelho, qualquer que seja o fim cadastrado
-        r["cor"] = "red" if alem or dias <= 180 else "orange"  # alerta sempre com cor (padrão de 30/11)
+        r["cor"] = "red" if alem or dias <= 90 else "orange"  # régua única: vermelho até 90 dias, laranja depois
     return r
 
 
