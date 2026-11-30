@@ -5,6 +5,7 @@
   <img alt="Actions" src="https://img.shields.io/badge/actions-12%2F12%20fixadas%20por%20SHA-0a84ff">
   <img alt="Permissões" src="https://img.shields.io/badge/permiss%C3%B5es-contents%3A%20read%20no%20topo%20(4%2F4)-6e6e73">
   <img alt="Varredura de segredos" src="https://img.shields.io/badge/varredura%20de%20segredos-ligada%20com%20bloqueio%20no%20push-30d158">
+  <img alt="Relato privado" src="https://img.shields.io/badge/relato%20privado%20e%20Dependabot-ligados-30d158">
   <img alt="CPF" src="https://img.shields.io/badge/CPF-sempre%20mascarado-30d158">
 </p>
 
@@ -177,7 +178,7 @@ O motor é o mesmo do [painel GOF-BaApLog](https://github.com/marcelosaldanha-19
 A CI roda, em ordem, zizmor, ruff, pytest e a montagem de prova (recálculo, verificador e navegador). Um achado deixa a CI vermelha. A montagem não depende da CI: ela roda os portões de novo antes de publicar.
 
 > [!NOTE]
-> **Dependências Python:** o `requirements.txt` fixa uma faixa só para o `ruff` (regra nova não pode barrar a montagem sem revisão). As demais têm versão mínima, e o runner instala a versão mais nova a cada montagem. O que protege a publicação nesse caso são os portões, que rodam com o que foi instalado.
+> **Dependências Python:** o `requirements.txt` fixa uma faixa só para o `ruff` (regra nova não pode barrar a montagem sem revisão). As demais têm versão mínima, e o runner instala a versão mais nova a cada montagem. O que protege a publicação nesse caso são os portões, que rodam com o que foi instalado. Desde 30/11/2026, os **alertas do Dependabot** avisam o responsável quando uma dependência declarada tem falha conhecida (só o aviso, sem pull request automático).
 
 ---
 
@@ -212,7 +213,7 @@ A página publicada **não faz nenhum pedido externo**: o portão 6 reprova se o
 
 <p align="center"><img src="docs/img/incidente.svg" alt="Figura animada: cinco passos de resposta a incidente, detectar, conter, corrigir, decidir e registrar, com a volta da trava nova para o começo" width="100%"></p>
 
-1. **Detectar.** Um portão reprova na CI ou na montagem, o vigia abre a issue VIGIA, ou alguém avisa por issue.
+1. **Detectar.** Um portão reprova na CI ou na montagem, o vigia abre a issue VIGIA, ou alguém avisa por issue ou pelo relato privado.
 2. **Conter.** A página anterior continua no ar enquanto a montagem não passa. Se uma credencial vazou, revogar na hora: o token de disparo no GitHub e a chave da conta de serviço no Google Cloud.
 3. **Corrigir.** Tirar o problema da saída e montar de novo, com todos os portões verdes.
 4. **Decidir.** Se dado pessoal chegou a ser publicado, avaliar com o responsável a reescrita do histórico, porque o histórico é público.
@@ -222,8 +223,8 @@ A página publicada **não faz nenhum pedido externo**: o portão 6 reprova se o
 
 ## 📣 Reportar um problema
 
-1. Abra uma **issue** descrevendo **onde** está o problema (arquivo, linha, URL).
-2. **Não** cole o dado sensível na issue, nem em print.
+1. **Falha de segurança** (credencial exposta, dado pessoal na página, brecha num workflow): use o **relato privado** do GitHub, em [Security › Report a vulnerability](https://github.com/marcelosaldanha-1978/painel-gof-df/security/advisories/new). Só o responsável pelo painel vê o relato. Ligado em 30/11/2026.
+2. **Outros problemas** (número errado, página fora do ar, texto confuso): abra uma **issue** dizendo **onde** está (arquivo, linha, URL), sem colar o dado sensível, nem em print.
 3. Se for CPF inteiro ou dado pessoal fora do lugar na página, a correção é tirar da saída **e** avaliar a reescrita do histórico com o responsável, porque o histórico é público.
 
 Versão coberta: a da branch `main` e a página no ar. A release `v1.0` é um marco, não uma versão mantida à parte.
