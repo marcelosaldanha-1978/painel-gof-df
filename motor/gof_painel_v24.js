@@ -27,18 +27,33 @@ if(RP!==undefined){var el=sec("rpano","trpano");
   var por={};(RP.por_omds||[]).forEach(function(x){(por[x.omds]=por[x.omds]||[]).push(x);});
   AL.filter(function(a){return !por[a.omds];}).forEach(function(a){h+='<div class="card">'+alertaRP(a).replace(' style="margin:16px 0 0"','')+'</div>';});
   Object.keys(por).forEach(function(o){var L=por[o];
-   h+='<div class="card"><h3 class="cb">'+brasao(o,"brm")+'<span>'+esc(L[0].rotulo||o)+'</span></h3><div style="overflow-x:auto"><table '+tb+'><thead><tr><th '+tl.replace("padding","font-weight:600;padding")+'>Ano</th><th '+th+'>Inscrito + reinscrito</th><th '+th+'>Liquidado</th><th '+th+'>Cancelado</th><th '+th+'>A liquidar</th><th '+th+'>Bloqueado</th><th '+th+'>Índice</th><th '+th+'>Prazo legal</th></tr></thead><tbody>';
+   h+='<div class="card"><h3 class="cb">'+brasao(o,"brm")+'<span>'+esc(L[0].rotulo||o)+'</span></h3><div class="rpt" style="overflow-x:auto"><table '+tb+'><thead><tr><th '+tl.replace("padding","font-weight:600;padding")+'>Ano</th><th '+th+'>Inscrito + reinscrito</th><th '+th+'>Liquidado</th><th '+th+'>Cancelado</th><th '+th+'>A liquidar</th><th '+th+'>Bloqueado</th><th '+th+'>Índice</th><th '+th+'>Prazo legal</th></tr></thead><tbody>';
    // cada ano (e o total) aberto nas UG da OMDS, 160xxx e 167xxx (pedido do usuário, 26/11)
    var U=(RP.por_ug||[]).filter(function(u){return u.omds===o;}),ugs=[];U.forEach(function(u){if(ugs.indexOf(u.ug)<0)ugs.push(u.ug);});Object.keys((((D.regua||{}).por_omds||{})[o]||{}).por_ug||{}).forEach(function(g){if(ugs.indexOf(g)<0)ugs.push(g);});ugs.sort();
    function linhaUG(u,rot){var s='style="text-align:right;padding:2px 6px 4px;white-space:nowrap;font-size:12px;opacity:.75"';
-    return '<tr><td style="text-align:left;padding:2px 6px 4px 18px;font-size:12px;opacity:.75;white-space:nowrap">'+rot+'</td><td '+s+'>'+rs(u.inscrito)+'</td><td '+s+'>'+rs(u.liquidado)+'</td><td '+s+'>'+rs(u.cancelado)+'</td><td '+s+'>'+rs(u.a_liquidar+(u.em_liquidacao||0))+'</td><td '+s+'>'+rs(u.bloqueado)+'</td><td '+s+'>'+(u.indice==null?"—":pc(u.indice))+'</td><td '+s+'></td></tr>';}
+    return '<tr><td style="text-align:left;padding:2px 6px 4px 18px;font-size:12px;opacity:.75;white-space:nowrap">'+rot+'</td><td '+s+'>'+rs(u.inscrito)+'</td><td '+s+'>'+rs(u.liquidado)+'</td><td '+s+'>'+rs(u.cancelado)+'</td><td '+s+'>'+rs(u.a_liquidar+(u.em_liquidacao||0))+'</td><td '+s+'>'+rs(u.bloqueado)+'</td><td '+s+'>'+(ix(u)==null?"—":pc(ix(u)))+'</td><td '+s+'></td></tr>';}
    function somaUG(ug){var z={inscrito:0,liquidado:0,cancelado:0,a_liquidar:0,em_liquidacao:0,bloqueado:0};U.forEach(function(u){if(u.ug===ug)for(var k in z)z[k]+=u[k]||0;});
     z.indice=z.inscrito>0.005?Math.round((z.liquidado+z.cancelado)/z.inscrito*1000)/10:null;return z;}
+   function ix(x){return x.inscrito>0.005?(x.liquidado+x.cancelado)/x.inscrito*100:null;}
+   L.forEach(function(x){x.indice=ix(x);});
    L.forEach(function(x){var tot=x.ano==="total";
     h+='<tr'+(tot?' style="font-weight:600"':'')+'><td '+tl+'>'+(tot?"Total":esc(x.ano))+'</td><td '+td+'>'+rs(x.inscrito)+'</td><td '+td+'>'+rs(x.liquidado)+'</td><td '+td+'>'+rs(x.cancelado)+'</td><td '+td+'>'+rs(x.a_liquidar+(x.em_liquidacao||0))+'</td><td '+td+'>'+rs(x.bloqueado)+'</td><td '+td+'>'+(x.indice==null?"—":pc(x.indice))+'</td><td '+td+'>'+(tot?"":"bloq. "+esc(String(x.bloqueio).split("-").reverse().join("/"))+"<br>canc. "+esc(String(x.cancelamento).split("-").reverse().join("/")))+'</td></tr>';
     if(ugs.length){if(tot)ugs.forEach(function(g){h+=linhaUG(somaUG(g),'UG '+esc(g));});
      else ugs.forEach(function(g){var u=U.filter(function(z){return z.ano===x.ano&&z.ug===g;})[0]||{inscrito:0,liquidado:0,cancelado:0,a_liquidar:0,em_liquidacao:0,bloqueado:0,indice:null};h+=linhaUG(u,'UG '+esc(g));});}});
-   h+='</tbody></table></div>'+(L.some(function(x){return x.excetuado>0.005;})?'<p class="note">Inclui saldo excetuado do cancelamento (Lei 14.133/2021, art. 105).</p>':'')+AL.filter(function(a){return a.omds===o;}).map(alertaRP).join("")+'</div>';});
+   h+='</tbody></table></div>';
+   // celular (30/11): só o total da OMDS; um toque abre cada ano e, dentro dele, as UG 160 e 167
+   var cam=[['Inscrito + reinscrito','inscrito'],['Liquidado','liquidado'],['Cancelado','cancelado'],['A liquidar',null],['Bloqueado','bloqueado']];
+   function val(x,k){return k?x[k]:x.a_liquidar+(x.em_liquidacao||0);}
+   function linhas(x,cl){return cam.map(function(c){return '<div class="avr'+cl+'"><span>'+c[0]+'</span><span class="vl">'+rs(val(x,c[1]))+'</span></div>';}).join('')+'<div class="avr'+cl+'"><span>Índice</span><span class="vl">'+(x.indice==null?"—":pc(x.indice))+'</span></div>';}
+   function vazio(){return {inscrito:0,liquidado:0,cancelado:0,a_liquidar:0,em_liquidacao:0,bloqueado:0,indice:null};}
+   var T=L.filter(function(x){return x.ano==="total";})[0],A=L.filter(function(x){return x.ano!=="total";});
+   if(T){h+='<div class="rpm">'+cam.map(function(c){return '<div class="kv"><span>'+c[0]+'</span><b>'+rs(val(T,c[1]))+'</b></div>';}).join('')+'<div class="kv"><span>Índice</span><b>'+(T.indice==null?"—":pc(T.indice))+'</b></div>';
+    h+='<details class="rpd"><summary>Ver por ano e por UG</summary><div class="avd ctr">';
+    A.concat([T]).forEach(function(x){var tot=x.ano==="total";
+     var us=ugs.map(function(g){var u=tot?somaUG(g):(U.filter(function(z){return z.ano===x.ano&&z.ug===g;})[0]||vazio());if(!tot)u.indice=ix(u);return '<p class="rpu">UG '+esc(g)+'</p>'+linhas(u,' rps');}).join('');
+     h+='<details class="ctc"><summary><div class="cth"><span class="ne">'+(tot?'Total por UG':esc(x.ano))+'</span><span class="vl">'+rs(val(x,null))+'</span></div><small>a liquidar · índice '+(x.indice==null?"—":pc(x.indice))+(tot?'':' · canc. '+esc(String(x.cancelamento).split("-").reverse().join("/")))+'</small></summary><div class="ctb">'+(tot?'':linhas(x,'')+'<div class="avr"><span>Prazo legal</span><span class="vl">bloq. '+esc(String(x.bloqueio).split("-").reverse().join("/"))+'<br>canc. '+esc(String(x.cancelamento).split("-").reverse().join("/"))+'</span></div>')+us+'</div></details>';});
+    h+='</div></details></div>';}
+   h+=(L.some(function(x){return x.excetuado>0.005;})?'<p class="note">Inclui saldo excetuado do cancelamento (Lei 14.133/2021, art. 105).</p>':'')+AL.filter(function(a){return a.omds===o;}).map(alertaRP).join("")+'</div>';});
   if(RP.por_ne&&RP.por_ne.length){h+='<div class="card"><details><summary>Restos a pagar a liquidar por NE e favorecido ('+n(RP.por_ne.length)+' NE)</summary>'+listaNE(RP.por_ne,function(x){return {ne:x.ne,v:x.a_liquidar,l1:[esc(x.favorecido)],l2:['inscrito em '+esc(x.ano)]};})+'</details></div>';}}
  el.innerHTML=h;if(nv)nv.innerHTML+='<a href="#rpano">Restos a pagar</a>';}
 var LQ=D.liquidacao;
