@@ -191,6 +191,7 @@ def montar(hoje, ler=coletar, config=None, ler_resp=None, ler_hist=None):
         ler_resp = coletar_resp
     if ler_hist is None and ler is coletar:
         ler_hist = coletar_hist
+    tab = vig.tabela()
     if not cfg.dados_pessoais(config)["favorecido"]:
         ler_resp = None
     por_omds, ressalvas = [], []
@@ -221,7 +222,9 @@ def montar(hoje, ler=coletar, config=None, ler_resp=None, ler_hist=None):
                 except (RuntimeError, OSError, ValueError, TypeError, AttributeError):
                     falhas += 1
             try:
-                c["vigencia"] = vig.enquadrar(api, hist, hoje)
+                c["vigencia"] = vig.enquadrar(api, hist, hoje,
+                                              (tab.get("por_ug") or {}).get(str(o["ug160"]), {}).get(c["numero"]),
+                                              (tab.get("conferir") or {}).get("%s:%s" % (o["ug160"], c["numero"])))
             except (ValueError, TypeError) as e:
                 ressalvas.append("%s: enquadramento do contrato %s falhou (%s)" % (o["rotulo"], c["numero"], str(e)[-60:]))
         if falhas:
@@ -230,7 +233,8 @@ def montar(hoje, ler=coletar, config=None, ler_resp=None, ler_hist=None):
                              teto_total=round(sum(c["valor_global_teto"] for c in cs), 2),
                              vencem_90=sum(c["dias_para_vencer"] <= 90 for c in cs),
                              vencem_180=sum(c["dias_para_vencer"] <= 180 for c in cs),
-                             vencem_365=sum(c["dias_para_vencer"] <= 365 for c in cs)))
+                             vencem_365=sum(c["dias_para_vencer"] <= 365 for c in cs),
+                             no_limite=sum(bool((c.get("vigencia") or {}).get("acao")) for c in cs)))
     if por_omds and all(x["indisponivel"] for x in por_omds):
         raise RuntimeError("API do Contratos.gov.br indisponível para todas as OMDS: " + " | ".join(ressalvas))
     return {"data_coleta": hoje.isoformat(), "por_omds": por_omds, "ressalvas": ressalvas,

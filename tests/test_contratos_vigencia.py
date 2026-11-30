@@ -70,3 +70,32 @@ def test_historico_falho_nao_derruba():
     r = C.montar(HOJE, ler=lambda ug: [ctr()], ler_resp=None, ler_hist=falha)
     assert r["por_omds"][0]["contratos"][0]["vigencia"]["termo"] == "contrato original"
     assert any("histórico" in x for x in r["ressalvas"])
+
+
+def test_limite_8666_continuo_estados():
+    c = ctr(amparo_legal="LEI 8.666 / 1993 - Artigo: 25", vigencia_inicio="2021-02-04", vigencia_fim="2027-02-03")
+    v = V.enquadrar(c, [], HOJE, "continuo")
+    assert v["acao"] == "nova" and "excepcional" in v["situacao"] and v["cor"] == "red"
+    assert "03/02/2026" in v["limite"] and "03/02/2027" in v["limite"]
+    c = ctr(amparo_legal="LEI 8.666 / 1993 - Artigo: 25", vigencia_inicio="2023-12-27", vigencia_fim="2028-12-27")
+    v = V.enquadrar(c, [], HOJE, "continuo")  # termina no mesmo dia do início: ainda 60 meses
+    assert v["acao"] == "excepcional"
+    c = ctr(amparo_legal="LEI 10.520 / 2002 - Artigo: 1", vigencia_inicio="2022-12-29", vigencia_fim="2026-12-28")
+    v = V.enquadrar(c, [], HOJE, "continuo")
+    assert v["acao"] is None and v["situacao"] == "cabe prorrogação até 28/12/2027"
+
+
+def test_limite_14133_e_escopo_e_sem_tabela():
+    c = ctr(amparo_legal="LEI 14.133/2021", vigencia_inicio="2025-03-27", vigencia_fim="2030-03-27",
+            data_assinatura="2025-03-27")
+    assert V.enquadrar(c, [], HOJE, "continuo")["limite"] == "10 anos em 26/03/2035"
+    v = V.enquadrar(c, [], HOJE, "escopo")
+    assert v["acao"] is None and "art. 111" in v["base"]
+    v = V.enquadrar(c, [], HOJE, None)
+    assert v["natureza"] == "a classificar" and v["limite"] == "natureza a classificar"
+
+
+def test_tabela_cobre_os_contratos_e_so_valores_validos():
+    t = V.tabela()
+    vals = {x for ug in t["por_ug"].values() for x in ug.values()}
+    assert vals <= set(V.NATUREZA) and sum(len(u) for u in t["por_ug"].values()) >= 128
