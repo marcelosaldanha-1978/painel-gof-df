@@ -10,6 +10,29 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.14'
+      - name: Mesmo cliente da montagem (urllib), UG a UG, com o erro exato
+        run: |
+          cd motor
+          python - <<'PY'
+          import time, urllib.request, json, ssl
+          import gof_capacidade as cap
+          print("openssl:", ssl.OPENSSL_VERSION)
+          for ug in ("160336", "160285", "160529"):
+              url = cap.CTR + "/contrato/ug/%s" % ug
+              t0 = time.time()
+              try:
+                  req = urllib.request.Request(url, headers={"accept": "application/json", "user-agent": "painel-gof-baaplog"})
+                  with urllib.request.urlopen(req, timeout=120) as r:
+                      b = r.read()
+                  d = json.loads(b.decode("utf-8"))
+                  print(ug, "ok", len(d), "contratos", len(b), "bytes", round(time.time() - t0, 1), "s")
+              except Exception as e:
+                  print(ug, "ERRO", type(e).__name__, str(e)[:300], round(time.time() - t0, 1), "s")
+          PY
       - name: IP de saída do runner
         run: curl -s --max-time 20 https://api.ipify.org; echo
       - name: Variações de host e cliente

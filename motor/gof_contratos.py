@@ -193,7 +193,7 @@ def montar(hoje, ler=coletar, config=None, ler_resp=None):
                              vencem_180=sum(c["dias_para_vencer"] <= 180 for c in cs),
                              vencem_365=sum(c["dias_para_vencer"] <= 365 for c in cs)))
     if por_omds and all(x["indisponivel"] for x in por_omds):
-        raise RuntimeError("API do Contratos.gov.br indisponível para todas as OMDS")
+        raise RuntimeError("API do Contratos.gov.br indisponível para todas as OMDS: " + " | ".join(ressalvas))
     return {"data_coleta": hoje.isoformat(), "por_omds": por_omds, "ressalvas": ressalvas,
             "fonte": "API pública do Contratos.gov.br (/contrato/ug/{ug}), UG 160 de cada OMDS",
             "regra": "vigente = fim da vigência na data da coleta ou depois; valor global como teto do instrumento; "
