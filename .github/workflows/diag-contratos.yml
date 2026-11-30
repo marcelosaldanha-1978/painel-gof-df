@@ -1,5 +1,6 @@
 # Diagnóstico manual do acesso à API do Contratos.gov.br a partir do GitHub Actions (somente leitura; nada grava).
-# Mostra código HTTP, cabeçalhos de borda (Cloudflare, redirecionamento) e o começo do corpo, com variações de cliente.
+# 30/11/2026: curl recebe 200; o urllib da montagem (Python 3.14, OpenSSL 3.5) recebe «Connection reset by peer».
+# Hipótese em teste: o ClientHello com X25519MLKEM768 (pós-quântico, padrão do OpenSSL 3.5) é derrubado no caminho.
 name: diag-contratos
 on:
   workflow_dispatch:
@@ -14,56 +15,15 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.14'
-      - name: Hipótese TLS pós-quântico (OpenSSL 3.5 manda X25519MLKEM768; firewall do servidor derruba)
+      - name: Hipotese do TLS pos-quantico
         run: |
           set +e
           U=https://contratos.comprasnet.gov.br/api/contrato/ug/160336
-          curl --version | head -2
-          echo "curl padrao:"; curl -s -o /dev/null -w "http=%{http_code}
-" --max-time 40 $U
-          echo "curl com MLKEM:"; curl -s -o /dev/null -w "http=%{http_code}
-" --max-time 40 --curves X25519MLKEM768 $U
-          echo "curl sem MLKEM:"; curl -s -o /dev/null -w "http=%{http_code}
-" --max-time 40 --curves X25519:prime256v1 $U
-          printf 'openssl_conf = oi
-[oi]
-ssl_conf = ss
-[ss]
-system_default = sd
-[sd]
-Groups = X25519:P-256:P-384
-' > /tmp/ossl.cnf
+          curl --version | head -1
+          echo "curl padrao: $(curl -s -o /dev/null -w '%{http_code}' --max-time 40 $U)"
+          echo "curl com MLKEM: $(curl -s -o /dev/null -w '%{http_code}' --max-time 40 --curves X25519MLKEM768 $U)"
+          echo "curl sem MLKEM: $(curl -s -o /dev/null -w '%{http_code}' --max-time 40 --curves X25519:prime256v1 $U)"
+          printf '%s\n' 'openssl_conf = oi' '[oi]' 'ssl_conf = ss' '[ss]' 'system_default = sd' '[sd]' 'Groups = X25519:P-256:P-384' > /tmp/ossl.cnf
           cd motor
-          cat > /tmp/t.py <<'PY'
-          import time, urllib.request, json, ssl, sys
-          import gof_capacidade as cap
-          print(sys.argv[1], ssl.OPENSSL_VERSION, "set_groups" if hasattr(ssl.SSLContext, "set_groups") else "sem set_groups")
-          for ug in ("160336", "160285", "160529"):
-              t0 = time.time()
-              try:
-                  req = urllib.request.Request(cap.CTR + "/contrato/ug/%s" % ug, headers={"accept": "application/json", "user-agent": "painel-gof-baaplog"})
-                  with urllib.request.urlopen(req, timeout=60) as r:
-                      d = json.loads(r.read().decode("utf-8"))
-                  print(" ", ug, "ok", len(d), round(time.time() - t0, 1), "s")
-              except Exception as e:
-                  print(" ", ug, "ERRO", str(e)[:120], round(time.time() - t0, 1), "s")
-          PY
-          python /tmp/t.py padrao
-          OPENSSL_CONF=/tmp/ossl.cnf python /tmp/t.py sem_mlkem
-      - name: IP de saída do runner
-        run: curl -s --max-time 20 https://api.ipify.org; echo
-      - name: Variações de host e cliente
-        run: |
-          set +e
-          UA_NAV="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-          for URL in https://contratos.comprasnet.gov.br/api/contrato/ug/160336 https://contratos.sistema.gov.br/api/contrato/ug/160336; do
-            for UA in "painel-gof-baaplog" "curl/8" "$UA_NAV"; do
-              echo "=== $URL | UA=$UA"
-              curl -s -o /tmp/b -D /tmp/h --max-time 60 -A "$UA" -H "accept: application/json" -w "http=%{http_code} ip=%{remote_ip} final=%{url_effective} t=%{time_total}\n" -L "$URL"
-              grep -i -E "^(server|cf-ray|cf-mitigated|location|content-type|retry-after)" /tmp/h | tr -d '\r'
-              head -c 200 /tmp/b | tr -d '\n'; echo; echo
-            done
-          done
-          echo "=== IPv4 forçado"; curl -4 -s -o /dev/null -w "http=%{http_code} ip=%{remote_ip}\n" --max-time 60 https://contratos.comprasnet.gov.br/api/contrato/ug/160336
-          echo "=== IPv6 forçado"; curl -6 -s -o /dev/null -w "http=%{http_code} ip=%{remote_ip}\n" --max-time 60 https://contratos.comprasnet.gov.br/api/contrato/ug/160336
-          echo "=== DNS"; getent ahosts contratos.comprasnet.gov.br | head -4; getent ahosts contratos.sistema.gov.br | head -4
+          python ../tests/diag_contratos_tls.py padrao
+          OPENSSL_CONF=/tmp/ossl.cnf python ../tests/diag_contratos_tls.py sem_mlkem
