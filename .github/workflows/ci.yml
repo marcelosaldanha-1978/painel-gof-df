@@ -31,10 +31,10 @@ jobs:
           python-version: '3.14'
       - name: Dependencias
         run: pip install -r requirements.txt
-      - name: 7. zizmor nos workflows
+      - name: 7. zizmor nos workflows e no dependabot.yml
         env:
           GH_TOKEN: ${{ github.token }}  # so para listar tags das actions (auditoria artipacked/unpinned)
-        run: zizmor --min-severity low --min-confidence low .github/workflows
+        run: zizmor --min-severity low --min-confidence low .github
       - name: Lint (ruff)
         run: ruff check motor tests
       - name: 1 e 2. Suite (motor, ponte, blocos e portoes)

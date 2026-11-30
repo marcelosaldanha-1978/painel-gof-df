@@ -1,0 +1,18 @@
+# painel-gof-df: atualização mensal das actions (decisão do responsável, 30/11/2026).
+# Só as actions dos workflows, fixadas por SHA: o Dependabot troca o SHA e o comentário da versão.
+# Um pedido por mês, com tudo agrupado; a CI (zizmor incluído) roda no pedido antes do merge.
+# As dependências Python ficam só com os alertas (sem pedido automático).
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 7  # versão publicada há menos de 7 dias não entra
+    groups:
+      actions:
+        patterns: ["*"]
+    open-pull-requests-limit: 1
+    commit-message:
+      prefix: "actions"

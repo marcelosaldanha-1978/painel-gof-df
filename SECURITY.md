@@ -166,6 +166,7 @@ O motor é o mesmo do [painel GOF-BaApLog](https://github.com/marcelosaldanha-19
 | Regra | Estado conferido em 30/11/2026 |
 |---|---|
 | Actions fixadas por SHA de 40 caracteres | **12 de 12** |
+| Atualização das actions | mensal, pelo Dependabot (`.github/dependabot.yml`): um pedido só, com versões publicadas há pelo menos 7 dias; a CI e o zizmor rodam no pedido antes do merge |
 | `permissions: contents: read` no topo | **4 de 4** workflows |
 | Escrita só no job que grava | `contents: write` só no job da montagem, que grava o histórico; `pages: write` e `id-token: write` (OIDC do deploy) só na publicação; `issues: write` só no vigia |
 | `persist-credentials: false` no checkout | **4 de 4** checkouts |

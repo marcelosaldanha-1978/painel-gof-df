@@ -47,7 +47,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}  # so para listar tags das actions (zizmor)
         run: |
-          zizmor --min-severity low --min-confidence low .github/workflows
+          zizmor --min-severity low --min-confidence low .github
           ruff check motor tests
           python -m pytest tests -q
       - name: Ponte do TG - B1 das assinaturas via Drive; falha mantem o extrato anterior

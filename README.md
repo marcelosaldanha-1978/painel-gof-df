@@ -265,7 +265,7 @@ Na DF, o escopo inclui o contrato do art. 108. Dos 18 no limite, 16 chegam aos 6
 | Portão | O que confere | Arquivo |
 |---|---|---|
 | 0 · config | o `config/om.json` está completo e coerente; o modo de CPF inteiro é recusado | `motor/verificar_config.py` |
-| 7 · zizmor | segurança dos workflows (severidade e confiança mínimas «low») | `.github/workflows/` |
+| 7 · zizmor | segurança dos workflows e do `dependabot.yml` (severidade e confiança mínimas «low») | `.github/` |
 | 2 · lint | `ruff` no motor e nos testes | `motor/`, `tests/` |
 | 1 · suíte | `pytest` | `tests/` |
 | 3 · recálculo | refaz os números a partir do extrato e confere **ao centavo** | `motor/recalculo_independente.py` |
