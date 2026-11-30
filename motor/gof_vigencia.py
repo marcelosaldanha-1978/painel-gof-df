@@ -21,7 +21,7 @@ couber, às contratações da Lei 14.133).
 Decisões do usuário (30/11/2026): primeiro só fatos (opção B); depois, alerta dos 60 meses (8.666) e dos 10 anos
 (14.133) no próprio cartão, verificado contrato a contrato. O Contratos.gov.br não informa se o objeto é contínuo ou
 de escopo (categoria e «prorrogável» erram nos dois sentidos): a natureza vem de `config/contratos_natureza.json`,
-montada pela leitura do objeto e dos aditivos; contrato fora da tabela aparece «a classificar», sem teto.
+montada pela leitura do objeto e dos aditivos; contrato fora da tabela tem a natureza presumida pelo objeto e pelo amparo, com a marca «(presumida)».
 """
 import calendar
 import datetime as dt
@@ -113,6 +113,54 @@ def termo_vigente(c, hist):
     return {"rotulo": "%s %s" % (rot, ultimo.get("numero") or "s/n"), "data": data}
 
 
+# Presunção para contrato fora da tabela (decisão do usuário, opção A de 30/11/2026): a natureza é deduzida do objeto e
+# do amparo, o cartão sai com o limite e a marca «natureza presumida», e a rotina semanal propõe a confirmação num PR.
+ESCOPO = re.compile(r"AQUISI|COMPRA|OBTEN|FORNECIMENTO DE (BENS|MATERIA|PE[ÇC]A)|REFORMA|ADEQUA|RETROFIT|CONSTRU|OBRA|"
+                    r"PINTURA|REPARA|PESQUISA E DESENVOLV|DESENVOLVIMENTO DE|MODERNIZA|ATUALIZA[ÇC][AÃ]O TECNOL|"
+                    r"PROJETO B[AÁ]SICO|PROJETO EXECUTIVO|CONFEC[ÇC][AÃ]O|PROT[OÓ]TIPO|CURSO|INSUMOS|G[EÊ]NEROS|"
+                    r"BRUNIMENTO|SUPORTE LOG[IÍ]STICO INICIAL|NACIONALIZA")
+CONTINUO = re.compile(r"CONT[IÍ]NU|CONTINUAD|LIMPEZA|CONSERVA[ÇC][AÃ]O|VIGIL[AÂ]NCIA|AGENCIAMENTO|TELEFONIA|SERVI[ÇC]O M[OÓ]VEL|"
+                      r"MANUTEN[ÇC][AÃ]O PREVENTIVA|MANUTEN[ÇC][AÃ]O (CORRETIVA )?DE (VE[IÍ]CULOS|VIATURAS)|DESINSETIZA|"
+                      r"DEDETIZA|LAVANDERIA|COLETA|OUTSOURCING|LOCA[ÇC][AÃ]O|CREDENCI|M[EÉ]DIC|HOSPITALAR|AMBULATORI|"
+                      r"TELECONSULTA|POSTA(L|IS|GEM)|PUBLICA[ÇC][AÃ]O|PUBLICIDADE LEGAL|TRANSPORTE|ENERGIA EL[EÉ]TRICA|"
+                      r"LICEN[ÇC]AS? DE (USO|SOFTWARE)|SUPORTE LOG[IÍ]STICO|CORRESPOND[EÊ]NCIA|REVISTA")
+MONOPOLIO = re.compile(r"CONCESS[AÃ]O DE SERVI|DISTRIBUI[ÇC][AÃ]O D[OE] G[AÁ]S|G[AÁ]S (NATURAL )?CANALIZADO|"
+                       r"USO DO SISTEMA DE DISTRIBUI|[AÁ]GUA E (COLETA DE )?ESGOTO")
+
+
+# Marcas que decidem antes das demais (medido contra os 128 classificados em 30/11/2026).
+ESCOPO_FORTE = re.compile(r"MANUTEN[ÇC][AÃ]O D[OA]S? (BANHEIRO|ALOJAMENTO|TELHADO|CAIXA|PR[EÉ]DIO|PAVILH)|RECONDICIONAMENTO|"
+                          r"TRATAMENTO SUPERFICIAL")
+CONTINUO_FORTE = re.compile(r"POR MEIO DE PACOTE|PACOTE DE SERVI|MANUTEN[ÇC][AÃ]O E REPARO")
+
+
+def presumir(c):
+    """Natureza deduzida do objeto e do amparo (contrato fora da tabela). Na dúvida, contínuo: o alerta sai antes."""
+    a = str(c.get("amparo_legal") or "").upper()
+    if "14.133" in a and re.search(r"ARTIGO:\s*75 - INCISO:\s*(IV - ALINEA:\s*[FG]\b|V\b|VI\b|XII\b|XVI\b)", a):
+        return "art108"
+    o = " ".join(str(c.get("objeto") or "").upper().split())
+    if MONOPOLIO.search(o):
+        return "monopolio" if "14.133" in a else "continuo"
+    # energia comprada da distribuidora por inexigibilidade (art. 74, I) é monopólio; no mercado livre, contínuo
+    if re.search(r"ENERGIA EL[EÉ]TRICA", o) and "14.133" in a and re.search(r"ARTIGO:\s*74\b", a):
+        return "monopolio"
+    if ESCOPO_FORTE.search(o):
+        return "escopo"
+    if CONTINUO_FORTE.search(o):
+        return "continuo"
+    cont, esc = CONTINUO.search(o), ESCOPO.search(o)
+    if esc and not cont:
+        return "escopo"
+    if cont and not esc:
+        return "continuo"
+    if cont and esc:  # as duas marcas: vale a que aparece primeiro no objeto
+        return "continuo" if cont.start() < esc.start() else "escopo"
+    if str(c.get("categoria") or "") in ("Obras", "Compras"):
+        return "escopo"
+    return "continuo"
+
+
 NATUREZA = {"continuo": "serviço contínuo", "escopo": "escopo", "monopolio": "serviço público em monopólio",
             "art108": "escopo (art. 108)"}
 
@@ -194,7 +242,15 @@ def enquadrar(c, hist, hoje, natureza=None, conferir=None):
         fim_orig = None
     v = {"lei": rot, "lei_como": como, "inicio": br(ini), "meses_total": meses, "meses_corridos": max(corre, 0),
          "termo": ("%s, de %s" % (t["rotulo"], t["data"]) if t["data"] else t["rotulo"]) if t else "contrato original",
-         "natureza": NATUREZA.get(natureza, "a classificar")}
+         "natureza": None}
+    presumida = natureza not in NATUREZA
+    if presumida:
+        natureza = presumir(c)
+    v["natureza"] = NATUREZA[natureza] + (" (presumida)" if presumida else "")
+    if presumida:
+        v["presumida"] = True
+        conferir = conferir or ("natureza presumida pelo objeto, ainda fora da tabela; "
+                                "a rotina semanal propõe a confirmação")
     v.update(limite(cod, natureza, ini, fim, hoje, fim_orig))
     if alerta:
         v["alerta"] = alerta

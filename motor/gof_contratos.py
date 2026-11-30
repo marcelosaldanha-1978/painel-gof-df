@@ -167,7 +167,8 @@ def vigentes(lista, hoje, pessoais=None):
             reg["fornecedor"], reg["documento"] = fornecedor(c, pessoais["cpf"])
         # campos da API que o enquadramento usa; saem antes de gravar (montar)
         reg["_api"] = {k: c.get(k) for k in ("tipo", "numero", "amparo_legal", "data_assinatura", "vigencia_inicio",
-                                              "vigencia_fim")}
+                                              "vigencia_fim", "categoria", "modalidade")}
+        reg["_api"]["objeto"] = objeto  # o texto já sem CPF/CNPJ: a presunção só lê as palavras do objeto
         out.append(reg)
     return sorted(out, key=lambda x: (x["vigencia_fim"], x["numero"] or ""))
 

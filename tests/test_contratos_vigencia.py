@@ -1,5 +1,6 @@
 """Lei, termo vigente e tempo de vigência por contrato (opção B de 30/11/2026: só fatos, sem teto)."""
 import datetime as dt
+import json
 import sys
 from pathlib import Path
 
@@ -93,10 +94,41 @@ def test_limite_14133_e_escopo_e_sem_tabela():
     v = V.enquadrar(c, [], HOJE, "escopo")
     assert v["acao"] is None and "art. 111" in v["base"]
     v = V.enquadrar(c, [], HOJE, None)
-    assert v["natureza"] == "a classificar" and v["limite"] == "natureza a classificar"
+    assert v["natureza"] == "serviço contínuo (presumida)" and v["presumida"] is True
+    assert v["limite"] == "10 anos em 26/03/2035" and "rotina semanal" in v["conferir"]
+
+
+def test_presuncao_pelo_objeto_e_amparo():
+    p = V.presumir
+    assert p({"objeto": "AQUISIÇÃO DE PEÇAS", "amparo_legal": "LEI 14.133/2021"}) == "escopo"
+    assert p({"objeto": "SERVIÇO CONTINUADO DE LIMPEZA", "amparo_legal": "LEI 14.133/2021"}) == "continuo"
+    assert p({"objeto": "MANUTENÇÃO DO TELHADO DO PAVILHÃO", "amparo_legal": ""}) == "escopo"
+    assert p({"objeto": "MANUTENÇÃO E REPARO DE VIDROS"}) == "continuo"
+    assert p({"objeto": "PRODUTOS E SERVIÇOS POR MEIO DE PACOTE"}) == "continuo"
+    assert p({"objeto": "FORNECIMENTO DE ÁGUA E ESGOTO", "amparo_legal": "LEI 14.133/2021"}) == "monopolio"
+    assert p({"objeto": "FORNECIMENTO DE ÁGUA E ESGOTO", "amparo_legal": "LEI 8.666/1993"}) == "continuo"
+    assert p({"objeto": "FORNECIMENTO DE ENERGIA ELÉTRICA",
+              "amparo_legal": "LEI 14.133 / 2021 - Artigo: 74 - Inciso: I"}) == "monopolio"
+    assert p({"objeto": "FORNECIMENTO DE ENERGIA ELÉTRICA",
+              "amparo_legal": "LEI 14.133 / 2021 - Artigo: 75 - Inciso: II"}) == "continuo"
+    assert p({"objeto": "ENCOMENDA TECNOLÓGICA",
+              "amparo_legal": "LEI 14.133 / 2021 - Artigo: 75 - Inciso: V"}) == "art108"
+    assert p({"objeto": "OBJETO SEM MARCA", "categoria": "Compras"}) == "escopo"
+    assert p({"objeto": "OBJETO SEM MARCA", "categoria": "Serviços"}) == "continuo"
 
 
 def test_tabela_cobre_os_contratos_e_so_valores_validos():
     t = V.tabela()
     vals = {x for ug in t["por_ug"].values() for x in ug.values()}
     assert vals <= set(V.NATUREZA) and sum(len(u) for u in t["por_ug"].values()) >= 128
+
+
+def test_lista_de_contratos_a_classificar(tmp_path):
+    import contratos_a_classificar as L  # noqa: PLC0415
+    dados = {"por_omds": [{"ug": "160336", "rotulo": "DF", "contratos": [
+        {"numero": "1/2026", "objeto": "X", "id_api": 9,
+         "vigencia": {"natureza": "escopo (presumida)", "presumida": True, "lei": "Lei 14.133/21"}},
+        {"numero": "2/2026", "objeto": "Y", "vigencia": {"natureza": "serviço contínuo"}}]}]}
+    p = tmp_path / "c.json"
+    p.write_text(json.dumps(dados), encoding="utf-8")
+    assert [(x["numero"], x["presumida"]) for x in L.main(p)] == [("1/2026", "escopo")]
