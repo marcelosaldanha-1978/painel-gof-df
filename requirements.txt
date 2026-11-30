@@ -1,7 +1,7 @@
 # painel-gof-df — dependencias do motor e do portao (CI). Instalar: pip install -r requirements.txt
 requests>=2.31.0      # Portal da Transparencia (reserva do B1)
-pytest>=8.0           # suite (portoes 1 e 2)
+pytest>=8.0           # suite (portao 1)
 ruff>=0.17.4,<0.19   # lint (faixa fixada: regra nova nao pode barrar a montagem sem revisao)
-zizmor>=1.0           # auditoria dos workflows (portao 7, D12)
+zizmor>=1.0           # auditoria dos workflows (portao 7)
 playwright>=1.50      # navegador headless (portao 6)
-google-auth>=2.30      # token da conta de servico so de leitura (planilha; D14)
+google-auth>=2.30      # token da conta de servico so de leitura (Drive da ponte)

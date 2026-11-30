@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://marcelosaldanha-1978.github.io/painel-gof-df/"><img src="docs/img/hero.svg" alt="Painel GOF-DF: do Tesouro Gerencial à página pública, na nuvem, para a DF, o AGR e o AGSP" width="100%"></a>
+  <a href="https://marcelosaldanha-1978.github.io/painel-gof-df/"><img src="docs/img/hero.svg" alt="Painel GOF-DF: figura animada em que o CSV do Tesouro Gerencial chega com CPF inteiro, sai mascarado da ponte e segue até a página pública" width="100%"></a>
 </p>
 
 <p align="center">
@@ -18,7 +18,21 @@
   <a href="SECURITY.md">segurança</a>
 </h3>
 
+> [!NOTE]
 > **No ar desde 26/11/2026.** Painel de gestão orçamentária e financeira da **Diretoria de Fabricação** (Exército Brasileiro). Acompanha o encerramento do exercício de 2026 da **DF**, do **AGR** e do **AGSP**, nas suas **6 UG**, pelo Calendário e pela Diretriz da Portaria SEF/C Ex nº 399/2026. Roda inteiro na nuvem, sem computador ligado e sem pessoa na rotina. A montagem roda todo dia e o dado novo chega a cada carga do Tesouro Gerencial.
+
+<p align="center"><sub>
+<a href="#como-funciona">Como funciona</a> ·
+<a href="#as-regras-que-o-painel-aplica">Regras</a> ·
+<a href="#as-três-omds-cada-uma-com-duas-ug">OMDS</a> ·
+<a href="#um-dia-de-carga">Dia de carga</a> ·
+<a href="#-os-avisos-do-encerramento">Avisos</a> ·
+<a href="#-contratos-gestor-e-fiscais">Contratos</a> ·
+<a href="#portões-antes-de-publicar">Portões</a> ·
+<a href="#como-saber-todo-dia-que-está-funcionando">Saúde</a> ·
+<a href="#automação">Automação</a> ·
+<a href="SECURITY.md">Segurança</a>
+</sub></p>
 
 ---
 
@@ -60,6 +74,41 @@
 
 ---
 
+## Como funciona
+
+A cadeia atravessa **três ambientes**, cada um com um dono e um limite: a conta Google do responsável (privada), a máquina do GitHub Actions (nova a cada montagem, apagada no fim) e a parte pública (a página e o repositório). Na figura, o ponto vermelho é o CSV como chega do TG, com CPF inteiro; ele fica verde quando a ponte mascara o CPF. O que vai sem máscara ao Drive privado (texto livre e crédito) não chega ao repositório nem à página.
+
+<p align="center"><img src="docs/img/cadeia.svg" alt="Figura animada: o CSV sai do Tesouro Gerencial, passa pelo Gmail e pela ponte, que mascara o CPF, vai ao Drive privado, é lido pela montagem no GitHub Actions, passa pelos portões e vira a página" width="100%"></p>
+
+| Etapa | O que acontece |
+|---|---|
+| **1. Tesouro Gerencial** | Assinaturas `PAINEL-DF-CONF-` mandam por e-mail os CSV de empenho e liquidação (emissão × execução por NE), da informação complementar da NE (traz o item 23 e a chave SIASG), da régua por UG (crédito em tela e RPNP), das NC recebidas, do crédito por UG, PI, ND e UGR, do RPNP por NE e do a liquidar por natureza. Cada carga chega na manhã seguinte ao dia útil do SIAFI, inclusive no sábado: em 26, 27 e 28/11 chegaram os dados de 25, 26 e 27/11. |
+| **2. Ponte TG DF** | Um Apps Script lê o Gmail às 06h e às 11h. Mascara o CPF, tira o favorecido da emissão usada no B1 e grava tudo no Drive privado `PONTE_TG_SEM_PESSOA_DF`. O favorecido por NE vai num arquivo à parte, e o motor só o publica onde o config libera. |
+| **3. Disparo** | Quando grava arquivo novo, a ponte aciona a montagem (`repository_dispatch` do tipo `csv-chegou`). |
+| **4. Montagem** | O GitHub Actions lê o Drive com uma conta de serviço só de leitura e roda `gof_ponte_tg.py`, `gof_regua_tg.py`, `gof_rp_por_ano.py` e `gof_vedados_rpnp.py`. Coleta os contratos na API pública do Contratos.gov.br e usa o Portal da Transparência como reserva do B1. `gof_painel.py` monta a página e calcula os avisos (`gof_avisos.py`). |
+| **5. Portões** | Rodam os portões 7, 2 e 1; depois da coleta, o 0 (config), o 3, o 4, o 5 e o 6 (abaixo). Se um reprova, nada é publicado. |
+| **6. Página** | GitHub Pages: a página, o `dados.json` e o histórico em `dados/painel/<data>/` (a última montagem de cada dia), com `SHA256SUMS`. |
+
+> [!TIP]
+> **Se uma fonte falhar** durante a montagem (TG, régua, RPNP, aviso 8, Contratos.gov.br), aquele bloco mantém o arquivo anterior e a página sai com o resto atualizado. **Se o B1 do TG não fechar** com o item 23, fica o extrato anterior e a faixa de status mostra a data dele.
+
+## As regras que o painel aplica
+
+<p align="center"><img src="docs/img/regras.svg" alt="Figura animada com oito regras: B1 ao centavo, idade do dado, crédito em tela fora do prazo, saldo a liquidar há mais de 60 dias, saldo residual, avisos que entram e saem, fonte fora do ar e lacuna de fiscal" width="100%"></p>
+
+| Regra | Quando muda | O que a página mostra |
+|---|---|---|
+| **B1 ao centavo** | o líquido do extrato não fecha com o item 23 (empenhado) do TG | fica o extrato anterior (ou o do Portal, se o TG estiver parado há mais de 2 dias úteis), e a faixa de status mostra a data |
+| **Idade do dado** | a cada dia útil sem carga nova | faixa de status verde até 2 dias úteis, laranja de 3 a 5, vermelha acima de 5 |
+| **Crédito em tela** | há crédito fora do prazo da Portaria 399 | o número principal da UG em vermelho |
+| **Saldo parado** | NE com saldo a liquidar mais de 60 dias depois da emissão, mesmo com liquidação parcial | o aviso 5 e o valor «há +60 dias» da UG |
+| **Saldo residual** | menos de R$ 100 a liquidar numa NE | o aviso 6: cancelar o saldo |
+| **Avisos vivos** | a situação aparece ou se resolve | o aviso entra ou sai sozinho, na montagem seguinte |
+| **Fonte fora do ar** | TG, régua, RPNP, aviso 8 ou Contratos.gov.br falham | só aquele bloco fica com o arquivo anterior |
+| **Lacuna de fiscal** | contrato sem gestor ou sem fiscal técnico titular | a linha fixa em vermelho; sem administrativo, em cinza |
+
+---
+
 ## As três OMDS, cada uma com duas UG
 
 <p align="center"><img src="docs/img/omds.svg" alt="DF, AGR e AGSP com os brasões e as duas UG de cada uma" width="100%"></p>
@@ -81,26 +130,9 @@ Cada OMDS aparece com o seu brasão e as duas UG lado a lado. Em cada UG, o núm
 
 ---
 
-## Da fonte à tela, sem pessoa
-
-<p align="center"><img src="docs/img/cadeia.svg" alt="Cadeia completa: Tesouro Gerencial, ponte no Apps Script, Drive privado, montagem no GitHub Actions, portões e página" width="100%"></p>
-
-| Etapa | O que acontece |
-|---|---|
-| **1. Tesouro Gerencial** | Assinaturas `PAINEL-DF-CONF-` mandam por e-mail os CSV de empenho e liquidação (emissão × execução por NE), da informação complementar da NE (traz o item 23 e a chave SIASG), da régua por UG (crédito em tela e RPNP), das NC recebidas, do crédito por UG, PI, ND e UGR, do RPNP por NE e do a liquidar por natureza. Cada carga chega na manhã seguinte ao dia útil do SIAFI, inclusive no sábado: em 26, 27 e 28/11 chegaram os dados de 25, 26 e 27/11. |
-| **2. Ponte TG DF** | Um Apps Script lê o Gmail às 06h e às 11h. Mascara o CPF, tira o favorecido da emissão usada no B1 e grava tudo no Drive privado `PONTE_TG_SEM_PESSOA_DF`. O favorecido por NE vai num arquivo à parte, e o motor só o publica onde o config libera. |
-| **3. Disparo** | Quando grava arquivo novo, a ponte aciona a montagem (`repository_dispatch` do tipo `csv-chegou`). |
-| **4. Montagem** | O GitHub Actions lê o Drive com uma conta de serviço só de leitura e roda `gof_ponte_tg.py`, `gof_regua_tg.py`, `gof_rp_por_ano.py` e `gof_vedados_rpnp.py`. Coleta os contratos na API pública do Contratos.gov.br e usa o Portal da Transparência como reserva do B1. `gof_painel.py` monta a página e calcula os avisos (`gof_avisos.py`). |
-| **5. Portões** | Rodam os portões 7, 2 e 1; depois da coleta, o 0 (config), o 3, o 4, o 5 e o 6 (abaixo). Se um reprova, nada é publicado. |
-| **6. Página** | GitHub Pages: a página, o `dados.json` e o histórico em `dados/painel/<data>/` (a última montagem de cada dia), com `SHA256SUMS`. |
-
-> **Se uma fonte falhar** durante a montagem (TG, régua, RPNP, aviso 8, Contratos.gov.br), aquele bloco mantém o arquivo anterior e a página sai com o resto atualizado. **Se o B1 do TG não fechar** com o item 23, fica o extrato anterior e a faixa de status mostra a data dele.
-
----
-
 ## Um dia de carga
 
-<p align="center"><img src="docs/img/dia.svg" alt="Linha do dia: carga do TG, ponte às 06h, página por volta de 06h17; agenda 07:33 e 12:33 como reserva" width="100%"></p>
+<p align="center"><img src="docs/img/dia.svg" alt="Figura animada: um cursor percorre o dia; acendem a carga do TG antes das 06h, a ponte às 06h e a página por volta de 06h17; a agenda das 07:33 e das 12:33 fica de reserva" width="100%"></p>
 
 Medido em 27, 28 e 29/11/2026, em horário de Brasília:
 
@@ -132,7 +164,7 @@ O motor é o mesmo do [painel GOF-BaApLog](https://github.com/marcelosaldanha-19
 
 ## 🚦 Os avisos do encerramento
 
-<p align="center"><img src="docs/img/avisos.svg" alt="Os avisos do encerramento e a cor de cada um ao longo de dezembro de 2026" width="100%"></p>
+<p align="center"><img src="docs/img/avisos.svg" alt="Figura animada: um cursor percorre os dias de 26/11 a 31/12 e a luz de cada aviso mostra a cor dele naquele dia" width="100%"></p>
 
 Cada aviso entra quando a situação aparece e **some sozinho** quando se resolve. Vários mudam de cor quando o prazo se aproxima; têm cor fixa o RPNP até 2023 a liquidar, o crédito em tela, os mais de 60 dias, o residual e o RPNP de 2024 e de 2025 a liquidar. Vermelho e laranja são urgentes; azul e cinza, informativos. A caixa da página abre recolhida, com o número de urgentes e de informativos.
 
@@ -187,7 +219,7 @@ O fiscal setorial e o requisitante aparecem só quando existem. O nome vem sem C
 
 ## Portões antes de publicar
 
-<p align="center"><img src="docs/img/portoes.svg" alt="Os sete portões de código e de dados e as quatro travas de conteúdo" width="100%"></p>
+<p align="center"><img src="docs/img/portoes.svg" alt="Figura animada em duas rodadas: na primeira o config e os sete portões acendem em verde e a página sai; na segunda o portão 5 reprova e a página anterior fica" width="100%"></p>
 
 | Portão | O que confere | Arquivo |
 |---|---|---|
@@ -264,7 +296,7 @@ O CSV original do Tesouro Gerencial nunca entra neste repositório. Ele fica no 
 <details>
 <summary><b>👤 Dados pessoais: o que aparece e o que não aparece</b></summary>
 
-Por decisão do responsável pelo painel, o config da DF libera o **favorecido** (`dados_pessoais.favorecido: true`). Nome e CNPJ aparecem nos detalhes por NE e nos contratos, como no Portal da Transparência. Por isso o favorecido das NE com saldo e dos RPNP fica também nos JSON deste repositório e no histórico público do git, com o CPF mascarado.
+Por decisão do responsável pelo painel, o config da DF libera o **favorecido** (`dados_pessoais.favorecido: true`). Nome e CNPJ aparecem nos detalhes por NE e nos contratos, como no Portal da Transparência. Por isso o favorecido das NE com saldo e dos RPNP, e o fornecedor dos contratos, ficam também nos JSON deste repositório e no histórico público do git, com o CPF mascarado.
 
 - **CPF de pessoa física sempre mascarado** (`***.ddd.ddd-**`), na ponte e de novo no motor. O modo «completo» é recusado pelo `verificar_config.py`.
 - **Gestor e fiscais:** só o nome e o BI. O CPF que a API traz junto do nome é cortado antes de gravar.
@@ -298,5 +330,7 @@ python motor/prova_navegador.py --saida saida        # portão 6
 </details>
 
 ---
+
+<sub>As figuras são SVG animados por CSS, sem script; quem pede menos movimento no sistema operacional as vê paradas. Geradas a partir dos dados e do código deste repositório.</sub>
 
 <sub>Cadeia isolada da BaApLog: repositório, conta de serviço, pasta do Drive, assuntos de e-mail e token de disparo próprios. Este repositório é a fonte do <b>código</b> do painel da DF; a governança e as decisões ficam na pasta do projeto. Segurança: <a href="SECURITY.md">SECURITY.md</a>. Normas: Lei nº 4.320/1964, Lei nº 14.133/2021, Decreto nº 93.872/1986, Decreto nº 11.246/2022 e Portaria SEF/C Ex nº 399/2026.</sub>
