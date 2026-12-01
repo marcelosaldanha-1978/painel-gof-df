@@ -257,11 +257,11 @@ def test_dispensa_do_corte_so_quando_a_om_declara(tmp_path):
 def test_linha_com_largura_diferente_do_cabecalho_nada_gravado(tmp_path):
     """Achado 3: linha curta passaria sem corte; agora a ponte recusa o arquivo."""
     def troca(t):
-        ls = t.split("\r\n")
+        ls = t.splitlines()  # indiferente a CRLF ou LF
         i = next(k for k, ln in enumerate(ls) if "FAVORECIDO FICTICIO" in ln)
         campos = ls[i].split("\t")
         ls.insert(i, "\t".join(campos[:11]))
-        return "\r\n".join(ls)
+        return "\r\n".join(ls) + "\r\n"
     p = csv_alterado(tmp_path, EMISSAO, troca)
     erro = node("emissao", p, "mascarar", tmp_path / "s", ok=False)
     assert "colunas e cabeçalho com 13" in erro
@@ -270,13 +270,15 @@ def test_linha_com_largura_diferente_do_cabecalho_nada_gravado(tmp_path):
 def test_emissao_documento_escolhido_pelo_conteudo(tmp_path):
     """Achado 8: se o TG trouxer o documento antes do nome, o arquivo do favorecido não troca os dois."""
     def troca(t):
-        out = []
-        for ln in t.split("\r\n"):
+        out, trocas = [], 0
+        for ln in t.splitlines():  # indiferente a CRLF ou LF
             c = ln.split("\t")
             if len(c) == 13 and "FICTICIO" in c[3]:
                 c[3], c[4] = c[4], c[3]
+                trocas += 1
             out.append("\t".join(c))
-        return "\r\n".join(out)
+        assert trocas > 0  # sem troca, o teste passaria pelo motivo errado
+        return "\r\n".join(out) + "\r\n"
     p = csv_alterado(tmp_path, EMISSAO, troca)
     node("emissao", p, "mascarar", tmp_path / "s")
     favs = pt.ler_favorecidos((tmp_path / "s" / "favorecido_por_ne.tsv").read_text(encoding="utf-8"))
