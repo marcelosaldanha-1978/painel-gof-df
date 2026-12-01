@@ -80,3 +80,25 @@ def test_detalhe_clicavel_lista_as_ne():
     ved_av = next(x for x in a if x["ug"] == "160336" and "NE de" in x["titulo"])
     assert {i["natureza"] for i in ved_av["itens"]} == {"diárias", "ajuda de custo"}
     assert all("_det" not in x for x in a)
+
+
+def _csv_com_favorecido():
+    """O arquivo como a ponte padrão grava na DF: a coluna do favorecido mantida, CPF mascarado (dados FICTÍCIOS)."""
+    t = "Título\n" + CAB.replace('"NE CCor"\t', '"NE CCor"\t"NE CCor - Favorecido"\t', 1).replace(" \t\t \t", " \t\t \t \t", 1)
+    for ug, ne, nd, a, b, c, d in L:
+        t += '"%s"\t"X"\t"%s"\t"FULANO ***.456.789-**"\t"01/01/2026"\t"%s"\t"Y"\t"%s"\t"%s"\t"%s"\t"%s"\n' % (ug, ne, nd, a, b, c, d)
+    t += '"160336"\t"X"\t"Total"\t""\t""\t""\t\t"5.850,50"\t"0,00"\t"0,00"\t"400,00"\n'
+    return t.encode("utf-16")
+
+
+def test_com_favorecido_liberado_saida_identica_e_sem_pessoa():
+    """DF (decisão do usuário, 01/12/2026): o A liquidar chega como vem do TG, só com o CPF mascarado. O bloco aceita a
+    coluna quando o config libera o favorecido, e a saída é a mesma do arquivo sem a coluna (não leva o nome)."""
+    com = vd.calcular(_csv_com_favorecido(), regua(), "2026-11-25", permitir_favorecido=True)
+    assert com == vd.calcular(csv_(), regua(), "2026-11-25")
+    assert "FULANO" not in repr(com)
+
+
+def test_montagem_libera_a_coluna_pelo_config():
+    fonte = (Path(__file__).resolve().parents[1] / "motor" / "gof_vedados_rpnp.py").read_text(encoding="utf-8")
+    assert 'calcular(b, regua, data_dado, cfg.dados_pessoais()["favorecido"])' in fonte

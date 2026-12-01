@@ -3,7 +3,7 @@
  * No projeto do Apps Script «Ponte TG DF», este arquivo se chama PonteTG_config.gs; o PonteTG.gs é copiado sem mudança.
  * Tem de bater com config/om.json (conferido em tests/test_ponte_padrao.py):
  *   PASTA = assinaturas_tg.pasta_drive; PREFIXO = assinaturas_tg.prefixo_assunto;
- *   FAVORECIDO = 'mascarar' se dados_pessoais.favorecido for true (DF: LOG-033 e LOG-034), senão 'cortar'.
+ *   FAVORECIDO = 'mascarar' (a regra) se dados_pessoais.favorecido for true; 'cortar' só como exceção, com MOTIVO_CORTAR.
  * Assuntos com a versão fixa «(vN.N»: casam só o relatório vigente na raiz do TG, nunca o de teste nem o superado.
  * Virada de 2027 (P-017): o RPNP por NE e o A liquidar têm o ano no nome; trocar o assunto aqui quando a versão 2027
  * for criada, no mesmo ato em que a assinatura antiga for cancelada.
@@ -14,7 +14,7 @@ var PONTE_TG_CONFIG = {
   CONTA_SERVICO: 'painel-df-leitura@painel-df.iam.gserviceaccount.com', // projeto «painel-df» do Google Cloud (LOG-084)
   PREFIXO: 'PAINEL-DF-CONF-',
   REPO: 'marcelosaldanha-1978/painel-gof-df',
-  FAVORECIDO: 'mascarar',                     // a página da DF mostra o favorecido, CPF ***.ddd.ddd-** (LOG-033 e LOG-034)
+  FAVORECIDO: 'mascarar',                     // a regra: dados como vêm do TG, CPF ***.ddd.ddd-** (01/12/2026; LOG-033 e LOG-034)
   EXIGE_REPO: 'df',                           // o nome do repositório tem de conter «df»
   EXIGE_SA: '@painel-df[a-z0-9-]*\\.iam\\.gserviceaccount\\.com$', // conta de serviço de um projeto «painel-df…»
   MIN_NE: 100,

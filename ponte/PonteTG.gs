@@ -11,7 +11,10 @@
  *     que traz o CPF/CNPJ), não mais pela posição (slice(0,3)+slice(5)); sem a coluna, nada é gravado (P-090);
  *   - o corte pelo cabeçalho leva também as colunas companheiras (cabeçalho vazio logo à direita do rótulo de pessoa);
  *   - o leiaute da Emissão sem pessoa é conferido antes de gravar (UG, nome, NE, dia e as 7 contas na ordem do motor);
- *   - favorecido «cortar» (sai de tudo) ou «mascarar» (arquivo à parte, CPF ***.ddd.ddd-**), pela configuração;
+ *   - REGRA do favorecido: os dados seguem como vêm do TG, só com o CPF mascarado (***.ddd.ddd-**, padrão do Portal da
+ *     Transparência; decisão do usuário, 01/12/2026: o painel é ferramenta de gestão de quem o opera). É o modo
+ *     «mascarar», que vale sem o campo FAVORECIDO; «cortar» (sai de tudo) é exceção declarada, com MOTIVO_CORTAR;
+ *     na Emissão, com «mascarar», o favorecido vai num arquivo à parte porque o motor lê o par no leiaute de 11 colunas;
  *   - trava de isolamento genérica: a configuração declara as outras OM da mesma conta Google, e a ponte recusa
  *     rodar se pasta, prefixo, repositório ou conta de serviço colidirem; todo assunto tem o prefixo da OM e versão fixa.
  *
@@ -22,8 +25,8 @@
  *            <AAAA-MM-DD>_info_complementar.tsv
  *            <AAAA-MM-DD>_favorecido_por_ne.tsv     (só com FAVORECIDO = 'mascarar'; CPF mascarado)
  *            <AAAA-MM-DD>_<chave>.csv|.zip          (crédito e régua: cópia como veio)
- *            <AAAA-MM-DD>_rpnp_por_ne.csv           (favorecido cortado ou mascarado, conforme a configuração)
- *            <AAAA-MM-DD>_a_liquidar_natureza.csv   (favorecido sempre cortado; sem a coluna, nada gravado, salvo DISPENSA_CORTE)
+ *            <AAAA-MM-DD>_rpnp_por_ne.csv           (com «mascarar»: como veio do TG, só com o CPF mascarado; com «cortar»: sem favorecido)
+ *            <AAAA-MM-DD>_a_liquidar_natureza.csv   (idem; com «cortar», sem a coluna nada é gravado, salvo DISPENSA_CORTE)
  *       -> workflow «Montagem e publicação» do repositório da OM (disparo por evento «csv-chegou» e agenda).
  * <AAAA-MM-DD> = dia da ENTREGA do e-mail (dados até o dia útil anterior). Idempotente: arquivo já gravado = nada a fazer.
  *
@@ -50,7 +53,7 @@ var PONTE_TG_TIPOS = {
   credito_por_nc: { modo: 'copiar' },
   credito_movimento: { modo: 'copiar' },
   rpnp_por_ne: { modo: 'pessoa', segueConfig: true, exigeCorte: true },    // bloco rp_por_ano
-  a_liquidar_natureza: { modo: 'pessoa', segueConfig: false, exigeCorte: true, dispensavel: true } // aviso 8: sempre sem pessoa
+  a_liquidar_natureza: { modo: 'pessoa', segueConfig: true, exigeCorte: true, dispensavel: true } // aviso 8 (vedados_rpnp)
 };
 
 /* ===================================== FUNÇÕES PURAS ===================================== */
@@ -184,7 +187,7 @@ function ponteTGProjetoSa_(sa) {
 function ponteTGConferirConfig_(c) {
   var m = [];
   if (!c || typeof c !== 'object') return ['PONTE_TG_CONFIG ausente'];
-  ['OM', 'PASTA', 'CONTA_SERVICO', 'PREFIXO', 'REPO', 'FAVORECIDO', 'EXIGE_REPO', 'EXIGE_SA'].forEach(function (k) {
+  ['OM', 'PASTA', 'CONTA_SERVICO', 'PREFIXO', 'REPO', 'EXIGE_REPO', 'EXIGE_SA'].forEach(function (k) {
     if (!c[k] || String(c[k]).indexOf('A_PREENCHER') >= 0) m.push('campo ' + k + ' não preenchido');
   });
   if (!Array.isArray(c.OUTRAS_OM)) m.push('OUTRAS_OM tem de ser declarada (lista vazia se a conta Google só tem esta OM)');
@@ -192,7 +195,9 @@ function ponteTGConferirConfig_(c) {
     if (!PONTE_TG_TIPOS[k] || !PONTE_TG_TIPOS[k].dispensavel) m.push('DISPENSA_CORTE só vale para assinatura dispensável: ' + k);
   });
   if (m.length) return m;
-  if (['cortar', 'mascarar'].indexOf(c.FAVORECIDO) < 0) m.push('FAVORECIDO tem de ser «cortar» ou «mascarar»');
+  if (c.FAVORECIDO !== undefined && ['cortar', 'mascarar'].indexOf(c.FAVORECIDO) < 0) m.push('FAVORECIDO tem de ser «cortar» ou «mascarar»');
+  // a regra é «mascarar»; «cortar» é exceção e tem de dizer por quê (decisão de quem responde pela OM)
+  if (c.FAVORECIDO === 'cortar' && !String(c.MOTIVO_CORTAR || '').trim()) m.push('FAVORECIDO «cortar» é exceção: declarar MOTIVO_CORTAR');
   var sa = String(c.CONTA_SERVICO).toLowerCase(), proj = ponteTGProjetoSa_(sa);
   if (!proj) m.push('conta de serviço sem o formato …@<projeto>.iam.gserviceaccount.com');
   if (!new RegExp(c.EXIGE_SA).test(sa)) m.push('conta de serviço fora do padrão da OM (' + c.EXIGE_SA + ')');
@@ -222,6 +227,12 @@ function ponteTGConferirConfig_(c) {
 /** A OM dispensou o corte obrigatório desta assinatura? */
 function ponteTGDispensa_(chave) {
   return (PONTE_TG_CONFIG.DISPENSA_CORTE || []).indexOf(chave) >= 0;
+}
+
+/** PURA: modo do favorecido. REGRA (decisão do usuário, 01/12/2026): os dados seguem como vêm do TG, só com o CPF
+ *  mascarado como no Portal da Transparência — o painel é ferramenta de gestão de quem o opera. Sem o campo, vale a regra. */
+function ponteTGModo_(c) {
+  return c.FAVORECIDO || 'mascarar';
 }
 
 /** PURA: assunto de uma chave na configuração (ou null). */
@@ -323,7 +334,7 @@ function ponteTGEmpenho_() {
   var nEm = dEm + '_emissao_sem_pessoa.tsv', nInf = dEm + '_info_complementar.tsv', nFav = dEm + '_favorecido_por_ne.tsv';
   if (pasta.getFilesByName(nEm).hasNext() && pasta.getFilesByName(nInf).hasNext()) return ponteTGLog_('par de ' + dEm + ' já gravado');
 
-  var r = ponteTGEmissao_(Utilities.parseCsv(ponteTGTexto_(em.anexo.copyBlob()), '\t'), PONTE_TG_CONFIG.FAVORECIDO);
+  var r = ponteTGEmissao_(Utilities.parseCsv(ponteTGTexto_(em.anexo.copyBlob()), '\t'), ponteTGModo_(PONTE_TG_CONFIG));
   // Informação complementar: vírgula, sem favorecido; só muda o formato.
   var linhasInf = Utilities.parseCsv(ponteTGTexto_(inf.anexo.copyBlob()), ',');
   var minimo = PONTE_TG_CONFIG.MIN_NE || 100;
@@ -335,7 +346,7 @@ function ponteTGEmpenho_() {
   arquivos.push([nInf, ponteTGTsv_(linhasInf)], [nEm, ponteTGTsv_(r.semPessoa)]);
   arquivos.forEach(function (a) { ponteTGGravar_(pasta, a[0], a[1], 'text/tab-separated-values'); });
   ponteTGLimpar_(pasta);
-  return ponteTGLog_('gravado o par de ' + dEm + ' (' + r.nNe + ' linhas de NE; favorecido ' + PONTE_TG_CONFIG.FAVORECIDO + ', colunas ' + JSON.stringify(r.cortadas) + ')');
+  return ponteTGLog_('gravado o par de ' + dEm + ' (' + r.nNe + ' linhas de NE; favorecido ' + ponteTGModo_(PONTE_TG_CONFIG) + ', colunas ' + JSON.stringify(r.cortadas) + ')');
 }
 
 /** Crédito e régua: cópia como veio (ZIP fica ZIP: descompactado passa de 50 MB, limite do Apps Script). */
@@ -357,7 +368,7 @@ function ponteTGPessoa_(s) {
   if (pasta.getFilesByName(nome).hasNext()) return s.chave + ': ' + dia + ' já gravado';
   var blob = u.anexo;
   if (/\.zip$/i.test(blob.getName())) blob = Utilities.unzip(blob)[0];
-  var r = ponteTGComPessoa_(Utilities.parseCsv(ponteTGTexto_(blob), '\t'), PONTE_TG_TIPOS[s.chave], PONTE_TG_CONFIG.FAVORECIDO,
+  var r = ponteTGComPessoa_(Utilities.parseCsv(ponteTGTexto_(blob), '\t'), PONTE_TG_TIPOS[s.chave], ponteTGModo_(PONTE_TG_CONFIG),
                             ponteTGDispensa_(s.chave));
   pasta.createFile(Utilities.newBlob(ponteTGTsv_(r.linhas), 'text/csv', nome).setName(nome));
   return s.chave + ': gravado ' + dia + ' (' + r.descricao + ')';
@@ -446,7 +457,7 @@ function ponteTGTestarCortes() {
     var em = ponteTGUltima_(aEm, /\.csv$/i);
     if (!em) ponteTGLog_('emissao: sem e-mail');
     else try {
-      var r = ponteTGEmissao_(Utilities.parseCsv(ponteTGTexto_(em.anexo.copyBlob()), '\t'), PONTE_TG_CONFIG.FAVORECIDO);
+      var r = ponteTGEmissao_(Utilities.parseCsv(ponteTGTexto_(em.anexo.copyBlob()), '\t'), ponteTGModo_(PONTE_TG_CONFIG));
       ponteTGLog_('emissao: colunas cortadas ' + JSON.stringify(r.cortadas) + '; NE ' + r.nNe + '; favorecidos ' +
                   (r.favorecidos ? r.favorecidos.length : 'não gravados') + '; 2 primeiros bytes ' + JSON.stringify(em.anexo.getBytes().slice(0, 2)));
     } catch (e) { ponteTGLog_('emissao: erro ' + e); }
@@ -457,7 +468,7 @@ function ponteTGTestarCortes() {
     if (!u) { ponteTGLog_(s.chave + ': sem e-mail'); return; }
     var blob = /\.zip$/i.test(u.anexo.getName()) ? Utilities.unzip(u.anexo)[0] : u.anexo;
     try {
-      var r2 = ponteTGComPessoa_(Utilities.parseCsv(ponteTGTexto_(blob), '\t'), PONTE_TG_TIPOS[s.chave], PONTE_TG_CONFIG.FAVORECIDO,
+      var r2 = ponteTGComPessoa_(Utilities.parseCsv(ponteTGTexto_(blob), '\t'), PONTE_TG_TIPOS[s.chave], ponteTGModo_(PONTE_TG_CONFIG),
                                  ponteTGDispensa_(s.chave));
     } catch (e) { ponteTGLog_(s.chave + ': erro ' + e); return; }
     ponteTGLog_(s.chave + ': ' + r2.descricao + '; linhas ' + r2.linhas.length);

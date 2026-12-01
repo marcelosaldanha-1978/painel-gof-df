@@ -193,15 +193,26 @@ def test_rpnp_sem_coluna_do_favorecido_nada_gravado(tmp_path):
 
 # ---------------------------------------------------------------- A liquidar por natureza (aviso 8, vedados_rpnp)
 
-@pytest.mark.parametrize("modo", ["cortar", "mascarar"])
-def test_a_liquidar_sempre_sem_favorecido_e_lido_pelo_motor(tmp_path, modo):
+def test_a_liquidar_cortar_sem_favorecido_e_lido_pelo_motor(tmp_path):
     saida = tmp_path / "al.csv"
-    r = node("pessoa", A_LIQUIDAR, "a_liquidar_natureza", modo, saida)
+    r = node("pessoa", A_LIQUIDAR, "a_liquidar_natureza", "cortar", saida)
     assert r["cortadas"] == [3]
     b = saida.read_bytes()
     assert b"FICTICIO" not in b
     out = vd.ler(b, permitir_favorecido=False)  # portão P-VD-2
     assert len(out) > 0 and all(re.fullmatch(r"\d{8}", nd) for _ug, _ne, nd, _a in out)
+
+
+def test_a_liquidar_mascarar_como_vem_do_tg_e_mesma_leitura(tmp_path):
+    """DF (decisão do usuário, 01/12/2026): dados como vêm do TG, só o CPF mascarado; o motor lê o mesmo que sem a coluna."""
+    r = node("pessoa", A_LIQUIDAR, "a_liquidar_natureza", "mascarar", tmp_path / "m.csv")
+    node("pessoa", A_LIQUIDAR, "a_liquidar_natureza", "cortar", tmp_path / "c.csv")
+    assert r["cortadas"] == []
+    b = (tmp_path / "m.csv").read_bytes()
+    assert b"FICTICIO" in b and not RE_CPF_INTEIRO.search(b.decode("utf-8"))
+    with pytest.raises(ValueError, match="P-VD-2"):
+        vd.ler(b, permitir_favorecido=False)
+    assert vd.ler(b, permitir_favorecido=True) == vd.ler((tmp_path / "c.csv").read_bytes(), permitir_favorecido=False)
 
 
 def test_sem_cabecalho_das_contas_nada_gravado(tmp_path):
@@ -279,3 +290,21 @@ def test_emissao_documento_escolhido_pelo_conteudo(tmp_path):
 ])
 def test_trava_v11(tmp_path, js, motivo):
     assert any(motivo in p for p in config_alterado(tmp_path, js)), js
+
+
+# ---------------------------------------------------------------- a regra do favorecido (decisão do usuário, 01/12/2026)
+
+def test_regra_sem_campo_vale_mascarar(tmp_path):
+    """A regra: os dados como vêm do TG, só com o CPF mascarado. Sem o campo FAVORECIDO, a configuração é válida."""
+    assert config_alterado(tmp_path, "delete PONTE_TG_CONFIG.FAVORECIDO;") == []
+    p = tmp_path / "m.gs"
+    p.write_text(CONFIG_DF.read_text(encoding="utf-8") + "\ndelete PONTE_TG_CONFIG.FAVORECIDO;\n", encoding="utf-8")
+    r = subprocess.run([NODE, "-e", "const r=require(process.argv[1]);const c=r.carregar(process.argv[2]);"
+                        "process.stdout.write(require('vm').runInContext('ponteTGModo_(PONTE_TG_CONFIG)',c))", str(RODAR), str(p)],
+                       capture_output=True, text=True, encoding="utf-8")
+    assert r.stdout == "mascarar", r.stderr
+
+
+def test_cortar_e_excecao_com_motivo(tmp_path):
+    assert any("MOTIVO_CORTAR" in p for p in config_alterado(tmp_path, "PONTE_TG_CONFIG.FAVORECIDO = 'cortar';"))
+    assert config_alterado(tmp_path, "PONTE_TG_CONFIG.FAVORECIDO = 'cortar'; PONTE_TG_CONFIG.MOTIVO_CORTAR = 'x';") == []
