@@ -224,3 +224,58 @@ def test_mascara_igual_a_do_motor(tmp_path):
     node("pessoa", p, "rpnp_por_ne", "mascarar", saida)
     got = [ln[1] for ln in pt._tsv(saida.read_text(encoding="utf-8"))[2:]]
     assert got == [cfg.mascarar_cpf(c) for c in casos]
+
+
+# ---------------------------------------------------------------- casos da auditoria independente (v1.1)
+
+def test_a_liquidar_sem_rotulo_do_favorecido_nada_gravado(tmp_path):
+    """Achado 1: rótulo novo que o RE_PESSOA não reconhece; a v0.9 recusava e a padrão também recusa."""
+    p = csv_alterado(tmp_path, A_LIQUIDAR, lambda t: t.replace('"NE CCor - Favorecido"', '"NE CCor - Beneficiario"', 1))
+    erro = node("pessoa", p, "a_liquidar_natureza", "cortar", tmp_path / "s.csv", ok=False)
+    assert "coluna do favorecido não encontrada" in erro
+    assert not (tmp_path / "s.csv").exists()
+
+
+def test_dispensa_do_corte_so_quando_a_om_declara(tmp_path):
+    p = csv_alterado(tmp_path, A_LIQUIDAR, lambda t: t.replace('"NE CCor - Favorecido"', '"NE CCor"', 1))
+    r = node("pessoa", p, "a_liquidar_natureza", "cortar", tmp_path / "s.csv", "dispensa")
+    assert r["cortadas"] == []
+    node("pessoa", p, "rpnp_por_ne", "cortar", tmp_path / "r.csv", "dispensa", ok=False)  # o RPNP não é dispensável
+
+
+def test_linha_com_largura_diferente_do_cabecalho_nada_gravado(tmp_path):
+    """Achado 3: linha curta passaria sem corte; agora a ponte recusa o arquivo."""
+    def troca(t):
+        ls = t.split("\r\n")
+        i = next(k for k, ln in enumerate(ls) if "FAVORECIDO FICTICIO" in ln)
+        campos = ls[i].split("\t")
+        ls.insert(i, "\t".join(campos[:11]))
+        return "\r\n".join(ls)
+    p = csv_alterado(tmp_path, EMISSAO, troca)
+    erro = node("emissao", p, "mascarar", tmp_path / "s", ok=False)
+    assert "colunas e cabeçalho com 13" in erro
+
+
+def test_emissao_documento_escolhido_pelo_conteudo(tmp_path):
+    """Achado 8: se o TG trouxer o documento antes do nome, o arquivo do favorecido não troca os dois."""
+    def troca(t):
+        out = []
+        for ln in t.split("\r\n"):
+            c = ln.split("\t")
+            if len(c) == 13 and "FICTICIO" in c[3]:
+                c[3], c[4] = c[4], c[3]
+            out.append("\t".join(c))
+        return "\r\n".join(out)
+    p = csv_alterado(tmp_path, EMISSAO, troca)
+    node("emissao", p, "mascarar", tmp_path / "s")
+    favs = pt.ler_favorecidos((tmp_path / "s" / "favorecido_por_ne.tsv").read_text(encoding="utf-8"))
+    assert favs and all("FICTICIO" in f["favorecido"] for f in favs.values())
+
+
+@pytest.mark.parametrize("js, motivo", [
+    ("delete PONTE_TG_CONFIG.OUTRAS_OM;", "OUTRAS_OM tem de ser declarada"),
+    ("PONTE_TG_CONFIG.OUTRAS_OM[0].REPO = 'x/painel-gof-df';", "repositório da OM BaApLog"),
+    ("PONTE_TG_CONFIG.DISPENSA_CORTE = ['rpnp_por_ne'];", "DISPENSA_CORTE só vale"),
+])
+def test_trava_v11(tmp_path, js, motivo):
+    assert any(motivo in p for p in config_alterado(tmp_path, js)), js

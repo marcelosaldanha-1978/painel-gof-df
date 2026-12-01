@@ -1,5 +1,7 @@
 /**
- * PonteTG.gs (v1.0, 01dez2026) — PONTE DO TG PADRÃO dos painéis GOF. CÓDIGO ÚNICO, IDÊNTICO EM TODAS AS OM.
+ * PonteTG.gs (v1.1, 01dez2026: correções da auditoria independente — A liquidar exige o corte, erro na Emissão não
+ *   derruba as outras assinaturas, linha de largura diferente do cabeçalho recusa o arquivo, UTF-16 sem BOM, trava de
+ *   OUTRAS_OM e de pasta duplicada, documento do favorecido escolhido pelo conteúdo; v1.0, 01dez2026) — PONTE DO TG PADRÃO dos painéis GOF. CÓDIGO ÚNICO, IDÊNTICO EM TODAS AS OM.
  * O que muda de uma OM para outra fica SÓ no arquivo de configuração do projeto do Apps Script
  * (`PonteTG_config.gs`, cópia de `ponte/config/<om>.gs` deste repositório), que define PONTE_TG_CONFIG.
  * Um projeto do Apps Script por OM (LOG-028 do PAINEL GOF DF): nunca duas OM no mesmo projeto.
@@ -21,7 +23,7 @@
  *            <AAAA-MM-DD>_favorecido_por_ne.tsv     (só com FAVORECIDO = 'mascarar'; CPF mascarado)
  *            <AAAA-MM-DD>_<chave>.csv|.zip          (crédito e régua: cópia como veio)
  *            <AAAA-MM-DD>_rpnp_por_ne.csv           (favorecido cortado ou mascarado, conforme a configuração)
- *            <AAAA-MM-DD>_a_liquidar_natureza.csv   (favorecido sempre cortado)
+ *            <AAAA-MM-DD>_a_liquidar_natureza.csv   (favorecido sempre cortado; sem a coluna, nada gravado, salvo DISPENSA_CORTE)
  *       -> workflow «Montagem e publicação» do repositório da OM (disparo por evento «csv-chegou» e agenda).
  * <AAAA-MM-DD> = dia da ENTREGA do e-mail (dados até o dia útil anterior). Idempotente: arquivo já gravado = nada a fazer.
  *
@@ -30,7 +32,7 @@
  * As funções marcadas PURA não usam serviço do Google e são testadas no CI (tests/test_ponte_padrao.py).
  */
 
-var PONTE_TG_VERSAO = 'PonteTG v1.0 (01dez2026)';
+var PONTE_TG_VERSAO = 'PonteTG v1.1 (01dez2026)';
 var PONTE_TG_REMETENTE = 'naoresponda@serpro.gov.br';
 var PONTE_TG_FUSO = 'America/Sao_Paulo';
 /** Rótulos de pessoa no cabeçalho do TG. Igual ao RE_PESSOA do motor (gof_rp_por_ano.py). */
@@ -48,7 +50,7 @@ var PONTE_TG_TIPOS = {
   credito_por_nc: { modo: 'copiar' },
   credito_movimento: { modo: 'copiar' },
   rpnp_por_ne: { modo: 'pessoa', segueConfig: true, exigeCorte: true },    // bloco rp_por_ano
-  a_liquidar_natureza: { modo: 'pessoa', segueConfig: false, exigeCorte: false } // aviso 8 (vedados_rpnp): sempre sem pessoa
+  a_liquidar_natureza: { modo: 'pessoa', segueConfig: false, exigeCorte: true, dispensavel: true } // aviso 8: sempre sem pessoa
 };
 
 /* ===================================== FUNÇÕES PURAS ===================================== */
@@ -103,7 +105,10 @@ function ponteTGCortarPessoa_(linhas) {
   idx.forEach(function (j) { cortar[j] = true; });
   var largura = linhas[h].length;
   var out = linhas.map(function (r, i) {
-    if (i < h || r.length < largura - 1) return r;
+    if (i < h) return r;  // título e filtro
+    if (r.length <= 1 && !String(r[0] || '').trim()) return r;  // linha em branco
+    // linha com largura diferente do cabeçalho: o corte por coluna não vale para ela (falha fechada)
+    if (r.length !== largura) throw new Error('linha ' + (i + 1) + ' com ' + r.length + ' colunas e cabeçalho com ' + largura + '; nada gravado');
     return r.filter(function (c, j) { return !cortar[j]; });
   });
   return { linhas: out, cortadas: idx, cabecalho: h };
@@ -131,10 +136,17 @@ function ponteTGEmissao_(linhas, modo) {
   var nNe = semPessoa.filter(function (l) { return /^\d{15}NE\d{6}$/.test(String(l[2] || '').trim()); }).length;
   var favorecidos = null;
   if (modo === 'mascarar') {
-    var jn = r.cortadas[0], jd = r.cortadas.length > 1 ? r.cortadas[1] : -1, f = {};
-    var largura = linhas[h].length;
+    // documento = coluna cortada que tem só dígito e pontuação na maioria das linhas de NE; nome = a primeira das outras
+    var dados = linhas.slice(h + 1).filter(function (l) { return /^\d{15}NE\d{6}$/.test(String(l[2] || '').trim()); });
+    var eDoc = function (j) {
+      var n = dados.filter(function (l) { return /^[\d.\/\-\s]{11,18}$/.test(String(l[j] || '').trim()); }).length;
+      return dados.length > 0 && n * 2 > dados.length;
+    };
+    var docs = r.cortadas.filter(eDoc), nomes = r.cortadas.filter(function (j) { return !eDoc(j); });
+    if (!nomes.length) throw new Error('Emissão: coluna do nome do favorecido não encontrada; nada gravado');
+    var jn = nomes[0], jd = docs.length ? docs[0] : -1, f = {};
     linhas.forEach(function (l, i) {
-      if (i <= h || l.length < largura - 1) return;
+      if (i <= h) return;
       var ne = String(l[2] || '').trim(), nome = String(l[jn] || '').trim();
       if (/^\d{15}NE\d{6}$/.test(ne) && nome && !f[ne]) {
         f[ne] = [ne, ponteTGMascararCpf_(nome), ponteTGMascararCpf_(jd >= 0 ? String(l[jd] || '').trim() : '')];
@@ -147,15 +159,16 @@ function ponteTGEmissao_(linhas, modo) {
 
 /** PURA: assinatura com favorecido (RPNP por NE, A liquidar por natureza) -> {linhas a gravar, cortadas, descricao}.
  *  segueConfig = o favorecido segue a configuração ('mascarar' mantém a coluna com CPF mascarado); senão, sempre cortado.
- *  exigeCorte = o leiaute sabidamente traz o favorecido: sem a coluna para cortar, nada é gravado. */
-function ponteTGComPessoa_(linhas, tipo, modo) {
+ *  exigeCorte = o leiaute sabidamente traz o favorecido: sem a coluna para cortar, nada é gravado (a OM pode dispensar,
+ *  em DISPENSA_CORTE, só a assinatura marcada «dispensavel», cujo relatório pode existir sem a coluna). */
+function ponteTGComPessoa_(linhas, tipo, modo, dispensa) {
   if (tipo.segueConfig && modo === 'mascarar') {
     var h = ponteTGCabecalho_(linhas);
     if (h < 0) throw new Error('cabeçalho com as contas não encontrado; nada gravado');
     return { linhas: ponteTGMascararTudo_(linhas), cortadas: [], descricao: 'com favorecido; CPF mascarado' };
   }
   var r = ponteTGCortarPessoa_(linhas);
-  if (tipo.exigeCorte && !r.cortadas.length) throw new Error('coluna do favorecido não encontrada no cabeçalho; nada gravado');
+  if (tipo.exigeCorte && !(dispensa && tipo.dispensavel) && !r.cortadas.length) throw new Error('coluna do favorecido não encontrada no cabeçalho; nada gravado');
   return { linhas: ponteTGMascararTudo_(r.linhas), cortadas: r.cortadas,
            descricao: 'sem favorecido; colunas cortadas ' + JSON.stringify(r.cortadas) };
 }
@@ -174,6 +187,10 @@ function ponteTGConferirConfig_(c) {
   ['OM', 'PASTA', 'CONTA_SERVICO', 'PREFIXO', 'REPO', 'FAVORECIDO', 'EXIGE_REPO', 'EXIGE_SA'].forEach(function (k) {
     if (!c[k] || String(c[k]).indexOf('A_PREENCHER') >= 0) m.push('campo ' + k + ' não preenchido');
   });
+  if (!Array.isArray(c.OUTRAS_OM)) m.push('OUTRAS_OM tem de ser declarada (lista vazia se a conta Google só tem esta OM)');
+  (c.DISPENSA_CORTE || []).forEach(function (k) {
+    if (!PONTE_TG_TIPOS[k] || !PONTE_TG_TIPOS[k].dispensavel) m.push('DISPENSA_CORTE só vale para assinatura dispensável: ' + k);
+  });
   if (m.length) return m;
   if (['cortar', 'mascarar'].indexOf(c.FAVORECIDO) < 0) m.push('FAVORECIDO tem de ser «cortar» ou «mascarar»');
   var sa = String(c.CONTA_SERVICO).toLowerCase(), proj = ponteTGProjetoSa_(sa);
@@ -185,7 +202,7 @@ function ponteTGConferirConfig_(c) {
   (c.OUTRAS_OM || []).forEach(function (o) {
     if (o.PASTA && o.PASTA === c.PASTA) m.push('pasta da OM ' + o.OM);
     if (o.PREFIXO && (c.PREFIXO.indexOf(o.PREFIXO) === 0 || o.PREFIXO.indexOf(c.PREFIXO) === 0)) m.push('prefixo colide com o da OM ' + o.OM);
-    if (o.REPO && repo === String(o.REPO).toLowerCase()) m.push('repositório da OM ' + o.OM);
+    if (o.REPO && repo === String(o.REPO).split('/').pop().toLowerCase()) m.push('repositório da OM ' + o.OM);
     if (o.SA && sa.indexOf(String(o.SA).toLowerCase()) === 0) m.push('conta de serviço da OM ' + o.OM);
     if (o.PROJETO_CLOUD && proj === String(o.PROJETO_CLOUD).toLowerCase()) m.push('projeto do Google Cloud da OM ' + o.OM);
   });
@@ -200,6 +217,11 @@ function ponteTGConferirConfig_(c) {
   });
   if (!!vistas.emissao !== !!vistas.info) m.push('emissão e informação complementar andam juntas (par do B1)');
   return m;
+}
+
+/** A OM dispensou o corte obrigatório desta assinatura? */
+function ponteTGDispensa_(chave) {
+  return (PONTE_TG_CONFIG.DISPENSA_CORTE || []).indexOf(chave) >= 0;
 }
 
 /** PURA: assunto de uma chave na configuração (ou null). */
@@ -241,6 +263,11 @@ function ponteTGPasta_() {
   if (id) {
     try { return DriveApp.getFolderById(id); } catch (e) { /* apagada: recria */ }
   }
+  // propriedade vazia e pasta com o nome já existente: projeto novo colado por engano (a montagem pararia com duas pastas)
+  if (DriveApp.getFoldersByName(PONTE_TG_CONFIG.PASTA).hasNext()) {
+    throw new Error('já existe pasta «' + PONTE_TG_CONFIG.PASTA + '» e este projeto não tem a propriedade PONTE_TG_PASTA: confira se é o ' +
+                    'projeto da OM ' + PONTE_TG_CONFIG.OM + ' e grave nela o id da pasta; nada criado');
+  }
   var pasta = DriveApp.createFolder(PONTE_TG_CONFIG.PASTA);
   pasta.setDescription('Ponte do TG do painel ' + PONTE_TG_CONFIG.OM + '. Arquivos sem favorecido (ou com CPF mascarado, se a OM o publica). ' +
                        'Não mover, não renomear, não compartilhar com outra conta de serviço.');
@@ -270,6 +297,7 @@ function ponteTGTexto_(blob) {
     return blob.getDataAsString('UTF-16');
   }
   if (b.length >= 3 && (b[0] & 255) === 0xEF && (b[1] & 255) === 0xBB && (b[2] & 255) === 0xBF) return blob.getDataAsString('UTF-8');
+  if (b.length >= 4 && b[0] !== 0 && b[1] === 0 && b[2] !== 0 && b[3] === 0) return blob.getDataAsString('UTF-16LE'); // UTF-16 sem BOM
   return blob.getDataAsString('ISO-8859-1');
 }
 
@@ -329,7 +357,8 @@ function ponteTGPessoa_(s) {
   if (pasta.getFilesByName(nome).hasNext()) return s.chave + ': ' + dia + ' já gravado';
   var blob = u.anexo;
   if (/\.zip$/i.test(blob.getName())) blob = Utilities.unzip(blob)[0];
-  var r = ponteTGComPessoa_(Utilities.parseCsv(ponteTGTexto_(blob), '\t'), PONTE_TG_TIPOS[s.chave], PONTE_TG_CONFIG.FAVORECIDO);
+  var r = ponteTGComPessoa_(Utilities.parseCsv(ponteTGTexto_(blob), '\t'), PONTE_TG_TIPOS[s.chave], PONTE_TG_CONFIG.FAVORECIDO,
+                            ponteTGDispensa_(s.chave));
   pasta.createFile(Utilities.newBlob(ponteTGTsv_(r.linhas), 'text/csv', nome).setName(nome));
   return s.chave + ': gravado ' + dia + ' (' + r.descricao + ')';
 }
@@ -337,7 +366,8 @@ function ponteTGPessoa_(s) {
 /** Execução diária. Se gravou algo novo, aciona a montagem. */
 function ponteTG() {
   ponteTGTravar_();
-  var r1 = ponteTGEmpenho_(), out = [];
+  var r1, out = [];
+  try { r1 = ponteTGEmpenho_(); } catch (e) { r1 = ponteTGLog_('par: erro ' + e); }  // não derruba as outras assinaturas
   (PONTE_TG_CONFIG.ASSINATURAS || []).forEach(function (s) {
     var t = PONTE_TG_TIPOS[s.chave];
     try {
@@ -415,17 +445,21 @@ function ponteTGTestarCortes() {
   if (aEm) {
     var em = ponteTGUltima_(aEm, /\.csv$/i);
     if (!em) ponteTGLog_('emissao: sem e-mail');
-    else {
+    else try {
       var r = ponteTGEmissao_(Utilities.parseCsv(ponteTGTexto_(em.anexo.copyBlob()), '\t'), PONTE_TG_CONFIG.FAVORECIDO);
-      ponteTGLog_('emissao: colunas cortadas ' + JSON.stringify(r.cortadas) + '; NE ' + r.nNe + '; favorecidos ' + (r.favorecidos ? r.favorecidos.length : 'não gravados'));
-    }
+      ponteTGLog_('emissao: colunas cortadas ' + JSON.stringify(r.cortadas) + '; NE ' + r.nNe + '; favorecidos ' +
+                  (r.favorecidos ? r.favorecidos.length : 'não gravados') + '; 2 primeiros bytes ' + JSON.stringify(em.anexo.getBytes().slice(0, 2)));
+    } catch (e) { ponteTGLog_('emissao: erro ' + e); }
   }
   (PONTE_TG_CONFIG.ASSINATURAS || []).forEach(function (s) {
     if (PONTE_TG_TIPOS[s.chave].modo !== 'pessoa') return;
     var u = ponteTGUltima_(s.assunto, /\.(csv|zip)$/i);
     if (!u) { ponteTGLog_(s.chave + ': sem e-mail'); return; }
     var blob = /\.zip$/i.test(u.anexo.getName()) ? Utilities.unzip(u.anexo)[0] : u.anexo;
-    var r2 = ponteTGComPessoa_(Utilities.parseCsv(ponteTGTexto_(blob), '\t'), PONTE_TG_TIPOS[s.chave], PONTE_TG_CONFIG.FAVORECIDO);
+    try {
+      var r2 = ponteTGComPessoa_(Utilities.parseCsv(ponteTGTexto_(blob), '\t'), PONTE_TG_TIPOS[s.chave], PONTE_TG_CONFIG.FAVORECIDO,
+                                 ponteTGDispensa_(s.chave));
+    } catch (e) { ponteTGLog_(s.chave + ': erro ' + e); return; }
     ponteTGLog_(s.chave + ': ' + r2.descricao + '; linhas ' + r2.linhas.length);
   });
 }

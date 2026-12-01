@@ -4,7 +4,7 @@
  * Uso:
  *   node rodar.js config  <config.gs>                          -> JSON {problemas, config}
  *   node rodar.js emissao <csv> <cortar|mascarar> <pasta_saida> -> grava emissao_sem_pessoa.tsv (+ favorecido_por_ne.tsv)
- *   node rodar.js pessoa  <csv> <chave> <cortar|mascarar> <arquivo_saida>
+ *   node rodar.js pessoa  <csv> <chave> <cortar|mascarar> <arquivo_saida> [dispensa]
  * O CSV pode vir em UTF-16 (assinatura do TG) ou Latin-1 (exportação manual), como em ponteTGTexto_.
  * `parseCsv` imita Utilities.parseCsv: aspas duplas, aspas dobradas, quebra de linha dentro de aspas, LF ou CRLF.
  */
@@ -80,7 +80,8 @@ function main(argv) {
   if (op === 'pessoa') {
     ctx.__chave = argv[2];
     ctx.__modo = argv[3];
-    const r = vm.runInContext('ponteTGComPessoa_(__linhas, PONTE_TG_TIPOS[__chave], __modo)', ctx);
+    ctx.__dispensa = argv[5] === 'dispensa';
+    const r = vm.runInContext('ponteTGComPessoa_(__linhas, PONTE_TG_TIPOS[__chave], __modo, __dispensa)', ctx);
     fs.writeFileSync(argv[4], ctx.ponteTGTsv_(r.linhas), 'utf8');
     process.stdout.write(JSON.stringify({ linhas: r.linhas.length, cortadas: Array.from(r.cortadas), descricao: r.descricao }));
     return;
