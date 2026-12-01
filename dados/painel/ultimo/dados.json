@@ -2,7 +2,7 @@
  "meta": {
   "versao_motor": "0.5",
   "base_b1": "liquido",
-  "hoje": "2026-11-30",
+  "hoje": "2026-12-01",
   "fase": "A",
   "fontes": [
    {
@@ -33,8 +33,8 @@
    {
     "nome": "contratos",
     "arquivo": "contratos.json",
-    "sha256": "c5a1affbf3e5bbc050950538259473f397589d4732832af53352932655ba500c",
-    "data_dado": "2026-11-30"
+    "sha256": "b4fa72d1174a00fd03bf7493b70f655f6bf2cd381e172616c61d62470a86645a",
+    "data_dado": "2026-12-01"
    },
    {
     "nome": "vedados_rpnp",
@@ -44,10 +44,10 @@
    }
   ],
   "fonte_b1": "tg",
-  "idade_b1_dias_uteis": 1,
+  "idade_b1_dias_uteis": 2,
   "b1_fresco": true,
   "dias_uteis_fresco": 2,
-  "fonte_b1_motivo": "TG fresco (1 dias uteis)",
+  "fonte_b1_motivo": "TG fresco (2 dias uteis)",
   "data_portal": "2026-11-25",
   "data_tg": "2026-11-27"
  },
@@ -162,7 +162,7 @@
     "texto": "Data-limite para a UGE emitir NE (a UGR pode prorrogar, em caráter excepcional) e nomear em BI quem indica RPNP",
     "vencido": true,
     "dias_uteis": 0,
-    "dias_corridos": -5
+    "dias_corridos": -6
    },
    {
     "data": "2026-11-26",
@@ -170,47 +170,47 @@
     "texto": "A UGR recolhe todo o crédito que restar em tela",
     "vencido": true,
     "dias_uteis": 0,
-    "dias_corridos": -4
+    "dias_corridos": -5
    },
    {
     "data": "2026-12-03",
     "evento": "ev. 10",
     "texto": "Data-limite de NE dos créditos remanejados",
     "vencido": false,
-    "dias_uteis": 3,
-    "dias_corridos": 3
+    "dias_uteis": 2,
+    "dias_corridos": 2
    },
    {
     "data": "2026-12-04",
     "evento": "ev. 11",
     "texto": "Última NC do EME ou da UGR",
     "vencido": false,
-    "dias_uteis": 4,
-    "dias_corridos": 4
+    "dias_uteis": 3,
+    "dias_corridos": 3
    },
    {
     "data": "2026-12-15",
     "evento": "ev. 16",
     "texto": "Fase interna das demandas do PCA 2027 concluída",
     "vencido": false,
-    "dias_uteis": 11,
-    "dias_corridos": 15
+    "dias_uteis": 10,
+    "dias_corridos": 14
    },
    {
     "data": "2026-12-23",
     "evento": "ev. 19 e 20",
     "texto": "Fim da indicação no SIAFI das NE a inscrever em RPNP (início em 01/12) e desbloqueio de RPNP de 2024",
     "vencido": false,
-    "dias_uteis": 17,
-    "dias_corridos": 23
+    "dias_uteis": 16,
+    "dias_corridos": 22
    },
    {
     "data": "2026-12-30",
     "evento": "ev. 26, 28 e 32",
     "texto": "Liquidar RPNP inscrito até 2023; ordens bancárias até 14h; anular NE não indicadas",
     "vencido": false,
-    "dias_uteis": 21,
-    "dias_corridos": 30
+    "dias_uteis": 20,
+    "dias_corridos": 29
    }
   ],
   "feriados_considerados": [
@@ -6360,10 +6360,10 @@
        "cod": "FORA",
        "nivel": 5,
        "cor": "red",
-       "rotulo": "Fora da Portaria há 4 dias",
+       "rotulo": "Fora da Portaria há 5 dias",
        "valor": 93530.0,
        "material": false,
-       "dias": 4
+       "dias": 5
       }
      },
      "167336": {
@@ -6411,10 +6411,10 @@
      "cod": "FORA",
      "nivel": 5,
      "cor": "red",
-     "rotulo": "Fora da Portaria há 4 dias",
+     "rotulo": "Fora da Portaria há 5 dias",
      "valor": 93530.0,
      "material": false,
-     "dias": 4,
+     "dias": 5,
      "n_ug": 1,
      "de_ug": 2
     }
@@ -6442,10 +6442,10 @@
        "cod": "FORA",
        "nivel": 5,
        "cor": "red",
-       "rotulo": "Fora da Portaria há 4 dias",
+       "rotulo": "Fora da Portaria há 5 dias",
        "valor": 140.0,
        "material": false,
-       "dias": 4
+       "dias": 5
       }
      },
      "167285": {
@@ -6469,10 +6469,10 @@
        "cod": "FORA",
        "nivel": 5,
        "cor": "red",
-       "rotulo": "Fora da Portaria há 4 dias",
+       "rotulo": "Fora da Portaria há 5 dias",
        "valor": 140.06,
        "material": false,
-       "dias": 4
+       "dias": 5
       }
      }
     },
@@ -6494,10 +6494,10 @@
      "cod": "FORA",
      "nivel": 5,
      "cor": "red",
-     "rotulo": "Fora da Portaria há 4 dias",
+     "rotulo": "Fora da Portaria há 5 dias",
      "valor": 280.06,
      "material": false,
-     "dias": 4,
+     "dias": 5,
      "n_ug": 2,
      "de_ug": 2
     }
@@ -6525,10 +6525,10 @@
        "cod": "FORA",
        "nivel": 5,
        "cor": "red",
-       "rotulo": "Fora da Portaria há 4 dias",
+       "rotulo": "Fora da Portaria há 5 dias",
        "valor": 361.0,
        "material": false,
-       "dias": 4
+       "dias": 5
       }
      },
      "167529": {
@@ -6552,10 +6552,10 @@
        "cod": "FORA",
        "nivel": 5,
        "cor": "red",
-       "rotulo": "Fora da Portaria há 4 dias",
+       "rotulo": "Fora da Portaria há 5 dias",
        "valor": 49412.48,
        "material": false,
-       "dias": 4
+       "dias": 5
       }
      }
     },
@@ -6577,10 +6577,10 @@
      "cod": "FORA",
      "nivel": 5,
      "cor": "red",
-     "rotulo": "Fora da Portaria há 4 dias",
+     "rotulo": "Fora da Portaria há 5 dias",
      "valor": 49773.48,
      "material": false,
-     "dias": 4,
+     "dias": 5,
      "n_ug": 2,
      "de_ug": 2
     }
@@ -7625,7 +7625,7 @@
   "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-11-28_rpnp_por_ne.csv (assinatura do TG via ponte))"
  },
  "contratos": {
-  "data_coleta": "2026-11-30",
+  "data_coleta": "2026-12-01",
   "por_omds": [
    {
     "omds": "DF",
@@ -7639,7 +7639,7 @@
       "objeto": "CONTRATAÇÃO DE SERVIÇOS DE LIMPEZA, CONSERVAÇÃO DO ASSEIO, DESINFECÇÃO,  LAVAGEM E HIGIENIZAÇÃO DAS DEPENDÊNCIAS GERAIS DA DIRETORIA DE FABRICAÇÃO, INCLUINDO MÃO-DE-OBRA E O MATERIAL DE CONSUMO NECESS",
       "vigencia_inicio": "2022-12-29",
       "vigencia_fim": "2026-12-28",
-      "dias_para_vencer": 28,
+      "dias_para_vencer": 27,
       "faixa": "até 90 dias",
       "valor_global_teto": 192581.16,
       "situacao_api": "Ativo",
@@ -7694,7 +7694,7 @@
       "objeto": "CONTRATAÇÃO DOS SERVIÇOS DE SUPORTE LOGÍSTICO INICIAL (SLI) PARA O 1º LOTE DE 32 (TRINTA E DUAS) PLATAFORMAS VEICULARES DE VBMT-LSR 4X4.",
       "vigencia_inicio": "2023-09-20",
       "vigencia_fim": "2027-04-20",
-      "dias_para_vencer": 141,
+      "dias_para_vencer": 140,
       "faixa": "91 a 180 dias",
       "valor_global_teto": 14286153.3,
       "situacao_api": "Ativo",
@@ -7751,7 +7751,7 @@
       "objeto": "CONTRATAÇÃO DE SERVIÇOS DE AGENCIAMENTO DE VIAGENS, COMPREENDENDO OS SERVIÇOS DE RESERVA, EMISSÃO, MARCAÇÃO, REMARCAÇÃO E\r\nCANCELAMENTO DE PASSAGEM AÉREA NACIONAL.",
       "vigencia_inicio": "2023-05-05",
       "vigencia_fim": "2027-05-04",
-      "dias_para_vencer": 155,
+      "dias_para_vencer": 154,
       "faixa": "91 a 180 dias",
       "valor_global_teto": 700007.0,
       "situacao_api": "Ativo",
@@ -7814,7 +7814,7 @@
       "objeto": "CONTRATAÇÃO DE SERVIÇOS DE AGENCIAMENTO DE VIAGENS, COMPREENDENDO OS SERVIÇOS DE RESERVA, EMISSÃO, MARCAÇÃO, REMARCAÇÃO E\r\nCANCELAMENTO DE PASSAGEM AÉREA INTERNACIONAL.",
       "vigencia_inicio": "2023-05-05",
       "vigencia_fim": "2027-05-04",
-      "dias_para_vencer": 155,
+      "dias_para_vencer": 154,
       "faixa": "91 a 180 dias",
       "valor_global_teto": 300006.0,
       "situacao_api": "Ativo",
@@ -7871,7 +7871,7 @@
       "objeto": "O OBJETO DO PRESENTE INSTRUMENTO É A CONTRATAÇÃO DE SERVIÇOS COMUNS DE MANUTENÇÃO DE VIATURAS, COM FORNECIMENTO DE PEÇAS, UTILIZANDO A TABELA AUDATEX, CÍLIA, ORION OU OUTRAS\nSIMILARES, PARA ATENDER AS",
       "vigencia_inicio": "2025-05-13",
       "vigencia_fim": "2027-05-13",
-      "dias_para_vencer": 164,
+      "dias_para_vencer": 163,
       "faixa": "91 a 180 dias",
       "valor_global_teto": 60142.12,
       "situacao_api": "Ativo",
@@ -7928,7 +7928,7 @@
       "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NA PRESTAÇÃO DE SERVIÇOS DE LOCAÇÃO DE IMPRESSORAS E SERVIÇO DE IMPRESSÃO (OUTSOURCING), COM FORNECIMENTO DE EQUIPAMENTOS, SISTEMA DE GERENCIAMENTO DE IMPRESSÕES E",
       "vigencia_inicio": "2024-09-13",
       "vigencia_fim": "2027-09-13",
-      "dias_para_vencer": 287,
+      "dias_para_vencer": 286,
       "faixa": "181 a 365 dias",
       "valor_global_teto": 5501.0,
       "situacao_api": "Ativo",
@@ -7983,7 +7983,7 @@
       "objeto": "A CONTRATAÇÃO DE SERVIÇOS DE TRANSPORTE RODOVIÁRIO DE PASSAGEIROS PARA INTEGRANTES DA DIRETORIA DE FABRICAÇÃO (DF/EB) SE FAZ NECESSÁRIA PARA GARANTIR O DESLOCAMENTO DE MILITARES E SERVIDORES CIVIS — I",
       "vigencia_inicio": "2026-10-01",
       "vigencia_fim": "2027-10-01",
-      "dias_para_vencer": 305,
+      "dias_para_vencer": 304,
       "faixa": "181 a 365 dias",
       "valor_global_teto": 40159.5,
       "situacao_api": "Ativo",
@@ -8024,7 +8024,7 @@
        "lei_como": "amparo: art. 74, I",
        "inicio": "01/10/2026",
        "meses_total": 12,
-       "meses_corridos": 1,
+       "meses_corridos": 2,
        "termo": "contrato original",
        "natureza": "serviço contínuo",
        "limite": "10 anos em 30/09/2036",
@@ -8040,7 +8040,7 @@
       "objeto": "CONTRATAÇÃO DE PESQUISA E DESENVOLVIMENTO DE UM SISTEMA FOGUETE GUIADO COM ALCANCE SUPERIOR A 30(TRINTA) QUILOMETROS, COM A CAPACIDADE DE SER DISPARADO A PARTIR DA PLATAFORMA DO SISTEMA ASTROS, EM USO",
       "vigencia_inicio": "2012-11-01",
       "vigencia_fim": "2027-11-01",
-      "dias_para_vencer": 336,
+      "dias_para_vencer": 335,
       "faixa": "181 a 365 dias",
       "valor_global_teto": 41476007.76,
       "situacao_api": "Ativo",
@@ -8100,7 +8100,7 @@
       "objeto": "CONTRATAÇÃO DA ATUALIZAÇÃO TECNOLÓGICA DE 08 (OITO) SISTEMAS DE ARMAS REMOTAMENTE CONTROLADO (SARC) CANHÃO 30MM DA VERSÃO UT30BR PARA A VERSÃO UT30BR2 COM INTEGRAÇÃO À PLATAFORMA VEICULAR VBTP-MSR 6X6",
       "vigencia_inicio": "2023-04-12",
       "vigencia_fim": "2028-04-12",
-      "dias_para_vencer": 499,
+      "dias_para_vencer": 498,
       "faixa": "mais de 365 dias",
       "valor_global_teto": 51177319.25,
       "situacao_api": "Ativo",
@@ -8157,7 +8157,7 @@
       "objeto": "SERVIÇO DE CONTRATAÇÃO DE PESQUISA E DESENVOLVIMENTO DE UM SISTEMA MÍSSIL TÁTICO DE CRUZEIRO COM ALCANCE DE 30 (TRINTA) KM A, PELO MENOS, 300 (TREZENTOS) KM, COM CAPACIDADE DE SERDISPARADO A PARTIR DA",
       "vigencia_inicio": "2012-11-30",
       "vigencia_fim": "2028-04-30",
-      "dias_para_vencer": 517,
+      "dias_para_vencer": 516,
       "faixa": "mais de 365 dias",
       "valor_global_teto": 288914869.54,
       "situacao_api": "Ativo",
@@ -8201,7 +8201,7 @@
        "lei_como": "assinado antes da Lei 14.133 (art. 190)",
        "inicio": "30/11/2012",
        "meses_total": 185,
-       "meses_corridos": 167,
+       "meses_corridos": 168,
        "termo": "TA 00013/2026, de 29/04/2026",
        "natureza": "escopo",
        "limite": "sem teto fixo",
@@ -8218,7 +8218,7 @@
       "objeto": "CONTRATAÇÃO DO SERVIÇO DE MODERNIZAÇÃO DA VIATURA BLINDADA DE RECONHECIMENTO MÉDIA SOBRE RODAS – EE-9 CASCAVEL",
       "vigencia_inicio": "2022-06-21",
       "vigencia_fim": "2028-06-20",
-      "dias_para_vencer": 568,
+      "dias_para_vencer": 567,
       "faixa": "mais de 365 dias",
       "valor_global_teto": 74889505.78,
       "situacao_api": "Ativo",
@@ -8278,7 +8278,7 @@
       "objeto": "CONTRATAÇÃO DE SERVIÇO DE NATUREZA NÃO COMUM PARA OBTENÇÃO DE 4 (QUATRO) SIMULADORES DE PROCEDIMENTOS DE MOTORISTA (SPM) DA VTR BLI DADA DE TRANSPORTE DE PESSOAL - MÉDIA SOBRE RO AS (VBTP-MSR) GUARANI",
       "vigencia_inicio": "2020-11-17",
       "vigencia_fim": "2028-12-17",
-      "dias_para_vencer": 748,
+      "dias_para_vencer": 747,
       "faixa": "mais de 365 dias",
       "valor_global_teto": 17855292.38,
       "situacao_api": "Ativo",
@@ -8332,7 +8332,7 @@
       "objeto": "O PRESENTE INSTRUMENTO TEM POR OBJETO A CONTRATAÇÃO DE PRODUTOS E SERVIÇOS POR MEIO DE PACOTE DE SERVIÇOS DOS CORREIOS MEDIANTE ADESÃO AO TERMO DE CONDIÇÕES COMERCIAIS E ANEXOS, QUANDO CONTRATADOS SER",
       "vigencia_inicio": "2024-12-18",
       "vigencia_fim": "2029-12-16",
-      "dias_para_vencer": 1112,
+      "dias_para_vencer": 1111,
       "faixa": "mais de 365 dias",
       "valor_global_teto": 4000.0,
       "situacao_api": "Ativo",
@@ -8385,7 +8385,7 @@
       "objeto": "O OBJETO DO PRESENTE INSTRUMENTO É A CONTRATAÇÃO DE SERVIÇOS COMUNS DE SUPORTE LOGÍSTICO (SL) PARA 2 (DUAS) UNIDADES DO SIMULADOR DE PROCEDIMENTOS DE MOTORISTA (SPM) DA VIATURA BLINDADA DE TRANSPORTE ",
       "vigencia_inicio": "2026-03-25",
       "vigencia_fim": "2030-03-25",
-      "dias_para_vencer": 1211,
+      "dias_para_vencer": 1210,
       "faixa": "mais de 365 dias",
       "valor_global_teto": 2635431.98,
       "situacao_api": "Ativo",
@@ -8442,7 +8442,7 @@
       "objeto": "O OBJETO DO PRESENTE INSTRUMENTO É A CONTRATAÇÃO DE SERVIÇOS COMUNS DE TELEFONIA MÓVEL PESSOAL (SMP - DADOS MÓVEIS E VOZ), GESTÃO DE DISPOSITIVOS MÓVEIS (MDM) E OPÇÃO DE DISPOSITIVOS MÓVEIS EM COMODAT",
       "vigencia_inicio": "2025-03-27",
       "vigencia_fim": "2030-03-27",
-      "dias_para_vencer": 1213,
+      "dias_para_vencer": 1212,
       "faixa": "mais de 365 dias",
       "valor_global_teto": 55945.2,
       "situacao_api": "Ativo",
@@ -8497,7 +8497,7 @@
       "objeto": "CONTRATAÇÃO DE SERVIÇO DE ATUALIZAÇÃO TECNOLÓGICA DE 8 (OITO) RADARES SABER M60, QUE ESTÃO INDISPONÍVEIS E SEM A POSSIBILIDADE DE SEREM MANUTENIDOS POR MEIO DE APOIO DIRETO.",
       "vigencia_inicio": "2024-05-03",
       "vigencia_fim": "2030-12-03",
-      "dias_para_vencer": 1464,
+      "dias_para_vencer": 1463,
       "faixa": "mais de 365 dias",
       "valor_global_teto": 38781686.39,
       "situacao_api": "Ativo",
@@ -8557,7 +8557,7 @@
       "objeto": "OBTENÇÃO POR NACIONALIZAÇÃO DE 420 (QUATROCENTAS E VINTE) VIATURAS BLINDADAS MULTITAREFA - LEVE SOBRE RODAS (VBMT-LSR) 4X4 GUAICURUS, COM SERVIÇO DE INTEGRAÇÃO DOS SISTEMAS DE ARMAS AUTOMATIZADO E DE ",
       "vigencia_inicio": "2024-07-09",
       "vigencia_fim": "2034-07-07",
-      "dias_para_vencer": 2776,
+      "dias_para_vencer": 2775,
       "faixa": "mais de 365 dias",
       "valor_global_teto": 1445036995.22,
       "situacao_api": "Ativo",
@@ -8626,7 +8626,7 @@
       "objeto": "AQUISIÇÃO DE ACESSÓRIOS PARA A PRODUÇÃO DO MRT ME ACG 81 MM",
       "vigencia_inicio": "2024-01-08",
       "vigencia_fim": "2026-12-05",
-      "dias_para_vencer": 5,
+      "dias_para_vencer": 4,
       "faixa": "até 90 dias",
       "valor_global_teto": 335263.0,
       "situacao_api": "Ativo",
@@ -8682,7 +8682,7 @@
       "objeto": "SERVIÇO DE BRUNIMENTO DE TUBOS DE MORTEIRO MÉDIO ANTECERGA 81 MM",
       "vigencia_inicio": "2025-12-10",
       "vigencia_fim": "2026-12-10",
-      "dias_para_vencer": 10,
+      "dias_para_vencer": 9,
       "faixa": "até 90 dias",
       "valor_global_teto": 375467.4,
       "situacao_api": "Ativo",
@@ -8742,7 +8742,7 @@
       "objeto": "AQUISIÇÃO DE PEÇAS E INSUMOS PARA A PRODUÇÃO E MANUTENÇÃO DE PASSADEIRA FLUTUANTE DE ALUMINIO E PORTADA TATICA LEVE",
       "vigencia_inicio": "2026-03-30",
       "vigencia_fim": "2026-12-13",
-      "dias_para_vencer": 13,
+      "dias_para_vencer": 12,
       "faixa": "até 90 dias",
       "valor_global_teto": 29634.0,
       "situacao_api": "Ativo",
@@ -8799,7 +8799,7 @@
       "objeto": "MANUTENÇÃO DO BANHEIRO DO ALOJAMENTO FEMININO DO ARSENAL DE GUERRA DO RIO",
       "vigencia_inicio": "2025-12-16",
       "vigencia_fim": "2026-12-16",
-      "dias_para_vencer": 16,
+      "dias_para_vencer": 15,
       "faixa": "até 90 dias",
       "valor_global_teto": 83381.28,
       "situacao_api": "Ativo",
@@ -8856,7 +8856,7 @@
       "objeto": "SERVIÇO DE MANUTENÇÃO DO ALOJAMENTO FEMININO DO ARSENAL DE GUERRA DO RIO",
       "vigencia_inicio": "2025-12-17",
       "vigencia_fim": "2026-12-17",
-      "dias_para_vencer": 17,
+      "dias_para_vencer": 16,
       "faixa": "até 90 dias",
       "valor_global_teto": 76495.93,
       "situacao_api": "Ativo",
@@ -8913,7 +8913,7 @@
       "objeto": "CONTRATAÇÃO DE SERVIÇO ARTÍSTICO ESPECIALIZADO PARA A ACONFECÇÃO DE BUSTOS E RÉPLICAS DE PERSONALIDADES/FIIGURAS HISTÓRICAS LIGADAS AO EXÉRCITO BRASILEIRO",
       "vigencia_inicio": "2025-12-19",
       "vigencia_fim": "2026-12-19",
-      "dias_para_vencer": 19,
+      "dias_para_vencer": 18,
       "faixa": "até 90 dias",
       "valor_global_teto": 29800.0,
       "situacao_api": "Ativo",
@@ -8971,7 +8971,7 @@
       "objeto": "AQUISIÇÃO DE TUBOS FURADOS E BRUNIDOS PARA O MORTEIRO LEVE ANTECARGA 60 MM",
       "vigencia_inicio": "2026-03-03",
       "vigencia_fim": "2026-12-22",
-      "dias_para_vencer": 22,
+      "dias_para_vencer": 21,
       "faixa": "até 90 dias",
       "valor_global_teto": 2156940.0,
       "situacao_api": "Ativo",
@@ -9028,7 +9028,7 @@
       "objeto": "CONFECÇÃO DE BUSTO DO PILOTO DE FÓRMULA 1 AYRTON SENNA, PARA A FORÇA-TAREFA LOGÍSTICA HUMANITÁRIA (OPERAÇÃO ACOLHIDA)",
       "vigencia_inicio": "2025-12-22",
       "vigencia_fim": "2026-12-22",
-      "dias_para_vencer": 22,
+      "dias_para_vencer": 21,
       "faixa": "até 90 dias",
       "valor_global_teto": 21900.0,
       "situacao_api": "Ativo",
@@ -9086,7 +9086,7 @@
       "objeto": "CONTRATAÇÃO DO SERVIÇO DE CONSERVAÇÃO E MANUTENÇÃO PREVENTIVA E CORRETIVA, COM FORNECIMENTO E SUBSTITUIÇÃO INTEGRAL DE DISPOSITIVOS, PEÇAS E ACESSÓRIOS NOS 02 (DOIS) ELEVADORES",
       "vigencia_inicio": "2023-12-22",
       "vigencia_fim": "2026-12-24",
-      "dias_para_vencer": 24,
+      "dias_para_vencer": 23,
       "faixa": "até 90 dias",
       "valor_global_teto": 12000.0,
       "situacao_api": "Ativo",
@@ -9149,7 +9149,7 @@
       "objeto": "AQUISIÇAO DE PEÇAS E FERRAMENTAS FABRICADAS/ COMPLEXAS PARA MRT 81 MM E MRT 120 MM",
       "vigencia_inicio": "2025-04-01",
       "vigencia_fim": "2026-12-28",
-      "dias_para_vencer": 28,
+      "dias_para_vencer": 27,
       "faixa": "até 90 dias",
       "valor_global_teto": 709500.0,
       "situacao_api": "Ativo",
@@ -9193,7 +9193,7 @@
        "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
        "inicio": "01/04/2025",
        "meses_total": 21,
-       "meses_corridos": 19,
+       "meses_corridos": 20,
        "termo": "TA 00003/2026, de 07/07/2026",
        "natureza": "escopo",
        "limite": "sem teto fixo",
@@ -9210,7 +9210,7 @@
       "objeto": "SERVIÇO DE MANUTENÇÃO DO TELHADO DA COMPANHIA DE COMANDO E SERVIÇO ARSENAL DE GUERRA DO RIO",
       "vigencia_inicio": "2025-12-29",
       "vigencia_fim": "2026-12-29",
-      "dias_para_vencer": 29,
+      "dias_para_vencer": 28,
       "faixa": "até 90 dias",
       "valor_global_teto": 123979.02,
       "situacao_api": "Ativo",
@@ -9267,7 +9267,7 @@
       "objeto": "AQUISIÇÃO DE PEÇAS E FERRAMENTAS FABRICADAS/ COMPLEXAS PARA MRT 81 MM E MRT 120 MM",
       "vigencia_inicio": "2025-03-31",
       "vigencia_fim": "2026-12-30",
-      "dias_para_vencer": 30,
+      "dias_para_vencer": 29,
       "faixa": "até 90 dias",
       "valor_global_teto": 94628.1,
       "situacao_api": "Ativo",
@@ -9325,7 +9325,7 @@
       "objeto": "AQUISIÇÃO DE PEÇAS E INSUMOS PARA PRODUÇÃO E MANUTENÇÃO DE PASSADEIRA FLUTUANTE DE ALUMINIO E PORTADA TÁTICA LEVE",
       "vigencia_inicio": "2026-03-30",
       "vigencia_fim": "2026-12-30",
-      "dias_para_vencer": 30,
+      "dias_para_vencer": 29,
       "faixa": "até 90 dias",
       "valor_global_teto": 24249.0,
       "situacao_api": "Ativo",
@@ -9382,7 +9382,7 @@
       "objeto": "AQUISIÇÃO DE CONJUNTOS PRINCIPAIS DO MRT ME ACG 81 MM",
       "vigencia_inicio": "2025-06-18",
       "vigencia_fim": "2026-12-30",
-      "dias_para_vencer": 30,
+      "dias_para_vencer": 29,
       "faixa": "até 90 dias",
       "valor_global_teto": 5295680.0,
       "situacao_api": "Ativo",
@@ -9442,7 +9442,7 @@
       "objeto": "AQUISIÇÃO DOS CONJUNTOS PRINCIPAIS PARA FABRICAÇÃO DO MRT 60 MM",
       "vigencia_inicio": "2025-10-14",
       "vigencia_fim": "2026-12-30",
-      "dias_para_vencer": 30,
+      "dias_para_vencer": 29,
       "faixa": "até 90 dias",
       "valor_global_teto": 3073910.0,
       "situacao_api": "Ativo",
@@ -9499,7 +9499,7 @@
       "objeto": "AQUISIÇÃO DE ACESSÓRIOS PARA A PRODUÇÃO DO MRT ME ACG 81 MM",
       "vigencia_inicio": "2023-12-18",
       "vigencia_fim": "2026-12-30",
-      "dias_para_vencer": 30,
+      "dias_para_vencer": 29,
       "faixa": "até 90 dias",
       "valor_global_teto": 994242.0,
       "situacao_api": "Ativo",
@@ -9556,7 +9556,7 @@
       "objeto": "AQUISIÇÃO DE CONJUNTOS PRINCIPAIS PARA A FABRICAÇÃO E REVITALIZAÇÃO DO MRT P 120 M2A1 R",
       "vigencia_inicio": "2026-02-17",
       "vigencia_fim": "2026-12-31",
-      "dias_para_vencer": 31,
+      "dias_para_vencer": 30,
       "faixa": "até 90 dias",
       "valor_global_teto": 45870.0,
       "situacao_api": "Ativo",
@@ -9613,7 +9613,7 @@
       "objeto": "AQUISIÇÃO DE BARRAS DE AÇO PARA MORTEIRO MÉDIO ANTECARGA 81MM",
       "vigencia_inicio": "2026-05-20",
       "vigencia_fim": "2026-12-31",
-      "dias_para_vencer": 31,
+      "dias_para_vencer": 30,
       "faixa": "até 90 dias",
       "valor_global_teto": 640000.0,
       "situacao_api": "Ativo",
@@ -9670,7 +9670,7 @@
       "objeto": "CURSO MBA EM GERENCIAMENTO DE PROJETOS",
       "vigencia_inicio": "2025-09-02",
       "vigencia_fim": "2027-01-02",
-      "dias_para_vencer": 33,
+      "dias_para_vencer": 32,
       "faixa": "até 90 dias",
       "valor_global_teto": 36051.3,
       "situacao_api": "Ativo",
@@ -9727,7 +9727,7 @@
       "objeto": "AQUISIÇÃO DE ACESSÓRIOS PARA A PRODUÇÃO DO MRT ME ACG 81 MM",
       "vigencia_inicio": "2026-01-28",
       "vigencia_fim": "2027-01-05",
-      "dias_para_vencer": 36,
+      "dias_para_vencer": 35,
       "faixa": "até 90 dias",
       "valor_global_teto": 244546.0,
       "situacao_api": "Ativo",
@@ -9784,7 +9784,7 @@
       "objeto": "SERVIÇO DE MANUTENÇÃO DO BANHEIRO FEMININO DO 3º PISO DO PRÉDIO DO ARSENAL DE GUERRA DO RIO",
       "vigencia_inicio": "2026-01-08",
       "vigencia_fim": "2027-01-08",
-      "dias_para_vencer": 39,
+      "dias_para_vencer": 38,
       "faixa": "até 90 dias",
       "valor_global_teto": 57304.92,
       "situacao_api": "Ativo",
@@ -9841,7 +9841,7 @@
       "objeto": "SERVIÇO DE MANUTENÇÃO DO BANHEIRO MASCULINO O 3º PISO DO PRÉDIO ADMINISTRATIVO DO ARSENAL DE GUERRA DO RIO",
       "vigencia_inicio": "2026-01-08",
       "vigencia_fim": "2027-01-08",
-      "dias_para_vencer": 39,
+      "dias_para_vencer": 38,
       "faixa": "até 90 dias",
       "valor_global_teto": 42091.18,
       "situacao_api": "Ativo",
@@ -9898,7 +9898,7 @@
       "objeto": "AQUISIÇÃO DE CONJUNTOS PRINCIPAIS PARA FABRICAÇÃO E REVITALIZAÇÃO DO MRT P 120 M2A1 R",
       "vigencia_inicio": "2025-11-19",
       "vigencia_fim": "2027-01-11",
-      "dias_para_vencer": 42,
+      "dias_para_vencer": 41,
       "faixa": "até 90 dias",
       "valor_global_teto": 139888.0,
       "situacao_api": "Ativo",
@@ -9955,7 +9955,7 @@
       "objeto": "CONTRATAÇÃO DE SERVIÇO DE BRUNIMENTO DE TUBOS DE MORTEIRO MEDIO ANTECARGA 81MM",
       "vigencia_inicio": "2026-01-13",
       "vigencia_fim": "2027-01-13",
-      "dias_para_vencer": 44,
+      "dias_para_vencer": 43,
       "faixa": "até 90 dias",
       "valor_global_teto": 68537.7,
       "situacao_api": "Ativo",
@@ -10012,7 +10012,7 @@
       "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NA PRESTAÇÃO DE SERVIÇOS CONTÍNUOS DE OUTSOURCING DE IMPRESSÃO",
       "vigencia_inicio": "2024-01-19",
       "vigencia_fim": "2027-01-20",
-      "dias_para_vencer": 51,
+      "dias_para_vencer": 50,
       "faixa": "até 90 dias",
       "valor_global_teto": 121680.0,
       "situacao_api": "Ativo",
@@ -10069,7 +10069,7 @@
       "objeto": "AQUISIÇÃO DO PROTÓTIPO DA PASSADEIRA DE ASSALTO FIXA E FLUTUANTE",
       "vigencia_inicio": "2026-01-23",
       "vigencia_fim": "2027-01-21",
-      "dias_para_vencer": 52,
+      "dias_para_vencer": 51,
       "faixa": "até 90 dias",
       "valor_global_teto": 850000.0,
       "situacao_api": "Ativo",
@@ -10126,7 +10126,7 @@
       "objeto": "SERVIÇO DE MANUTENÇÃO DO ALOJAMENTO MASCULINO DOS OFICIAIS SUBALTERNOS DO ARSENAL DE GUERRA DO RIO",
       "vigencia_inicio": "2026-01-23",
       "vigencia_fim": "2027-01-23",
-      "dias_para_vencer": 54,
+      "dias_para_vencer": 53,
       "faixa": "até 90 dias",
       "valor_global_teto": 121076.16,
       "situacao_api": "Ativo",
@@ -10183,7 +10183,7 @@
       "objeto": "CONTRATAÇÃO SERVIÇO DE MANUTENÇÃO DO BANHEIRO DO ALOJAMENTO DOS SENTINELAS DA GUARDA DO ARSENAL DE GUERRA DO RIO",
       "vigencia_inicio": "2026-01-26",
       "vigencia_fim": "2027-01-26",
-      "dias_para_vencer": 57,
+      "dias_para_vencer": 56,
       "faixa": "até 90 dias",
       "valor_global_teto": 66293.38,
       "situacao_api": "Ativo",
@@ -10240,7 +10240,7 @@
       "objeto": "CONTRATAÇÃO DE SERVIÇO DE RETROFIT DO BANHEIRO DO ALOJAMENTO MASCULINO DE OFICIAIS SUBALTERNOS DO ARSENAL DE GUERRA DO RIO",
       "vigencia_inicio": "2026-01-28",
       "vigencia_fim": "2027-01-28",
-      "dias_para_vencer": 59,
+      "dias_para_vencer": 58,
       "faixa": "até 90 dias",
       "valor_global_teto": 255391.59,
       "situacao_api": "Ativo",
@@ -10297,7 +10297,7 @@
       "objeto": "AQUISIÇÃO DE CONJUNTOS PRINCIPAIS PARAA A FABRICAÇÃO E REVITALIZAÇÃO DOMRT P 120 M2A1 R",
       "vigencia_inicio": "2025-12-11",
       "vigencia_fim": "2027-01-30",
-      "dias_para_vencer": 61,
+      "dias_para_vencer": 60,
       "faixa": "até 90 dias",
       "valor_global_teto": 180720.0,
       "situacao_api": "Ativo",
@@ -10357,7 +10357,7 @@
       "objeto": "FORNECIMENTO DE ENERGIA ELÉTRICA",
       "vigencia_inicio": "2025-02-13",
       "vigencia_fim": "2027-02-13",
-      "dias_para_vencer": 75,
+      "dias_para_vencer": 74,
       "faixa": "até 90 dias",
       "valor_global_teto": 45527.54,
       "situacao_api": "Ativo",
@@ -10414,7 +10414,7 @@
       "objeto": "AQUISIÇAÕ DE CONJUNTOS PRINCIPAIS PARA FABRICAÇÃO E REVITALIZAÇÃO DO MRT 120 M2A1",
       "vigencia_inicio": "2026-07-09",
       "vigencia_fim": "2027-02-19",
-      "dias_para_vencer": 81,
+      "dias_para_vencer": 80,
       "faixa": "até 90 dias",
       "valor_global_teto": 45870.0,
       "situacao_api": "Ativo",
@@ -10471,7 +10471,7 @@
       "objeto": "CONTRATAÇÃO DE INSUMOS DE SERRALHERIA",
       "vigencia_inicio": "2026-09-25",
       "vigencia_fim": "2027-02-22",
-      "dias_para_vencer": 84,
+      "dias_para_vencer": 83,
       "faixa": "até 90 dias",
       "valor_global_teto": 2700.0,
       "situacao_api": "Ativo",
@@ -10528,7 +10528,7 @@
       "objeto": "CONTRATAÇÃO DE INSUMOS DE SERRALHERIA",
       "vigencia_inicio": "2026-09-25",
       "vigencia_fim": "2027-02-22",
-      "dias_para_vencer": 84,
+      "dias_para_vencer": 83,
       "faixa": "até 90 dias",
       "valor_global_teto": 7292.0,
       "situacao_api": "Ativo",
@@ -10585,7 +10585,7 @@
       "objeto": "AQUISIÇÃO DE ACESSÓRIOS PARA A FABRICAÇÃO DO MRT ME ACG 81 MM",
       "vigencia_inicio": "2025-10-31",
       "vigencia_fim": "2027-02-23",
-      "dias_para_vencer": 85,
+      "dias_para_vencer": 84,
       "faixa": "até 90 dias",
       "valor_global_teto": 1289080.0,
       "situacao_api": "Ativo",
@@ -10626,7 +10626,7 @@
        "lei_como": "amparo: art. 28, I",
        "inicio": "31/10/2025",
        "meses_total": 16,
-       "meses_corridos": 12,
+       "meses_corridos": 13,
        "termo": "TA 00001/2026, de 13/07/2026",
        "natureza": "escopo",
        "limite": "sem teto fixo",
@@ -10642,7 +10642,7 @@
       "objeto": "SERVIÇO DE MANUTENÇÃO DA CAIXA D'AGUA DO ARSENAL DE GUERRA DO RIO E DO TELHADO DO GRÊMIO DA VILA MILITAR SÃO LÁZARO",
       "vigencia_inicio": "2026-02-27",
       "vigencia_fim": "2027-02-27",
-      "dias_para_vencer": 89,
+      "dias_para_vencer": 88,
       "faixa": "até 90 dias",
       "valor_global_teto": 201514.9,
       "situacao_api": "Ativo",
@@ -10699,7 +10699,7 @@
       "objeto": "CONTRATAÇÃO DE SERVIÇOS DE COLETA, TRANSPORTE E DESTINAÇÃO FINAL DE RESÍDUOS",
       "vigencia_inicio": "2023-11-06",
       "vigencia_fim": "2027-03-05",
-      "dias_para_vencer": 95,
+      "dias_para_vencer": 94,
       "faixa": "91 a 180 dias",
       "valor_global_teto": 38159.28,
       "situacao_api": "Ativo",
@@ -10754,7 +10754,7 @@
       "objeto": "AQUISIÇÃO DE ACESSÓRIOS PARA A PRODUÇÃO PARA A PRODUÇÃO DO MRT ME ACG 81 MM",
       "vigencia_inicio": "2025-09-11",
       "vigencia_fim": "2027-03-15",
-      "dias_para_vencer": 105,
+      "dias_para_vencer": 104,
       "faixa": "91 a 180 dias",
       "valor_global_teto": 1697594.0,
       "situacao_api": "Ativo",
@@ -10811,7 +10811,7 @@
       "objeto": "AQUISIÇÃO DE CONJUNTOS PRINCIPAIS PARA A FABRICAÇÃO DO MRT ME ACG 81 MM",
       "vigencia_inicio": "2025-05-20",
       "vigencia_fim": "2027-03-31",
-      "dias_para_vencer": 121,
+      "dias_para_vencer": 120,
       "faixa": "91 a 180 dias",
       "valor_global_teto": 1418760.0,
       "situacao_api": "Ativo",
@@ -10868,7 +10868,7 @@
       "objeto": "CONTRATAÇÃO DE SERVIÇOS DE MANUTENÇÃO PREVENTIVA/ PREDITIVA DE EQUIPAMENTOS FIXOS/ AUXILIARES DE COZINHA INDUSTRIAL, REFRIGERAÇÃO E CONGELAMENTO",
       "vigencia_inicio": "2026-04-13",
       "vigencia_fim": "2027-04-13",
-      "dias_para_vencer": 134,
+      "dias_para_vencer": 133,
       "faixa": "91 a 180 dias",
       "valor_global_teto": 28179.26,
       "situacao_api": "Ativo",
@@ -10925,7 +10925,7 @@
       "objeto": "AQUISIÇÃO DE PEÇAS E INSUMOS PARA PRODUÇÃO E MANUTENÇÃO DE PASSADEIRA FLUTUANTE DE ALUMINIO E PORTADA TÁTICA LEVE",
       "vigencia_inicio": "2026-03-30",
       "vigencia_fim": "2027-04-24",
-      "dias_para_vencer": 145,
+      "dias_para_vencer": 144,
       "faixa": "91 a 180 dias",
       "valor_global_teto": 127094.4,
       "situacao_api": "Ativo",
@@ -10982,7 +10982,7 @@
       "objeto": "AQUISIÇÃO DE PEÇAS E INSUMOS PARA PRODUÇÃO E MANUTENÇÃO DE PASSADEIRA FLUTUANTE DE ALUMINIO E PORTADA TÁTICA LEVE",
       "vigencia_inicio": "2026-04-09",
       "vigencia_fim": "2027-05-05",
-      "dias_para_vencer": 156,
+      "dias_para_vencer": 155,
       "faixa": "91 a 180 dias",
       "valor_global_teto": 51492.0,
       "situacao_api": "Ativo",
@@ -11039,7 +11039,7 @@
       "objeto": "SERVIÇO DE MANUTENÇÃO DA CAIXA D'ÁGUA DO ARSENAL DE GUERRA DO RIO E DO TELHADO DO GRÊMIO DA VILA MILITAR SÃO LÁZARO",
       "vigencia_inicio": "2026-05-07",
       "vigencia_fim": "2027-05-07",
-      "dias_para_vencer": 158,
+      "dias_para_vencer": 157,
       "faixa": "91 a 180 dias",
       "valor_global_teto": 295050.75,
       "situacao_api": "Ativo",
@@ -11096,7 +11096,7 @@
       "objeto": "AQUISIÇÃO DE TUBOS FURADOS E BRUNIDOS PARA MRT 60 MM",
       "vigencia_inicio": "2026-09-28",
       "vigencia_fim": "2027-05-11",
-      "dias_para_vencer": 162,
+      "dias_para_vencer": 161,
       "faixa": "91 a 180 dias",
       "valor_global_teto": 844020000.0,
       "situacao_api": "Ativo",
@@ -11153,7 +11153,7 @@
       "objeto": "CONTRATAÇÃO DE AQUISIÇÃO DOS CONJUNTOS PRINCIPAIS DO MRT LV ACG 60 MM, NAS CONDIÇÕES ESTABELECIDAS NO TERMO DE REFERÊNCIA",
       "vigencia_inicio": "2026-09-29",
       "vigencia_fim": "2027-05-12",
-      "dias_para_vencer": 163,
+      "dias_para_vencer": 162,
       "faixa": "91 a 180 dias",
       "valor_global_teto": 534055.66,
       "situacao_api": "Ativo",
@@ -11210,7 +11210,7 @@
       "objeto": "AQUISIÇÃO DE PEÇAS E INSUMOS PARA PRODUÇÃO E MANUTENÇÃO DE PASSADEIRA FLUTUANTE DE ALUMINIO E PORTADA TÁTICA LEVE",
       "vigencia_inicio": "2026-03-30",
       "vigencia_fim": "2027-05-24",
-      "dias_para_vencer": 175,
+      "dias_para_vencer": 174,
       "faixa": "91 a 180 dias",
       "valor_global_teto": 13800.0,
       "situacao_api": "Ativo",
@@ -11267,7 +11267,7 @@
       "objeto": "SERVIÇO DE AGENCIAMENTO DE VIAGEM",
       "vigencia_inicio": "2023-06-22",
       "vigencia_fim": "2027-06-21",
-      "dias_para_vencer": 203,
+      "dias_para_vencer": 202,
       "faixa": "181 a 365 dias",
       "valor_global_teto": 300005.0,
       "situacao_api": "Ativo",
@@ -11324,7 +11324,7 @@
       "objeto": "AQUISIÇÃO DE ACESSÓRIOS E FERRAMENTAS COMERCIAIS/SIMPLES PARA MORTEIROS",
       "vigencia_inicio": "2026-11-17",
       "vigencia_fim": "2027-06-30",
-      "dias_para_vencer": 212,
+      "dias_para_vencer": 211,
       "faixa": "181 a 365 dias",
       "valor_global_teto": 161040.0,
       "situacao_api": "Ativo",
@@ -11381,7 +11381,7 @@
       "objeto": "AQUISIÇÃO DE APARELHOS DE PONTARIA E COLIMADORES PARA O MRT LV ACG 60 MM",
       "vigencia_inicio": "2026-02-20",
       "vigencia_fim": "2027-07-01",
-      "dias_para_vencer": 213,
+      "dias_para_vencer": 212,
       "faixa": "181 a 365 dias",
       "valor_global_teto": 1995000.0,
       "situacao_api": "Ativo",
@@ -11436,7 +11436,7 @@
       "objeto": "CONTRATAÇÃO DE SERVIÇOS DE DESINSETIZAÇÃO, DESRATIZAÇÃO, DESCUPINIZAÇÃO E LIMPEZA DE RESERVATÓRIO DE ÁGUA POTÁVEL",
       "vigencia_inicio": "2026-07-03",
       "vigencia_fim": "2027-07-03",
-      "dias_para_vencer": 215,
+      "dias_para_vencer": 214,
       "faixa": "181 a 365 dias",
       "valor_global_teto": 4994.0,
       "situacao_api": "Ativo",
@@ -11493,7 +11493,7 @@
       "objeto": "CONTRATAÇÃO DE SERVIÇOS DE AGENCIAMENTO DE VIAGENS, COMPREENDENDO RESERVA, EMISSÃO, MARCAÇÃO, REMARCAÇÃO E CANCELAMENTO DE PASSAGEM AÉREA NACIONAL E INTERNACIONAL E EMISSÃO DE PASSAGEM RODOVIÁRIA",
       "vigencia_inicio": "2023-07-06",
       "vigencia_fim": "2027-07-05",
-      "dias_para_vencer": 217,
+      "dias_para_vencer": 216,
       "faixa": "181 a 365 dias",
       "valor_global_teto": 300005.0,
       "situacao_api": "Ativo",
@@ -11550,7 +11550,7 @@
       "objeto": "CONTRATAÇÃO DE SERVIÇOS DE MANUTENÇÃO PREVENTIVA/PREDITIVA DE EQUIPAMENTOS FIXOS/AUXILIARES DE COZINHA INDUSTRIAL, REFRIGERAÇÃO E CONGELAMENTO DO SETOR DE APROVISIONAMENTO",
       "vigencia_inicio": "2026-07-13",
       "vigencia_fim": "2027-07-13",
-      "dias_para_vencer": 225,
+      "dias_para_vencer": 224,
       "faixa": "181 a 365 dias",
       "valor_global_teto": 36898.0,
       "situacao_api": "Ativo",
@@ -11607,7 +11607,7 @@
       "objeto": "AQUISIÇÃO DE PEÇAS GENUÍNAS E INSUMOS ESPECÍFICAS PARA MANUTENÇÃO DA VIATURA BLINDADA DE TRANSPORTE PESSOAL MÉDIA SOBRE RODAS (VBTP MSR) 6X6 GUARANI",
       "vigencia_inicio": "2026-08-05",
       "vigencia_fim": "2027-08-05",
-      "dias_para_vencer": 248,
+      "dias_para_vencer": 247,
       "faixa": "181 a 365 dias",
       "valor_global_teto": 2499.45,
       "situacao_api": "Ativo",
@@ -11664,7 +11664,7 @@
       "objeto": "CONTRATAÇÃO DE LICENÇAS DE SOFTWARES DE DESIGN GRÁFICO",
       "vigencia_inicio": "2026-07-28",
       "vigencia_fim": "2029-07-28",
-      "dias_para_vencer": 971,
+      "dias_para_vencer": 970,
       "faixa": "mais de 365 dias",
       "valor_global_teto": 64167.83,
       "situacao_api": "Ativo",
@@ -11719,7 +11719,7 @@
       "objeto": "SERVIÇO DE POSTAGEM E CORRESPONDÊNCIAS",
       "vigencia_inicio": "2024-09-02",
       "vigencia_fim": "2029-09-02",
-      "dias_para_vencer": 1007,
+      "dias_para_vencer": 1006,
       "faixa": "mais de 365 dias",
       "valor_global_teto": 17975.75,
       "situacao_api": "Ativo",
@@ -11772,7 +11772,7 @@
       "objeto": "CONTRATAÇÃO DE EMPRESA COMERCIALIZADORA VAREJISTA ESPECIALIZADA EM FORNECIMENTO DE ENERGIA ELÉTRICA 100% RENOVÁVEL NO AMBIENTE DE CONTRATAÇÃO LIVRE (ACL)",
       "vigencia_inicio": "2026-01-01",
       "vigencia_fim": "2030-01-01",
-      "dias_para_vencer": 1128,
+      "dias_para_vencer": 1127,
       "faixa": "mais de 365 dias",
       "valor_global_teto": 110111.44,
       "situacao_api": "Ativo",
@@ -11829,7 +11829,7 @@
       "objeto": "SERVIÇO DE PUBLICAÇÃO DE MATÉRIA OFICIAL CONFORME LEGISLAÇÃO VIGENTE",
       "vigencia_inicio": "2025-10-01",
       "vigencia_fim": "2030-10-01",
-      "dias_para_vencer": 1401,
+      "dias_para_vencer": 1400,
       "faixa": "mais de 365 dias",
       "valor_global_teto": 1118.61,
       "situacao_api": "Ativo",
@@ -11890,7 +11890,7 @@
       "objeto": "CONCESSÃO DE SERVIÇOS PÚBLICOS DE DISTRIBUIÇÃO DO GÁS CANALIZADO",
       "vigencia_inicio": "2025-11-06",
       "vigencia_fim": "2030-11-06",
-      "dias_para_vencer": 1437,
+      "dias_para_vencer": 1436,
       "faixa": "mais de 365 dias",
       "valor_global_teto": 62999.99,
       "situacao_api": "Ativo",
@@ -11948,7 +11948,7 @@
       "objeto": "FORNECIMENTO DE GÁS NATURAL CANALIZADO.",
       "vigencia_inicio": "2017-07-03",
       "vigencia_fim": "2099-12-31",
-      "dias_para_vencer": 26694,
+      "dias_para_vencer": 26693,
       "faixa": "mais de 365 dias",
       "valor_global_teto": 60041.16,
       "situacao_api": "Ativo",
@@ -12020,7 +12020,7 @@
       "objeto": "CONTRATAÇÃO DE SERVIÇO DE LIMPEZA DE CAIXA ÁGUA",
       "vigencia_inicio": "2025-12-10",
       "vigencia_fim": "2026-12-10",
-      "dias_para_vencer": 10,
+      "dias_para_vencer": 9,
       "faixa": "até 90 dias",
       "valor_global_teto": 870.0,
       "situacao_api": "Ativo",
@@ -12077,7 +12077,7 @@
       "objeto": "CONTRATAÇÃO DE SERVIÇO DE CONFECÇÃO DE MATERIAL DE UTILIZAÇÃO GRÁFICA PARA ESTÁGIO DE MANUTENÇÃO DE OBUSEIRO 105MM M56 OTO MELARA",
       "vigencia_inicio": "2025-12-19",
       "vigencia_fim": "2026-12-19",
-      "dias_para_vencer": 19,
+      "dias_para_vencer": 18,
       "faixa": "até 90 dias",
       "valor_global_teto": 1503.45,
       "situacao_api": "Ativo",
@@ -12134,7 +12134,7 @@
       "objeto": "CONTRATAÇÃO DE SERVIÇOS COMUNS DE EMPRESA ESPECIALIZADA EM\n SERVIÇOS DE MANUTENÇÃO CORRETIVA DE VEÍCULOS RODOVIÁRIOS, INCLUINDO O FORNECIMENTO DE PEÇAS DE REPOSIÇÃO, COMPONENTES, ACESSÓRIOS E INSUMOS,",
       "vigencia_inicio": "2025-12-19",
       "vigencia_fim": "2026-12-19",
-      "dias_para_vencer": 19,
+      "dias_para_vencer": 18,
       "faixa": "até 90 dias",
       "valor_global_teto": 34346.0,
       "situacao_api": "Ativo",
@@ -12191,7 +12191,7 @@
       "objeto": "CONTRATAÇÃO DE SERVIÇOS DE TRATAMENTO SUPERFICIAL E RECONDICIONAMENTO DE COMPONENTES UTILIZADOS EM OBUSEIROS",
       "vigencia_inicio": "2025-12-19",
       "vigencia_fim": "2026-12-19",
-      "dias_para_vencer": 19,
+      "dias_para_vencer": 18,
       "faixa": "até 90 dias",
       "valor_global_teto": 56769.95,
       "situacao_api": "Ativo",
@@ -12248,7 +12248,7 @@
       "objeto": "PRESTAÇÃO DE SERVIÇOS MÉDICOS COM O INTUITO DE ATENDER A DEMANDA DE ASSISTÊNCIA MÉDICO-HOSPITALAR, ODONTOLÓGICA  E TERAPÊUTICA, AOS MILITARES E DEPENDENTES QUE TIVEREM DIREITO À ASSISTÊNCIA MÉDICO-HOS",
       "vigencia_inicio": "2021-12-31",
       "vigencia_fim": "2026-12-30",
-      "dias_para_vencer": 30,
+      "dias_para_vencer": 29,
       "faixa": "até 90 dias",
       "valor_global_teto": 400000.0,
       "situacao_api": "Ativo",
@@ -12287,7 +12287,7 @@
        "lei_como": "amparo: art. 25",
        "inicio": "31/12/2021",
        "meses_total": 60,
-       "meses_corridos": 58,
+       "meses_corridos": 59,
        "termo": "contrato original",
        "natureza": "serviço contínuo",
        "limite": "60 meses em 30/12/2026 · excepcional até 30/12/2027",
@@ -12303,7 +12303,7 @@
       "objeto": "O OBJETO CONTRATUAL ABRANGE A PRESTAÇÃO DE SERVIÇOS MÉDICO AMBULATORIAIS.",
       "vigencia_inicio": "2021-12-31",
       "vigencia_fim": "2026-12-30",
-      "dias_para_vencer": 30,
+      "dias_para_vencer": 29,
       "faixa": "até 90 dias",
       "valor_global_teto": 600000.0,
       "situacao_api": "Ativo",
@@ -12342,7 +12342,7 @@
        "lei_como": "amparo: art. 25",
        "inicio": "31/12/2021",
        "meses_total": 60,
-       "meses_corridos": 58,
+       "meses_corridos": 59,
        "termo": "contrato original",
        "natureza": "serviço contínuo",
        "limite": "60 meses em 30/12/2026 · excepcional até 30/12/2027",
@@ -12359,7 +12359,7 @@
       "objeto": "CONTRATAÇÃO DE SERVIÇOS MÉDICOS CONSTANTES NO TERMO DE ADESÃO, EM ANEXO, AOS MILITARES E DEPENDENTES QUE TIVEREM DIREITO À ASSISTÊNCIA MÉDICO-HOSPITALAR, NOS TERMOS DA LEI Nº 6.880, DE 1980, E RESPECT",
       "vigencia_inicio": "2021-12-31",
       "vigencia_fim": "2026-12-30",
-      "dias_para_vencer": 30,
+      "dias_para_vencer": 29,
       "faixa": "até 90 dias",
       "valor_global_teto": 600000.0,
       "situacao_api": "Ativo",
@@ -12398,7 +12398,7 @@
        "lei_como": "amparo: art. 25",
        "inicio": "31/12/2021",
        "meses_total": 60,
-       "meses_corridos": 58,
+       "meses_corridos": 59,
        "termo": "contrato original",
        "natureza": "serviço contínuo",
        "limite": "60 meses em 30/12/2026 · excepcional até 30/12/2027",
@@ -12414,7 +12414,7 @@
       "objeto": "PRESTAÇÃO DE SERVIÇOS NA ÁREA MÉDICA E LABORATORIAL. 1.1. O OBJETO CONTRATUAL ABRANGE AS SEGUINTES ESPECIALIDADES: 1.1.1. TOMOGRAFIA COMPUTADORIZADA, SEM CONTRASTE; 1.1.2.  TOMOGRAFIA COMPUTADORIZADA,",
       "vigencia_inicio": "2021-12-31",
       "vigencia_fim": "2026-12-30",
-      "dias_para_vencer": 30,
+      "dias_para_vencer": 29,
       "faixa": "até 90 dias",
       "valor_global_teto": 1800000.0,
       "situacao_api": "Ativo",
@@ -12453,7 +12453,7 @@
        "lei_como": "amparo: art. 25",
        "inicio": "31/12/2021",
        "meses_total": 60,
-       "meses_corridos": 58,
+       "meses_corridos": 59,
        "termo": "contrato original",
        "natureza": "serviço contínuo",
        "limite": "60 meses em 30/12/2026 · excepcional até 30/12/2027",
@@ -12470,7 +12470,7 @@
       "objeto": "PRESTAÇÃO DE DE SERVIÇOS MÉDICOS AMBULATORIAIS",
       "vigencia_inicio": "2021-12-31",
       "vigencia_fim": "2026-12-30",
-      "dias_para_vencer": 30,
+      "dias_para_vencer": 29,
       "faixa": "até 90 dias",
       "valor_global_teto": 200000.0,
       "situacao_api": "Ativo",
@@ -12509,7 +12509,7 @@
        "lei_como": "amparo: art. 25",
        "inicio": "31/12/2021",
        "meses_total": 60,
-       "meses_corridos": 58,
+       "meses_corridos": 59,
        "termo": "contrato original",
        "natureza": "serviço contínuo",
        "limite": "60 meses em 30/12/2026 · excepcional até 30/12/2027",
@@ -12526,7 +12526,7 @@
       "objeto": "CONTRATAÇÃO DE SERVIÇO DE LAVANDERIA",
       "vigencia_inicio": "2025-12-31",
       "vigencia_fim": "2026-12-31",
-      "dias_para_vencer": 31,
+      "dias_para_vencer": 30,
       "faixa": "até 90 dias",
       "valor_global_teto": 11844.0,
       "situacao_api": "Ativo",
@@ -12567,7 +12567,7 @@
        "lei_como": "amparo: art. 75, II",
        "inicio": "31/12/2025",
        "meses_total": 12,
-       "meses_corridos": 10,
+       "meses_corridos": 11,
        "termo": "contrato original",
        "natureza": "serviço contínuo",
        "limite": "10 anos em 30/12/2035",
@@ -12583,7 +12583,7 @@
       "objeto": "AQUISIÇÃO DE INSUMOS PARA A MANUTENÇÃO DE OBUSEIROS EM APOIO A ATIVIDADE INDUSTRIAL",
       "vigencia_inicio": "2025-12-31",
       "vigencia_fim": "2026-12-31",
-      "dias_para_vencer": 31,
+      "dias_para_vencer": 30,
       "faixa": "até 90 dias",
       "valor_global_teto": 14172.1,
       "situacao_api": "Ativo",
@@ -12624,7 +12624,7 @@
        "lei_como": "amparo cadastrado sem artigo",
        "inicio": "31/12/2025",
        "meses_total": 12,
-       "meses_corridos": 10,
+       "meses_corridos": 11,
        "termo": "contrato original",
        "natureza": "escopo",
        "limite": "sem teto fixo",
@@ -12640,7 +12640,7 @@
       "objeto": "AQUISIÇÃO DE INSUMOS PARA A MANUTENÇÃO DE OBUSEIROS EM APOIO A ATIVIDADE INDUSTRIAL",
       "vigencia_inicio": "2025-12-31",
       "vigencia_fim": "2026-12-31",
-      "dias_para_vencer": 31,
+      "dias_para_vencer": 30,
       "faixa": "até 90 dias",
       "valor_global_teto": 18576.58,
       "situacao_api": "Ativo",
@@ -12681,7 +12681,7 @@
        "lei_como": "amparo cadastrado sem artigo",
        "inicio": "31/12/2025",
        "meses_total": 12,
-       "meses_corridos": 10,
+       "meses_corridos": 11,
        "termo": "contrato original",
        "natureza": "escopo",
        "limite": "sem teto fixo",
@@ -12697,7 +12697,7 @@
       "objeto": "O OBJETO DO PRESENTE INSTRUMENTO É A AQUISIÇÃO DE GÊNEROS ALIMENTÍCIOS DA AGRICULTURA FAMILIAR, NA MODALIDADE COMPRA INSTITUCIONAL, PARA ATENDIMENTO DA DEMANDA DOS ÓRGÃOS DA ADMINISTRAÇÃO PÚBLICA DE A",
       "vigencia_inicio": "2026-03-04",
       "vigencia_fim": "2026-12-31",
-      "dias_para_vencer": 31,
+      "dias_para_vencer": 30,
       "faixa": "até 90 dias",
       "valor_global_teto": 181869.2,
       "situacao_api": "Ativo",
@@ -12754,7 +12754,7 @@
       "objeto": "PRESTAÇÃO DE SERVIÇO DE FORNECIMENTO DE ÁGUA E COLETA DE ESGOTO.",
       "vigencia_inicio": "2022-01-05",
       "vigencia_fim": "2027-01-04",
-      "dias_para_vencer": 35,
+      "dias_para_vencer": 34,
       "faixa": "até 90 dias",
       "valor_global_teto": 328191.56,
       "situacao_api": "Ativo",
@@ -12810,7 +12810,7 @@
       "objeto": "CONTRATAÇÃO DE SERVIÇO DE MANUTENÇÃO DE VIATURAS",
       "vigencia_inicio": "2026-01-06",
       "vigencia_fim": "2027-01-06",
-      "dias_para_vencer": 37,
+      "dias_para_vencer": 36,
       "faixa": "até 90 dias",
       "valor_global_teto": 17500.0,
       "situacao_api": "Ativo",
@@ -12867,7 +12867,7 @@
       "objeto": "AQUISIÇÃO DE INSUMOS PARA A MANUTENÇÃO DE OBUSEIROS EM APOIO A ATIVIDADE INDUSTRIAL",
       "vigencia_inicio": "2026-01-06",
       "vigencia_fim": "2027-01-06",
-      "dias_para_vencer": 37,
+      "dias_para_vencer": 36,
       "faixa": "até 90 dias",
       "valor_global_teto": 173440.0,
       "situacao_api": "Ativo",
@@ -12924,7 +12924,7 @@
       "objeto": "AQUISIÇÃO DE INSUMOS PARA A MANUTENÇÃO DE OBUSEIROS EM APOIO A ATIVIDADE INDUSTRIAL",
       "vigencia_inicio": "2026-01-06",
       "vigencia_fim": "2027-01-06",
-      "dias_para_vencer": 37,
+      "dias_para_vencer": 36,
       "faixa": "até 90 dias",
       "valor_global_teto": 107211.0,
       "situacao_api": "Ativo",
@@ -12981,7 +12981,7 @@
       "objeto": "CONTRATAÇÃO DE SERVIÇOS COMUNS DE SERVIÇO DE REVISTA PARA O POSTO MÉDICO",
       "vigencia_inicio": "2026-01-19",
       "vigencia_fim": "2027-01-19",
-      "dias_para_vencer": 50,
+      "dias_para_vencer": 49,
       "faixa": "até 90 dias",
       "valor_global_teto": 6630.0,
       "situacao_api": "Ativo",
@@ -13038,7 +13038,7 @@
       "objeto": "DISTRIBUIÇÃO, PELA CONTRATADA, DA PUBLICIDADE LEGAL IMPRESSA E/OU ELETRÔNICA DE INTERESSE DO(A) CONTRATANTE",
       "vigencia_inicio": "2026-01-27",
       "vigencia_fim": "2027-01-27",
-      "dias_para_vencer": 58,
+      "dias_para_vencer": 57,
       "faixa": "até 90 dias",
       "valor_global_teto": 41958.0,
       "situacao_api": "Ativo",
@@ -13095,7 +13095,7 @@
       "objeto": "AQUISIÇÃO DE INSUMOS PARA A MANUTENÇÃO DE OBUSEIROS EM APOIO A ATIVIDADE INDUSTRIAL",
       "vigencia_inicio": "2026-02-02",
       "vigencia_fim": "2027-02-02",
-      "dias_para_vencer": 64,
+      "dias_para_vencer": 63,
       "faixa": "até 90 dias",
       "valor_global_teto": 45390.0,
       "situacao_api": "Ativo",
@@ -13152,7 +13152,7 @@
       "objeto": "1.1.\tO OBJETO DO PRESENTE INSTRUMENTO É A CONTRATAÇÃO DE SERVIÇOS MÉDICOS CONSTANTES NO TERMO DE ADESÃO, EM ANEXO, AOS MILITARES E DEPENDENTES QUE TIVEREM DIREITO À ASSISTÊNCIA MÉDICO-HOSPITALAR, NOS ",
       "vigencia_inicio": "2021-02-04",
       "vigencia_fim": "2027-02-03",
-      "dias_para_vencer": 65,
+      "dias_para_vencer": 64,
       "faixa": "até 90 dias",
       "valor_global_teto": 480000.0,
       "situacao_api": "Ativo",
@@ -13209,7 +13209,7 @@
       "objeto": "SERVIÇO DE DEDETIZAÇÃO E DESRATIZAÇÃO PARA O POSTO MEDICO DE GUARNIÇÃO",
       "vigencia_inicio": "2026-02-05",
       "vigencia_fim": "2027-02-05",
-      "dias_para_vencer": 67,
+      "dias_para_vencer": 66,
       "faixa": "até 90 dias",
       "valor_global_teto": 2760.0,
       "situacao_api": "Ativo",
@@ -13266,7 +13266,7 @@
       "objeto": "O OBJETO DO PRESENTE INSTRUMENTO É A AQUISIÇÃO DE GÊNEROS ALIMENTÍCIOS DA AGRICULTURA FAMILIAR, NA MODALIDADE COMPRA INSTITUCIONAL, PARA ATENDIMENTO DA DEMANDA DOS ÓRGÃOS DA ADMINISTRAÇÃO PÚBLICA DE A",
       "vigencia_inicio": "2026-03-05",
       "vigencia_fim": "2027-03-05",
-      "dias_para_vencer": 95,
+      "dias_para_vencer": 94,
       "faixa": "91 a 180 dias",
       "valor_global_teto": 82860.0,
       "situacao_api": "Ativo",
@@ -13321,7 +13321,7 @@
       "objeto": "O PRESENTE CONTRATO TEM POR OBJETO REGULAR AS CONDIÇÕES, PROCEDIMENTOS, DIREITOS E OBRIGAÇÕES DAS PARTES, EM RELAÇÃO AO USO DO SISTEMA DE DISTRIBUIÇÃO.",
       "vigencia_inicio": "2026-03-10",
       "vigencia_fim": "2027-03-10",
-      "dias_para_vencer": 100,
+      "dias_para_vencer": 99,
       "faixa": "91 a 180 dias",
       "valor_global_teto": 131564.93,
       "situacao_api": "Ativo",
@@ -13378,7 +13378,7 @@
       "objeto": "ADEQUAÇÃO DO LAYOUT E ELÉTRICA DO SETOR DE APROVISIONAMENTO, NA FORMA ESTABELECIDA NAS PLANILHAS DE SERVIÇOS E INSUMOS DIVERSOS DESCRITOS NO SISTEMA NACIONAL DE PESQUISA DE CUSTOS E ÍNDICES DA CONSTRU",
       "vigencia_inicio": "2026-03-12",
       "vigencia_fim": "2027-03-12",
-      "dias_para_vencer": 102,
+      "dias_para_vencer": 101,
       "faixa": "91 a 180 dias",
       "valor_global_teto": 15835.49,
       "situacao_api": "Ativo",
@@ -13435,7 +13435,7 @@
       "objeto": "O OBJETO DO PRESENTE INSTRUMENTO É A PINTURA DO POSTO MÉDICO DO ARSENAL DE GUERRA DE SÃO PAULO, QUE SERÁ PRESTADO NAS CONDIÇÕES ESTABELECIDAS NO TERMO DE REFERÊNCIA E DEMAIS DOCUMENTOS TÉCNICOS QUE SE",
       "vigencia_inicio": "2026-04-01",
       "vigencia_fim": "2027-04-01",
-      "dias_para_vencer": 122,
+      "dias_para_vencer": 121,
       "faixa": "91 a 180 dias",
       "valor_global_teto": 18458.64,
       "situacao_api": "Ativo",
@@ -13476,7 +13476,7 @@
        "lei_como": "amparo cadastrado sem artigo",
        "inicio": "01/04/2026",
        "meses_total": 12,
-       "meses_corridos": 7,
+       "meses_corridos": 8,
        "termo": "contrato original",
        "natureza": "escopo",
        "limite": "sem teto fixo",
@@ -13492,7 +13492,7 @@
       "objeto": "O OBJETO DO PRESENTE INSTRUMENTO É A ADEQUAÇÃO DO ALOJAMENTO DE CB E SD DA CIA CMDO SV DO ARSENAL DE GUERRA DE SÃO PAULO, QUE SERÁ PRESTADO NAS CONDIÇÕES ESTABELECIDAS NO TERMO DE REFERÊNCIA E DEMAIS ",
       "vigencia_inicio": "2026-04-01",
       "vigencia_fim": "2027-04-01",
-      "dias_para_vencer": 122,
+      "dias_para_vencer": 121,
       "faixa": "91 a 180 dias",
       "valor_global_teto": 149994.46,
       "situacao_api": "Ativo",
@@ -13533,7 +13533,7 @@
        "lei_como": "amparo cadastrado sem artigo",
        "inicio": "01/04/2026",
        "meses_total": 12,
-       "meses_corridos": 7,
+       "meses_corridos": 8,
        "termo": "contrato original",
        "natureza": "escopo",
        "limite": "sem teto fixo",
@@ -13549,7 +13549,7 @@
       "objeto": "O OBJETO DO PRESENTE INSTRUMENTO É A ADEQUAÇÃO DO ALOJAMENTO DE ST E SGT DA CIA CMDO SV DO ARSENAL DE GUERRA DE SÃO PAULO, QUE SERÁ PRESTADO NAS CONDIÇÕES ESTABELECIDAS NO TERMO DE REFERÊNCIA E DEMAIS",
       "vigencia_inicio": "2026-04-01",
       "vigencia_fim": "2027-04-01",
-      "dias_para_vencer": 122,
+      "dias_para_vencer": 121,
       "faixa": "91 a 180 dias",
       "valor_global_teto": 149988.82,
       "situacao_api": "Ativo",
@@ -13590,7 +13590,7 @@
        "lei_como": "amparo cadastrado sem artigo",
        "inicio": "01/04/2026",
        "meses_total": 12,
-       "meses_corridos": 7,
+       "meses_corridos": 8,
        "termo": "contrato original",
        "natureza": "escopo",
        "limite": "sem teto fixo",
@@ -13606,7 +13606,7 @@
       "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NA PRESTAÇÃO DOS SERVIÇOS DE CONSULTA ON-LINE (TELECONSULTA), PARA ATENDER ÀS DEMANDAS AMBULATORIAIS DA REDE ASSISTENCIAL, EXCLUSIVAMENTE NO ÂMBITO DO ARSENAL DE G",
       "vigencia_inicio": "2025-04-08",
       "vigencia_fim": "2027-04-08",
-      "dias_para_vencer": 129,
+      "dias_para_vencer": 128,
       "faixa": "91 a 180 dias",
       "valor_global_teto": 122904.0,
       "situacao_api": "Ativo",
@@ -13663,7 +13663,7 @@
       "objeto": "O OBJETO DO PRESENTE INSTRUMENTO É A ADEQUAÇÃO E PINTURA DA FACHADA (PRISÃO) DO ARSENAL DE GUERRA DE SÃO PAULO, QUE SERÁ PRESTADO NAS CONDIÇÕES ESTABELECIDAS NO TERMO DE REFERÊNCIA E DEMAIS DOCUMENTOS",
       "vigencia_inicio": "2026-04-17",
       "vigencia_fim": "2027-04-17",
-      "dias_para_vencer": 138,
+      "dias_para_vencer": 137,
       "faixa": "91 a 180 dias",
       "valor_global_teto": 1325.67,
       "situacao_api": "Ativo",
@@ -13720,7 +13720,7 @@
       "objeto": "O OBJETO DO PRESENTE INSTRUMENTO É A REPARAÇÃO DE FORROS E PINTURA DO POSTO MÉDICO DO ARSENAL DE GUERRA DE SÃO PAULO, QUE SERÁ PRESTADO NAS CONDIÇÕES ESTABELECIDAS NO TERMO DE REFERÊNCIA E DEMAIS DOCU",
       "vigencia_inicio": "2026-04-20",
       "vigencia_fim": "2027-04-20",
-      "dias_para_vencer": 141,
+      "dias_para_vencer": 140,
       "faixa": "91 a 180 dias",
       "valor_global_teto": 29456592.92,
       "situacao_api": "Ativo",
@@ -13777,7 +13777,7 @@
       "objeto": "CONTRATAÇÃO CONJUNTA PRESTAÇÃO DE SERVIÇO MÓVEL PESSOAL (SMP - DADOS MÓVEIS E VOZ), GESTÃO DE DISPOSITIVOS MÓVEIS (MDM) E OPÇÃO APARELHOS MÓVEIS EM COMODATO.",
       "vigencia_inicio": "2023-10-25",
       "vigencia_fim": "2027-04-25",
-      "dias_para_vencer": 146,
+      "dias_para_vencer": 145,
       "faixa": "91 a 180 dias",
       "valor_global_teto": 304164.01,
       "situacao_api": "Ativo",
@@ -13835,7 +13835,7 @@
       "objeto": "CONTRATAÇÃO DE SERVIÇO TÉCNICO ESPECIALIZADO PARA ADEQUAÇÃO DAS INSTALAÇÕES PARA O ALOJAMENTO DE SOLDADOS DO EFETIVO VARIÁVEL FEMININO DO ARSENAL DE GUERRA DE SÃO PAULO",
       "vigencia_inicio": "2026-05-06",
       "vigencia_fim": "2027-05-06",
-      "dias_para_vencer": 157,
+      "dias_para_vencer": 156,
       "faixa": "91 a 180 dias",
       "valor_global_teto": 10200.0,
       "situacao_api": "Ativo",
@@ -13892,7 +13892,7 @@
       "objeto": "CONTRATAÇÃO DE SERVIÇO TÉCNICO PARA ELABORAÇÃO DE PROJETO BÁSICO PARA ADEQUAÇÃO DAS INSTALAÇÕES INTERNAS DO RANCHO DO ARSENAL DE GUERRA DE SÃO PAULO",
       "vigencia_inicio": "2026-05-18",
       "vigencia_fim": "2027-05-18",
-      "dias_para_vencer": 169,
+      "dias_para_vencer": 168,
       "faixa": "91 a 180 dias",
       "valor_global_teto": 24600.0,
       "situacao_api": "Ativo",
@@ -13949,7 +13949,7 @@
       "objeto": "CONTRATAÇÃO DE SERVIÇOS COMUNS DE AGENCIAMENTO DE VIAGENS PARA AQUISIÇÃO DE PASSAGENS AÉREAS NACIONAIS E INTERNACIONAIS, COMPREENDENDO OS SERVIÇOS DE EMISSÃO, ALTERAÇÃO E CANCELAMENTO DE PASSAGEM, BEM",
       "vigencia_inicio": "2024-05-31",
       "vigencia_fim": "2027-05-31",
-      "dias_para_vencer": 182,
+      "dias_para_vencer": 181,
       "faixa": "181 a 365 dias",
       "valor_global_teto": 100000.01,
       "situacao_api": "Ativo",
@@ -13990,7 +13990,7 @@
        "lei_como": "amparo: art. 28, I",
        "inicio": "31/05/2024",
        "meses_total": 36,
-       "meses_corridos": 29,
+       "meses_corridos": 30,
        "termo": "TA 00001/2026, de 17/03/2026",
        "natureza": "serviço contínuo",
        "limite": "10 anos em 30/05/2034",
@@ -14006,7 +14006,7 @@
       "objeto": ": PRESTAÇÃO DE SERVIÇOS MÉDICOS HOSPITALARES PARA OS BENEFICIÁRIOS DO SAMMED/FUSEX.",
       "vigencia_inicio": "2022-06-22",
       "vigencia_fim": "2027-06-21",
-      "dias_para_vencer": 203,
+      "dias_para_vencer": 202,
       "faixa": "181 a 365 dias",
       "valor_global_teto": 1500000.0,
       "situacao_api": "Ativo",
@@ -14064,7 +14064,7 @@
       "objeto": "1. PRESTAÇÃO DE SERVIÇOS NA ÁREA MÉDICA E LABORATORIAL. 1.1. O OBJETO CONTRATUAL ABRANGE O SEGUINTE SERVIÇO: 1.1.1. INTERNAÇÃO DOMICILIAR DE BAIXA COMPLEXIDADE; 1.1.2. INTERNAÇÃO DOMICILIAR DE MEDIA C",
       "vigencia_inicio": "2022-06-22",
       "vigencia_fim": "2027-06-21",
-      "dias_para_vencer": 203,
+      "dias_para_vencer": 202,
       "faixa": "181 a 365 dias",
       "valor_global_teto": 900000.0,
       "situacao_api": "Ativo",
@@ -14120,7 +14120,7 @@
       "objeto": "PRESTAÇÃO DE SERVIÇOS MÉDICOS HOSPITALARES PARA OS BENEFICIÁRIOS DO SAMMED/FUSEX.",
       "vigencia_inicio": "2022-06-22",
       "vigencia_fim": "2027-06-21",
-      "dias_para_vencer": 203,
+      "dias_para_vencer": 202,
       "faixa": "181 a 365 dias",
       "valor_global_teto": 500000.0,
       "situacao_api": "Ativo",
@@ -14176,7 +14176,7 @@
       "objeto": "ATENDIMENTO AOS BENEFICIÁRIOS PORTADORES DE NECESSIDADES ESPECIAIS",
       "vigencia_inicio": "2022-07-15",
       "vigencia_fim": "2027-07-14",
-      "dias_para_vencer": 226,
+      "dias_para_vencer": 225,
       "faixa": "181 a 365 dias",
       "valor_global_teto": 980000.0,
       "situacao_api": "Ativo",
@@ -14228,7 +14228,7 @@
       "objeto": "O OBJETO DO PRESENTE INSTRUMENTO É A ADEQUAÇÃO DOS ALOJAMENTOS DE SGT E OFICIAIS FEMININOS DO ARSENAL DE GUERRA DE SÃO PAULO, QUE SERÁ PRESTADO NAS CONDIÇÕES ESTABELECIDAS NO TERMO DE REFERÊNCIA E DEM",
       "vigencia_inicio": "2026-07-15",
       "vigencia_fim": "2027-07-15",
-      "dias_para_vencer": 227,
+      "dias_para_vencer": 226,
       "faixa": "181 a 365 dias",
       "valor_global_teto": 32184.08,
       "situacao_api": "Ativo",
@@ -14285,7 +14285,7 @@
       "objeto": "O OBJETO DO PRESENTE INSTRUMENTO É A ADEQUAÇÃO DOS ALOJAMENTOS DE SGT E OFICIAIS FEMININOS DO ARSENAL DE GUERRA DE SÃO PAULO, QUE SERÁ PRESTADO NAS CONDIÇÕES ESTABELECIDAS NO TERMO DE REFERÊNCIA E DEM",
       "vigencia_inicio": "2026-07-15",
       "vigencia_fim": "2027-07-15",
-      "dias_para_vencer": 227,
+      "dias_para_vencer": 226,
       "faixa": "181 a 365 dias",
       "valor_global_teto": 59979.17,
       "situacao_api": "Ativo",
@@ -14342,7 +14342,7 @@
       "objeto": "INTERNAÇÃO DOMICILIAR DE BAIXA COMPLEXIDADE; INTERNAÇÃO DOMICILIAR DE MÉDIA COMPLEXIDADE; E INTERNAÇÃO DOMICILIAR DE ALTA COMPLEXIDADE;",
       "vigencia_inicio": "2022-08-15",
       "vigencia_fim": "2027-08-14",
-      "dias_para_vencer": 257,
+      "dias_para_vencer": 256,
       "faixa": "181 a 365 dias",
       "valor_global_teto": 1500000.0,
       "situacao_api": "Ativo",
@@ -14398,7 +14398,7 @@
       "objeto": "O OBJETO DO PRESENTE INSTRUMENTO É A SEGUNDA ETAPA DA ADEQUAÇÃO DO LAYOUT E COMPLEMENTO DA ELÉTRICA DO SETOR DE APROVISIONAMENTO DO ARSENAL DE GUERRA DE SÃO PAULO, QUE SERÁ PRESTADO NAS CONDIÇÕES ESTA",
       "vigencia_inicio": "2026-08-24",
       "vigencia_fim": "2027-08-24",
-      "dias_para_vencer": 267,
+      "dias_para_vencer": 266,
       "faixa": "181 a 365 dias",
       "valor_global_teto": 242966.48,
       "situacao_api": "Ativo",
@@ -14455,7 +14455,7 @@
       "objeto": "O OBJETO DO PRESENTE INSTRUMENTO É A CONTRATAÇÃO DE SERVIÇOS DE MANUTENÇÃO E REPARO DE VIDROS DO ARSENAL DE GUERRA DE SÃO PAULO, QUE SERÁ PRESTADO NAS CONDIÇÕES ESTABELECIDAS NO TERMO DE REFERÊNCIA E ",
       "vigencia_inicio": "2026-08-26",
       "vigencia_fim": "2027-08-26",
-      "dias_para_vencer": 269,
+      "dias_para_vencer": 268,
       "faixa": "181 a 365 dias",
       "valor_global_teto": 76200.82,
       "situacao_api": "Ativo",
@@ -14513,7 +14513,7 @@
       "objeto": "CONTRATAÇÃO DE SERVIÇOS MÉDICOS CONSTANTES NO TERMO DE ADESÃO, EM ANEXO, AOS MILITARES E DEPENDENTES QUE TIVEREM DIREITO À ASSISTÊNCIA MÉDICO HOSPITALAR, NOS TERMOS DA LEI Nº 6.880, DE 1980, E RESPECT",
       "vigencia_inicio": "2022-09-08",
       "vigencia_fim": "2027-09-07",
-      "dias_para_vencer": 281,
+      "dias_para_vencer": 280,
       "faixa": "181 a 365 dias",
       "valor_global_teto": 1000000.0,
       "situacao_api": "Ativo",
@@ -14568,7 +14568,7 @@
       "objeto": "O OBJETO DO PRESENTE INSTRUMENTO É A CONTRATAÇÃO DE PRESTAÇÃO DE SERVIÇOS DE MANUTENÇÃO DE BENS IMÓVEIS PARA DO PNR DA RUA ESTADO DO PARANÁ N° 91, VILA MILITAR, BARUERI-SP, QUE SERÁ PRESTADO NAS CONDI",
       "vigencia_inicio": "2026-09-28",
       "vigencia_fim": "2027-09-28",
-      "dias_para_vencer": 302,
+      "dias_para_vencer": 301,
       "faixa": "181 a 365 dias",
       "valor_global_teto": 26181.59,
       "situacao_api": "Ativo",
@@ -14625,7 +14625,7 @@
       "objeto": "PRESTAÇÃO DE SERVIÇOS MÉDICOS COM O INTUITO DE ATENDER A DEMANDA DE  ASSISTÊNCIA MÉDICO-HOSPITALAR,  ODONTOLÓGICA E TERAPÊUTICA, AOS MILITARES E DEPENDENTES QUE TIVEREM DIREITO À ASSISTÊNCIA MÉDICO-HO",
       "vigencia_inicio": "2022-11-10",
       "vigencia_fim": "2027-11-09",
-      "dias_para_vencer": 344,
+      "dias_para_vencer": 343,
       "faixa": "181 a 365 dias",
       "valor_global_teto": 1500000.0,
       "situacao_api": "Ativo",
@@ -14681,7 +14681,7 @@
       "objeto": "PRESTAÇÃO DE SERVIÇOS MÉDICOS HOSPITALARES PARA OS BENEFICIÁRIOS DO SAMMED/FUSEX ATENDIMENTO AMBULATORIAL",
       "vigencia_inicio": "2022-11-10",
       "vigencia_fim": "2027-11-09",
-      "dias_para_vencer": 344,
+      "dias_para_vencer": 343,
       "faixa": "181 a 365 dias",
       "valor_global_teto": 1500000.0,
       "situacao_api": "Ativo",
@@ -14737,7 +14737,7 @@
       "objeto": "CONTRATO DE PRESTAÇÃO DE SERVIÇOS MÉDICO-HOSPITALARES POR ORGANIZAÇÃO CIVIL DE SAÚDE (OCS) CREDENCIADA NO EDITAL DE CREDENCIAMENTO N. 1/2020 AGSP.",
       "vigencia_inicio": "2023-12-27",
       "vigencia_fim": "2028-12-27",
-      "dias_para_vencer": 758,
+      "dias_para_vencer": 757,
       "faixa": "mais de 365 dias",
       "valor_global_teto": 1500000.0,
       "situacao_api": "Ativo",
@@ -14795,7 +14795,7 @@
       "objeto": "TERMO DE CONTRATO DE PRESTAÇÃO DE SERVIÇOS Nº 12/2023 QUE FAZEM ENTRE SI A UNIÃO, POR INTERMÉDIO DO ARSENAL DE GUERRA DE SÃO PAULO E A FRUI VITA CLÍNICA MULTIDISCIPLINAR LTDA.",
       "vigencia_inicio": "2024-05-15",
       "vigencia_fim": "2029-05-15",
-      "dias_para_vencer": 897,
+      "dias_para_vencer": 896,
       "faixa": "mais de 365 dias",
       "valor_global_teto": 1500000.0,
       "situacao_api": "Ativo",
@@ -14854,7 +14854,7 @@
       "objeto": "CONTRATO DE PRESTAÇÃO DE SERVIÇOS POSTAIS.",
       "vigencia_inicio": "2025-06-25",
       "vigencia_fim": "2030-06-25",
-      "dias_para_vencer": 1303,
+      "dias_para_vencer": 1302,
       "faixa": "mais de 365 dias",
       "valor_global_teto": 30000.0,
       "situacao_api": "Ativo",
@@ -14911,7 +14911,7 @@
       "objeto": "O OBJETO DO PRESENTE INSTRUMENTO É A CONTRATAÇÃO DE FORNECIMENTO DE ENERGIA ELÉTRICA NA MODALIDADE VAREJISTA (AQUISIÇÃO DE ENERGIA NO MERCADO LIVRE), NAS CONDIÇÕES ESTABELECIDAS NO TERMO DE REFERÊNCIA",
       "vigencia_inicio": "2025-06-18",
       "vigencia_fim": "2030-12-18",
-      "dias_para_vencer": 1479,
+      "dias_para_vencer": 1478,
       "faixa": "mais de 365 dias",
       "valor_global_teto": 1567128.0,
       "situacao_api": "Ativo",
@@ -14978,6 +14978,377 @@
  "avisos": {
   "por_omds": {
    "DF": [
+    {
+     "ug": "160336",
+     "cor": "orange",
+     "titulo": "Empenhos de 2026 a liquidar",
+     "texto": "Indicar no SIAFI até 23/12 as NE que vão para restos a pagar; a não indicada é anulada no fechamento.",
+     "valor": 100979571.02,
+     "fundamento": "Portaria 399, ev. 9, 20 e 32; Dec. 93.872, art. 68, § 1º",
+     "n_itens": 95,
+     "itens": [
+      {
+       "ne": "160336000012026NE000193",
+       "favorecido": "IDV BRASIL LTDA.",
+       "valor": 80115707.54,
+       "dias": 182
+      },
+      {
+       "ne": "160336000012026NE000446",
+       "favorecido": "EMBRAER S.A.",
+       "valor": 4237652.32,
+       "dias": 0
+      },
+      {
+       "ne": "160336000012026NE000024",
+       "favorecido": "IVG BRASIL LTDA",
+       "valor": 3232553.43,
+       "dias": 315
+      },
+      {
+       "ne": "160336000012026NE000219",
+       "favorecido": "EMBRAER S.A.",
+       "valor": 2776750.0,
+       "dias": 162
+      },
+      {
+       "ne": "160336000012026NE000267",
+       "favorecido": "IDV BRASIL LTDA.",
+       "valor": 1871138.08,
+       "dias": 114
+      },
+      {
+       "ne": "160336000012026NE000358",
+       "favorecido": "SERVICO NACIONAL DE APRENDIZAGEM INDUSTRIAL SENAI",
+       "valor": 1454093.38,
+       "dias": 52
+      },
+      {
+       "ne": "160336000012026NE000440",
+       "favorecido": "IDV BRASIL LTDA.",
+       "valor": 1313413.48,
+       "dias": 1
+      },
+      {
+       "ne": "160336000012026NE000310",
+       "favorecido": "EMBRAER S.A.",
+       "valor": 1300898.0,
+       "dias": 88
+      },
+      {
+       "ne": "160336000012026NE000441",
+       "favorecido": "IDV BRASIL LTDA.",
+       "valor": 1057991.4,
+       "dias": 1
+      },
+      {
+       "ne": "160336000012026NE000438",
+       "favorecido": "IDV BRASIL LTDA.",
+       "valor": 1001378.31,
+       "dias": 1
+      },
+      {
+       "ne": "160336000012026NE000437",
+       "favorecido": "IDV BRASIL LTDA.",
+       "valor": 853796.53,
+       "dias": 1
+      },
+      {
+       "ne": "160336000012026NE000092",
+       "favorecido": "SERVICO NACIONAL DE APRENDIZAGEM INDUSTRIAL SENAI",
+       "valor": 824082.03,
+       "dias": 256
+      },
+      {
+       "ne": "160336000012026NE000342",
+       "favorecido": "IDV BRASIL LTDA.",
+       "valor": 372869.34,
+       "dias": 70
+      },
+      {
+       "ne": "160336000012026NE000442",
+       "favorecido": "IDV BRASIL LTDA.",
+       "valor": 201932.55,
+       "dias": 1
+      },
+      {
+       "ne": "160336000012026NE000421",
+       "favorecido": "TAMANDARE INFORMATICA LTDA",
+       "valor": 44470.0,
+       "dias": 8
+      },
+      {
+       "ne": "160336000012026NE000365",
+       "favorecido": "SANT'COSTA LIMPEZA E TERCEIRIZACAO LTDA",
+       "valor": 32096.92,
+       "dias": 43
+      },
+      {
+       "ne": "160336000012026NE000345",
+       "favorecido": "CRANFIELD UNIVERSITY",
+       "valor": 30000.0,
+       "dias": 66
+      },
+      {
+       "ne": "160336000012026NE000352",
+       "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI",
+       "valor": 26755.0,
+       "dias": 56
+      },
+      {
+       "ne": "160336000012026NE000348",
+       "favorecido": "REDWOOD COMERCIO E SISTEMAS LTDA",
+       "valor": 22750.0,
+       "dias": 59
+      },
+      {
+       "ne": "160336000012026NE000395",
+       "favorecido": "HOMEOFFICE CADEIRAS LTDA",
+       "valor": 14997.0,
+       "dias": 29
+      },
+      {
+       "ne": "160336000012026NE000420",
+       "favorecido": "AIRES TURISMO LTDA",
+       "valor": 14000.0,
+       "dias": 8
+      },
+      {
+       "ne": "160336000012026NE000392",
+       "favorecido": "REDWOOD COMERCIO E SISTEMAS LTDA",
+       "valor": 13650.0,
+       "dias": 29
+      },
+      {
+       "ne": "160336000012026NE000408",
+       "favorecido": "AIRES TURISMO LTDA",
+       "valor": 11298.21,
+       "dias": 16
+      },
+      {
+       "ne": "160336000012026NE000409",
+       "favorecido": "61.574.995 RICARDO BRAGA DA SILVA",
+       "valor": 8763.98,
+       "dias": 15
+      },
+      {
+       "ne": "160336000012026NE000444",
+       "favorecido": "FLORIANRIUS COMERCIO & INSTALACOES DE MOVEIS LTDA",
+       "valor": 8170.0,
+       "dias": 0
+      },
+      {
+       "ne": "160336000012026NE000394",
+       "favorecido": "AIRES TURISMO LTDA",
+       "valor": 7500.0,
+       "dias": 29
+      },
+      {
+       "ne": "160336000012026NE000436",
+       "favorecido": "AIRES TURISMO LTDA",
+       "valor": 7500.0,
+       "dias": 1
+      },
+      {
+       "ne": "160336000012026NE000189",
+       "favorecido": "AIRES TURISMO LTDA",
+       "valor": 6136.47,
+       "dias": 183
+      },
+      {
+       "ne": "160336000012026NE000434",
+       "favorecido": "AIRES TURISMO LTDA",
+       "valor": 5361.48,
+       "dias": 1
+      },
+      {
+       "ne": "160336000012026NE000098",
+       "favorecido": "AIRES TURISMO LTDA",
+       "valor": 5000.0,
+       "dias": 253
+      },
+      {
+       "ne": "160336000012026NE000353",
+       "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI",
+       "valor": 5000.0,
+       "dias": 56
+      },
+      {
+       "ne": "160336000012026NE000347",
+       "favorecido": "W P SISTEMAS REPROGRAFICOS E IMPRESSAO LTDA",
+       "valor": 4959.48,
+       "dias": 64
+      },
+      {
+       "ne": "160336000012026NE000402",
+       "favorecido": "AIRES TURISMO LTDA",
+       "valor": 4842.96,
+       "dias": 23
+      },
+      {
+       "ne": "160336000012026NE000349",
+       "favorecido": "REDWOOD COMERCIO E SISTEMAS LTDA",
+       "valor": 4550.0,
+       "dias": 58
+      },
+      {
+       "ne": "160336000012026NE000429",
+       "favorecido": "REDWOOD COMERCIO E SISTEMAS LTDA",
+       "valor": 4550.0,
+       "dias": 1
+      },
+      {
+       "ne": "160336000012026NE000411",
+       "favorecido": "AIRES TURISMO LTDA",
+       "valor": 4476.84,
+       "dias": 15
+      },
+      {
+       "ne": "160336000012026NE000413",
+       "favorecido": "62.921.672 JEAN SILVA DA CUNHA",
+       "valor": 4088.82,
+       "dias": 14
+      },
+      {
+       "ne": "160336000012026NE000415",
+       "favorecido": "AIRES TURISMO LTDA",
+       "valor": 4047.11,
+       "dias": 10
+      },
+      {
+       "ne": "160336000012026NE000090",
+       "favorecido": "AIRES TURISMO LTDA",
+       "valor": 3825.82,
+       "dias": 260
+      },
+      {
+       "ne": "160336000012026NE000439",
+       "favorecido": "DIRETORIA DE FABRICACAO",
+       "valor": 3802.5,
+       "dias": 1
+      },
+      {
+       "ne": "160336000012026NE000089",
+       "favorecido": "DIRETORIA DE FABRICACAO",
+       "valor": 3635.0,
+       "dias": 260
+      },
+      {
+       "ne": "160336000012026NE000126",
+       "favorecido": "MARIA MARIAH FLORES LTDA",
+       "valor": 3213.0,
+       "dias": 225
+      },
+      {
+       "ne": "160336000012026NE000381",
+       "favorecido": "DIRETORIA DE FABRICACAO",
+       "valor": 3000.0,
+       "dias": 31
+      },
+      {
+       "ne": "160336000012026NE000432",
+       "favorecido": "AIRES TURISMO LTDA",
+       "valor": 2723.78,
+       "dias": 1
+      },
+      {
+       "ne": "160336000012026NE000412",
+       "favorecido": "DIRETORIA DE FABRICACAO",
+       "valor": 2277.5,
+       "dias": 15
+      },
+      {
+       "ne": "160336000012026NE000400",
+       "favorecido": "AIRES TURISMO LTDA",
+       "valor": 2197.46,
+       "dias": 24
+      },
+      {
+       "ne": "160336000012026NE000385",
+       "favorecido": "B2G PARTICIPACOES LTDA",
+       "valor": 2120.74,
+       "dias": 31
+      },
+      {
+       "ne": "160336000012026NE000391",
+       "favorecido": "AIRES TURISMO LTDA",
+       "valor": 2022.6,
+       "dias": 30
+      },
+      {
+       "ne": "160336000012026NE000406",
+       "favorecido": "68.694.230 EDGARD DOS SANTOS NASCIMENTO",
+       "valor": 1994.99,
+       "dias": 17
+      },
+      {
+       "ne": "160336000012026NE000247",
+       "favorecido": "AIRES TURISMO LTDA",
+       "valor": 1980.54,
+       "dias": 140
+      },
+      {
+       "ne": "160336000012026NE000405",
+       "favorecido": "64.770.318 FERNANDO VINICIOS GOMES DA SILVA",
+       "valor": 1950.0,
+       "dias": 18
+      },
+      {
+       "ne": "160336000012026NE000376",
+       "favorecido": "DIRETORIA DE FABRICACAO",
+       "valor": 1880.0,
+       "dias": 32
+      },
+      {
+       "ne": "160336000012026NE000260",
+       "favorecido": "AIRES TURISMO LTDA",
+       "valor": 1822.76,
+       "dias": 130
+      },
+      {
+       "ne": "160336000012026NE000426",
+       "favorecido": "JCD COMERCIO LTDA",
+       "valor": 1766.26,
+       "dias": 8
+      },
+      {
+       "ne": "160336000012026NE000262",
+       "favorecido": "DIRETORIA DE FABRICACAO",
+       "valor": 1622.5,
+       "dias": 115
+      },
+      {
+       "ne": "160336000012026NE000355",
+       "favorecido": "AIRES TURISMO LTDA",
+       "valor": 1538.44,
+       "dias": 52
+      },
+      {
+       "ne": "160336000012026NE000173",
+       "favorecido": "AIRES TURISMO LTDA",
+       "valor": 1531.18,
+       "dias": 191
+      },
+      {
+       "ne": "160336000012026NE000187",
+       "favorecido": "DIRETORIA DE FABRICACAO",
+       "valor": 1515.15,
+       "dias": 183
+      },
+      {
+       "ne": "160336000012026NE000417",
+       "favorecido": "DIRETORIA DE FABRICACAO",
+       "valor": 1500.0,
+       "dias": 9
+      },
+      {
+       "ne": "160336000012026NE000088",
+       "favorecido": "DIRETORIA DE FABRICACAO",
+       "valor": 1455.0,
+       "dias": 260
+      }
+     ]
+    },
     {
      "ug": "160336",
      "cor": "orange",
@@ -15348,6 +15719,101 @@
     {
      "ug": "167336",
      "cor": "orange",
+     "titulo": "Empenhos de 2026 a liquidar",
+     "texto": "Indicar no SIAFI até 23/12 as NE que vão para restos a pagar; a não indicada é anulada no fechamento.",
+     "valor": 36943.19,
+     "fundamento": "Portaria 399, ev. 9, 20 e 32; Dec. 93.872, art. 68, § 1º",
+     "n_itens": 14,
+     "itens": [
+      {
+       "ne": "167336000012026NE000059",
+       "favorecido": "AIRES TURISMO LTDA",
+       "valor": 12509.0,
+       "dias": 73
+      },
+      {
+       "ne": "167336000012026NE000074",
+       "favorecido": "ATLAS COMERCIO LTDA",
+       "valor": 6130.0,
+       "dias": 28
+      },
+      {
+       "ne": "167336000012026NE000034",
+       "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI",
+       "valor": 4430.0,
+       "dias": 134
+      },
+      {
+       "ne": "167336000012026NE000073",
+       "favorecido": "AIRES TURISMO LTDA",
+       "valor": 4000.0,
+       "dias": 29
+      },
+      {
+       "ne": "167336000012026NE000033",
+       "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI",
+       "valor": 3264.4,
+       "dias": 134
+      },
+      {
+       "ne": "167336000012026NE000072",
+       "favorecido": "DIRETORIA DE FABRICACAO",
+       "valor": 1500.0,
+       "dias": 29
+      },
+      {
+       "ne": "167336000012026NE000057",
+       "favorecido": "DIRETORIA DE FABRICACAO",
+       "valor": 1246.84,
+       "dias": 73
+      },
+      {
+       "ne": "167336000012026NE000058",
+       "favorecido": "DIRETORIA DE FABRICACAO",
+       "valor": 1045.0,
+       "dias": 73
+      },
+      {
+       "ne": "167336000012026NE000077",
+       "favorecido": "64.013.768 MARIANA BORGES DE MORAES",
+       "valor": 758.4,
+       "dias": 8
+      },
+      {
+       "ne": "167336000012026NE000035",
+       "favorecido": "DIRETORIA DE FABRICACAO",
+       "valor": 725.0,
+       "dias": 127
+      },
+      {
+       "ne": "167336000012026NE000047",
+       "favorecido": "AIRES TURISMO LTDA",
+       "valor": 605.33,
+       "dias": 102
+      },
+      {
+       "ne": "167336000012026NE000078",
+       "favorecido": "61.902.637 MARCELA VICTORIA RODRIGUES LOPES SIMIONI",
+       "valor": 447.18,
+       "dias": 8
+      },
+      {
+       "ne": "167336000012026NE000080",
+       "favorecido": "DIRETORIA DE FABRICACAO",
+       "valor": 227.5,
+       "dias": 0
+      },
+      {
+       "ne": "167336000012026NE000079",
+       "favorecido": "ALAIDE ALVES DOS SANTOS",
+       "valor": 54.54,
+       "dias": 8
+      }
+     ]
+    },
+    {
+     "ug": "167336",
+     "cor": "orange",
      "titulo": "7 NE sem liquidação há mais de 60 dias",
      "texto": "Avaliar novo fornecedor, devolução do crédito ou anulação, e se cabe inscrever em restos a pagar.",
      "valor": 23825.57,
@@ -15558,377 +16024,6 @@
     {
      "ug": "160336",
      "cor": "blue",
-     "titulo": "Empenhos de 2026 a liquidar",
-     "texto": "Indicar no SIAFI, de 01/12 a 23/12, as NE que vão para restos a pagar; a não indicada é anulada no fechamento.",
-     "valor": 100979571.02,
-     "fundamento": "Portaria 399, ev. 9, 20 e 32; Dec. 93.872, art. 68, § 1º",
-     "n_itens": 95,
-     "itens": [
-      {
-       "ne": "160336000012026NE000193",
-       "favorecido": "IDV BRASIL LTDA.",
-       "valor": 80115707.54,
-       "dias": 182
-      },
-      {
-       "ne": "160336000012026NE000446",
-       "favorecido": "EMBRAER S.A.",
-       "valor": 4237652.32,
-       "dias": 0
-      },
-      {
-       "ne": "160336000012026NE000024",
-       "favorecido": "IVG BRASIL LTDA",
-       "valor": 3232553.43,
-       "dias": 315
-      },
-      {
-       "ne": "160336000012026NE000219",
-       "favorecido": "EMBRAER S.A.",
-       "valor": 2776750.0,
-       "dias": 162
-      },
-      {
-       "ne": "160336000012026NE000267",
-       "favorecido": "IDV BRASIL LTDA.",
-       "valor": 1871138.08,
-       "dias": 114
-      },
-      {
-       "ne": "160336000012026NE000358",
-       "favorecido": "SERVICO NACIONAL DE APRENDIZAGEM INDUSTRIAL SENAI",
-       "valor": 1454093.38,
-       "dias": 52
-      },
-      {
-       "ne": "160336000012026NE000440",
-       "favorecido": "IDV BRASIL LTDA.",
-       "valor": 1313413.48,
-       "dias": 1
-      },
-      {
-       "ne": "160336000012026NE000310",
-       "favorecido": "EMBRAER S.A.",
-       "valor": 1300898.0,
-       "dias": 88
-      },
-      {
-       "ne": "160336000012026NE000441",
-       "favorecido": "IDV BRASIL LTDA.",
-       "valor": 1057991.4,
-       "dias": 1
-      },
-      {
-       "ne": "160336000012026NE000438",
-       "favorecido": "IDV BRASIL LTDA.",
-       "valor": 1001378.31,
-       "dias": 1
-      },
-      {
-       "ne": "160336000012026NE000437",
-       "favorecido": "IDV BRASIL LTDA.",
-       "valor": 853796.53,
-       "dias": 1
-      },
-      {
-       "ne": "160336000012026NE000092",
-       "favorecido": "SERVICO NACIONAL DE APRENDIZAGEM INDUSTRIAL SENAI",
-       "valor": 824082.03,
-       "dias": 256
-      },
-      {
-       "ne": "160336000012026NE000342",
-       "favorecido": "IDV BRASIL LTDA.",
-       "valor": 372869.34,
-       "dias": 70
-      },
-      {
-       "ne": "160336000012026NE000442",
-       "favorecido": "IDV BRASIL LTDA.",
-       "valor": 201932.55,
-       "dias": 1
-      },
-      {
-       "ne": "160336000012026NE000421",
-       "favorecido": "TAMANDARE INFORMATICA LTDA",
-       "valor": 44470.0,
-       "dias": 8
-      },
-      {
-       "ne": "160336000012026NE000365",
-       "favorecido": "SANT'COSTA LIMPEZA E TERCEIRIZACAO LTDA",
-       "valor": 32096.92,
-       "dias": 43
-      },
-      {
-       "ne": "160336000012026NE000345",
-       "favorecido": "CRANFIELD UNIVERSITY",
-       "valor": 30000.0,
-       "dias": 66
-      },
-      {
-       "ne": "160336000012026NE000352",
-       "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI",
-       "valor": 26755.0,
-       "dias": 56
-      },
-      {
-       "ne": "160336000012026NE000348",
-       "favorecido": "REDWOOD COMERCIO E SISTEMAS LTDA",
-       "valor": 22750.0,
-       "dias": 59
-      },
-      {
-       "ne": "160336000012026NE000395",
-       "favorecido": "HOMEOFFICE CADEIRAS LTDA",
-       "valor": 14997.0,
-       "dias": 29
-      },
-      {
-       "ne": "160336000012026NE000420",
-       "favorecido": "AIRES TURISMO LTDA",
-       "valor": 14000.0,
-       "dias": 8
-      },
-      {
-       "ne": "160336000012026NE000392",
-       "favorecido": "REDWOOD COMERCIO E SISTEMAS LTDA",
-       "valor": 13650.0,
-       "dias": 29
-      },
-      {
-       "ne": "160336000012026NE000408",
-       "favorecido": "AIRES TURISMO LTDA",
-       "valor": 11298.21,
-       "dias": 16
-      },
-      {
-       "ne": "160336000012026NE000409",
-       "favorecido": "61.574.995 RICARDO BRAGA DA SILVA",
-       "valor": 8763.98,
-       "dias": 15
-      },
-      {
-       "ne": "160336000012026NE000444",
-       "favorecido": "FLORIANRIUS COMERCIO & INSTALACOES DE MOVEIS LTDA",
-       "valor": 8170.0,
-       "dias": 0
-      },
-      {
-       "ne": "160336000012026NE000394",
-       "favorecido": "AIRES TURISMO LTDA",
-       "valor": 7500.0,
-       "dias": 29
-      },
-      {
-       "ne": "160336000012026NE000436",
-       "favorecido": "AIRES TURISMO LTDA",
-       "valor": 7500.0,
-       "dias": 1
-      },
-      {
-       "ne": "160336000012026NE000189",
-       "favorecido": "AIRES TURISMO LTDA",
-       "valor": 6136.47,
-       "dias": 183
-      },
-      {
-       "ne": "160336000012026NE000434",
-       "favorecido": "AIRES TURISMO LTDA",
-       "valor": 5361.48,
-       "dias": 1
-      },
-      {
-       "ne": "160336000012026NE000098",
-       "favorecido": "AIRES TURISMO LTDA",
-       "valor": 5000.0,
-       "dias": 253
-      },
-      {
-       "ne": "160336000012026NE000353",
-       "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI",
-       "valor": 5000.0,
-       "dias": 56
-      },
-      {
-       "ne": "160336000012026NE000347",
-       "favorecido": "W P SISTEMAS REPROGRAFICOS E IMPRESSAO LTDA",
-       "valor": 4959.48,
-       "dias": 64
-      },
-      {
-       "ne": "160336000012026NE000402",
-       "favorecido": "AIRES TURISMO LTDA",
-       "valor": 4842.96,
-       "dias": 23
-      },
-      {
-       "ne": "160336000012026NE000349",
-       "favorecido": "REDWOOD COMERCIO E SISTEMAS LTDA",
-       "valor": 4550.0,
-       "dias": 58
-      },
-      {
-       "ne": "160336000012026NE000429",
-       "favorecido": "REDWOOD COMERCIO E SISTEMAS LTDA",
-       "valor": 4550.0,
-       "dias": 1
-      },
-      {
-       "ne": "160336000012026NE000411",
-       "favorecido": "AIRES TURISMO LTDA",
-       "valor": 4476.84,
-       "dias": 15
-      },
-      {
-       "ne": "160336000012026NE000413",
-       "favorecido": "62.921.672 JEAN SILVA DA CUNHA",
-       "valor": 4088.82,
-       "dias": 14
-      },
-      {
-       "ne": "160336000012026NE000415",
-       "favorecido": "AIRES TURISMO LTDA",
-       "valor": 4047.11,
-       "dias": 10
-      },
-      {
-       "ne": "160336000012026NE000090",
-       "favorecido": "AIRES TURISMO LTDA",
-       "valor": 3825.82,
-       "dias": 260
-      },
-      {
-       "ne": "160336000012026NE000439",
-       "favorecido": "DIRETORIA DE FABRICACAO",
-       "valor": 3802.5,
-       "dias": 1
-      },
-      {
-       "ne": "160336000012026NE000089",
-       "favorecido": "DIRETORIA DE FABRICACAO",
-       "valor": 3635.0,
-       "dias": 260
-      },
-      {
-       "ne": "160336000012026NE000126",
-       "favorecido": "MARIA MARIAH FLORES LTDA",
-       "valor": 3213.0,
-       "dias": 225
-      },
-      {
-       "ne": "160336000012026NE000381",
-       "favorecido": "DIRETORIA DE FABRICACAO",
-       "valor": 3000.0,
-       "dias": 31
-      },
-      {
-       "ne": "160336000012026NE000432",
-       "favorecido": "AIRES TURISMO LTDA",
-       "valor": 2723.78,
-       "dias": 1
-      },
-      {
-       "ne": "160336000012026NE000412",
-       "favorecido": "DIRETORIA DE FABRICACAO",
-       "valor": 2277.5,
-       "dias": 15
-      },
-      {
-       "ne": "160336000012026NE000400",
-       "favorecido": "AIRES TURISMO LTDA",
-       "valor": 2197.46,
-       "dias": 24
-      },
-      {
-       "ne": "160336000012026NE000385",
-       "favorecido": "B2G PARTICIPACOES LTDA",
-       "valor": 2120.74,
-       "dias": 31
-      },
-      {
-       "ne": "160336000012026NE000391",
-       "favorecido": "AIRES TURISMO LTDA",
-       "valor": 2022.6,
-       "dias": 30
-      },
-      {
-       "ne": "160336000012026NE000406",
-       "favorecido": "68.694.230 EDGARD DOS SANTOS NASCIMENTO",
-       "valor": 1994.99,
-       "dias": 17
-      },
-      {
-       "ne": "160336000012026NE000247",
-       "favorecido": "AIRES TURISMO LTDA",
-       "valor": 1980.54,
-       "dias": 140
-      },
-      {
-       "ne": "160336000012026NE000405",
-       "favorecido": "64.770.318 FERNANDO VINICIOS GOMES DA SILVA",
-       "valor": 1950.0,
-       "dias": 18
-      },
-      {
-       "ne": "160336000012026NE000376",
-       "favorecido": "DIRETORIA DE FABRICACAO",
-       "valor": 1880.0,
-       "dias": 32
-      },
-      {
-       "ne": "160336000012026NE000260",
-       "favorecido": "AIRES TURISMO LTDA",
-       "valor": 1822.76,
-       "dias": 130
-      },
-      {
-       "ne": "160336000012026NE000426",
-       "favorecido": "JCD COMERCIO LTDA",
-       "valor": 1766.26,
-       "dias": 8
-      },
-      {
-       "ne": "160336000012026NE000262",
-       "favorecido": "DIRETORIA DE FABRICACAO",
-       "valor": 1622.5,
-       "dias": 115
-      },
-      {
-       "ne": "160336000012026NE000355",
-       "favorecido": "AIRES TURISMO LTDA",
-       "valor": 1538.44,
-       "dias": 52
-      },
-      {
-       "ne": "160336000012026NE000173",
-       "favorecido": "AIRES TURISMO LTDA",
-       "valor": 1531.18,
-       "dias": 191
-      },
-      {
-       "ne": "160336000012026NE000187",
-       "favorecido": "DIRETORIA DE FABRICACAO",
-       "valor": 1515.15,
-       "dias": 183
-      },
-      {
-       "ne": "160336000012026NE000417",
-       "favorecido": "DIRETORIA DE FABRICACAO",
-       "valor": 1500.0,
-       "dias": 9
-      },
-      {
-       "ne": "160336000012026NE000088",
-       "favorecido": "DIRETORIA DE FABRICACAO",
-       "valor": 1455.0,
-       "dias": 260
-      }
-     ]
-    },
-    {
-     "ug": "160336",
-     "cor": "blue",
      "titulo": "RPNP de 2024 a liquidar",
      "texto": "Priorizar a liquidação até 30/12. Se não for liquidado, é cancelado em 31/12/2027.",
      "valor": 53649956.93,
@@ -15999,101 +16094,6 @@
      "texto": "Pagar ainda em 2026: ordem bancária até 14h de 30/12 (liquidação até 29/12).",
      "valor": 114771.28,
      "fundamento": "Portaria 399, ev. 27 e 28; Dtz 4.c.1"
-    },
-    {
-     "ug": "167336",
-     "cor": "blue",
-     "titulo": "Empenhos de 2026 a liquidar",
-     "texto": "Indicar no SIAFI, de 01/12 a 23/12, as NE que vão para restos a pagar; a não indicada é anulada no fechamento.",
-     "valor": 36943.19,
-     "fundamento": "Portaria 399, ev. 9, 20 e 32; Dec. 93.872, art. 68, § 1º",
-     "n_itens": 14,
-     "itens": [
-      {
-       "ne": "167336000012026NE000059",
-       "favorecido": "AIRES TURISMO LTDA",
-       "valor": 12509.0,
-       "dias": 73
-      },
-      {
-       "ne": "167336000012026NE000074",
-       "favorecido": "ATLAS COMERCIO LTDA",
-       "valor": 6130.0,
-       "dias": 28
-      },
-      {
-       "ne": "167336000012026NE000034",
-       "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI",
-       "valor": 4430.0,
-       "dias": 134
-      },
-      {
-       "ne": "167336000012026NE000073",
-       "favorecido": "AIRES TURISMO LTDA",
-       "valor": 4000.0,
-       "dias": 29
-      },
-      {
-       "ne": "167336000012026NE000033",
-       "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI",
-       "valor": 3264.4,
-       "dias": 134
-      },
-      {
-       "ne": "167336000012026NE000072",
-       "favorecido": "DIRETORIA DE FABRICACAO",
-       "valor": 1500.0,
-       "dias": 29
-      },
-      {
-       "ne": "167336000012026NE000057",
-       "favorecido": "DIRETORIA DE FABRICACAO",
-       "valor": 1246.84,
-       "dias": 73
-      },
-      {
-       "ne": "167336000012026NE000058",
-       "favorecido": "DIRETORIA DE FABRICACAO",
-       "valor": 1045.0,
-       "dias": 73
-      },
-      {
-       "ne": "167336000012026NE000077",
-       "favorecido": "64.013.768 MARIANA BORGES DE MORAES",
-       "valor": 758.4,
-       "dias": 8
-      },
-      {
-       "ne": "167336000012026NE000035",
-       "favorecido": "DIRETORIA DE FABRICACAO",
-       "valor": 725.0,
-       "dias": 127
-      },
-      {
-       "ne": "167336000012026NE000047",
-       "favorecido": "AIRES TURISMO LTDA",
-       "valor": 605.33,
-       "dias": 102
-      },
-      {
-       "ne": "167336000012026NE000078",
-       "favorecido": "61.902.637 MARCELA VICTORIA RODRIGUES LOPES SIMIONI",
-       "valor": 447.18,
-       "dias": 8
-      },
-      {
-       "ne": "167336000012026NE000080",
-       "favorecido": "DIRETORIA DE FABRICACAO",
-       "valor": 227.5,
-       "dias": 0
-      },
-      {
-       "ne": "167336000012026NE000079",
-       "favorecido": "ALAIDE ALVES DOS SANTOS",
-       "valor": 54.54,
-       "dias": 8
-      }
-     ]
     },
     {
      "ug": "167336",
@@ -16181,6 +16181,377 @@
        "ne": "167285000012023NE000007",
        "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
        "valor": 761.61
+      }
+     ]
+    },
+    {
+     "ug": "160285",
+     "cor": "orange",
+     "titulo": "Empenhos de 2026 a liquidar",
+     "texto": "Indicar no SIAFI até 23/12 as NE que vão para restos a pagar; a não indicada é anulada no fechamento.",
+     "valor": 2429081.85,
+     "fundamento": "Portaria 399, ev. 9, 20 e 32; Dec. 93.872, art. 68, § 1º",
+     "n_itens": 202,
+     "itens": [
+      {
+       "ne": "160285000012026NE000333",
+       "favorecido": "COMPANHIA DISTRIBUIDORA DE GAS DO RIO DE JANEIRO - CEG",
+       "valor": 600000.0,
+       "dias": 28
+      },
+      {
+       "ne": "160285000012026NE000165",
+       "favorecido": "REPREMIG LTDA",
+       "valor": 137500.0,
+       "dias": 73
+      },
+      {
+       "ne": "160285000012026NE000380",
+       "favorecido": "CAMALEAO ENGENHARIA LTDA",
+       "valor": 119960.44,
+       "dias": 9
+      },
+      {
+       "ne": "160285000012026NE000153",
+       "favorecido": "LIGHT SERVICOS DE ELETRICIDADE S A",
+       "valor": 113725.54,
+       "dias": 86
+      },
+      {
+       "ne": "160285000012026NE000343",
+       "favorecido": "COMPANHIA DISTRIBUIDORA DE GAS DO RIO DE JANEIRO - CEG",
+       "valor": 101734.85,
+       "dias": 16
+      },
+      {
+       "ne": "160285000012026NE000155",
+       "favorecido": "MULTITEINER COMERCIO E LOCACAO DE CONTEINERES LTDA",
+       "valor": 84000.0,
+       "dias": 77
+      },
+      {
+       "ne": "160285000012026NE000358",
+       "favorecido": "JMP MATERIAIS E SOLUCOES LTDA",
+       "valor": 72828.0,
+       "dias": 10
+      },
+      {
+       "ne": "160285000012026NE000276",
+       "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
+       "valor": 67920.0,
+       "dias": 50
+      },
+      {
+       "ne": "160285000012026NE000291",
+       "favorecido": "AGUAS DO RIO 4 SPE S.A",
+       "valor": 53235.0,
+       "dias": 38
+      },
+      {
+       "ne": "160285000012026NE000290",
+       "favorecido": "AIRES TURISMO LTDA",
+       "valor": 52500.0,
+       "dias": 39
+      },
+      {
+       "ne": "160285000012026NE000293",
+       "favorecido": "LIGHT SERVICOS DE ELETRICIDADE S A",
+       "valor": 46364.67,
+       "dias": 37
+      },
+      {
+       "ne": "160285000012026NE000261",
+       "favorecido": "GGV COMERCIAL LTDA",
+       "valor": 45226.15,
+       "dias": 51
+      },
+      {
+       "ne": "160285000012026NE000164",
+       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
+       "valor": 39891.59,
+       "dias": 73
+      },
+      {
+       "ne": "160285000012026NE000069",
+       "favorecido": "BISCHOFF & CIA LTDA",
+       "valor": 36898.0,
+       "dias": 211
+      },
+      {
+       "ne": "160285000012026NE000005",
+       "favorecido": "CHADA COMERCIO E SERVICOS LTDA",
+       "valor": 32334.86,
+       "dias": 298
+      },
+      {
+       "ne": "160285000012026NE000279",
+       "favorecido": "USIFLEX SERVICOS DE USINAGEM E COMERCIO LTDA",
+       "valor": 31350.0,
+       "dias": 50
+      },
+      {
+       "ne": "160285000012026NE000268",
+       "favorecido": "GGV COMERCIAL LTDA",
+       "valor": 29988.84,
+       "dias": 50
+      },
+      {
+       "ne": "160285000012026NE000292",
+       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
+       "valor": 28895.13,
+       "dias": 38
+      },
+      {
+       "ne": "160285000012026NE000094",
+       "favorecido": "COMSUP COMERCIAL DE ALIMENTOS LTDA",
+       "valor": 27550.2,
+       "dias": 179
+      },
+      {
+       "ne": "160285000012026NE000336",
+       "favorecido": "THALLYO YURI CAETANO PEREIRA",
+       "valor": 27372.16,
+       "dias": 21
+      },
+      {
+       "ne": "160285000012026NE000154",
+       "favorecido": "LIGHT SERVICOS DE ELETRICIDADE S A",
+       "valor": 23600.0,
+       "dias": 86
+      },
+      {
+       "ne": "160285000012026NE000363",
+       "favorecido": "PRINCESS SOLUCOES EM SERVICOS E COMERCIO LTDA",
+       "valor": 22711.0,
+       "dias": 10
+      },
+      {
+       "ne": "160285000012026NE000010",
+       "favorecido": "DELURB AMBIENTAL LTDA",
+       "valor": 21433.51,
+       "dias": 295
+      },
+      {
+       "ne": "160285000012026NE000277",
+       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
+       "valor": 20613.5,
+       "dias": 50
+      },
+      {
+       "ne": "160285000012026NE000278",
+       "favorecido": "40MX COMERCIO E SERVICOS DE REFRIGERACAO E ALIMENTOS L",
+       "valor": 19984.87,
+       "dias": 50
+      },
+      {
+       "ne": "160285000012026NE000298",
+       "favorecido": "ISUPRY COMERCIAL E SERVICOS LTDA",
+       "valor": 18282.0,
+       "dias": 31
+      },
+      {
+       "ne": "160285000012026NE000310",
+       "favorecido": "GALERIA HORT COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
+       "valor": 17439.37,
+       "dias": 30
+      },
+      {
+       "ne": "160285000012026NE000286",
+       "favorecido": "FERRAMENTAS E PNEUMATICOS 1001 LTDA",
+       "valor": 17040.0,
+       "dias": 43
+      },
+      {
+       "ne": "160285000012026NE000097",
+       "favorecido": "GALERIA HORT COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
+       "valor": 16648.9,
+       "dias": 179
+      },
+      {
+       "ne": "160285000012026NE000367",
+       "favorecido": "SANTOS & LIMA SOLUCOES LTDA",
+       "valor": 16554.6,
+       "dias": 10
+      },
+      {
+       "ne": "160285000012026NE000245",
+       "favorecido": "AJAX R2 COMERCIO DE MATERIAIS LTDA",
+       "valor": 15692.5,
+       "dias": 56
+      },
+      {
+       "ne": "160285000012026NE000303",
+       "favorecido": "J D DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
+       "valor": 14652.16,
+       "dias": 30
+      },
+      {
+       "ne": "160285000012026NE000312",
+       "favorecido": "COMSUP COMERCIAL DE ALIMENTOS LTDA",
+       "valor": 13932.4,
+       "dias": 30
+      },
+      {
+       "ne": "160285000012026NE000096",
+       "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L",
+       "valor": 13123.36,
+       "dias": 179
+      },
+      {
+       "ne": "160285000012026NE000262",
+       "favorecido": "JW PECAS E ACESSORIOS LTDA",
+       "valor": 12177.8,
+       "dias": 51
+      },
+      {
+       "ne": "160285000012026NE000163",
+       "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA",
+       "valor": 11604.92,
+       "dias": 73
+      },
+      {
+       "ne": "160285000012026NE000207",
+       "favorecido": "GALERIA HORT COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
+       "valor": 11435.0,
+       "dias": 64
+      },
+      {
+       "ne": "160285000012026NE000192",
+       "favorecido": "JTA ASSESSORIA E MATERIAIS LTDA",
+       "valor": 11368.07,
+       "dias": 64
+      },
+      {
+       "ne": "160285000012026NE000227",
+       "favorecido": "SUPRY OFFICE DISTRIBUIDORA DE MATERIAIS E SERVICOS LTDA",
+       "valor": 10500.0,
+       "dias": 63
+      },
+      {
+       "ne": "160285000012026NE000377",
+       "favorecido": "LIMP DESC COMERCIO DE MATERIAIS DE LIMPEZA E DESCARTAVE",
+       "valor": 9798.55,
+       "dias": 9
+      },
+      {
+       "ne": "160285000012026NE000156",
+       "favorecido": "FNGTECH INFORMATICA LTDA",
+       "valor": 9700.0,
+       "dias": 77
+      },
+      {
+       "ne": "160285000012026NE000202",
+       "favorecido": "ISUPRY COMERCIAL E SERVICOS LTDA",
+       "valor": 9585.0,
+       "dias": 64
+      },
+      {
+       "ne": "160285000012026NE000334",
+       "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
+       "valor": 9200.0,
+       "dias": 28
+      },
+      {
+       "ne": "160285000012026NE000099",
+       "favorecido": "BTM DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
+       "valor": 9127.45,
+       "dias": 179
+      },
+      {
+       "ne": "160285000012026NE000204",
+       "favorecido": "VISIONARIA COMERCIO E SERVICOS EM GERAL LTDA",
+       "valor": 8320.5,
+       "dias": 64
+      },
+      {
+       "ne": "160285000012026NE000300",
+       "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L",
+       "valor": 8250.0,
+       "dias": 31
+      },
+      {
+       "ne": "160285000012026NE000182",
+       "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
+       "valor": 8100.0,
+       "dias": 67
+      },
+      {
+       "ne": "160285000012026NE000316",
+       "favorecido": "BTM DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
+       "valor": 8006.19,
+       "dias": 30
+      },
+      {
+       "ne": "160285000012026NE000297",
+       "favorecido": "COMALTA COMERCIO DE ALIMENTOS LTDA",
+       "valor": 7958.5,
+       "dias": 31
+      },
+      {
+       "ne": "160285000012026NE000309",
+       "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L",
+       "valor": 7951.8,
+       "dias": 30
+      },
+      {
+       "ne": "160285000012026NE000264",
+       "favorecido": "N C F COMERCIO E SERVICOS",
+       "valor": 7564.0,
+       "dias": 51
+      },
+      {
+       "ne": "160285000012026NE000271",
+       "favorecido": "R. C. COMERCIO DE PRODUTOS METALURGICOS FERROVIARIOS LT",
+       "valor": 7137.0,
+       "dias": 50
+      },
+      {
+       "ne": "160285000012026NE000248",
+       "favorecido": "GALERIA HORT COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
+       "valor": 6791.2,
+       "dias": 56
+      },
+      {
+       "ne": "160285000012026NE000263",
+       "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
+       "valor": 6710.0,
+       "dias": 51
+      },
+      {
+       "ne": "160285000012026NE000325",
+       "favorecido": "AJAX R2 COMERCIO DE MATERIAIS LTDA",
+       "valor": 6528.08,
+       "dias": 30
+      },
+      {
+       "ne": "160285000012026NE000087",
+       "favorecido": "SEAOPEN REFRIGERACAO E MOVEIS LTDA",
+       "valor": 6420.03,
+       "dias": 190
+      },
+      {
+       "ne": "160285000012026NE000265",
+       "favorecido": "N C F COMERCIO E SERVICOS",
+       "valor": 6340.74,
+       "dias": 50
+      },
+      {
+       "ne": "160285000012026NE000338",
+       "favorecido": "THALLYO YURI CAETANO PEREIRA",
+       "valor": 6242.16,
+       "dias": 21
+      },
+      {
+       "ne": "160285000012026NE000299",
+       "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L",
+       "valor": 6015.0,
+       "dias": 31
+      },
+      {
+       "ne": "160285000012026NE000239",
+       "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L",
+       "valor": 5925.0,
+       "dias": 56
       }
      ]
     },
@@ -16599,787 +16970,8 @@
     {
      "ug": "167285",
      "cor": "orange",
-     "titulo": "36 NE sem liquidação há mais de 60 dias",
-     "texto": "Avaliar novo fornecedor, devolução do crédito ou anulação, e se cabe inscrever em restos a pagar.",
-     "valor": 2858229.04,
-     "fundamento": "Dtz 6.d.1 e 6.e.1",
-     "n_itens": 36,
-     "itens": [
-      {
-       "ne": "167285000012026NE000036",
-       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
-       "valor": 1068202.92,
-       "dias": 79
-      },
-      {
-       "ne": "167285000012026NE000023",
-       "favorecido": "ENGEFISI CONSTRUCAO, MANUTENCAO, PROJETO E REFORMA LTD",
-       "valor": 844020.0,
-       "dias": 86
-      },
-      {
-       "ne": "167285000012026NE000024",
-       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
-       "valor": 534055.66,
-       "dias": 86
-      },
-      {
-       "ne": "167285000012026NE000053",
-       "favorecido": "DEBRIN BRASIL LTDA",
-       "valor": 118500.0,
-       "dias": 64
-      },
-      {
-       "ne": "167285000012026NE000033",
-       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
-       "valor": 79200.0,
-       "dias": 84
-      },
-      {
-       "ne": "167285000012026NE000034",
-       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
-       "valor": 77220.0,
-       "dias": 84
-      },
-      {
-       "ne": "167285000012026NE000004",
-       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
-       "valor": 50172.0,
-       "dias": 281
-      },
-      {
-       "ne": "167285000012026NE000028",
-       "favorecido": "GGV COMERCIAL LTDA",
-       "valor": 20697.6,
-       "dias": 84
-      },
-      {
-       "ne": "167285000012026NE000027",
-       "favorecido": "JW PECAS E ACESSORIOS LTDA",
-       "valor": 13895.4,
-       "dias": 84
-      },
-      {
-       "ne": "167285000012026NE000019",
-       "favorecido": "HOPE RIO DISTRIBUIDORA LTDA",
-       "valor": 7292.0,
-       "dias": 112
-      },
-      {
-       "ne": "167285000012026NE000025",
-       "favorecido": "N C F COMERCIO E SERVICOS",
-       "valor": 5976.95,
-       "dias": 84
-      },
-      {
-       "ne": "167285000012026NE000045",
-       "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS",
-       "valor": 5200.0,
-       "dias": 74
-      },
-      {
-       "ne": "167285000012026NE000035",
-       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
-       "valor": 5040.0,
-       "dias": 84
-      },
-      {
-       "ne": "167285000012026NE000030",
-       "favorecido": "BTS DISTRIBUIDORA E CONSTRUTORA LTDA",
-       "valor": 4118.4,
-       "dias": 84
-      },
-      {
-       "ne": "167285000012026NE000029",
-       "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
-       "valor": 3300.0,
-       "dias": 84
-      },
-      {
-       "ne": "167285000012026NE000041",
-       "favorecido": "CIRCULAR INSTALACOES DE REDES DE GASES LTDA",
-       "valor": 3077.77,
-       "dias": 74
-      },
-      {
-       "ne": "167285000012026NE000042",
-       "favorecido": "LANCA PRODUTOS - COMERCIO E SERVICOS LTDA",
-       "valor": 2994.0,
-       "dias": 74
-      },
-      {
-       "ne": "167285000012026NE000018",
-       "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA",
-       "valor": 2700.0,
-       "dias": 112
-      },
-      {
-       "ne": "167285000012026NE000032",
-       "favorecido": "FERGAVI COMERCIAL LTDA",
-       "valor": 2344.8,
-       "dias": 84
-      },
-      {
-       "ne": "167285000012026NE000005",
-       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
-       "valor": 1320.0,
-       "dias": 281
-      },
-      {
-       "ne": "167285000012026NE000044",
-       "favorecido": "REVO FERRAMENTAS DE CORTE LTDA",
-       "valor": 1212.38,
-       "dias": 74
-      },
-      {
-       "ne": "167285000012026NE000016",
-       "favorecido": "COMPANHIA DISTRIBUIDORA DE GAS DO RIO DE JANEIRO - CEG",
-       "valor": 1099.95,
-       "dias": 133
-      },
-      {
-       "ne": "167285000012026NE000046",
-       "favorecido": "LANCA PRODUTOS - COMERCIO E SERVICOS LTDA",
-       "valor": 1055.0,
-       "dias": 74
-      },
-      {
-       "ne": "167285000012026NE000043",
-       "favorecido": "BW OFFICE DISTRIBUICAO E IMPORTACAO LTDA",
-       "valor": 689.63,
-       "dias": 74
-      },
-      {
-       "ne": "167285000012026NE000040",
-       "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS",
-       "valor": 586.0,
-       "dias": 74
-      },
-      {
-       "ne": "167285000012026NE000048",
-       "favorecido": "A A COSTA CONSTRUCOES LTDA",
-       "valor": 580.0,
-       "dias": 74
-      },
-      {
-       "ne": "167285000012026NE000037",
-       "favorecido": "GENTILEZA COMERCIO DE MATERIAIS E SERVICOS LTDA",
-       "valor": 539.8,
-       "dias": 74
-      },
-      {
-       "ne": "167285000012026NE000047",
-       "favorecido": "HOPE RIO DISTRIBUIDORA LTDA",
-       "valor": 500.0,
-       "dias": 74
-      },
-      {
-       "ne": "167285000012026NE000050",
-       "favorecido": "HOPE RIO DISTRIBUIDORA LTDA",
-       "valor": 500.0,
-       "dias": 74
-      },
-      {
-       "ne": "167285000012026NE000026",
-       "favorecido": "N C F COMERCIO E SERVICOS",
-       "valor": 449.4,
-       "dias": 84
-      },
-      {
-       "ne": "167285000012026NE000038",
-       "favorecido": "A A COSTA CONSTRUCOES LTDA",
-       "valor": 440.0,
-       "dias": 74
-      },
-      {
-       "ne": "167285000012026NE000049",
-       "favorecido": "HOPE RIO DISTRIBUIDORA LTDA",
-       "valor": 412.0,
-       "dias": 74
-      },
-      {
-       "ne": "167285000012026NE000039",
-       "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS",
-       "valor": 334.8,
-       "dias": 74
-      },
-      {
-       "ne": "167285000012026NE000031",
-       "favorecido": "FERGAVI COMERCIAL LTDA",
-       "valor": 322.8,
-       "dias": 84
-      },
-      {
-       "ne": "167285000012026NE000022",
-       "favorecido": "VIDOR & HEINECKE REPRESENTACOES COMERCIAIS LTDA",
-       "valor": 159.8,
-       "dias": 87
-      },
-      {
-       "ne": "167285000012026NE000051",
-       "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS",
-       "valor": 19.98,
-       "dias": 74
-      }
-     ]
-    },
-    {
-     "ug": "160285",
-     "cor": "blue",
      "titulo": "Empenhos de 2026 a liquidar",
-     "texto": "Indicar no SIAFI, de 01/12 a 23/12, as NE que vão para restos a pagar; a não indicada é anulada no fechamento.",
-     "valor": 2429081.85,
-     "fundamento": "Portaria 399, ev. 9, 20 e 32; Dec. 93.872, art. 68, § 1º",
-     "n_itens": 202,
-     "itens": [
-      {
-       "ne": "160285000012026NE000333",
-       "favorecido": "COMPANHIA DISTRIBUIDORA DE GAS DO RIO DE JANEIRO - CEG",
-       "valor": 600000.0,
-       "dias": 28
-      },
-      {
-       "ne": "160285000012026NE000165",
-       "favorecido": "REPREMIG LTDA",
-       "valor": 137500.0,
-       "dias": 73
-      },
-      {
-       "ne": "160285000012026NE000380",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
-       "valor": 119960.44,
-       "dias": 9
-      },
-      {
-       "ne": "160285000012026NE000153",
-       "favorecido": "LIGHT SERVICOS DE ELETRICIDADE S A",
-       "valor": 113725.54,
-       "dias": 86
-      },
-      {
-       "ne": "160285000012026NE000343",
-       "favorecido": "COMPANHIA DISTRIBUIDORA DE GAS DO RIO DE JANEIRO - CEG",
-       "valor": 101734.85,
-       "dias": 16
-      },
-      {
-       "ne": "160285000012026NE000155",
-       "favorecido": "MULTITEINER COMERCIO E LOCACAO DE CONTEINERES LTDA",
-       "valor": 84000.0,
-       "dias": 77
-      },
-      {
-       "ne": "160285000012026NE000358",
-       "favorecido": "JMP MATERIAIS E SOLUCOES LTDA",
-       "valor": 72828.0,
-       "dias": 10
-      },
-      {
-       "ne": "160285000012026NE000276",
-       "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
-       "valor": 67920.0,
-       "dias": 50
-      },
-      {
-       "ne": "160285000012026NE000291",
-       "favorecido": "AGUAS DO RIO 4 SPE S.A",
-       "valor": 53235.0,
-       "dias": 38
-      },
-      {
-       "ne": "160285000012026NE000290",
-       "favorecido": "AIRES TURISMO LTDA",
-       "valor": 52500.0,
-       "dias": 39
-      },
-      {
-       "ne": "160285000012026NE000293",
-       "favorecido": "LIGHT SERVICOS DE ELETRICIDADE S A",
-       "valor": 46364.67,
-       "dias": 37
-      },
-      {
-       "ne": "160285000012026NE000261",
-       "favorecido": "GGV COMERCIAL LTDA",
-       "valor": 45226.15,
-       "dias": 51
-      },
-      {
-       "ne": "160285000012026NE000164",
-       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
-       "valor": 39891.59,
-       "dias": 73
-      },
-      {
-       "ne": "160285000012026NE000069",
-       "favorecido": "BISCHOFF & CIA LTDA",
-       "valor": 36898.0,
-       "dias": 211
-      },
-      {
-       "ne": "160285000012026NE000005",
-       "favorecido": "CHADA COMERCIO E SERVICOS LTDA",
-       "valor": 32334.86,
-       "dias": 298
-      },
-      {
-       "ne": "160285000012026NE000279",
-       "favorecido": "USIFLEX SERVICOS DE USINAGEM E COMERCIO LTDA",
-       "valor": 31350.0,
-       "dias": 50
-      },
-      {
-       "ne": "160285000012026NE000268",
-       "favorecido": "GGV COMERCIAL LTDA",
-       "valor": 29988.84,
-       "dias": 50
-      },
-      {
-       "ne": "160285000012026NE000292",
-       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
-       "valor": 28895.13,
-       "dias": 38
-      },
-      {
-       "ne": "160285000012026NE000094",
-       "favorecido": "COMSUP COMERCIAL DE ALIMENTOS LTDA",
-       "valor": 27550.2,
-       "dias": 179
-      },
-      {
-       "ne": "160285000012026NE000336",
-       "favorecido": "THALLYO YURI CAETANO PEREIRA",
-       "valor": 27372.16,
-       "dias": 21
-      },
-      {
-       "ne": "160285000012026NE000154",
-       "favorecido": "LIGHT SERVICOS DE ELETRICIDADE S A",
-       "valor": 23600.0,
-       "dias": 86
-      },
-      {
-       "ne": "160285000012026NE000363",
-       "favorecido": "PRINCESS SOLUCOES EM SERVICOS E COMERCIO LTDA",
-       "valor": 22711.0,
-       "dias": 10
-      },
-      {
-       "ne": "160285000012026NE000010",
-       "favorecido": "DELURB AMBIENTAL LTDA",
-       "valor": 21433.51,
-       "dias": 295
-      },
-      {
-       "ne": "160285000012026NE000277",
-       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
-       "valor": 20613.5,
-       "dias": 50
-      },
-      {
-       "ne": "160285000012026NE000278",
-       "favorecido": "40MX COMERCIO E SERVICOS DE REFRIGERACAO E ALIMENTOS L",
-       "valor": 19984.87,
-       "dias": 50
-      },
-      {
-       "ne": "160285000012026NE000298",
-       "favorecido": "ISUPRY COMERCIAL E SERVICOS LTDA",
-       "valor": 18282.0,
-       "dias": 31
-      },
-      {
-       "ne": "160285000012026NE000310",
-       "favorecido": "GALERIA HORT COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
-       "valor": 17439.37,
-       "dias": 30
-      },
-      {
-       "ne": "160285000012026NE000286",
-       "favorecido": "FERRAMENTAS E PNEUMATICOS 1001 LTDA",
-       "valor": 17040.0,
-       "dias": 43
-      },
-      {
-       "ne": "160285000012026NE000097",
-       "favorecido": "GALERIA HORT COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
-       "valor": 16648.9,
-       "dias": 179
-      },
-      {
-       "ne": "160285000012026NE000367",
-       "favorecido": "SANTOS & LIMA SOLUCOES LTDA",
-       "valor": 16554.6,
-       "dias": 10
-      },
-      {
-       "ne": "160285000012026NE000245",
-       "favorecido": "AJAX R2 COMERCIO DE MATERIAIS LTDA",
-       "valor": 15692.5,
-       "dias": 56
-      },
-      {
-       "ne": "160285000012026NE000303",
-       "favorecido": "J D DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
-       "valor": 14652.16,
-       "dias": 30
-      },
-      {
-       "ne": "160285000012026NE000312",
-       "favorecido": "COMSUP COMERCIAL DE ALIMENTOS LTDA",
-       "valor": 13932.4,
-       "dias": 30
-      },
-      {
-       "ne": "160285000012026NE000096",
-       "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L",
-       "valor": 13123.36,
-       "dias": 179
-      },
-      {
-       "ne": "160285000012026NE000262",
-       "favorecido": "JW PECAS E ACESSORIOS LTDA",
-       "valor": 12177.8,
-       "dias": 51
-      },
-      {
-       "ne": "160285000012026NE000163",
-       "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA",
-       "valor": 11604.92,
-       "dias": 73
-      },
-      {
-       "ne": "160285000012026NE000207",
-       "favorecido": "GALERIA HORT COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
-       "valor": 11435.0,
-       "dias": 64
-      },
-      {
-       "ne": "160285000012026NE000192",
-       "favorecido": "JTA ASSESSORIA E MATERIAIS LTDA",
-       "valor": 11368.07,
-       "dias": 64
-      },
-      {
-       "ne": "160285000012026NE000227",
-       "favorecido": "SUPRY OFFICE DISTRIBUIDORA DE MATERIAIS E SERVICOS LTDA",
-       "valor": 10500.0,
-       "dias": 63
-      },
-      {
-       "ne": "160285000012026NE000377",
-       "favorecido": "LIMP DESC COMERCIO DE MATERIAIS DE LIMPEZA E DESCARTAVE",
-       "valor": 9798.55,
-       "dias": 9
-      },
-      {
-       "ne": "160285000012026NE000156",
-       "favorecido": "FNGTECH INFORMATICA LTDA",
-       "valor": 9700.0,
-       "dias": 77
-      },
-      {
-       "ne": "160285000012026NE000202",
-       "favorecido": "ISUPRY COMERCIAL E SERVICOS LTDA",
-       "valor": 9585.0,
-       "dias": 64
-      },
-      {
-       "ne": "160285000012026NE000334",
-       "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
-       "valor": 9200.0,
-       "dias": 28
-      },
-      {
-       "ne": "160285000012026NE000099",
-       "favorecido": "BTM DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
-       "valor": 9127.45,
-       "dias": 179
-      },
-      {
-       "ne": "160285000012026NE000204",
-       "favorecido": "VISIONARIA COMERCIO E SERVICOS EM GERAL LTDA",
-       "valor": 8320.5,
-       "dias": 64
-      },
-      {
-       "ne": "160285000012026NE000300",
-       "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L",
-       "valor": 8250.0,
-       "dias": 31
-      },
-      {
-       "ne": "160285000012026NE000182",
-       "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
-       "valor": 8100.0,
-       "dias": 67
-      },
-      {
-       "ne": "160285000012026NE000316",
-       "favorecido": "BTM DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
-       "valor": 8006.19,
-       "dias": 30
-      },
-      {
-       "ne": "160285000012026NE000297",
-       "favorecido": "COMALTA COMERCIO DE ALIMENTOS LTDA",
-       "valor": 7958.5,
-       "dias": 31
-      },
-      {
-       "ne": "160285000012026NE000309",
-       "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L",
-       "valor": 7951.8,
-       "dias": 30
-      },
-      {
-       "ne": "160285000012026NE000264",
-       "favorecido": "N C F COMERCIO E SERVICOS",
-       "valor": 7564.0,
-       "dias": 51
-      },
-      {
-       "ne": "160285000012026NE000271",
-       "favorecido": "R. C. COMERCIO DE PRODUTOS METALURGICOS FERROVIARIOS LT",
-       "valor": 7137.0,
-       "dias": 50
-      },
-      {
-       "ne": "160285000012026NE000248",
-       "favorecido": "GALERIA HORT COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
-       "valor": 6791.2,
-       "dias": 56
-      },
-      {
-       "ne": "160285000012026NE000263",
-       "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
-       "valor": 6710.0,
-       "dias": 51
-      },
-      {
-       "ne": "160285000012026NE000325",
-       "favorecido": "AJAX R2 COMERCIO DE MATERIAIS LTDA",
-       "valor": 6528.08,
-       "dias": 30
-      },
-      {
-       "ne": "160285000012026NE000087",
-       "favorecido": "SEAOPEN REFRIGERACAO E MOVEIS LTDA",
-       "valor": 6420.03,
-       "dias": 190
-      },
-      {
-       "ne": "160285000012026NE000265",
-       "favorecido": "N C F COMERCIO E SERVICOS",
-       "valor": 6340.74,
-       "dias": 50
-      },
-      {
-       "ne": "160285000012026NE000338",
-       "favorecido": "THALLYO YURI CAETANO PEREIRA",
-       "valor": 6242.16,
-       "dias": 21
-      },
-      {
-       "ne": "160285000012026NE000299",
-       "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L",
-       "valor": 6015.0,
-       "dias": 31
-      },
-      {
-       "ne": "160285000012026NE000239",
-       "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L",
-       "valor": 5925.0,
-       "dias": 56
-      }
-     ]
-    },
-    {
-     "ug": "160285",
-     "cor": "blue",
-     "titulo": "RPNP de 2024 a liquidar",
-     "texto": "Priorizar a liquidação até 30/12. Se não for liquidado, é cancelado em 31/12/2027.",
-     "valor": 1234079.04,
-     "fundamento": "Dtz 6.b.2; Dec. 93.872, art. 68, § 7º",
-     "n_itens": 5,
-     "itens": [
-      {
-       "ne": "160285000012024NE000350",
-       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
-       "valor": 808100.0
-      },
-      {
-       "ne": "160285000012024NE000359",
-       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
-       "valor": 419568.0
-      },
-      {
-       "ne": "160285000012024NE000204",
-       "favorecido": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
-       "valor": 4297.8
-      },
-      {
-       "ne": "160285000012024NE000057",
-       "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
-       "valor": 1060.78
-      },
-      {
-       "ne": "160285000012024NE000287",
-       "favorecido": "SENAGRO INDUSTRIA E COMERCIO LTDA",
-       "valor": 1052.46
-      }
-     ]
-    },
-    {
-     "ug": "160285",
-     "cor": "blue",
-     "titulo": "RPNP de 2025 a liquidar",
-     "texto": "Será reinscrito em 31/12/2026 e bloqueado em 30/06/2027 se não for liquidado. Ultimar a liquidação.",
-     "valor": 555692.6,
-     "fundamento": "Dtz 6.b.3; Dec. 93.872, art. 68, § 2º",
-     "n_itens": 10,
-     "itens": [
-      {
-       "ne": "160285000012025NE000179",
-       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
-       "valor": 180720.0
-      },
-      {
-       "ne": "160285000012025NE000343",
-       "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
-       "valor": 127094.4
-      },
-      {
-       "ne": "160285000012025NE000029",
-       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
-       "valor": 95114.0
-      },
-      {
-       "ne": "160285000012025NE000016",
-       "favorecido": "AGUAS DO RIO 4 SPE S.A",
-       "valor": 62771.32
-      },
-      {
-       "ne": "160285000012025NE000267",
-       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
-       "valor": 46690.72
-      },
-      {
-       "ne": "160285000012025NE000342",
-       "favorecido": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
-       "valor": 24249.0
-      },
-      {
-       "ne": "160285000012025NE000344",
-       "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
-       "valor": 13800.0
-      },
-      {
-       "ne": "160285000012025NE000104",
-       "favorecido": "EMPRESA BRASIL DE COMUNICACAO S.A",
-       "valor": 3110.64
-      },
-      {
-       "ne": "160285000012025NE000256",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
-       "valor": 1358.72
-      },
-      {
-       "ne": "160285000012025NE000278",
-       "favorecido": "J D DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
-       "valor": 783.8
-      }
-     ]
-    },
-    {
-     "ug": "160285",
-     "cor": "blue",
-     "titulo": "Liquidado e não pago",
-     "texto": "Pagar ainda em 2026: ordem bancária até 14h de 30/12 (liquidação até 29/12).",
-     "valor": 77457.46,
-     "fundamento": "Portaria 399, ev. 27 e 28; Dtz 4.c.1"
-    },
-    {
-     "ug": "167285",
-     "cor": "blue",
-     "titulo": "RPNP de 2025 a liquidar",
-     "texto": "Será reinscrito em 31/12/2026 e bloqueado em 30/06/2027 se não for liquidado. Ultimar a liquidação.",
-     "valor": 5565397.9,
-     "fundamento": "Dtz 6.b.3; Dec. 93.872, art. 68, § 2º",
-     "n_itens": 13,
-     "itens": [
-      {
-       "ne": "167285000012025NE000092",
-       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
-       "valor": 2021195.0
-      },
-      {
-       "ne": "167285000012025NE000149",
-       "favorecido": "ARES AEROESPACIAL E DEFESA S.A.",
-       "valor": 1995000.0
-      },
-      {
-       "ne": "167285000012025NE000041",
-       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
-       "valor": 703304.0
-      },
-      {
-       "ne": "167285000012025NE000091",
-       "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
-       "valor": 357588.0
-      },
-      {
-       "ne": "167285000012025NE000142",
-       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
-       "valor": 130194.0
-      },
-      {
-       "ne": "167285000012025NE000126",
-       "favorecido": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
-       "valor": 80080.0
-      },
-      {
-       "ne": "167285000012025NE000089",
-       "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
-       "valor": 68537.7
-      },
-      {
-       "ne": "167285000012025NE000015",
-       "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
-       "valor": 56800.0
-      },
-      {
-       "ne": "167285000012025NE000125",
-       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
-       "valor": 45870.0
-      },
-      {
-       "ne": "167285000012025NE000161",
-       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
-       "valor": 45870.0
-      },
-      {
-       "ne": "167285000012025NE000152",
-       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
-       "valor": 39872.0
-      },
-      {
-       "ne": "167285000012025NE000081",
-       "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
-       "valor": 17879.4
-      },
-      {
-       "ne": "167285000012025NE000005",
-       "favorecido": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
-       "valor": 3207.8
-      }
-     ]
-    },
-    {
-     "ug": "167285",
-     "cor": "blue",
-     "titulo": "Empenhos de 2026 a liquidar",
-     "texto": "Indicar no SIAFI, de 01/12 a 23/12, as NE que vão para restos a pagar; a não indicada é anulada no fechamento.",
+     "texto": "Indicar no SIAFI até 23/12 as NE que vão para restos a pagar; a não indicada é anulada no fechamento.",
      "valor": 3340838.58,
      "fundamento": "Portaria 399, ev. 9, 20 e 32; Dec. 93.872, art. 68, § 1º",
      "n_itens": 71,
@@ -17748,6 +17340,414 @@
     },
     {
      "ug": "167285",
+     "cor": "orange",
+     "titulo": "36 NE sem liquidação há mais de 60 dias",
+     "texto": "Avaliar novo fornecedor, devolução do crédito ou anulação, e se cabe inscrever em restos a pagar.",
+     "valor": 2858229.04,
+     "fundamento": "Dtz 6.d.1 e 6.e.1",
+     "n_itens": 36,
+     "itens": [
+      {
+       "ne": "167285000012026NE000036",
+       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
+       "valor": 1068202.92,
+       "dias": 79
+      },
+      {
+       "ne": "167285000012026NE000023",
+       "favorecido": "ENGEFISI CONSTRUCAO, MANUTENCAO, PROJETO E REFORMA LTD",
+       "valor": 844020.0,
+       "dias": 86
+      },
+      {
+       "ne": "167285000012026NE000024",
+       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
+       "valor": 534055.66,
+       "dias": 86
+      },
+      {
+       "ne": "167285000012026NE000053",
+       "favorecido": "DEBRIN BRASIL LTDA",
+       "valor": 118500.0,
+       "dias": 64
+      },
+      {
+       "ne": "167285000012026NE000033",
+       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
+       "valor": 79200.0,
+       "dias": 84
+      },
+      {
+       "ne": "167285000012026NE000034",
+       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
+       "valor": 77220.0,
+       "dias": 84
+      },
+      {
+       "ne": "167285000012026NE000004",
+       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
+       "valor": 50172.0,
+       "dias": 281
+      },
+      {
+       "ne": "167285000012026NE000028",
+       "favorecido": "GGV COMERCIAL LTDA",
+       "valor": 20697.6,
+       "dias": 84
+      },
+      {
+       "ne": "167285000012026NE000027",
+       "favorecido": "JW PECAS E ACESSORIOS LTDA",
+       "valor": 13895.4,
+       "dias": 84
+      },
+      {
+       "ne": "167285000012026NE000019",
+       "favorecido": "HOPE RIO DISTRIBUIDORA LTDA",
+       "valor": 7292.0,
+       "dias": 112
+      },
+      {
+       "ne": "167285000012026NE000025",
+       "favorecido": "N C F COMERCIO E SERVICOS",
+       "valor": 5976.95,
+       "dias": 84
+      },
+      {
+       "ne": "167285000012026NE000045",
+       "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS",
+       "valor": 5200.0,
+       "dias": 74
+      },
+      {
+       "ne": "167285000012026NE000035",
+       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
+       "valor": 5040.0,
+       "dias": 84
+      },
+      {
+       "ne": "167285000012026NE000030",
+       "favorecido": "BTS DISTRIBUIDORA E CONSTRUTORA LTDA",
+       "valor": 4118.4,
+       "dias": 84
+      },
+      {
+       "ne": "167285000012026NE000029",
+       "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
+       "valor": 3300.0,
+       "dias": 84
+      },
+      {
+       "ne": "167285000012026NE000041",
+       "favorecido": "CIRCULAR INSTALACOES DE REDES DE GASES LTDA",
+       "valor": 3077.77,
+       "dias": 74
+      },
+      {
+       "ne": "167285000012026NE000042",
+       "favorecido": "LANCA PRODUTOS - COMERCIO E SERVICOS LTDA",
+       "valor": 2994.0,
+       "dias": 74
+      },
+      {
+       "ne": "167285000012026NE000018",
+       "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA",
+       "valor": 2700.0,
+       "dias": 112
+      },
+      {
+       "ne": "167285000012026NE000032",
+       "favorecido": "FERGAVI COMERCIAL LTDA",
+       "valor": 2344.8,
+       "dias": 84
+      },
+      {
+       "ne": "167285000012026NE000005",
+       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
+       "valor": 1320.0,
+       "dias": 281
+      },
+      {
+       "ne": "167285000012026NE000044",
+       "favorecido": "REVO FERRAMENTAS DE CORTE LTDA",
+       "valor": 1212.38,
+       "dias": 74
+      },
+      {
+       "ne": "167285000012026NE000016",
+       "favorecido": "COMPANHIA DISTRIBUIDORA DE GAS DO RIO DE JANEIRO - CEG",
+       "valor": 1099.95,
+       "dias": 133
+      },
+      {
+       "ne": "167285000012026NE000046",
+       "favorecido": "LANCA PRODUTOS - COMERCIO E SERVICOS LTDA",
+       "valor": 1055.0,
+       "dias": 74
+      },
+      {
+       "ne": "167285000012026NE000043",
+       "favorecido": "BW OFFICE DISTRIBUICAO E IMPORTACAO LTDA",
+       "valor": 689.63,
+       "dias": 74
+      },
+      {
+       "ne": "167285000012026NE000040",
+       "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS",
+       "valor": 586.0,
+       "dias": 74
+      },
+      {
+       "ne": "167285000012026NE000048",
+       "favorecido": "A A COSTA CONSTRUCOES LTDA",
+       "valor": 580.0,
+       "dias": 74
+      },
+      {
+       "ne": "167285000012026NE000037",
+       "favorecido": "GENTILEZA COMERCIO DE MATERIAIS E SERVICOS LTDA",
+       "valor": 539.8,
+       "dias": 74
+      },
+      {
+       "ne": "167285000012026NE000047",
+       "favorecido": "HOPE RIO DISTRIBUIDORA LTDA",
+       "valor": 500.0,
+       "dias": 74
+      },
+      {
+       "ne": "167285000012026NE000050",
+       "favorecido": "HOPE RIO DISTRIBUIDORA LTDA",
+       "valor": 500.0,
+       "dias": 74
+      },
+      {
+       "ne": "167285000012026NE000026",
+       "favorecido": "N C F COMERCIO E SERVICOS",
+       "valor": 449.4,
+       "dias": 84
+      },
+      {
+       "ne": "167285000012026NE000038",
+       "favorecido": "A A COSTA CONSTRUCOES LTDA",
+       "valor": 440.0,
+       "dias": 74
+      },
+      {
+       "ne": "167285000012026NE000049",
+       "favorecido": "HOPE RIO DISTRIBUIDORA LTDA",
+       "valor": 412.0,
+       "dias": 74
+      },
+      {
+       "ne": "167285000012026NE000039",
+       "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS",
+       "valor": 334.8,
+       "dias": 74
+      },
+      {
+       "ne": "167285000012026NE000031",
+       "favorecido": "FERGAVI COMERCIAL LTDA",
+       "valor": 322.8,
+       "dias": 84
+      },
+      {
+       "ne": "167285000012026NE000022",
+       "favorecido": "VIDOR & HEINECKE REPRESENTACOES COMERCIAIS LTDA",
+       "valor": 159.8,
+       "dias": 87
+      },
+      {
+       "ne": "167285000012026NE000051",
+       "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS",
+       "valor": 19.98,
+       "dias": 74
+      }
+     ]
+    },
+    {
+     "ug": "160285",
+     "cor": "blue",
+     "titulo": "RPNP de 2024 a liquidar",
+     "texto": "Priorizar a liquidação até 30/12. Se não for liquidado, é cancelado em 31/12/2027.",
+     "valor": 1234079.04,
+     "fundamento": "Dtz 6.b.2; Dec. 93.872, art. 68, § 7º",
+     "n_itens": 5,
+     "itens": [
+      {
+       "ne": "160285000012024NE000350",
+       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
+       "valor": 808100.0
+      },
+      {
+       "ne": "160285000012024NE000359",
+       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
+       "valor": 419568.0
+      },
+      {
+       "ne": "160285000012024NE000204",
+       "favorecido": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
+       "valor": 4297.8
+      },
+      {
+       "ne": "160285000012024NE000057",
+       "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
+       "valor": 1060.78
+      },
+      {
+       "ne": "160285000012024NE000287",
+       "favorecido": "SENAGRO INDUSTRIA E COMERCIO LTDA",
+       "valor": 1052.46
+      }
+     ]
+    },
+    {
+     "ug": "160285",
+     "cor": "blue",
+     "titulo": "RPNP de 2025 a liquidar",
+     "texto": "Será reinscrito em 31/12/2026 e bloqueado em 30/06/2027 se não for liquidado. Ultimar a liquidação.",
+     "valor": 555692.6,
+     "fundamento": "Dtz 6.b.3; Dec. 93.872, art. 68, § 2º",
+     "n_itens": 10,
+     "itens": [
+      {
+       "ne": "160285000012025NE000179",
+       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
+       "valor": 180720.0
+      },
+      {
+       "ne": "160285000012025NE000343",
+       "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
+       "valor": 127094.4
+      },
+      {
+       "ne": "160285000012025NE000029",
+       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
+       "valor": 95114.0
+      },
+      {
+       "ne": "160285000012025NE000016",
+       "favorecido": "AGUAS DO RIO 4 SPE S.A",
+       "valor": 62771.32
+      },
+      {
+       "ne": "160285000012025NE000267",
+       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
+       "valor": 46690.72
+      },
+      {
+       "ne": "160285000012025NE000342",
+       "favorecido": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
+       "valor": 24249.0
+      },
+      {
+       "ne": "160285000012025NE000344",
+       "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
+       "valor": 13800.0
+      },
+      {
+       "ne": "160285000012025NE000104",
+       "favorecido": "EMPRESA BRASIL DE COMUNICACAO S.A",
+       "valor": 3110.64
+      },
+      {
+       "ne": "160285000012025NE000256",
+       "favorecido": "CAMALEAO ENGENHARIA LTDA",
+       "valor": 1358.72
+      },
+      {
+       "ne": "160285000012025NE000278",
+       "favorecido": "J D DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
+       "valor": 783.8
+      }
+     ]
+    },
+    {
+     "ug": "160285",
+     "cor": "blue",
+     "titulo": "Liquidado e não pago",
+     "texto": "Pagar ainda em 2026: ordem bancária até 14h de 30/12 (liquidação até 29/12).",
+     "valor": 77457.46,
+     "fundamento": "Portaria 399, ev. 27 e 28; Dtz 4.c.1"
+    },
+    {
+     "ug": "167285",
+     "cor": "blue",
+     "titulo": "RPNP de 2025 a liquidar",
+     "texto": "Será reinscrito em 31/12/2026 e bloqueado em 30/06/2027 se não for liquidado. Ultimar a liquidação.",
+     "valor": 5565397.9,
+     "fundamento": "Dtz 6.b.3; Dec. 93.872, art. 68, § 2º",
+     "n_itens": 13,
+     "itens": [
+      {
+       "ne": "167285000012025NE000092",
+       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
+       "valor": 2021195.0
+      },
+      {
+       "ne": "167285000012025NE000149",
+       "favorecido": "ARES AEROESPACIAL E DEFESA S.A.",
+       "valor": 1995000.0
+      },
+      {
+       "ne": "167285000012025NE000041",
+       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
+       "valor": 703304.0
+      },
+      {
+       "ne": "167285000012025NE000091",
+       "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
+       "valor": 357588.0
+      },
+      {
+       "ne": "167285000012025NE000142",
+       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
+       "valor": 130194.0
+      },
+      {
+       "ne": "167285000012025NE000126",
+       "favorecido": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
+       "valor": 80080.0
+      },
+      {
+       "ne": "167285000012025NE000089",
+       "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
+       "valor": 68537.7
+      },
+      {
+       "ne": "167285000012025NE000015",
+       "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
+       "valor": 56800.0
+      },
+      {
+       "ne": "167285000012025NE000125",
+       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
+       "valor": 45870.0
+      },
+      {
+       "ne": "167285000012025NE000161",
+       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
+       "valor": 45870.0
+      },
+      {
+       "ne": "167285000012025NE000152",
+       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
+       "valor": 39872.0
+      },
+      {
+       "ne": "167285000012025NE000081",
+       "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
+       "valor": 17879.4
+      },
+      {
+       "ne": "167285000012025NE000005",
+       "favorecido": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
+       "valor": 3207.8
+      }
+     ]
+    },
+    {
+     "ug": "167285",
      "cor": "blue",
      "titulo": "Liquidado e não pago",
      "texto": "Pagar ainda em 2026: ordem bancária até 14h de 30/12 (liquidação até 29/12).",
@@ -17878,6 +17878,377 @@
     }
    ],
    "AGSP": [
+    {
+     "ug": "160529",
+     "cor": "orange",
+     "titulo": "Empenhos de 2026 a liquidar",
+     "texto": "Indicar no SIAFI até 23/12 as NE que vão para restos a pagar; a não indicada é anulada no fechamento.",
+     "valor": 7164996.18,
+     "fundamento": "Portaria 399, ev. 9, 20 e 32; Dec. 93.872, art. 68, § 1º",
+     "n_itens": 129,
+     "itens": [
+      {
+       "ne": "160529000012026NE000414",
+       "favorecido": "ADS ENGENHARIA LTDA",
+       "valor": 1319900.0,
+       "dias": 70
+      },
+      {
+       "ne": "160529000012026NE000513",
+       "favorecido": "ARSENAL DE GUERRA DE SAO PAULO",
+       "valor": 731472.98,
+       "dias": 9
+      },
+      {
+       "ne": "160529000012026NE000385",
+       "favorecido": "ADS ENGENHARIA LTDA",
+       "valor": 565900.0,
+       "dias": 84
+      },
+      {
+       "ne": "160529000012026NE000462",
+       "favorecido": "ARSENAL DE GUERRA DE SAO PAULO",
+       "valor": 281666.48,
+       "dias": 43
+      },
+      {
+       "ne": "160529000012026NE000465",
+       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
+       "valor": 241882.9,
+       "dias": 42
+      },
+      {
+       "ne": "160529000012026NE000207",
+       "favorecido": "CAMALEAO ENGENHARIA LTDA",
+       "valor": 226266.76,
+       "dias": 204
+      },
+      {
+       "ne": "160529000012026NE000506",
+       "favorecido": "INDUSTRIA DE MATERIAL BELICO DO BRASIL/FI",
+       "valor": 199996.16,
+       "dias": 16
+      },
+      {
+       "ne": "160529000012026NE000354",
+       "favorecido": "CAMALEAO ENGENHARIA LTDA",
+       "valor": 191830.03,
+       "dias": 105
+      },
+      {
+       "ne": "160529000012026NE000012",
+       "favorecido": "TORCMETAL COMERCIO E SERVICOS DE MAQUINAS EQUIPAMENTOS",
+       "valor": 180825.75,
+       "dias": 290
+      },
+      {
+       "ne": "160529000012026NE000487",
+       "favorecido": "COMPANHIA DE SANEAMENTO BASICO DO ESTADO DE SAO PAULO -",
+       "valor": 165824.46,
+       "dias": 22
+      },
+      {
+       "ne": "160529000012026NE000475",
+       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
+       "valor": 144936.92,
+       "dias": 36
+      },
+      {
+       "ne": "160529000012026NE000468",
+       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
+       "valor": 144422.77,
+       "dias": 42
+      },
+      {
+       "ne": "160529000012026NE000443",
+       "favorecido": "RACINE COMPANY COMERCIO E REPRESENTACOES LTDA",
+       "valor": 122150.0,
+       "dias": 51
+      },
+      {
+       "ne": "160529000012026NE000467",
+       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
+       "valor": 120217.62,
+       "dias": 42
+      },
+      {
+       "ne": "160529000012026NE000469",
+       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
+       "valor": 102213.51,
+       "dias": 42
+      },
+      {
+       "ne": "160529000012026NE000473",
+       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
+       "valor": 100000.0,
+       "dias": 36
+      },
+      {
+       "ne": "160529000012026NE000474",
+       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
+       "valor": 100000.0,
+       "dias": 36
+      },
+      {
+       "ne": "160529000012026NE000251",
+       "favorecido": "FRANCA MAQUINAS LTDA",
+       "valor": 94940.0,
+       "dias": 165
+      },
+      {
+       "ne": "160529000012026NE000365",
+       "favorecido": "IDV BRASIL LTDA.",
+       "valor": 93615.85,
+       "dias": 93
+      },
+      {
+       "ne": "160529000012026NE000482",
+       "favorecido": "IDV BRASIL LTDA.",
+       "valor": 89987.52,
+       "dias": 28
+      },
+      {
+       "ne": "160529000012026NE000324",
+       "favorecido": "COMPANHIA DE SANEAMENTO BASICO DO ESTADO DE SAO PAULO -",
+       "valor": 89243.95,
+       "dias": 108
+      },
+      {
+       "ne": "160529000012026NE000291",
+       "favorecido": "CAMALEAO ENGENHARIA LTDA",
+       "valor": 74901.0,
+       "dias": 142
+      },
+      {
+       "ne": "160529000012026NE000470",
+       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
+       "valor": 74669.7,
+       "dias": 38
+      },
+      {
+       "ne": "160529000012026NE000449",
+       "favorecido": "COMPANHIA DE SANEAMENTO BASICO DO ESTADO DE SAO PAULO -",
+       "valor": 73290.0,
+       "dias": 49
+      },
+      {
+       "ne": "160529000012026NE000344",
+       "favorecido": "JCS COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
+       "valor": 70340.0,
+       "dias": 106
+      },
+      {
+       "ne": "160529000012026NE000515",
+       "favorecido": "CAMALEAO ENGENHARIA LTDA",
+       "valor": 68527.02,
+       "dias": 1
+      },
+      {
+       "ne": "160529000012026NE000197",
+       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
+       "valor": 65507.03,
+       "dias": 211
+      },
+      {
+       "ne": "160529000012026NE000415",
+       "favorecido": "FLEXWAYS SOLUCOES INDUSTRIAIS LTDA",
+       "valor": 64831.32,
+       "dias": 70
+      },
+      {
+       "ne": "160529000012026NE000297",
+       "favorecido": "AREA MILITAR COMERCIAL E SERVICOS LTDA",
+       "valor": 61710.0,
+       "dias": 133
+      },
+      {
+       "ne": "160529000012026NE000445",
+       "favorecido": "VICENTE XISTO CUPERTINO LTDA",
+       "valor": 59500.0,
+       "dias": 51
+      },
+      {
+       "ne": "160529000012026NE000417",
+       "favorecido": "PATRICIA CRISTINA DE ABREU",
+       "valor": 56490.2,
+       "dias": 70
+      },
+      {
+       "ne": "160529000012026NE000374",
+       "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S.",
+       "valor": 45991.15,
+       "dias": 91
+      },
+      {
+       "ne": "160529000012026NE000452",
+       "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S.",
+       "valor": 45991.15,
+       "dias": 49
+      },
+      {
+       "ne": "160529000012026NE000373",
+       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
+       "valor": 45988.85,
+       "dias": 91
+      },
+      {
+       "ne": "160529000012026NE000451",
+       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
+       "valor": 45988.85,
+       "dias": 49
+      },
+      {
+       "ne": "160529000012026NE000296",
+       "favorecido": "CAMALEAO ENGENHARIA LTDA",
+       "valor": 42595.76,
+       "dias": 133
+      },
+      {
+       "ne": "160529000012026NE000507",
+       "favorecido": "PEG COMERCIO E SERVICOS LTDA",
+       "valor": 41867.0,
+       "dias": 16
+      },
+      {
+       "ne": "160529000012026NE000214",
+       "favorecido": "BRASTECNICA EQUIPAMENTOS INDUSTRIAIS E REFRIGERACAO LTD",
+       "valor": 41079.0,
+       "dias": 204
+      },
+      {
+       "ne": "160529000012026NE000466",
+       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
+       "valor": 37786.55,
+       "dias": 42
+      },
+      {
+       "ne": "160529000012026NE000351",
+       "favorecido": "MARISTELA DA SILVA SOUSA",
+       "valor": 34954.93,
+       "dias": 106
+      },
+      {
+       "ne": "160529000012026NE000439",
+       "favorecido": "NOVA MESA COMERCIO DE UTILIDADES E ALIMENTOS LTDA",
+       "valor": 34336.2,
+       "dias": 51
+      },
+      {
+       "ne": "160529000012026NE000316",
+       "favorecido": "CAMALEAO ENGENHARIA LTDA",
+       "valor": 33676.98,
+       "dias": 113
+      },
+      {
+       "ne": "160529000012026NE000442",
+       "favorecido": "DSBRITO COMERCIO DE ARTEFATOS EM ACO INOX LTDA",
+       "valor": 32600.0,
+       "dias": 51
+      },
+      {
+       "ne": "160529000012026NE000290",
+       "favorecido": "CAMALEAO ENGENHARIA LTDA",
+       "valor": 31000.0,
+       "dias": 142
+      },
+      {
+       "ne": "160529000012026NE000169",
+       "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S.",
+       "valor": 29614.59,
+       "dias": 214
+      },
+      {
+       "ne": "160529000012026NE000347",
+       "favorecido": "NUTRITE COMERCIO DE ALIMENTOS LTDA",
+       "valor": 29238.71,
+       "dias": 106
+      },
+      {
+       "ne": "160529000012026NE000446",
+       "favorecido": "TELES E SANTOS COMERCIO LTDA",
+       "valor": 28700.0,
+       "dias": 51
+      },
+      {
+       "ne": "160529000012026NE000418",
+       "favorecido": "D & C COMERCIO E SERVICOS LTDA",
+       "valor": 27360.0,
+       "dias": 70
+      },
+      {
+       "ne": "160529000012026NE000267",
+       "favorecido": "CAMALEAO ENGENHARIA LTDA",
+       "valor": 27313.11,
+       "dias": 151
+      },
+      {
+       "ne": "160529000012026NE000510",
+       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
+       "valor": 25321.16,
+       "dias": 10
+      },
+      {
+       "ne": "160529000012026NE000210",
+       "favorecido": "FABIANE KROLOW LTDA",
+       "valor": 24600.0,
+       "dias": 204
+      },
+      {
+       "ne": "160529000012026NE000329",
+       "favorecido": "AMA COMERCIO E SERVICOS DE INSTALACOES DE GAS LTDA.",
+       "valor": 24270.0,
+       "dias": 108
+      },
+      {
+       "ne": "160529000012026NE000461",
+       "favorecido": "JCS COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
+       "valor": 23322.62,
+       "dias": 45
+      },
+      {
+       "ne": "160529000012026NE000223",
+       "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S.",
+       "valor": 22996.23,
+       "dias": 185
+      },
+      {
+       "ne": "160529000012026NE000326",
+       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
+       "valor": 22995.08,
+       "dias": 108
+      },
+      {
+       "ne": "160529000012026NE000325",
+       "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S.",
+       "valor": 22994.92,
+       "dias": 108
+      },
+      {
+       "ne": "160529000012026NE000224",
+       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
+       "valor": 22993.77,
+       "dias": 185
+      },
+      {
+       "ne": "160529000012026NE000239",
+       "favorecido": "BRASTECNICA EQUIPAMENTOS INDUSTRIAIS E REFRIGERACAO LTD",
+       "valor": 20970.0,
+       "dias": 165
+      },
+      {
+       "ne": "160529000012026NE000240",
+       "favorecido": "BRASTECNICA EQUIPAMENTOS INDUSTRIAIS E REFRIGERACAO LTD",
+       "valor": 17350.0,
+       "dias": 165
+      },
+      {
+       "ne": "160529000012026NE000440",
+       "favorecido": "TOPEMA COZINHAS PROFISSIONAIS INDUSTRIA E COMERCIO LTDA",
+       "valor": 16850.0,
+       "dias": 51
+      }
+     ]
+    },
     {
      "ug": "160529",
      "cor": "orange",
@@ -18283,557 +18654,8 @@
     {
      "ug": "167529",
      "cor": "orange",
-     "titulo": "12 NE sem liquidação há mais de 60 dias",
-     "texto": "Avaliar novo fornecedor, devolução do crédito ou anulação, e se cabe inscrever em restos a pagar.",
-     "valor": 184032.67,
-     "fundamento": "Dtz 6.d.1 e 6.e.1",
-     "n_itens": 12,
-     "itens": [
-      {
-       "ne": "167529000012026NE000144",
-       "favorecido": "TORCMETAL COMERCIO E SERVICOS DE MAQUINAS EQUIPAMENTOS",
-       "valor": 94425.0,
-       "dias": 217
-      },
-      {
-       "ne": "167529000012026NE000141",
-       "favorecido": "MINAS STEEL MECANICA E COMERCIO LTDA",
-       "valor": 48133.36,
-       "dias": 217
-      },
-      {
-       "ne": "167529000012026NE000380",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
-       "valor": 26181.59,
-       "dias": 64
-      },
-      {
-       "ne": "167529000012026NE000338",
-       "favorecido": "CLINICA DE OFTALMOLOGIA DE OSASCO LTDA",
-       "valor": 3723.29,
-       "dias": 101
-      },
-      {
-       "ne": "167529000012026NE000327",
-       "favorecido": "61.634.664 MARIA DE FATIMA DA COSTA SILVA",
-       "valor": 3163.93,
-       "dias": 126
-      },
-      {
-       "ne": "167529000012026NE000326",
-       "favorecido": "61.634.664 MARIA DE FATIMA DA COSTA SILVA",
-       "valor": 3003.34,
-       "dias": 126
-      },
-      {
-       "ne": "167529000012026NE000202",
-       "favorecido": "T.K.S. SISTEMAS HOSPITALARES E CONSULTORIOS MEDICOS LTD",
-       "valor": 1534.54,
-       "dias": 204
-      },
-      {
-       "ne": "167529000012026NE000328",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
-       "valor": 1299.91,
-       "dias": 123
-      },
-      {
-       "ne": "167529000012026NE000340",
-       "favorecido": "T.K.S. SISTEMAS HOSPITALARES E CONSULTORIOS MEDICOS LTD",
-       "valor": 1014.07,
-       "dias": 101
-      },
-      {
-       "ne": "167529000012026NE000098",
-       "favorecido": "59.999.498 MARCIO AGUIAR BRAGA",
-       "valor": 960.0,
-       "dias": 245
-      },
-      {
-       "ne": "167529000012026NE000308",
-       "favorecido": "T.K.S. SISTEMAS HOSPITALARES E CONSULTORIOS MEDICOS LTD",
-       "valor": 593.04,
-       "dias": 129
-      },
-      {
-       "ne": "167529000012026NE000299",
-       "favorecido": "CLINICA CIRURGICA JANDIRA LTDA",
-       "valor": 0.6,
-       "dias": 129
-      }
-     ]
-    },
-    {
-     "ug": "167529",
-     "cor": "orange",
-     "titulo": "2 NE de diárias a liquidar",
-     "texto": "Não podem ir para restos a pagar: liquidar até 29/12 para pagar ainda em 2026, ou anular.",
-     "valor": 2240.0,
-     "fundamento": "Dtz 6.d.3; Portaria 399, ev. 27",
-     "n_itens": 2,
-     "itens": [
-      {
-       "ne": "167529000012026NE000435",
-       "natureza": "diárias",
-       "valor": 1540.0
-      },
-      {
-       "ne": "167529000012026NE000431",
-       "natureza": "diárias",
-       "valor": 700.0
-      }
-     ]
-    },
-    {
-     "ug": "160529",
-     "cor": "blue",
      "titulo": "Empenhos de 2026 a liquidar",
-     "texto": "Indicar no SIAFI, de 01/12 a 23/12, as NE que vão para restos a pagar; a não indicada é anulada no fechamento.",
-     "valor": 7164996.18,
-     "fundamento": "Portaria 399, ev. 9, 20 e 32; Dec. 93.872, art. 68, § 1º",
-     "n_itens": 129,
-     "itens": [
-      {
-       "ne": "160529000012026NE000414",
-       "favorecido": "ADS ENGENHARIA LTDA",
-       "valor": 1319900.0,
-       "dias": 70
-      },
-      {
-       "ne": "160529000012026NE000513",
-       "favorecido": "ARSENAL DE GUERRA DE SAO PAULO",
-       "valor": 731472.98,
-       "dias": 9
-      },
-      {
-       "ne": "160529000012026NE000385",
-       "favorecido": "ADS ENGENHARIA LTDA",
-       "valor": 565900.0,
-       "dias": 84
-      },
-      {
-       "ne": "160529000012026NE000462",
-       "favorecido": "ARSENAL DE GUERRA DE SAO PAULO",
-       "valor": 281666.48,
-       "dias": 43
-      },
-      {
-       "ne": "160529000012026NE000465",
-       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
-       "valor": 241882.9,
-       "dias": 42
-      },
-      {
-       "ne": "160529000012026NE000207",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
-       "valor": 226266.76,
-       "dias": 204
-      },
-      {
-       "ne": "160529000012026NE000506",
-       "favorecido": "INDUSTRIA DE MATERIAL BELICO DO BRASIL/FI",
-       "valor": 199996.16,
-       "dias": 16
-      },
-      {
-       "ne": "160529000012026NE000354",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
-       "valor": 191830.03,
-       "dias": 105
-      },
-      {
-       "ne": "160529000012026NE000012",
-       "favorecido": "TORCMETAL COMERCIO E SERVICOS DE MAQUINAS EQUIPAMENTOS",
-       "valor": 180825.75,
-       "dias": 290
-      },
-      {
-       "ne": "160529000012026NE000487",
-       "favorecido": "COMPANHIA DE SANEAMENTO BASICO DO ESTADO DE SAO PAULO -",
-       "valor": 165824.46,
-       "dias": 22
-      },
-      {
-       "ne": "160529000012026NE000475",
-       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
-       "valor": 144936.92,
-       "dias": 36
-      },
-      {
-       "ne": "160529000012026NE000468",
-       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
-       "valor": 144422.77,
-       "dias": 42
-      },
-      {
-       "ne": "160529000012026NE000443",
-       "favorecido": "RACINE COMPANY COMERCIO E REPRESENTACOES LTDA",
-       "valor": 122150.0,
-       "dias": 51
-      },
-      {
-       "ne": "160529000012026NE000467",
-       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
-       "valor": 120217.62,
-       "dias": 42
-      },
-      {
-       "ne": "160529000012026NE000469",
-       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
-       "valor": 102213.51,
-       "dias": 42
-      },
-      {
-       "ne": "160529000012026NE000473",
-       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
-       "valor": 100000.0,
-       "dias": 36
-      },
-      {
-       "ne": "160529000012026NE000474",
-       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
-       "valor": 100000.0,
-       "dias": 36
-      },
-      {
-       "ne": "160529000012026NE000251",
-       "favorecido": "FRANCA MAQUINAS LTDA",
-       "valor": 94940.0,
-       "dias": 165
-      },
-      {
-       "ne": "160529000012026NE000365",
-       "favorecido": "IDV BRASIL LTDA.",
-       "valor": 93615.85,
-       "dias": 93
-      },
-      {
-       "ne": "160529000012026NE000482",
-       "favorecido": "IDV BRASIL LTDA.",
-       "valor": 89987.52,
-       "dias": 28
-      },
-      {
-       "ne": "160529000012026NE000324",
-       "favorecido": "COMPANHIA DE SANEAMENTO BASICO DO ESTADO DE SAO PAULO -",
-       "valor": 89243.95,
-       "dias": 108
-      },
-      {
-       "ne": "160529000012026NE000291",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
-       "valor": 74901.0,
-       "dias": 142
-      },
-      {
-       "ne": "160529000012026NE000470",
-       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
-       "valor": 74669.7,
-       "dias": 38
-      },
-      {
-       "ne": "160529000012026NE000449",
-       "favorecido": "COMPANHIA DE SANEAMENTO BASICO DO ESTADO DE SAO PAULO -",
-       "valor": 73290.0,
-       "dias": 49
-      },
-      {
-       "ne": "160529000012026NE000344",
-       "favorecido": "JCS COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
-       "valor": 70340.0,
-       "dias": 106
-      },
-      {
-       "ne": "160529000012026NE000515",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
-       "valor": 68527.02,
-       "dias": 1
-      },
-      {
-       "ne": "160529000012026NE000197",
-       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
-       "valor": 65507.03,
-       "dias": 211
-      },
-      {
-       "ne": "160529000012026NE000415",
-       "favorecido": "FLEXWAYS SOLUCOES INDUSTRIAIS LTDA",
-       "valor": 64831.32,
-       "dias": 70
-      },
-      {
-       "ne": "160529000012026NE000297",
-       "favorecido": "AREA MILITAR COMERCIAL E SERVICOS LTDA",
-       "valor": 61710.0,
-       "dias": 133
-      },
-      {
-       "ne": "160529000012026NE000445",
-       "favorecido": "VICENTE XISTO CUPERTINO LTDA",
-       "valor": 59500.0,
-       "dias": 51
-      },
-      {
-       "ne": "160529000012026NE000417",
-       "favorecido": "PATRICIA CRISTINA DE ABREU",
-       "valor": 56490.2,
-       "dias": 70
-      },
-      {
-       "ne": "160529000012026NE000374",
-       "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S.",
-       "valor": 45991.15,
-       "dias": 91
-      },
-      {
-       "ne": "160529000012026NE000452",
-       "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S.",
-       "valor": 45991.15,
-       "dias": 49
-      },
-      {
-       "ne": "160529000012026NE000373",
-       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
-       "valor": 45988.85,
-       "dias": 91
-      },
-      {
-       "ne": "160529000012026NE000451",
-       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
-       "valor": 45988.85,
-       "dias": 49
-      },
-      {
-       "ne": "160529000012026NE000296",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
-       "valor": 42595.76,
-       "dias": 133
-      },
-      {
-       "ne": "160529000012026NE000507",
-       "favorecido": "PEG COMERCIO E SERVICOS LTDA",
-       "valor": 41867.0,
-       "dias": 16
-      },
-      {
-       "ne": "160529000012026NE000214",
-       "favorecido": "BRASTECNICA EQUIPAMENTOS INDUSTRIAIS E REFRIGERACAO LTD",
-       "valor": 41079.0,
-       "dias": 204
-      },
-      {
-       "ne": "160529000012026NE000466",
-       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
-       "valor": 37786.55,
-       "dias": 42
-      },
-      {
-       "ne": "160529000012026NE000351",
-       "favorecido": "MARISTELA DA SILVA SOUSA",
-       "valor": 34954.93,
-       "dias": 106
-      },
-      {
-       "ne": "160529000012026NE000439",
-       "favorecido": "NOVA MESA COMERCIO DE UTILIDADES E ALIMENTOS LTDA",
-       "valor": 34336.2,
-       "dias": 51
-      },
-      {
-       "ne": "160529000012026NE000316",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
-       "valor": 33676.98,
-       "dias": 113
-      },
-      {
-       "ne": "160529000012026NE000442",
-       "favorecido": "DSBRITO COMERCIO DE ARTEFATOS EM ACO INOX LTDA",
-       "valor": 32600.0,
-       "dias": 51
-      },
-      {
-       "ne": "160529000012026NE000290",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
-       "valor": 31000.0,
-       "dias": 142
-      },
-      {
-       "ne": "160529000012026NE000169",
-       "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S.",
-       "valor": 29614.59,
-       "dias": 214
-      },
-      {
-       "ne": "160529000012026NE000347",
-       "favorecido": "NUTRITE COMERCIO DE ALIMENTOS LTDA",
-       "valor": 29238.71,
-       "dias": 106
-      },
-      {
-       "ne": "160529000012026NE000446",
-       "favorecido": "TELES E SANTOS COMERCIO LTDA",
-       "valor": 28700.0,
-       "dias": 51
-      },
-      {
-       "ne": "160529000012026NE000418",
-       "favorecido": "D & C COMERCIO E SERVICOS LTDA",
-       "valor": 27360.0,
-       "dias": 70
-      },
-      {
-       "ne": "160529000012026NE000267",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
-       "valor": 27313.11,
-       "dias": 151
-      },
-      {
-       "ne": "160529000012026NE000510",
-       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
-       "valor": 25321.16,
-       "dias": 10
-      },
-      {
-       "ne": "160529000012026NE000210",
-       "favorecido": "FABIANE KROLOW LTDA",
-       "valor": 24600.0,
-       "dias": 204
-      },
-      {
-       "ne": "160529000012026NE000329",
-       "favorecido": "AMA COMERCIO E SERVICOS DE INSTALACOES DE GAS LTDA.",
-       "valor": 24270.0,
-       "dias": 108
-      },
-      {
-       "ne": "160529000012026NE000461",
-       "favorecido": "JCS COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
-       "valor": 23322.62,
-       "dias": 45
-      },
-      {
-       "ne": "160529000012026NE000223",
-       "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S.",
-       "valor": 22996.23,
-       "dias": 185
-      },
-      {
-       "ne": "160529000012026NE000326",
-       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
-       "valor": 22995.08,
-       "dias": 108
-      },
-      {
-       "ne": "160529000012026NE000325",
-       "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S.",
-       "valor": 22994.92,
-       "dias": 108
-      },
-      {
-       "ne": "160529000012026NE000224",
-       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
-       "valor": 22993.77,
-       "dias": 185
-      },
-      {
-       "ne": "160529000012026NE000239",
-       "favorecido": "BRASTECNICA EQUIPAMENTOS INDUSTRIAIS E REFRIGERACAO LTD",
-       "valor": 20970.0,
-       "dias": 165
-      },
-      {
-       "ne": "160529000012026NE000240",
-       "favorecido": "BRASTECNICA EQUIPAMENTOS INDUSTRIAIS E REFRIGERACAO LTD",
-       "valor": 17350.0,
-       "dias": 165
-      },
-      {
-       "ne": "160529000012026NE000440",
-       "favorecido": "TOPEMA COZINHAS PROFISSIONAIS INDUSTRIA E COMERCIO LTDA",
-       "valor": 16850.0,
-       "dias": 51
-      }
-     ]
-    },
-    {
-     "ug": "160529",
-     "cor": "blue",
-     "titulo": "RPNP de 2025 a liquidar",
-     "texto": "Será reinscrito em 31/12/2026 e bloqueado em 30/06/2027 se não for liquidado. Ultimar a liquidação.",
-     "valor": 339975.93,
-     "fundamento": "Dtz 6.b.3; Dec. 93.872, art. 68, § 2º",
-     "n_itens": 11,
-     "itens": [
-      {
-       "ne": "160529000012025NE000657",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
-       "valor": 159059.44
-      },
-      {
-       "ne": "160529000012025NE000653",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
-       "valor": 50112.66
-      },
-      {
-       "ne": "160529000012025NE000564",
-       "favorecido": "GTF COMERCIO DE PECAS E SERVICOS LTDA",
-       "valor": 42240.0
-      },
-      {
-       "ne": "160529000012025NE000443",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
-       "valor": 28729.26
-      },
-      {
-       "ne": "160529000012025NE000654",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
-       "valor": 28256.24
-      },
-      {
-       "ne": "160529000012025NE000205",
-       "favorecido": "SUPER FINISHING DO BRASIL COMERCIAL LTDA.",
-       "valor": 23076.05
-      },
-      {
-       "ne": "160529000012025NE000507",
-       "favorecido": "GASBALL ARMAZENADORA E DISTRIBUIDORA LTDA",
-       "valor": 4935.5
-      },
-      {
-       "ne": "160529000012025NE000609",
-       "favorecido": "EMPRESA BRASIL DE COMUNICACAO S.A",
-       "valor": 2000.0
-      },
-      {
-       "ne": "160529000012025NE000345",
-       "favorecido": "CLARO S.A.",
-       "valor": 726.78
-      },
-      {
-       "ne": "160529000012025NE000493",
-       "favorecido": "CLARO S.A.",
-       "valor": 420.0
-      },
-      {
-       "ne": "160529000012025NE000585",
-       "favorecido": "CLARO S.A.",
-       "valor": 420.0
-      }
-     ]
-    },
-    {
-     "ug": "160529",
-     "cor": "blue",
-     "titulo": "Liquidado e não pago",
-     "texto": "Pagar ainda em 2026: ordem bancária até 14h de 30/12 (liquidação até 29/12).",
-     "valor": 182203.18,
-     "fundamento": "Portaria 399, ev. 27 e 28; Dtz 4.c.1"
-    },
-    {
-     "ug": "167529",
-     "cor": "blue",
-     "titulo": "Empenhos de 2026 a liquidar",
-     "texto": "Indicar no SIAFI, de 01/12 a 23/12, as NE que vão para restos a pagar; a não indicada é anulada no fechamento.",
+     "texto": "Indicar no SIAFI até 23/12 as NE que vão para restos a pagar; a não indicada é anulada no fechamento.",
      "valor": 252799.47,
      "fundamento": "Portaria 399, ev. 9, 20 e 32; Dec. 93.872, art. 68, § 1º",
      "n_itens": 31,
@@ -19025,6 +18847,184 @@
        "dias": 129
       }
      ]
+    },
+    {
+     "ug": "167529",
+     "cor": "orange",
+     "titulo": "12 NE sem liquidação há mais de 60 dias",
+     "texto": "Avaliar novo fornecedor, devolução do crédito ou anulação, e se cabe inscrever em restos a pagar.",
+     "valor": 184032.67,
+     "fundamento": "Dtz 6.d.1 e 6.e.1",
+     "n_itens": 12,
+     "itens": [
+      {
+       "ne": "167529000012026NE000144",
+       "favorecido": "TORCMETAL COMERCIO E SERVICOS DE MAQUINAS EQUIPAMENTOS",
+       "valor": 94425.0,
+       "dias": 217
+      },
+      {
+       "ne": "167529000012026NE000141",
+       "favorecido": "MINAS STEEL MECANICA E COMERCIO LTDA",
+       "valor": 48133.36,
+       "dias": 217
+      },
+      {
+       "ne": "167529000012026NE000380",
+       "favorecido": "CAMALEAO ENGENHARIA LTDA",
+       "valor": 26181.59,
+       "dias": 64
+      },
+      {
+       "ne": "167529000012026NE000338",
+       "favorecido": "CLINICA DE OFTALMOLOGIA DE OSASCO LTDA",
+       "valor": 3723.29,
+       "dias": 101
+      },
+      {
+       "ne": "167529000012026NE000327",
+       "favorecido": "61.634.664 MARIA DE FATIMA DA COSTA SILVA",
+       "valor": 3163.93,
+       "dias": 126
+      },
+      {
+       "ne": "167529000012026NE000326",
+       "favorecido": "61.634.664 MARIA DE FATIMA DA COSTA SILVA",
+       "valor": 3003.34,
+       "dias": 126
+      },
+      {
+       "ne": "167529000012026NE000202",
+       "favorecido": "T.K.S. SISTEMAS HOSPITALARES E CONSULTORIOS MEDICOS LTD",
+       "valor": 1534.54,
+       "dias": 204
+      },
+      {
+       "ne": "167529000012026NE000328",
+       "favorecido": "CAMALEAO ENGENHARIA LTDA",
+       "valor": 1299.91,
+       "dias": 123
+      },
+      {
+       "ne": "167529000012026NE000340",
+       "favorecido": "T.K.S. SISTEMAS HOSPITALARES E CONSULTORIOS MEDICOS LTD",
+       "valor": 1014.07,
+       "dias": 101
+      },
+      {
+       "ne": "167529000012026NE000098",
+       "favorecido": "59.999.498 MARCIO AGUIAR BRAGA",
+       "valor": 960.0,
+       "dias": 245
+      },
+      {
+       "ne": "167529000012026NE000308",
+       "favorecido": "T.K.S. SISTEMAS HOSPITALARES E CONSULTORIOS MEDICOS LTD",
+       "valor": 593.04,
+       "dias": 129
+      },
+      {
+       "ne": "167529000012026NE000299",
+       "favorecido": "CLINICA CIRURGICA JANDIRA LTDA",
+       "valor": 0.6,
+       "dias": 129
+      }
+     ]
+    },
+    {
+     "ug": "167529",
+     "cor": "orange",
+     "titulo": "2 NE de diárias a liquidar",
+     "texto": "Não podem ir para restos a pagar: liquidar até 29/12 para pagar ainda em 2026, ou anular.",
+     "valor": 2240.0,
+     "fundamento": "Dtz 6.d.3; Portaria 399, ev. 27",
+     "n_itens": 2,
+     "itens": [
+      {
+       "ne": "167529000012026NE000435",
+       "natureza": "diárias",
+       "valor": 1540.0
+      },
+      {
+       "ne": "167529000012026NE000431",
+       "natureza": "diárias",
+       "valor": 700.0
+      }
+     ]
+    },
+    {
+     "ug": "160529",
+     "cor": "blue",
+     "titulo": "RPNP de 2025 a liquidar",
+     "texto": "Será reinscrito em 31/12/2026 e bloqueado em 30/06/2027 se não for liquidado. Ultimar a liquidação.",
+     "valor": 339975.93,
+     "fundamento": "Dtz 6.b.3; Dec. 93.872, art. 68, § 2º",
+     "n_itens": 11,
+     "itens": [
+      {
+       "ne": "160529000012025NE000657",
+       "favorecido": "CAMALEAO ENGENHARIA LTDA",
+       "valor": 159059.44
+      },
+      {
+       "ne": "160529000012025NE000653",
+       "favorecido": "CAMALEAO ENGENHARIA LTDA",
+       "valor": 50112.66
+      },
+      {
+       "ne": "160529000012025NE000564",
+       "favorecido": "GTF COMERCIO DE PECAS E SERVICOS LTDA",
+       "valor": 42240.0
+      },
+      {
+       "ne": "160529000012025NE000443",
+       "favorecido": "CAMALEAO ENGENHARIA LTDA",
+       "valor": 28729.26
+      },
+      {
+       "ne": "160529000012025NE000654",
+       "favorecido": "CAMALEAO ENGENHARIA LTDA",
+       "valor": 28256.24
+      },
+      {
+       "ne": "160529000012025NE000205",
+       "favorecido": "SUPER FINISHING DO BRASIL COMERCIAL LTDA.",
+       "valor": 23076.05
+      },
+      {
+       "ne": "160529000012025NE000507",
+       "favorecido": "GASBALL ARMAZENADORA E DISTRIBUIDORA LTDA",
+       "valor": 4935.5
+      },
+      {
+       "ne": "160529000012025NE000609",
+       "favorecido": "EMPRESA BRASIL DE COMUNICACAO S.A",
+       "valor": 2000.0
+      },
+      {
+       "ne": "160529000012025NE000345",
+       "favorecido": "CLARO S.A.",
+       "valor": 726.78
+      },
+      {
+       "ne": "160529000012025NE000493",
+       "favorecido": "CLARO S.A.",
+       "valor": 420.0
+      },
+      {
+       "ne": "160529000012025NE000585",
+       "favorecido": "CLARO S.A.",
+       "valor": 420.0
+      }
+     ]
+    },
+    {
+     "ug": "160529",
+     "cor": "blue",
+     "titulo": "Liquidado e não pago",
+     "texto": "Pagar ainda em 2026: ordem bancária até 14h de 30/12 (liquidação até 29/12).",
+     "valor": 182203.18,
+     "fundamento": "Portaria 399, ev. 27 e 28; Dtz 4.c.1"
     },
     {
      "ug": "167529",
