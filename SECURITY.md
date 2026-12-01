@@ -119,7 +119,7 @@ O motor é o mesmo do [painel GOF-BaApLog](https://github.com/marcelosaldanha-19
 | Arquivo sem pessoa | `gof_vedados_rpnp.py` (P-VD-2) | o arquivo do aviso 8 ser lido com coluna de favorecido |
 | Responsáveis sem CPF | `gof_contratos.nome_sem_cpf()` | a parte do cadastro com o CPF do gestor ou do fiscal ser gravada |
 | Verificador | `motor/verificar_saida.py` | na página e no `dados.json`: CPF inteiro com separador, CPF só em dígitos nos campos de pessoa e de texto, e a chave `favorecido` fora dos detalhes autorizados |
-| Escopo do favorecido | `config/om.json` (`dados_pessoais`) | o favorecido aparecer em painel de outra OM: na BaApLog ele continua desligado |
+| Escopo do favorecido | `config/om.json` (`dados_pessoais`) | a regra (dados como vêm do TG, CPF mascarado) vale para toda OM que copiar o padrão; só `"favorecido": false` no config da OM desliga |
 
 > [!WARNING]
 > **O que for publicado fica no histórico do git.** Por isso a máscara é feita na origem e de novo na gravação, e o verificador roda antes de cada publicação, não depois. O verificador lê a página e o `dados.json`; os demais JSON de `dados/` que o commit da montagem grava dependem da máscara feita na gravação.

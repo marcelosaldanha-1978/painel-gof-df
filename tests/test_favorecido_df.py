@@ -53,9 +53,10 @@ def test_mascara_cpf_e_preserva_cnpj():
     assert cfg.mascarar_cpf("123.456.789-01", "completo") == "123.456.789-01"
 
 
-def test_padrao_sem_favorecido_e_df_com():
+def test_regra_sem_campo_mostra_favorecido_e_df_com():
     sem_chave = {k: v for k, v in SEM_FAV.items() if k != "dados_pessoais"}
-    assert cfg.dados_pessoais(sem_chave) == {"favorecido": False, "cpf": "mascarado"}  # o padrão do motor é desligado
+    # a regra (decisão do usuário, 01/12/2026): sem o campo, os dados seguem como vêm do TG, só com o CPF mascarado
+    assert cfg.dados_pessoais(sem_chave) == {"favorecido": True, "cpf": "mascarado"}
     assert cfg.dados_pessoais(DF) == {"favorecido": True, "cpf": "mascarado"}
 
 
