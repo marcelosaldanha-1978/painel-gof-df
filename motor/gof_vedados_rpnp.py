@@ -177,7 +177,9 @@ def main(argv=None):
         if nome.endswith(".zip"):
             z = zipfile.ZipFile(io.BytesIO(b))
             b = z.read(z.namelist()[0])
-        r = calcular(b, regua, data_dado)
+        # OM que publica o favorecido (dados_pessoais do config; DF, LOG-033): a ponte manda o arquivo como vem do TG, só
+        # com o CPF mascarado (decisão do usuário, 01/12/2026); o bloco não usa a coluna e a saída não a leva
+        r = calcular(b, regua, data_dado, cfg.dados_pessoais()["favorecido"])
     except (OSError, ValueError, RuntimeError, KeyError, StopIteration) as e:
         print("VEDADOS_RPNP: falhou (%s: %s); vigente (%s) mantido" % (type(e).__name__, e, ant.get("data_dado")))
         return 2

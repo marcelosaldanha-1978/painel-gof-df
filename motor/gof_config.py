@@ -68,14 +68,15 @@ _RE_CPF = re.compile(r"(?<![\d*])(\d{3})" + SEP_CPF + r"(\d{3})" + SEP_CPF + r"(
 
 
 def dados_pessoais(caminho=None):
-    """O que a OM mostra de favorecido (campo `dados_pessoais` do config). Sem o campo: nada, o corte
-    na origem. Na DF o favorecido está liberado. `favorecido`: nome e documento de quem recebe; `cpf`: «mascarado» (***.456.789-**, padrão do Portal da
+    """O que a OM mostra de favorecido (campo `dados_pessoais` do config). REGRA (decisão do usuário, 01/12/2026, LOG-110
+    do PAINEL GOF DF): os dados seguem como vêm do TG, só com o CPF mascarado — o painel é ferramenta de gestão de quem o
+    opera. Sem o campo, vale a regra (favorecido mostrado); `"favorecido": false` é exceção declarada no config. `favorecido`: nome e documento de quem recebe; `cpf`: «mascarado» (***.456.789-**, padrão do Portal da
     Transparência) ou «completo» (só com a página fora da internet aberta; decisão do usuário, LOG-033 do PAINEL GOF DF)."""
     om = caminho if isinstance(caminho, dict) else carregar(caminho)
     d = om.get("dados_pessoais") or {}
     # «completo» não vale enquanto a página for pública (decisão do usuário, LOG-034 do PAINEL GOF DF): o verificar_config
     # o reprova e, por segurança, aqui ele vira «mascarado» — nada publica CPF inteiro.
-    return {"favorecido": bool(d.get("favorecido")), "cpf": "mascarado"}
+    return {"favorecido": bool(d.get("favorecido", True)), "cpf": "mascarado"}
 
 
 def mascarar_cpf(texto, modo="mascarado"):

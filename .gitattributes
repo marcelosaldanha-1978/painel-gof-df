@@ -1,3 +1,5 @@
 # Historico de montagens e dados gerados: nao contam como codigo na barra "Languages" do GitHub
 dados/** linguist-generated=true
 docs/img/** linguist-documentation=true
+# amostras do TG da ponte padrão: bytes como o TG grava (CRLF, Latin-1)
+tests/dados/ponte/*.csv -text

@@ -9,5 +9,7 @@ vigia.json
 vigia.txt
 .env
 *.csv
+# exceção: amostras da ponte padrão, com o favorecido trocado por nome e documento fictícios (tests/test_ponte_padrao.py)
+!tests/dados/ponte/*.csv
 # saidas locais de teste do portao
 saida_*/

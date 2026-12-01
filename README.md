@@ -484,7 +484,7 @@ O CSV original do Tesouro Gerencial nunca entra neste repositório. Ele fica no 
 <details>
 <summary><b>👤 Dados pessoais: o que aparece e o que não aparece</b></summary>
 
-Por decisão do responsável pelo painel, o config da DF libera o **favorecido** (`dados_pessoais.favorecido: true`). Nome e CNPJ aparecem nos detalhes por NE e nos contratos, como no Portal da Transparência. Por isso o favorecido das NE com saldo e dos RPNP, e o fornecedor dos contratos, ficam também nos JSON deste repositório e no histórico público do git, com o CPF mascarado.
+**Regra do painel** (decisão do responsável, 01/12/2026): os dados seguem como vêm do TG, só com o CPF mascarado, porque o painel é ferramenta de gestão de quem o opera. O config da DF declara a regra (`dados_pessoais.favorecido: true`), e ela vale também sem o campo; `false` é exceção declarada. Nome e CNPJ aparecem nos detalhes por NE e nos contratos, como no Portal da Transparência. Por isso o favorecido das NE com saldo e dos RPNP, e o fornecedor dos contratos, ficam também nos JSON deste repositório e no histórico público do git, com o CPF mascarado.
 
 - **CPF de pessoa física sempre mascarado** (`***.ddd.ddd-**`), na ponte e de novo no motor. O modo «completo» é recusado pelo `verificar_config.py`.
 - **Gestor e fiscais:** só o nome e o BI. A parte com o CPF (que a API já entrega mascarado) é descartada antes de gravar.
