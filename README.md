@@ -392,7 +392,7 @@ Na DF, o escopo inclui o contrato do art. 108. Dos 18 no limite, 16, todos do AG
 <table>
 <tr>
 <td width="33%" valign="top"><h3>📋 Resumo da execução</h3>Cada montagem deixa na página da execução do Actions a <b>origem</b> (evento da ponte, agenda ou manual), se a montagem <b>passou para publicação</b>, a data do B1 e da régua e o resultado da régua, do recálculo, do verificador e do navegador. Sem abrir log. A linha «Ponte» mostra hoje a última leitura da pasta do Drive, não o resultado do B1. Contratos, RPNP por ano e aviso 8 não entram no resumo: a falha deles fica no log e no aviso da execução.</td>
-<td width="33%" valign="top"><h3>👁️ Vigia</h3>Segunda e quinta, às 08:41, abre ou comenta a issue <b>VIGIA</b> se a montagem, o B1 ou a régua pararem mais de 2 dias úteis, ou se chegou dado novo e nenhuma montagem por evento deu certo em 5 dias úteis. Em outubro (1º/10 e a cada segunda e quinta) lembra de recadastrar as assinaturas do TG, que a STN cancela em 31/10. Provado à mão em 30/11/2026: com uma data simulada, o alerta abriu a issue (fechada em seguida); na execução real, «VIGIA ok». A agenda dele rodou pela primeira vez em 30/11, às 21h19 (12h38 de atraso), com «VIGIA ok».</td>
+<td width="33%" valign="top"><h3>👁️ Vigia</h3>Segunda e quinta, às 08:41, abre ou comenta a issue <b>VIGIA</b> se a montagem, o B1 ou a régua pararem mais de 2 dias úteis, ou se chegou dado novo e nenhuma montagem por evento deu certo em 5 dias úteis. Em outubro (1º/10 e a cada segunda e quinta) lembra de recadastrar as assinaturas do TG, que a STN cancela em 31/10. Provado à mão em 30/11/2026: com uma data simulada, o alerta abriu a issue (fechada em seguida); na execução real, «VIGIA ok». A agenda dele rodou pela primeira vez em 30/11, às 21h19 (12h38 de atraso), com «VIGIA ok». Desde 03/12, um segundo relógio fora do GitHub também o dispara às 09:27.</td>
 <td width="33%" valign="top"><h3>🏷️ Faixa de status</h3>No topo da página, a data do <b>empenho e liquidação</b> e a do <b>crédito em tela e RPNP</b>, com a cor da idade: verde até 2 dias úteis, laranja de 3 a 5 e vermelho acima de 5. Dado velho nunca se passa por novo. Os contratos mostram a data da própria coleta na seção deles.</td>
 </tr>
 </table>
@@ -453,6 +453,7 @@ O calendário fica em `config/calendario/encerramento_2026.json`. As datas dos a
 | 🟡 | `vigia.yml` | segunda e quinta 08:41; 1º de outubro | abre issue se a cadeia parar ou se a ponte não acionar a montagem; lembra das assinaturas do TG |
 | 🟣 | `dependabot.yml` | uma vez por mês | um pedido só para atualizar as actions, com versões publicadas há pelo menos 7 dias; a CI roda nele antes do merge |
 | ⚪ | `diag-contratos.yml` | só manual | diagnóstico, só de leitura, da conexão com o Contratos.gov.br a partir do GitHub |
+| 🟠 | tarefa agendada fora do GitHub | segunda e quinta 09:27 | segundo relógio do vigia: dispara o `vigia.yml` à mão (`workflow_dispatch`), mesmo que a agenda do GitHub já tenha rodado, porque ela atrasa horas ou pode pular a rodada; só avisa o responsável se houver alerta ou falha |
 | 🟤 | rotina fora do GitHub | segunda-feira | roda `motor/contratos_a_classificar.py`, que lê `dados/contratos/contratos.json`, e propõe a natureza dos contratos novos num pull request em rascunho; nunca faz o merge |
 
 <details>
