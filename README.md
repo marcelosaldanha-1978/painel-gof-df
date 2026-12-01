@@ -239,7 +239,7 @@ Medido em 27, 28 e 29/11/2026, em horário de Brasília:
 | Agenda das 12:33 | 19h17 a 20h45 |
 
 > [!WARNING]
-> **A agenda do GitHub não é garantida.** Nos dias medidos (27 a 29/11) ela começou de 6h40 a 9h depois da hora marcada, e em 30/11, até as 19h40, ainda não tinha rodado. Por isso o evento da ponte é o caminho principal, e a agenda (07:33 e 12:33, todos os dias) é só reserva. A segunda rodada da ponte, às 11h, pega a carga que chegar atrasada; ela só dispara a montagem se gravar arquivo novo. Quem detecta a parada é o vigia, abaixo.
+> **A agenda do GitHub não é garantida.** Nos dias medidos (27 a 29/11) ela começou de 6h40 a 9h depois da hora marcada, e em 30/11 só rodou à noite: a montagem às 20h35 e o vigia às 21h19, 12h38 depois das 08:41 marcadas. Por isso o evento da ponte é o caminho principal, e a agenda (07:33 e 12:33, todos os dias) é só reserva. A segunda rodada da ponte, às 11h, pega a carga que chegar atrasada; ela só dispara a montagem se gravar arquivo novo. Quem detecta a parada é o vigia, abaixo.
 
 ---
 
@@ -392,7 +392,7 @@ Na DF, o escopo inclui o contrato do art. 108. Dos 18 no limite, 16, todos do AG
 <table>
 <tr>
 <td width="33%" valign="top"><h3>📋 Resumo da execução</h3>Cada montagem deixa na página da execução do Actions a <b>origem</b> (evento da ponte, agenda ou manual), se a montagem <b>passou para publicação</b>, a data do B1 e da régua e o resultado da régua, do recálculo, do verificador e do navegador. Sem abrir log. A linha «Ponte» mostra hoje a última leitura da pasta do Drive, não o resultado do B1. Contratos, RPNP por ano e aviso 8 não entram no resumo: a falha deles fica no log e no aviso da execução.</td>
-<td width="33%" valign="top"><h3>👁️ Vigia</h3>Segunda e quinta, às 08:41, abre ou comenta a issue <b>VIGIA</b> se a montagem, o B1 ou a régua pararem mais de 2 dias úteis, ou se chegou dado novo e nenhuma montagem por evento deu certo em 5 dias úteis. Em outubro (1º/10 e a cada segunda e quinta) lembra de recadastrar as assinaturas do TG, que a STN cancela em 31/10. Provado à mão em 30/11/2026: com uma data simulada, o alerta abriu a issue (fechada em seguida); na execução real, «VIGIA ok». A agenda dele, pelo GitHub, ainda não tinha rodado.</td>
+<td width="33%" valign="top"><h3>👁️ Vigia</h3>Segunda e quinta, às 08:41, abre ou comenta a issue <b>VIGIA</b> se a montagem, o B1 ou a régua pararem mais de 2 dias úteis, ou se chegou dado novo e nenhuma montagem por evento deu certo em 5 dias úteis. Em outubro (1º/10 e a cada segunda e quinta) lembra de recadastrar as assinaturas do TG, que a STN cancela em 31/10. Provado à mão em 30/11/2026: com uma data simulada, o alerta abriu a issue (fechada em seguida); na execução real, «VIGIA ok». A agenda dele rodou pela primeira vez em 30/11, às 21h19 (12h38 de atraso), com «VIGIA ok».</td>
 <td width="33%" valign="top"><h3>🏷️ Faixa de status</h3>No topo da página, a data do <b>empenho e liquidação</b> e a do <b>crédito em tela e RPNP</b>, com a cor da idade: verde até 2 dias úteis, laranja de 3 a 5 e vermelho acima de 5. Dado velho nunca se passa por novo. Os contratos mostram a data da própria coleta na seção deles.</td>
 </tr>
 </table>
