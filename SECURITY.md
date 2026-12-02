@@ -106,7 +106,7 @@ O código é o mesmo nos dois painéis (este repositório é o padrão; o [paine
 | **4 · Antes de publicar** | portões | recálculo ao centavo, `verificar_saida.py` na página e no `dados.json` (CPF inteiro; CPF só em dígitos nos campos de pessoa e de texto; favorecido fora do lugar) e navegador headless |
 | **5 · Depois** | guardas | `main` sem force push e sem exclusão; vigia da cadeia |
 
-**Onde o CPF é mascarado:** duas vezes. Primeiro na ponte, dentro da conta Google do responsável, antes de gravar no Drive privado (`v2PonteTGDFMascararCpf_`). Depois no motor (`gof_config.mascarar_cpf`), com a mesma regra, na hora de gravar cada JSON. O CNPJ não é tocado.
+**Onde o CPF é mascarado:** duas vezes. Primeiro na ponte, dentro da conta Google do responsável, antes de gravar no Drive privado (`ponteTGMascararCpf_`, em `ponte/PonteTG.gs`). Depois no motor (`gof_config.mascarar_cpf`), com a mesma regra, na hora de gravar cada JSON. O CNPJ não é tocado.
 
 **O que vai sem pessoa:** a emissão usada no B1 perde as colunas de favorecido. O arquivo do aviso 8 (a liquidar por natureza) é gravado sem o favorecido, e o motor o recusa se a coluna aparecer (trava P-VD-2). O texto livre de NE e de NC fica no Drive privado: o motor o lê no runner, mas ele não vai ao repositório nem à página.
 
@@ -114,7 +114,7 @@ O código é o mesmo nos dois painéis (este repositório é o padrão; o [paine
 
 | Trava | Onde | O que impede |
 |---|---|---|
-| Máscara de CPF | ponte (`PonteTG_DF`) e motor (`gof_config.mascarar_cpf`) | CPF inteiro nos arquivos com favorecido, nos JSON de `dados/` e na página |
+| Máscara de CPF | ponte (`ponte/PonteTG.gs` com `ponte/config/df.gs`) e motor (`gof_config.mascarar_cpf`) | CPF inteiro nos arquivos com favorecido, nos JSON de `dados/` e na página |
 | Modo «completo» bloqueado | `verificar_config.py`, `gof_config.py` e ponte | ligar o CPF inteiro |
 | Arquivo sem pessoa | `gof_vedados_rpnp.py` (P-VD-2) | o arquivo do aviso 8 ser lido com coluna de favorecido |
 | Responsáveis sem CPF | `gof_contratos.nome_sem_cpf()` | a parte do cadastro com o CPF do gestor ou do fiscal ser gravada |
@@ -127,7 +127,7 @@ O código é o mesmo nos dois painéis (este repositório é o padrão; o [paine
 <details>
 <summary><b>Pontos de atenção da ponte e do Drive</b></summary>
 
-- O corte da emissão do B1 é por posição de coluna e só vale para linhas com 13 colunas ou mais; linhas mais curtas passam inteiras para o Drive. Se o Tesouro Gerencial mudar o layout da assinatura, revisar a ponte. O verificador de saída continua barrando CPF inteiro na página.
+- O corte do favorecido da emissão do B1 é pelo nome do cabeçalho («NE CCor - Favorecido» e a coluna companheira sem rótulo), nunca pela posição; linha com largura diferente da do cabeçalho faz a ponte recusar o arquivo. Se o Tesouro Gerencial mudar o rótulo da coluna, revisar a ponte. O verificador de saída continua barrando CPF inteiro na página.
 - O Drive privado guarda mais do que a página mostra. A informação complementar da NE (com o texto livre) e os arquivos de crédito vão sem máscara e não saem do Drive. O arquivo inteiro de favorecidos também fica lá; para o repositório vai só o favorecido das NE com saldo a liquidar e dos RPNP, com o CPF mascarado.
 - Todos os arquivos datados da pasta vão para a lixeira depois de 15 dias, a cada gravação de um par novo de empenho.
 - **O favorecido publicado fica no histórico público do git** (`dados/liquidacao/`, `dados/encerramento/rp_por_ano.json`, `dados/contratos/contratos.json`, com fornecedor e documento, e cada `dados/painel/<data>/dados.json`), por decisão do responsável.
@@ -218,7 +218,7 @@ A página publicada **não faz nenhum pedido externo**: o portão 6 reprova se o
 | Dependências sem hash no job que recebe os segredos | um pacote comprometido no PyPI, mesmo indireto, poderia ler a chave da conta de serviço e o `GITHUB_TOKEN`; hoje o risco é aceito pela simplicidade, e a correção está em «Pontos em aberto» | nota de dependências, acima |
 | Favorecido no histórico público do git | transparência igual à do Portal da Transparência | «Pontos de atenção», acima |
 | Natureza do contrato (contínuo ou escopo) classificada fora da API | o Contratos.gov.br não a informa, e um erro na tabela muda o limite mostrado; a tabela foi conferida por auditor independente, os casos de dúvida trazem «Conferir» no cartão, e o contrato novo sai com natureza presumida pelo objeto, marcada em laranja, até a rotina semanal propor a confirmação | `config/contratos_natureza.json`; README, «Contratos» |
-| Corte da emissão do B1 por posição de coluna | segue o layout atual da assinatura; se o TG mudar, revisar a ponte; o verificador ainda barra CPF inteiro na página | «Pontos de atenção», acima |
+| Corte do favorecido da emissão do B1 pelo nome do cabeçalho | segue o rótulo atual da coluna; se o TG o mudar, revisar a ponte; o verificador ainda barra CPF inteiro na página | «Pontos de atenção», acima |
 
 **Fora do escopo deste modelo:** o comprometimento da conta Google ou da conta GitHub do responsável; a segurança do Tesouro Gerencial, do SIAFI e das APIs públicas; a indisponibilidade prolongada do GitHub. Nesses casos vale a resposta a incidente abaixo.
 
