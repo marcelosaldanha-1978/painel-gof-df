@@ -37,16 +37,16 @@
 | **Credenciais** | dão acesso ao Drive privado e ao repositório | duas chaves só de leitura no GitHub; o token de disparo fora dele |
 | **Disponibilidade** | a página é consultada no celular, antes do expediente | página anterior fica no ar se algo falhar; agenda de reserva; vigia |
 
-### Diferença em relação ao painel-mãe (BaApLog)
+### Diferença em relação ao painel da BaApLog
 
-O motor é o mesmo do [painel GOF-BaApLog](https://github.com/marcelosaldanha-1978/painel-gof-baaplog), mas a política de dado pessoal da DF é outra, por decisão do responsável pelo painel:
+O código é o mesmo nos dois painéis (este repositório é o padrão; o [painel GOF-BaApLog](https://github.com/marcelosaldanha-1978/painel-gof-baaplog) é espelho), mas a política de dado pessoal é configurada por OM. Na DF vale a regra dos painéis (dados como vêm do TG, só com o CPF mascarado); a BaApLog mantém o corte do favorecido como exceção declarada:
 
 | | BaApLog | DF |
 |---|---|---|
 | Favorecido (nome e CNPJ) | cortado na origem; zero dado pessoal | **mostrado** nos detalhes por NE e nos contratos, como no Portal da Transparência |
 | CPF de pessoa física | cortado | **sempre mascarado** (`***.ddd.ddd-**`); o modo «completo» é recusado pelo código |
 | Gestor e fiscais de contrato | não coletados | **nome e BI**, sem CPF |
-| Cadeia | conta de serviço, pasta, assuntos e token próprios | idem, **isolada**. A ponte (Apps Script) recusa rodar com a pasta, a conta de serviço, o repositório ou o prefixo dos assuntos do painel-mãe. No repositório, o portão 0 reprova prefixo que se confunda com o da referência e a pasta padrão. As duas pontes rodam na mesma conta Google do responsável |
+| Cadeia | conta de serviço, pasta, assuntos e token próprios | idem, **isolada**. A ponte (Apps Script) recusa rodar com a pasta, a conta de serviço, o repositório ou o prefixo dos assuntos do painel da BaApLog. No repositório, o portão 0 reprova prefixo que se confunda com o da referência e a pasta padrão. As duas pontes rodam na mesma conta Google do responsável |
 
 ---
 
