@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-prova_navegador.py (v1, 07nov2026) — portao 6 do painel GOF-DF: abre o index.html num Chromium headless (Playwright) e exige
+prova_navegador.py (v1, 07nov2026) — portao 6 do painel GOF: abre o index.html num Chromium headless (Playwright) e exige
 0 erro de JS, 0 pedido externo, nenhuma rolagem lateral a 390 px, pagina < 2 MB e os 3 blocos renderizados.
 Uso: python prova_navegador.py --saida <pasta com index.html>
 """
@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gof_config as cfg  # noqa: E402
 
-# UG esperadas no bloco das OMDS: as duas de cada OMDS da OM (config/om.json); 6 na DF
+# UG esperadas no bloco das OMDS: as duas de cada OMDS da OM (config/om.json)
 N_UG = len(cfg.ug_para_chave_intercalado())
 N_OMDS = len(cfg.chaves_omds())
 
@@ -51,7 +51,7 @@ def main(argv=None):
             sw, cw = pg.evaluate("[document.documentElement.scrollWidth, document.documentElement.clientWidth]")
             if sw > cw:
                 falhas.append("%dpx: rolagem lateral (%d > %d)" % (largura, sw, cw))
-            # v2 (23/11/2026): página do encerramento do exercício — prazos, resumo e as 3 OMDS uma a uma (UG 160 e 167)
+            # v2 (23/11/2026): página do encerramento do exercício — prazos, resumo e as OMDS uma a uma (UG 160 e 167)
             for bloco in ("prazos", "resumo", "omds"):
                 if not pg.evaluate("(document.getElementById('%s')||{innerHTML:''}).innerHTML.length > 100" % bloco):
                     falhas.append("%dpx: bloco %s vazio" % (largura, bloco))
