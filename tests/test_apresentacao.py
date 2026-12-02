@@ -39,7 +39,7 @@ def _liq(liquidado_ne=0.0, aliq_ne=80115707.54, dias=186):
 
 def test_concentracao_caso_de_hoje():
     c = gp.concentracao(_liq(), 40)
-    assert c["liquidado"]["ne_curta"] == "160336…NE000193"
+    assert c["liquidado"]["ne_curta"] == "160336…26NE000193"
     assert c["liquidado"]["pct_liquidado_sem"] == 25.92  # 12.667.897,18 ÷ (128.980.991,82 − 80.115.707,54)
     assert c["liquidado"]["valor"] == 80115707.54
     assert c["mais60"]["mais60_sem"] == 17891413.72 and c["mais60"]["mais60_ne_sem"] == 238
@@ -184,8 +184,8 @@ def test_pagina_no_navegador_disclosure_e_cartoes(tmp_path):
                     assert not erros
                     resumo = pg.inner_text("#resumo").replace(" ", " ")
                     assert "bloqueado R$ 16,5 mil" in resumo                              # 2c
-                    assert "sem a NE 160336…NE000193 (R$ 80,12 mi): 25,9%" in resumo      # 3, 1º cartão
-                    assert "sem a NE 160336…NE000193 (R$ 80,12 mi): R$ 17,89 mi" in resumo  # 3, 2º cartão
+                    assert "sem a NE 160336…26NE000193 (R$ 80,12 mi): 25,9%" in resumo      # 3, 1º cartão
+                    assert "sem a NE 160336…26NE000193 (R$ 80,12 mi): R$ 17,89 mi" in resumo  # 3, 2º cartão
                     pg.evaluate("document.querySelectorAll('#aliqne details').forEach(d=>d.open=true)")
                     b = pg.locator("#aliqne .neb").first
                     assert b.get_attribute("aria-expanded") == "false"
