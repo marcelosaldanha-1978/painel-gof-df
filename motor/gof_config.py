@@ -86,6 +86,36 @@ def mascarar_cpf(texto, modo="mascarado"):
     return _RE_CPF.sub(lambda m: "***.%s.%s-**" % (m.group(2), m.group(3)), str(texto))
 
 
+def cpf_valido(digitos):
+    """11 dígitos com os dois dígitos verificadores de CPF certos (sequência repetida não conta)."""
+    d = [int(c) for c in re.sub(r"\D", "", str(digitos))]
+    if len(d) != 11 or len(set(d)) == 1:
+        return False
+    for n in (9, 10):
+        if (sum(d[i] * (n + 1 - i) for i in range(n)) * 10) % 11 % 10 != d[n]:
+            return False
+    return True
+
+
+def mascarar_cpf_dv(texto):
+    """Só os 11 dígitos com DV de CPF válido viram ***.ddd.ddd-** — para texto vindo de fora (PNCP, contratos), onde
+    outros números de 11 dígitos (códigos, catálogos) não podem ser tocados. CPF de MEI vem no próprio nome do fornecedor."""
+    def troca(m):
+        return "***.%s.%s-**" % (m.group(2), m.group(3)) if cpf_valido(m.group(0)) else m.group(0)
+    return _RE_CPF.sub(troca, str(texto))
+
+
+def mascarar_cpf_json(obj):
+    """Cópia do objeto JSON com mascarar_cpf_dv em todo texto (chaves ficam). Números não são tocados."""
+    if isinstance(obj, dict):
+        return {k: mascarar_cpf_json(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [mascarar_cpf_json(v) for v in obj]
+    if isinstance(obj, str):
+        return mascarar_cpf_dv(obj)
+    return obj
+
+
 def pasta_ponte(caminho=None):
     """Nome da pasta privada do Drive que a ponte do TG grava e a montagem lê (`assinaturas_tg.pasta_drive`).
 
