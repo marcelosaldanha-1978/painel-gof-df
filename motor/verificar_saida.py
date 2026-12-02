@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-verificar_saida.py (v1, 07nov2026) — portões 4 e 5 do painel GOF-DF.
+verificar_saida.py (v1, 07nov2026) — portões 4 e 5 dos painéis GOF (código comum, config da OM).
 
 Verifica a saída de uma montagem antes de publicar:
   - dado pessoal só onde o config libera: CPF nunca inteiro (formatado ou só dígitos), a chave `favorecido` só nos

@@ -2,9 +2,9 @@
 """
 gof_regua_tg.py (v1.0, 23nov2026) — RÉGUA DO ENCERRAMENTO todo dia útil, na nuvem: crédito em tela (e o vencido), %
 do crédito recebido e RPNP, por OMDS e por UG (160xxx e 167xxx). Porta para o painel o cálculo auditado
-na conferência do TG de 18/11/2026 (painel-mãe).
+na conferência do TG de 18/11/2026 (painel da BaApLog).
 
-Entradas (assinaturas do TG copiadas pelo Apps Script «Ponte TG DF» para a pasta privada do config):
+Entradas (assinaturas do TG copiadas pelo Apps Script da ponte do TG da OM para a pasta privada do config):
   <entrega>_regua_por_ug.csv          «Execução Crédito e RPNP por UG (v1.0)»: itens 15,16,19,23,24,25,26,28,43,45,47,48 por UG
   <entrega>_credito_por_nc.csv        «Crédito por NC» com UG Responsável, PTRES e Fonte: item 19 por NC (célula)
   <entrega>_credito_movimento.csv     «Crédito por NC movimento 2026»: item 15 por NC no ano (recolhimentos/anulações)
