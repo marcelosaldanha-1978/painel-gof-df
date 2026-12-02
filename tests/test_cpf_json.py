@@ -32,3 +32,14 @@ def test_portao_json(tmp_path, capsys):
                                                    "/itens[]/fornecedor"]
     assert vs.main(["--json", str(ruim)]) == 1
     assert vs.main(["--json", str(bom)]) == 0
+
+
+def test_hash_nunca_e_tocado_e_hifen_entre_grupos_conta():
+    """Auditoria às cegas (02/12): um sha256 pode conter 11 dígitos com DV válido por acaso; não é CPF e não muda.
+    CPF com hífen entre os grupos (ddd-ddd-ddd-dd) também é mascarado e reprovado."""
+    h = "a" * 20 + "52998224725" + "b" * 33                        # hex de 64 com um «CPF» dentro
+    assert cfg.mascarar_cpf_dv(h) == h and not cfg.tem_cpf_inteiro(h)
+    frase = "sha256 %s e CPF 529-982-247-25" % h
+    assert cfg.mascarar_cpf_dv(frase) == "sha256 %s e CPF ***.982.247-**" % h
+    assert vs.cpf_inteiro_em_json({"meta": {"sha256": h}}) == []
+    assert vs.cpf_inteiro_em_json({"x": "529-982-247-25"}) == ["/x"]

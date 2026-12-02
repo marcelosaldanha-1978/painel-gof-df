@@ -85,7 +85,7 @@ def cpf_inteiro_em_json(obj, caminho=""):
     elif isinstance(obj, list):
         for v in obj:
             out += cpf_inteiro_em_json(v, caminho + "[]")
-    elif isinstance(obj, str) and any(cfg.cpf_valido(m.group(0)) for m in RE_CPF_SO_DIGITOS.finditer(obj)):
+    elif isinstance(obj, str) and cfg.tem_cpf_inteiro(obj):
         out.append(caminho)
     return out
 
