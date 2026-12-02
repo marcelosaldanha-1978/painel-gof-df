@@ -111,7 +111,7 @@ def aplicar(regua, hoje, marcos, prorrogacoes=()):
         r["estado"] = est
         r["semaforo"] = SEMAFORO[top]
     regua.setdefault("total", {})["fora_portaria"] = round(fora_total, 2)
-    regua["regra_estado"] = ("etiqueta pela Portaria: a UGR recolhe todo o crédito em tela em %s; depois disso, saldo sem prazo "
+    regua["regra_estado"] = ("a UGR recolhe todo o crédito em tela em %s; depois disso, saldo sem prazo "
                              "escrito futuro (ou prorrogação registrada) fica «fora da Portaria»; menos de R$ %d é resíduo"
                              % (_dbr(d_rec) if d_rec else "data do calendário", int(RESIDUO)))
     return regua

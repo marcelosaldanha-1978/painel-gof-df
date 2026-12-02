@@ -80,7 +80,7 @@ def test_config_df_completa_e_igual_ao_om_json():
     assert c["FAVORECIDO"] == ("mascarar" if cfg.dados_pessoais(OM_DF)["favorecido"] else "cortar")
     assert c["REPO"].endswith("/painel-gof-df")
     assert {s["chave"] for s in c["ASSINATURAS"]} == {"emissao", "info", "regua_por_ug", "credito_por_nc",
-                                                      "credito_movimento", "rpnp_por_ne", "a_liquidar_natureza"}
+                                                      "credito_movimento", "rpnp_por_ne", "a_liquidar_natureza", "rpnp_info"}
 
 
 @pytest.mark.parametrize("js, motivo", [
@@ -406,3 +406,39 @@ def test_copiar_le_utf8_sem_bom_sem_corromper_acento(tmp_path):
     node("copiar", ent, sai)
     t = sai.read_text(encoding="utf-8")
     assert "Descrição" in t and "DIÁRIA FICTÍCIA ***.982.247-**" in t
+
+
+# ---------------------------------------------------------------- v1.4: só CPF de verdade no texto livre (02/12/2026)
+
+def test_texto_livre_so_mascara_cpf_valido(tmp_path):
+    """Decisão do usuário: só o CPF é mascarado; o resto do texto vem igual ao TG (código de 11 dígitos sem DV de CPF fica)."""
+    ent = tmp_path / "info.csv"
+    ent.write_bytes(INFO_SINTETICA.replace("MISSAO X", "MISSAO X CODIGO 12345678901").encode("latin-1"))
+    sai = tmp_path / "info.tsv"
+    node("info", ent, sai)
+    t = sai.read_text(encoding="utf-8")
+    assert "CODIGO 12345678901" in t and "***.982.247-**" in t and "***.444.777-**" in t
+
+
+def test_saneamento_inclui_rpnp_info():
+    r = subprocess.run([NODE, "-e", "const r=require(process.argv[1]);const c=r.carregar(null);"
+                        "process.stdout.write(String(c.ponteTGSanearTipo_('2026-12-03_rpnp_info.tsv')))", str(RODAR)],
+                       capture_output=True, text=True, encoding="utf-8")
+    assert r.stdout == "utf8", r.stderr
+
+
+def test_motor_objeto_so_mascara_cpf_valido():
+    tsv = "\n".join(["\t".join(["2025", "160336", "DF", "06", "DISPENSA", "160336000012025NE000001", "12345678901234567",
+                                "OBJETO CODIGO 12345678901 E CPF 529.982.247-25", "10", "10"])])
+    d = pt.ler_info(tsv)["160336000012025NE000001"]["desc"]
+    assert d == "OBJETO CODIGO 12345678901 E CPF ***.982.247-**"
+
+
+def test_texto_livre_pega_cpf_com_hifen_e_ponto_como_o_motor():
+    """Auditoria às cegas (02/12): a ponte mascara no texto livre o mesmo que o motor (mascarar_cpf_dv)."""
+    for caso in ("CPF 529-982-247-25 X", "CPF 529982247.25 X", "CPF 529.982.247-25 X", "COD 12345678901 X",
+                 "VALOR 123456789.01 X", "CHAVE 12345678901234567 X"):
+        r = subprocess.run([NODE, "-e", "const r=require(process.argv[1]);const c=r.carregar(null);"
+                            "process.stdout.write(c.ponteTGMascararCpfTexto_(process.argv[2]))", str(RODAR), caso],
+                           capture_output=True, text=True, encoding="utf-8")
+        assert r.stdout == cfg.mascarar_cpf_dv(caso), (caso, r.stdout)

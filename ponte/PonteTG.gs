@@ -1,5 +1,6 @@
 /**
- * PonteTG.gs (v1.3, 02dez2026: auditoria às cegas do LOG-142 — a máscara não usa tabulação nem quebra de linha como
+ * PonteTG.gs (v1.4, 02dez2026: a máscara só troca CPF com DV válido (o resto do texto vem igual ao TG); objeto das NE de
+ *   RPNP (assinatura «rpnp_info» -> <dia>_rpnp_info.tsv); v1.3, 02dez2026: auditoria às cegas do LOG-142 — a máscara não usa tabulação nem quebra de linha como
  *   separador e não toca valor decimal ddddddddd.dd; CSV sem BOM em UTF-8 válido é lido como UTF-8; v1.2, 02dez2026: CPF mascarado também no texto livre — «Item Informação» da informação complementar e
  *   «NC - Descrição» dos relatórios copiados (régua e crédito) —, e ponteTGSanearPasta() para regravar os arquivos já
  *   gravados; P-022 do PAINEL GOF DF; v1.1, 01dez2026: correções da auditoria independente — A liquidar exige o corte, erro na Emissão não
@@ -38,7 +39,7 @@
  * As funções marcadas PURA não usam serviço do Google e são testadas no CI (tests/test_ponte_padrao.py).
  */
 
-var PONTE_TG_VERSAO = 'PonteTG v1.3 (02dez2026)';
+var PONTE_TG_VERSAO = 'PonteTG v1.4 (02dez2026)';
 var PONTE_TG_REMETENTE = 'naoresponda@serpro.gov.br';
 var PONTE_TG_FUSO = 'America/Sao_Paulo';
 /** Rótulos de pessoa no cabeçalho do TG. Igual ao RE_PESSOA do motor (gof_rp_por_ano.py). */
@@ -56,7 +57,8 @@ var PONTE_TG_TIPOS = {
   credito_por_nc: { modo: 'copiar' },
   credito_movimento: { modo: 'copiar' },
   rpnp_por_ne: { modo: 'pessoa', segueConfig: true, exigeCorte: true },    // bloco rp_por_ano
-  a_liquidar_natureza: { modo: 'pessoa', segueConfig: true, exigeCorte: true, dispensavel: true } // aviso 8 (vedados_rpnp)
+  a_liquidar_natureza: { modo: 'pessoa', segueConfig: true, exigeCorte: true, dispensavel: true }, // aviso 8 (vedados_rpnp)
+  rpnp_info: { modo: 'texto', arquivo: 'rpnp_info.tsv' }      // objeto das NE de RPNP (N8 2023-2025, LOG-146): lista por NE
 };
 
 /* ===================================== FUNÇÕES PURAS ===================================== */
@@ -71,6 +73,30 @@ function ponteTGMascararCpf_(texto) {
       if (!s1 && !s2 && s3 === '.') return m;
       return pre + '***.' + b + '.' + c + '-**';
     });
+}
+
+/** PURA: TEXTO LIVRE (objeto da NE, descrição da NC) -> só os CPF de verdade (DV válido) viram ***.ddd.ddd-**; códigos e
+ *  números de 11 dígitos que não são CPF ficam como vieram do TG (v1.4, decisão do usuário: «só CPF mascarado»). Campos de
+ *  pessoa (favorecido, documento) seguem com ponteTGMascararCpf_, que mascara sempre. */
+function ponteTGMascararCpfTexto_(texto) {
+  // como gof_config.mascarar_cpf_dv do motor: hífen também entre os grupos e «ddddddddd.dd» conta, porque aqui o DV decide
+  // (auditoria às cegas de 02/12); sem DV de CPF, nada muda
+  return String(texto).replace(/(^|[^\d*])(\d{3})([ .\-–—]?)(\d{3})([ .\-–—]?)(\d{3})([ .\-–—\/]?)(\d{2})(?![\d*])/g,
+    function (m, pre, a, s1, b, s2, c, s3, d) {
+      if (!ponteTGCpfValido_(a + b + c + d)) return m;
+      return pre + '***.' + b + '.' + c + '-**';
+    });
+}
+
+/** PURA: 11 dígitos com os dois dígitos verificadores de CPF certos (sequência repetida não conta). */
+function ponteTGCpfValido_(s) {
+  if (!/^\d{11}$/.test(s) || /^(\d)\1{10}$/.test(s)) return false;
+  for (var n = 9; n <= 10; n++) {
+    var soma = 0;
+    for (var i = 0; i < n; i++) soma += Number(s[i]) * (n + 1 - i);
+    if ((soma * 10) % 11 % 10 !== Number(s[n])) return false;
+  }
+  return true;
 }
 
 /** PURA: linhas -> TSV com todos os campos entre aspas (aspas internas dobradas). */
@@ -134,7 +160,7 @@ function ponteTGMascararTudo_(linhas) {
  *  O «Item Informação» é texto livre e traz nome e CPF inteiro de pessoa física (medido em 02/12/2026: 22 CPF em
  *  52 linhas); a chave (17 dígitos + UASG) não casa com a máscara e segue intacta para a ligação NE-processo. */
 function ponteTGInfo_(linhas) {
-  return ponteTGMascararTudo_(linhas);
+  return linhas.map(function (l) { return l.map(function (c) { return ponteTGMascararCpfTexto_(c); }); });
 }
 
 /** PURA: texto de um relatório «sem pessoa» copiado como veio (régua, crédito por NC, crédito movimento) -> o mesmo
@@ -142,7 +168,7 @@ function ponteTGInfo_(linhas) {
  *  ocorrências, 60 CPF, no crédito movimento). A máscara não cruza vírgula nem tabulação; número da NC (6 dígitos),
  *  datas e valores não casam com ela. Saída em UTF-8 (o motor lê UTF-8, UTF-16 e cp1252). */
 function ponteTGCopiarTexto_(texto) {
-  return ponteTGMascararCpf_(texto);
+  return ponteTGMascararCpfTexto_(texto);
 }
 
 /** PURA: Emissão 5229 x execução 6229 (linhas lidas do CSV) -> {semPessoa, favorecidos, nNe, cortadas}.
@@ -390,6 +416,18 @@ function ponteTGCopiar_(s) {
   return s.chave + ': gravado ' + dia + ' (CPF mascarado)';
 }
 
+/** Texto livre por NE (objeto das NE de RPNP, v1.4): CSV do TG (vírgula) -> <dia>_<arquivo>, TSV UTF-8 com a máscara de CPF,
+ *  no mesmo leiaute da informação complementar (o motor o lê com ler_info). */
+function ponteTGTextoLivre_(s) {
+  var u = ponteTGUltima_(s.assunto, /\.(csv)$/i);
+  if (!u) return s.chave + ': sem e-mail';
+  var dia = ponteTGDia_(u.data), nome = dia + '_' + PONTE_TG_TIPOS[s.chave].arquivo, pasta = ponteTGPasta_();
+  if (pasta.getFilesByName(nome).hasNext()) return s.chave + ': ' + dia + ' já gravado';
+  var linhas = ponteTGInfo_(Utilities.parseCsv(ponteTGTexto_(u.anexo.copyBlob()), ','));
+  pasta.createFile(Utilities.newBlob(ponteTGTsv_(linhas), 'text/tab-separated-values', nome).setName(nome));
+  return s.chave + ': gravado ' + dia + ' (CPF mascarado; ' + linhas.length + ' linhas)';
+}
+
 /** RPNP por NE e A liquidar por natureza: favorecido cortado ou mascarado pelo nome do cabeçalho (falha fechada). */
 function ponteTGPessoa_(s) {
   var u = ponteTGUltima_(s.assunto, /\.(csv|zip)$/i);
@@ -414,6 +452,7 @@ function ponteTG() {
     try {
       if (t.modo === 'copiar') out.push(ponteTGCopiar_(s));
       else if (t.modo === 'pessoa') out.push(ponteTGPessoa_(s));
+      else if (t.modo === 'texto') out.push(ponteTGTextoLivre_(s));
     } catch (e) {
       out.push(s.chave + ': erro ' + e);
     }
@@ -482,7 +521,7 @@ function ponteTGTestarDisparo() {
 /** PURA: nome de arquivo da pasta que a v1.2 mascara (texto livre com CPF) -> 'utf8' (TSV gravado pela ponte), 'tg' (cópia
  *  do TG, codificação pelo BOM) ou null (os demais já saem mascarados ou sem pessoa). */
 function ponteTGSanearTipo_(nome) {
-  if (/^\d{4}-\d{2}-\d{2}_info_complementar\.tsv$/.test(nome)) return 'utf8';
+  if (/^\d{4}-\d{2}-\d{2}_(info_complementar|rpnp_info)\.tsv$/.test(nome)) return 'utf8';
   if (/^\d{4}-\d{2}-\d{2}_(regua_por_ug|credito_por_nc|credito_movimento)\.csv$/.test(nome)) return 'tg';
   return null;
 }
