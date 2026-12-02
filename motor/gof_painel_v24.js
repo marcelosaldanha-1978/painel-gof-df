@@ -143,10 +143,14 @@ function triagemLQ(LQ){
   var f={},nm={};L.forEach(function(x){var k=x.documento||x.favorecido;f[k]=(f[k]||0)+x.a_liquidar;nm[k]=x.favorecido;});
   var top=Object.keys(f).sort(function(a,b){return f[b]-f[a];}).slice(0,3),v3=top.reduce(function(s,k){return s+f[k];},0);
   var vir=L.filter(vence),ve=L.filter(function(x){return x.dias>90;}),pa=L.filter(parada),ug=L.filter(function(x){return /^\d{6}$/.test(x.documento||"");});
-  var dg=v3/t>=0.9&&top.length>1?['blue','Concentrado: '+n(top.length)+' favorecidos têm '+p0(100*v3/t)]:sm(vir)/t>=0.25?['orange','Vence em 4 semanas: '+p0(100*sm(vir)/t)+' do saldo']:ve.length/L.length>=0.3?['red','Estoque antigo: '+n(ve.length)+' NE com mais de 90 dias']:['gray','Sem traço dominante'];
+  // diagnóstico: até duas etiquetas, da mais grave para a menos grave (decisão do usuário, 02/12/2026, opção c)
+  var dg=[];if(ve.length/L.length>=0.3)dg.push(['red','Estoque antigo: '+n(ve.length)+' NE com mais de 90 dias']);
+  if(sm(vir)/t>=0.25)dg.push(['orange','Vence em 4 semanas: '+p0(100*sm(vir)/t)+' do saldo']);
+  if(v3/t>=0.9&&top.length>1)dg.push(['blue','Concentrado: '+n(top.length)+' favorecidos têm '+p0(100*v3/t)]);
+  dg=dg.length?dg.slice(0,2):[['gray','Sem traço dominante']];
   var J=idade(L);
   h+='<div class="card lqm"><div class="lqmh">'+bra(o,"brm")+'<div><h3>'+esc(o)+'</h3><p>'+n(L.length)+' NE · '+n(Object.keys(f).length)+' favorecidos</p></div><b>'+mi(t)+'</b></div>';
-  h+='<span class="tag '+dg[0]+'">'+esc(dg[1])+'</span>'+barra(J.v.map(function(v,i){return {v:v,l:IL[i],k:'lqi'+i};}),t,20);
+  h+='<div class="lqdg">'+dg.map(function(d){return '<span class="tag '+d[0]+'">'+esc(d[1])+'</span>';}).join('')+'</div>'+barra(J.v.map(function(v,i){return {v:v,l:IL[i],k:'lqi'+i};}),t,20);
   h+='<p class="lqh">Maiores favorecidos</p>'+top.map(function(k){return '<div class="kv lqf"><span>'+esc(curto(nm[k],30))+'</span><b>'+vc(f[k])+'</b></div>';}).join('');
   h+='<p class="lqh">Atenção</p>';
   h+='<div class="kv"><span>Parado</span><b class="'+(pa.length?'red':'zero')+'">'+vc(sm(pa))+'<small>'+n(pa.length)+' NE</small></b></div>';
