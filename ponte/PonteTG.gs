@@ -1,5 +1,7 @@
 /**
- * PonteTG.gs (v1.1, 01dez2026: correções da auditoria independente — A liquidar exige o corte, erro na Emissão não
+ * PonteTG.gs (v1.2, 02dez2026: CPF mascarado também no texto livre — «Item Informação» da informação complementar e
+ *   «NC - Descrição» dos relatórios copiados (régua e crédito) —, e ponteTGSanearPasta() para regravar os arquivos já
+ *   gravados; P-022 do PAINEL GOF DF; v1.1, 01dez2026: correções da auditoria independente — A liquidar exige o corte, erro na Emissão não
  *   derruba as outras assinaturas, linha de largura diferente do cabeçalho recusa o arquivo, UTF-16 sem BOM, trava de
  *   OUTRAS_OM e de pasta duplicada, documento do favorecido escolhido pelo conteúdo; v1.0, 01dez2026) — PONTE DO TG PADRÃO dos painéis GOF. CÓDIGO ÚNICO, IDÊNTICO EM TODAS AS OM.
  * O que muda de uma OM para outra fica SÓ no arquivo de configuração do projeto do Apps Script
@@ -22,9 +24,9 @@
  *       -> ponteTG() (acionador diário 06h e 11h, nesta conta Google)
  *       -> pasta PRIVADA do Drive (PONTE_TG_CONFIG.PASTA), compartilhada SÓ com a conta de serviço de leitura do painel:
  *            <AAAA-MM-DD>_emissao_sem_pessoa.tsv    (favorecido REMOVIDO aqui, antes de gravar)
- *            <AAAA-MM-DD>_info_complementar.tsv
+ *            <AAAA-MM-DD>_info_complementar.tsv     (CPF mascarado no texto livre do «Item Informação»)
  *            <AAAA-MM-DD>_favorecido_por_ne.tsv     (só com FAVORECIDO = 'mascarar'; CPF mascarado)
- *            <AAAA-MM-DD>_<chave>.csv|.zip          (crédito e régua: cópia como veio)
+ *            <AAAA-MM-DD>_<chave>.csv|.zip          (crédito e régua: CSV com CPF mascarado; ZIP como veio)
  *            <AAAA-MM-DD>_rpnp_por_ne.csv           (com «mascarar»: como veio do TG, só com o CPF mascarado; com «cortar»: sem favorecido)
  *            <AAAA-MM-DD>_a_liquidar_natureza.csv   (idem; com «cortar», sem a coluna nada é gravado, salvo DISPENSA_CORTE)
  *       -> workflow «Montagem e publicação» do repositório da OM (disparo por evento «csv-chegou» e agenda).
@@ -35,7 +37,7 @@
  * As funções marcadas PURA não usam serviço do Google e são testadas no CI (tests/test_ponte_padrao.py).
  */
 
-var PONTE_TG_VERSAO = 'PonteTG v1.1 (01dez2026)';
+var PONTE_TG_VERSAO = 'PonteTG v1.2 (02dez2026)';
 var PONTE_TG_REMETENTE = 'naoresponda@serpro.gov.br';
 var PONTE_TG_FUSO = 'America/Sao_Paulo';
 /** Rótulos de pessoa no cabeçalho do TG. Igual ao RE_PESSOA do motor (gof_rp_por_ano.py). */
@@ -49,7 +51,7 @@ var PONTE_TG_EMISSAO_CONTAS = ['522920101', '522920102', '522920104', '622920101
 var PONTE_TG_TIPOS = {
   emissao: { modo: 'par' },                                    // empenho e liquidação, com «info»
   info: { modo: 'par' },
-  regua_por_ug: { modo: 'copiar' },                            // R1 (régua): sem pessoa, cópia como veio
+  regua_por_ug: { modo: 'copiar' },                            // R1 (régua): sem coluna de pessoa; cópia com CPF mascarado
   credito_por_nc: { modo: 'copiar' },
   credito_movimento: { modo: 'copiar' },
   rpnp_por_ne: { modo: 'pessoa', segueConfig: true, exigeCorte: true },    // bloco rp_por_ano
@@ -120,6 +122,21 @@ function ponteTGCortarPessoa_(linhas) {
 /** PURA: aplica a máscara de CPF a todas as células (segunda barreira). */
 function ponteTGMascararTudo_(linhas) {
   return linhas.map(function (l) { return l.map(function (c) { return ponteTGMascararCpf_(c); }); });
+}
+
+/** PURA: «NE Informação Complementar» (vírgula) -> linhas a gravar, com a máscara de CPF em todas as células.
+ *  O «Item Informação» é texto livre e traz nome e CPF inteiro de pessoa física (medido em 02/12/2026: 22 CPF em
+ *  52 linhas); a chave (17 dígitos + UASG) não casa com a máscara e segue intacta para a ligação NE-processo. */
+function ponteTGInfo_(linhas) {
+  return ponteTGMascararTudo_(linhas);
+}
+
+/** PURA: texto de um relatório «sem pessoa» copiado como veio (régua, crédito por NC, crédito movimento) -> o mesmo
+ *  texto com a máscara de CPF. A «NC - Descrição» é texto livre e traz CPF inteiro (medido em 02/12/2026: 197
+ *  ocorrências, 60 CPF, no crédito movimento). A máscara não cruza vírgula nem tabulação; número da NC (6 dígitos),
+ *  datas e valores não casam com ela. Saída em UTF-8 (o motor lê UTF-8, UTF-16 e cp1252). */
+function ponteTGCopiarTexto_(texto) {
+  return ponteTGMascararCpf_(texto);
 }
 
 /** PURA: Emissão 5229 x execução 6229 (linhas lidas do CSV) -> {semPessoa, favorecidos, nNe, cortadas}.
@@ -335,8 +352,8 @@ function ponteTGEmpenho_() {
   if (pasta.getFilesByName(nEm).hasNext() && pasta.getFilesByName(nInf).hasNext()) return ponteTGLog_('par de ' + dEm + ' já gravado');
 
   var r = ponteTGEmissao_(Utilities.parseCsv(ponteTGTexto_(em.anexo.copyBlob()), '\t'), ponteTGModo_(PONTE_TG_CONFIG));
-  // Informação complementar: vírgula, sem favorecido; só muda o formato.
-  var linhasInf = Utilities.parseCsv(ponteTGTexto_(inf.anexo.copyBlob()), ',');
+  // Informação complementar: vírgula, sem coluna de favorecido, mas o «Item Informação» é texto livre com CPF: máscara.
+  var linhasInf = ponteTGInfo_(Utilities.parseCsv(ponteTGTexto_(inf.anexo.copyBlob()), ','));
   var minimo = PONTE_TG_CONFIG.MIN_NE || 100;
   if (r.nNe < minimo || linhasInf.length < minimo) return ponteTGLog_('anexos de ' + dEm + ' pequenos demais (NE ' + r.nNe + ', linhas ' + linhasInf.length + '); nada gravado');
 
@@ -349,15 +366,20 @@ function ponteTGEmpenho_() {
   return ponteTGLog_('gravado o par de ' + dEm + ' (' + r.nNe + ' linhas de NE; favorecido ' + ponteTGModo_(PONTE_TG_CONFIG) + ', colunas ' + JSON.stringify(r.cortadas) + ')');
 }
 
-/** Crédito e régua: cópia como veio (ZIP fica ZIP: descompactado passa de 50 MB, limite do Apps Script). */
+/** Crédito e régua: CSV gravado com a máscara de CPF (v1.2); ZIP fica ZIP, como veio (descompactado passa de 50 MB,
+ *  limite do Apps Script) — sem máscara, e o log diz isso; na DF os três chegam em CSV (medido em 02/12/2026). */
 function ponteTGCopiar_(s) {
   var u = ponteTGUltima_(s.assunto, /\.(csv|zip)$/i);
   if (!u) return s.chave + ': sem e-mail';
   var ext = /\.zip$/i.test(u.anexo.getName()) ? '.zip' : '.csv';
   var dia = ponteTGDia_(u.data), nome = dia + '_' + s.chave + ext, pasta = ponteTGPasta_();
   if (pasta.getFilesByName(nome).hasNext()) return s.chave + ': ' + dia + ' já gravado';
-  pasta.createFile(u.anexo.copyBlob().setName(nome));
-  return s.chave + ': gravado ' + dia;
+  if (ext === '.zip') {
+    pasta.createFile(u.anexo.copyBlob().setName(nome));
+    return s.chave + ': gravado ' + dia + ' (ZIP como veio, sem máscara)';
+  }
+  pasta.createFile(Utilities.newBlob(ponteTGCopiarTexto_(ponteTGTexto_(u.anexo)), 'text/csv', nome).setName(nome));
+  return s.chave + ': gravado ' + dia + ' (CPF mascarado)';
 }
 
 /** RPNP por NE e A liquidar por natureza: favorecido cortado ou mascarado pelo nome do cabeçalho (falha fechada). */
@@ -447,6 +469,37 @@ function ponteTGTestarTrava() {
 function ponteTGTestarDisparo() {
   ponteTGTravar_();
   return ponteTGLog_(ponteTGDisparar_());
+}
+
+/** PURA: nome de arquivo da pasta que a v1.2 mascara (texto livre com CPF) -> 'utf8' (TSV gravado pela ponte), 'tg' (cópia
+ *  do TG, codificação pelo BOM) ou null (os demais já saem mascarados ou sem pessoa). */
+function ponteTGSanearTipo_(nome) {
+  if (/^\d{4}-\d{2}-\d{2}_info_complementar\.tsv$/.test(nome)) return 'utf8';
+  if (/^\d{4}-\d{2}-\d{2}_(regua_por_ug|credito_por_nc|credito_movimento)\.csv$/.test(nome)) return 'tg';
+  return null;
+}
+
+/** Manutenção (executar no editor, uma vez, depois de publicar a v1.2): regrava com a máscara de CPF os arquivos já
+ *  gravados na pasta por versões anteriores (informação complementar e relatórios copiados), no mesmo arquivo (mesmo
+ *  id e nome), e atualiza a descrição da pasta. Idempotente: arquivo sem CPF inteiro não é tocado. Cópia .zip não é
+ *  aberta (limite de 50 MB). Não dispara a montagem. */
+function ponteTGSanearPasta() {
+  ponteTGTravar_();
+  var pasta = ponteTGPasta_(), it = pasta.getFiles(), feitos = [], intactos = 0;
+  pasta.setDescription('Ponte do TG do painel ' + PONTE_TG_CONFIG.OM + '. Arquivos sem favorecido (ou com CPF mascarado, se a OM o publica). ' +
+                       'Não mover, não renomear, não compartilhar com outra conta de serviço.');
+  while (it.hasNext()) {
+    var f = it.next(), nome = f.getName();
+    var tipo = ponteTGSanearTipo_(nome);
+    if (!tipo) continue;
+    var texto = tipo === 'utf8' ? f.getBlob().getDataAsString('UTF-8') : ponteTGTexto_(f.getBlob());
+    var mascarado = ponteTGCopiarTexto_(texto);
+    if (mascarado === texto) { intactos++; continue; }
+    f.setContent(mascarado);
+    feitos.push(nome);
+  }
+  return ponteTGLog_('saneamento: ' + feitos.length + ' regravados com CPF mascarado ' + JSON.stringify(feitos) +
+                     '; ' + intactos + ' já sem CPF inteiro');
 }
 
 /** Teste manual no editor: para cada assinatura com pessoa e para a Emissão, mostra o que seria cortado, sem gravar. */

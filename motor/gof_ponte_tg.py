@@ -180,7 +180,9 @@ def ler_info(texto):
             ne = r[5].strip()
             if ne in out:
                 raise ValueError("NE repetida na informação complementar: %s" % ne)
-            out[ne] = {"mod": r[3].strip(), "chave": r[6].strip(), "desc": r[7].strip(), "item23": num(r[8])}
+            # «Item Informação» é texto livre com CPF de pessoa física: segunda barreira, além da ponte
+            out[ne] = {"mod": r[3].strip(), "chave": r[6].strip(), "desc": cfg.mascarar_cpf(r[7].strip()),
+                       "item23": num(r[8])}
     return out
 
 
