@@ -12,7 +12,8 @@ Regras (especificação P-003 do PAINEL GOF DF):
   - fornecedor e CNPJ só com o favorecido liberado no config (na DF, liberado; CPF de pessoa física mascarado); sem a
     liberação, CPF/CNPJ no texto do objeto é apagado e, se o contratado for pessoa física, o objeto inteiro é omitido;
   - o empenhado que a API informa NÃO é exibido (indício; diverge do TG). Contratos × execução virá do TG.
-Falha da API numa OMDS -> a OMDS sai com `indisponivel` e ressalva; as demais seguem. Falha em todas -> nada escrito.
+Falha da API numa OMDS -> ficam os contratos da coleta anterior dela, com ressalva e a data (`manter_anterior`); sem
+coleta anterior, a OMDS sai com `indisponivel` e ressalva. As demais seguem. Falha em todas -> nada escrito.
 """
 import datetime as dt
 import re
@@ -246,6 +247,26 @@ def montar(hoje, ler=coletar, config=None, ler_resp=None, ler_hist=None):
                      + "empenhado da API não exibido (a execução vem do TG)"}
 
 
+def manter_anterior(novo, anterior):
+    """Falha passageira da API numa OMDS não apaga da página os contratos que ela já tinha (02/12/2026: um HTTP 500
+    na UG da DF tirou 17 contratos do ar até a montagem seguinte). A OMDS que veio `indisponivel` recebe de volta a
+    entrada inteira da coleta anterior (mesma UG), com o campo `coleta` (a data em que foi lida) e uma ressalva na
+    página; os prazos ficam contados naquela data. Sem coleta anterior boa da OMDS, segue «indisponível»."""
+    bons = {x.get("omds"): x for x in (anterior or {}).get("por_omds") or [] if not x.get("indisponivel")}
+    for i, x in enumerate(novo["por_omds"]):
+        a = bons.get(x["omds"])
+        if not (x.get("indisponivel") and a and a.get("ug") == x.get("ug")):
+            continue
+        coleta = a.get("coleta") or (anterior or {}).get("data_coleta")
+        novo["por_omds"][i] = dict(a, coleta=coleta)
+        rot = x.get("rotulo") or x["omds"]
+        novo["ressalvas"] = [r for r in novo["ressalvas"] if not r.startswith("%s: API do Contratos.gov.br não respondeu" % rot)]
+        d = "/".join(reversed(str(coleta or "").split("-"))) or "data não registrada"
+        novo["ressalvas"].append("%s: a API do Contratos.gov.br não respondeu nesta coleta; mantidos os %d contrato(s) "
+                                 "da coleta de %s (prazos contados naquela data)" % (rot, len(a.get("contratos") or []), d))
+    return novo
+
+
 def main(argv=None):
     import argparse
     import json
@@ -267,6 +288,11 @@ def main(argv=None):
     except RuntimeError as e:
         print("CONTRATOS: falhou (%s); arquivo vigente mantido" % e)
         return 2
+    if saida.exists():  # falha passageira numa OMDS: fica o que a coleta anterior tinha dela
+        try:
+            r = manter_anterior(r, json.loads(saida.read_text(encoding="utf-8")))
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+            print("CONTRATOS: coleta anterior ilegível (%s); segue só a de hoje" % e)
     saida.parent.mkdir(parents=True, exist_ok=True)
     saida.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
     print("CONTRATOS: %s — %d contrato(s) vigente(s), %d ressalva(s)"

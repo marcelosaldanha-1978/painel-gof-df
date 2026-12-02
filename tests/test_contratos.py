@@ -84,3 +84,43 @@ def test_cpf_cnpj_no_objeto_sao_apagados_e_pf_omite_objeto():
 def test_resposta_fora_do_formato_vira_ressalva():
     r = C.montar(HOJE, ler=lambda ug: {"erro": "x"} if ug == "160285" else [None, reg("3/2025", "2027-12-31")])
     assert len(r["ressalvas"]) == 1 and all(x["indisponivel"] or x["quantidade"] == 1 for x in r["por_omds"])
+
+
+# ---------------------------------------------------------------- falha passageira mantém a coleta anterior da OMDS
+def _coleta(falha_ug=None, data=HOJE):
+    def ler(ug):
+        if ug == falha_ug:
+            raise RuntimeError("falha em ...: HTTP Error 500: Internal Server Error")
+        return [reg("3/2025", "2027-06-01")]
+    return C.montar(data, ler=ler, ler_resp=lambda i: [])
+
+
+def test_falha_passageira_mantem_os_contratos_da_coleta_anterior():
+    anterior = _coleta()
+    novo = C.manter_anterior(_coleta(falha_ug="160285"), anterior)
+    x = next(o for o in novo["por_omds"] if o["ug"] == "160285")
+    assert not x["indisponivel"] and x["quantidade"] == 1 and x["coleta"] == anterior["data_coleta"]
+    assert len(novo["ressalvas"]) == 1 and "mantidos os 1 contrato(s) da coleta de" in novo["ressalvas"][0]
+    assert novo["ressalvas"][0].startswith("AGR: ") and "não respondeu nesta coleta" in novo["ressalvas"][0]
+    outras = [o for o in novo["por_omds"] if o["ug"] != "160285"]
+    assert outras and all("coleta" not in o for o in outras)  # as que responderam ficam com a coleta de hoje
+    import recalculo_independente as ri
+    assert ri.conferir_v24({"contratos": novo}) == []
+
+
+def test_sem_coleta_anterior_boa_segue_indisponivel():
+    novo = C.manter_anterior(_coleta(falha_ug="160285"), None)
+    x = next(o for o in novo["por_omds"] if o["ug"] == "160285")
+    assert x["indisponivel"] and len(novo["ressalvas"]) == 1 and "não respondeu (" in novo["ressalvas"][0]
+    ruim = _coleta(falha_ug="160285")  # a anterior também falhou nessa OMDS: nada a manter
+    assert next(o for o in C.manter_anterior(_coleta(falha_ug="160285"), ruim)["por_omds"] if o["ug"] == "160285")["indisponivel"]
+
+
+def test_falha_repetida_preserva_a_data_da_ultima_coleta_boa():
+    dia1 = _coleta()
+    dia2 = C.manter_anterior(_coleta(falha_ug="160285"), dia1)
+    dia3 = C.manter_anterior(_coleta(falha_ug="160285"), dia2)
+    x = next(o for o in dia3["por_omds"] if o["ug"] == "160285")
+    assert x["coleta"] == dia1["data_coleta"] and len(dia3["ressalvas"]) == 1
+    volta = C.manter_anterior(_coleta(), dia3)  # a API voltou: some a ressalva e o campo
+    assert volta["ressalvas"] == [] and all("coleta" not in o for o in volta["por_omds"])
