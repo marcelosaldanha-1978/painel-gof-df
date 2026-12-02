@@ -1,0 +1,34 @@
+"""CPF inteiro em JSON publicado fora da página (P-096 do GCALC, 02/12/2026): a máscara só troca 11 dígitos com DV de
+CPF válido, em qualquer texto; o portão --json reprova qualquer CPF inteiro. CPF de EXEMPLO (fictícios, DV válido)."""
+import json
+
+import gof_config as cfg
+import verificar_saida as vs
+
+MEI = {"itens": [{"fornecedor": "52.998.224 52998224725", "cnpj": "52998224000125", "codigo": "12345678901"}],
+       "dados": {"PE 1/2026": {"resultados": {"5": [{"nomeRazaoSocialFornecedor": "FULANO FICTICIO 111.444.777-35"}]}}},
+       "valor": 52998224725}
+
+
+def test_cpf_valido():
+    assert cfg.cpf_valido("529.982.247-25") and cfg.cpf_valido("11144477735")
+    assert not cfg.cpf_valido("12345678901") and not cfg.cpf_valido("11111111111") and not cfg.cpf_valido("123")
+
+
+def test_mascara_json_so_troca_cpf_com_dv_valido():
+    m = cfg.mascarar_cpf_json(MEI)
+    assert m["itens"][0]["fornecedor"] == "52.998.224 ***.982.247-**"
+    assert m["itens"][0]["cnpj"] == "52998224000125"          # CNPJ intacto
+    assert m["itens"][0]["codigo"] == "12345678901"           # 11 dígitos sem DV de CPF: código, intacto
+    assert m["dados"]["PE 1/2026"]["resultados"]["5"][0]["nomeRazaoSocialFornecedor"] == "FULANO FICTICIO ***.444.777-**"
+    assert m["valor"] == 52998224725                          # número não é texto
+
+
+def test_portao_json(tmp_path, capsys):
+    ruim, bom = tmp_path / "ruim.json", tmp_path / "bom.json"
+    ruim.write_text(json.dumps(MEI), encoding="utf-8")
+    bom.write_text(json.dumps(cfg.mascarar_cpf_json(MEI)), encoding="utf-8")
+    assert sorted(vs.cpf_inteiro_em_json(MEI)) == ["/dados/PE 1/2026/resultados/5[]/nomeRazaoSocialFornecedor",
+                                                   "/itens[]/fornecedor"]
+    assert vs.main(["--json", str(ruim)]) == 1
+    assert vs.main(["--json", str(bom)]) == 0

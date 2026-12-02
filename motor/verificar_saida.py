@@ -8,6 +8,8 @@ Verifica a saída de uma montagem antes de publicar:
   - o JSON embutido no index.html é idêntico ao dados.json e o hash do rodapé é o sha256 do JSON canônico;
   - a página não faz pedido externo (nenhum http:// ou https:// fora do JSON embutido) e tem menos de 2 MB.
 Sai com código 1 em qualquer falha. Uso: python verificar_saida.py --saida <pasta com dados.json e index.html>
+Modo --json <arquivos> (02/12/2026, P-096 do GCALC): nenhum CPF inteiro (DV válido) em campo nenhum dos JSON publicados
+fora da página.
 """
 import argparse
 import hashlib
@@ -73,10 +75,45 @@ def chaves(obj, acc):
     return acc
 
 
+def cpf_inteiro_em_json(obj, caminho=""):
+    """Caminhos dos textos com CPF inteiro (11 dígitos, com ou sem pontuação, com DV de CPF válido), em QUALQUER campo.
+    Vale para todo JSON que vai ao repositório público (capacidade, fichas do PNCP): CPF de MEI vem no nome do fornecedor."""
+    out = []
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            out += cpf_inteiro_em_json(v, "%s/%s" % (caminho, k))
+    elif isinstance(obj, list):
+        for v in obj:
+            out += cpf_inteiro_em_json(v, caminho + "[]")
+    elif isinstance(obj, str) and any(cfg.cpf_valido(m.group(0)) for m in RE_CPF_SO_DIGITOS.finditer(obj)):
+        out.append(caminho)
+    return out
+
+
+def verificar_json(arquivos):
+    """Portão dos JSON publicados fora da página: nenhum CPF inteiro em campo nenhum. -> código de saída."""
+    falhas = []
+    for a in arquivos:
+        achados = cpf_inteiro_em_json(json.loads(Path(a).read_text(encoding="utf-8")))
+        if achados:
+            falhas.append("%s: CPF inteiro em %d texto(s), por exemplo em %s" % (a, len(achados), ", ".join(sorted(set(achados))[:3])))
+    if falhas:
+        print("VERIFICACAO JSON: %d falha(s)" % len(falhas))
+        for f in falhas:
+            print("  - " + f)
+        return 1
+    print("VERIFICACAO JSON: ok (%d arquivo(s) sem CPF inteiro)" % len(arquivos))
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--saida", required=True)
+    g = ap.add_mutually_exclusive_group(required=True)
+    g.add_argument("--saida", help="pasta com dados.json e index.html da página")
+    g.add_argument("--json", nargs="+", help="JSON publicados fora da página (sem CPF inteiro em campo nenhum)")
     o = ap.parse_args(argv)
+    if o.json:
+        return verificar_json(o.json)
     s = Path(o.saida)
     dados_txt = (s / "dados.json").read_text(encoding="utf-8")
     pagina = (s / "index.html").read_text(encoding="utf-8")
