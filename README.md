@@ -245,7 +245,7 @@ Medido em 27, 28 e 29/11/2026, em horário de Brasília:
 
 ## O que a DF tem e o painel da BaApLog não tem
 
-Desde 01/12/2026 este repositório é o **código padrão dos painéis GOF** (motor em `motor/`, ponte do TG em `ponte/`). O [painel GOF-BaApLog](https://github.com/marcelosaldanha-1978/painel-gof-baaplog) é espelho: recebe as mudanças daqui por PR, com teste de ouro que prova a saída dele idêntica. Cada OM usa o mesmo código e troca só a configuração (`config/om.json` e `ponte/config/<om>.gs`). A DF liga blocos que lá estão desligados ou não existem (`rp_por_ano`, `contratos` e `vedados_rpnp`) e tem recursos que ainda não foram espelhados lá.
+Desde 01/12/2026 este repositório é o **código padrão dos painéis GOF** (motor em `motor/`, ponte do TG em `ponte/`). Todo painel de outra OM é **espelho** deste: hoje o [painel GOF-BaApLog](https://github.com/marcelosaldanha-1978/painel-gof-baaplog); amanhã, toda OM nova. Desde 02/12/2026, toda mudança no código comum (motor, página, ponte, testes e CI) desce a **todos** os espelhos no mesmo trabalho, sem nova ordem: um PR em cada espelho, com a CI verde e um teste de ouro que prova que a página dele só mudou onde a mudança pretende. O espelho nunca fica à frente do padrão: correção achada lá entra primeiro aqui. Cada OM usa o mesmo código e troca só a configuração (`config/om.json` e `ponte/config/<om>.gs`). A DF liga blocos que lá estão desligados ou não existem (`rp_por_ano`, `contratos` e `vedados_rpnp`) e tem recursos que ainda não foram espelhados lá (sincronização inicial em curso desde 02/12/2026).
 
 | Recurso | DF | Onde no código |
 |---|---|---|
