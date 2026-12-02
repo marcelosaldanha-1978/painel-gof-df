@@ -62,7 +62,7 @@
   "fonte_b1_motivo": "TG fresco (1 dias uteis)",
   "data_portal": "2026-11-25",
   "data_tg": "2026-12-01",
-  "commit": "90570889a576",
+  "commit": "939873fd0888",
   "rodape": {
    "dado_pessoal": "Favorecido identificado; CPF de pessoa física mascarado.",
    "fontes": [
@@ -113,7 +113,7 @@
     "Crédito em tela e RPNP: TG, assinaturas entregues em 02/12 (dados até 01/12). Vencido = saldo da célula coberto por NC de outra UG com prazo escrito anterior a 02/12; NC de «empenho imediato» conta como vencida; piso e teto porque o TG não dá saldo por NC; ajuste de ND da própria UG não é rastreado à NC de origem (piso conservador). Etiqueta pela Portaria: a UGR recolhe todo o crédito em tela em 26/11; depois disso, saldo sem prazo escrito futuro (ou prorrogação registrada) fica «fora da Portaria»; menos de R$ 10 é resíduo.",
     "Empenho e liquidação: TG, assinatura «PAINEL-DF-CONF-Emissao 5229 x execucao 6229 por NE» (contas 6229201xx), pela «Ponte TG DF»; a liquidar = 622920101 + 622920102; liquidado = 622920103 + 622920104; idade em dias corridos desde a emissão."
    ],
-   "versao": "Motor v0.5 · código 90570889a576"
+   "versao": "Motor v0.5 · código 939873fd0888"
   }
  },
  "b1": {
@@ -17590,363 +17590,363 @@
      "itens": [
       {
        "ne": "160336000012026NE000193",
-       "favorecido": "IDV BRASIL LTDA.",
        "valor": 80115707.54,
-       "dias": 186
+       "dias": 186,
+       "favorecido": "IDV BRASIL LTDA."
       },
       {
        "ne": "160336000012026NE000446",
-       "favorecido": "EMBRAER S.A.",
        "valor": 4237652.32,
-       "dias": 4
+       "dias": 4,
+       "favorecido": "EMBRAER S.A."
       },
       {
        "ne": "160336000012026NE000024",
-       "favorecido": "IVG BRASIL LTDA",
        "valor": 3232553.43,
-       "dias": 319
+       "dias": 319,
+       "favorecido": "IVG BRASIL LTDA"
       },
       {
        "ne": "160336000012026NE000219",
-       "favorecido": "EMBRAER S.A.",
        "valor": 2776750.0,
-       "dias": 166
+       "dias": 166,
+       "favorecido": "EMBRAER S.A."
       },
       {
        "ne": "160336000012026NE000267",
-       "favorecido": "IDV BRASIL LTDA.",
        "valor": 1871138.08,
-       "dias": 118
+       "dias": 118,
+       "favorecido": "IDV BRASIL LTDA."
       },
       {
        "ne": "160336000012026NE000358",
-       "favorecido": "SERVICO NACIONAL DE APRENDIZAGEM INDUSTRIAL SENAI",
        "valor": 1454093.38,
-       "dias": 56
+       "dias": 56,
+       "favorecido": "SERVICO NACIONAL DE APRENDIZAGEM INDUSTRIAL SENAI"
       },
       {
        "ne": "160336000012026NE000440",
-       "favorecido": "IDV BRASIL LTDA.",
        "valor": 1313413.48,
-       "dias": 5
+       "dias": 5,
+       "favorecido": "IDV BRASIL LTDA."
       },
       {
        "ne": "160336000012026NE000310",
-       "favorecido": "EMBRAER S.A.",
        "valor": 1300898.0,
-       "dias": 92
+       "dias": 92,
+       "favorecido": "EMBRAER S.A."
       },
       {
        "ne": "160336000012026NE000441",
-       "favorecido": "IDV BRASIL LTDA.",
        "valor": 1057991.4,
-       "dias": 5
+       "dias": 5,
+       "favorecido": "IDV BRASIL LTDA."
       },
       {
        "ne": "160336000012026NE000438",
-       "favorecido": "IDV BRASIL LTDA.",
        "valor": 1001378.31,
-       "dias": 5
+       "dias": 5,
+       "favorecido": "IDV BRASIL LTDA."
       },
       {
        "ne": "160336000012026NE000437",
-       "favorecido": "IDV BRASIL LTDA.",
        "valor": 853796.53,
-       "dias": 5
+       "dias": 5,
+       "favorecido": "IDV BRASIL LTDA."
       },
       {
        "ne": "160336000012026NE000092",
-       "favorecido": "SERVICO NACIONAL DE APRENDIZAGEM INDUSTRIAL SENAI",
        "valor": 824082.03,
-       "dias": 260
+       "dias": 260,
+       "favorecido": "SERVICO NACIONAL DE APRENDIZAGEM INDUSTRIAL SENAI"
       },
       {
        "ne": "160336000012026NE000342",
-       "favorecido": "IDV BRASIL LTDA.",
        "valor": 372869.34,
-       "dias": 74
+       "dias": 74,
+       "favorecido": "IDV BRASIL LTDA."
       },
       {
        "ne": "160336000012026NE000442",
-       "favorecido": "IDV BRASIL LTDA.",
        "valor": 201932.55,
-       "dias": 5
+       "dias": 5,
+       "favorecido": "IDV BRASIL LTDA."
       },
       {
        "ne": "160336000012026NE000452",
-       "favorecido": "DSS COMERCIO E MANUTENCAO AUTOMOTIVA LTDA",
        "valor": 44984.4,
-       "dias": 0
+       "dias": 0,
+       "favorecido": "DSS COMERCIO E MANUTENCAO AUTOMOTIVA LTDA"
       },
       {
        "ne": "160336000012026NE000421",
-       "favorecido": "TAMANDARE INFORMATICA LTDA",
        "valor": 44470.0,
-       "dias": 12
+       "dias": 12,
+       "favorecido": "TAMANDARE INFORMATICA LTDA"
       },
       {
        "ne": "160336000012026NE000453",
-       "favorecido": "IDV BRASIL LTDA.",
        "valor": 40275.69,
-       "dias": 0
+       "dias": 0,
+       "favorecido": "IDV BRASIL LTDA."
       },
       {
        "ne": "160336000012026NE000365",
-       "favorecido": "SANT'COSTA LIMPEZA E TERCEIRIZACAO LTDA",
        "valor": 32096.92,
-       "dias": 47
+       "dias": 47,
+       "favorecido": "SANT'COSTA LIMPEZA E TERCEIRIZACAO LTDA"
       },
       {
        "ne": "160336000012026NE000345",
-       "favorecido": "CRANFIELD UNIVERSITY",
        "valor": 30000.0,
-       "dias": 70
+       "dias": 70,
+       "favorecido": "CRANFIELD UNIVERSITY"
       },
       {
        "ne": "160336000012026NE000352",
-       "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI",
        "valor": 26755.0,
-       "dias": 60
+       "dias": 60,
+       "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI"
       },
       {
        "ne": "160336000012026NE000348",
-       "favorecido": "REDWOOD COMERCIO E SISTEMAS LTDA",
        "valor": 22750.0,
-       "dias": 63
+       "dias": 63,
+       "favorecido": "REDWOOD COMERCIO E SISTEMAS LTDA"
       },
       {
        "ne": "160336000012026NE000395",
-       "favorecido": "HOMEOFFICE CADEIRAS LTDA",
        "valor": 14997.0,
-       "dias": 33
+       "dias": 33,
+       "favorecido": "HOMEOFFICE CADEIRAS LTDA"
       },
       {
        "ne": "160336000012026NE000420",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 14000.0,
-       "dias": 12
+       "dias": 12,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000392",
-       "favorecido": "REDWOOD COMERCIO E SISTEMAS LTDA",
        "valor": 13650.0,
-       "dias": 33
+       "dias": 33,
+       "favorecido": "REDWOOD COMERCIO E SISTEMAS LTDA"
       },
       {
        "ne": "160336000012026NE000408",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 11298.21,
-       "dias": 20
+       "dias": 20,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000409",
-       "favorecido": "61.574.995 RICARDO BRAGA DA SILVA",
        "valor": 8763.98,
-       "dias": 19
+       "dias": 19,
+       "favorecido": "61.574.995 RICARDO BRAGA DA SILVA"
       },
       {
        "ne": "160336000012026NE000444",
-       "favorecido": "FLORIANRIUS COMERCIO & INSTALACOES DE MOVEIS LTDA",
        "valor": 8170.0,
-       "dias": 4
+       "dias": 4,
+       "favorecido": "FLORIANRIUS COMERCIO & INSTALACOES DE MOVEIS LTDA"
       },
       {
        "ne": "160336000012026NE000394",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 7500.0,
-       "dias": 33
+       "dias": 33,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000436",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 7500.0,
-       "dias": 5
+       "dias": 5,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000189",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 6136.47,
-       "dias": 187
+       "dias": 187,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000451",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 5600.0,
-       "dias": 1
+       "dias": 1,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000434",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 5361.48,
-       "dias": 5
+       "dias": 5,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000098",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 5000.0,
-       "dias": 257
+       "dias": 257,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000353",
-       "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI",
        "valor": 5000.0,
-       "dias": 60
+       "dias": 60,
+       "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI"
       },
       {
        "ne": "160336000012026NE000347",
-       "favorecido": "W P SISTEMAS REPROGRAFICOS E IMPRESSAO LTDA",
        "valor": 4959.48,
-       "dias": 68
+       "dias": 68,
+       "favorecido": "W P SISTEMAS REPROGRAFICOS E IMPRESSAO LTDA"
       },
       {
        "ne": "160336000012026NE000402",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 4842.96,
-       "dias": 27
+       "dias": 27,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000349",
-       "favorecido": "REDWOOD COMERCIO E SISTEMAS LTDA",
        "valor": 4550.0,
-       "dias": 62
+       "dias": 62,
+       "favorecido": "REDWOOD COMERCIO E SISTEMAS LTDA"
       },
       {
        "ne": "160336000012026NE000429",
-       "favorecido": "REDWOOD COMERCIO E SISTEMAS LTDA",
        "valor": 4550.0,
-       "dias": 5
+       "dias": 5,
+       "favorecido": "REDWOOD COMERCIO E SISTEMAS LTDA"
       },
       {
        "ne": "160336000012026NE000411",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 4476.84,
-       "dias": 19
+       "dias": 19,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000413",
-       "favorecido": "62.921.672 JEAN SILVA DA CUNHA",
        "valor": 4088.82,
-       "dias": 18
+       "dias": 18,
+       "favorecido": "62.921.672 JEAN SILVA DA CUNHA"
       },
       {
        "ne": "160336000012026NE000415",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 4047.11,
-       "dias": 14
+       "dias": 14,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000090",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 3825.82,
-       "dias": 264
+       "dias": 264,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000089",
-       "favorecido": "DIRETORIA DE FABRICACAO",
        "valor": 3635.0,
-       "dias": 264
+       "dias": 264,
+       "favorecido": "DIRETORIA DE FABRICACAO"
       },
       {
        "ne": "160336000012026NE000126",
-       "favorecido": "MARIA MARIAH FLORES LTDA",
        "valor": 3213.0,
-       "dias": 229
+       "dias": 229,
+       "favorecido": "MARIA MARIAH FLORES LTDA"
       },
       {
        "ne": "160336000012026NE000381",
-       "favorecido": "DIRETORIA DE FABRICACAO",
        "valor": 3000.0,
-       "dias": 35
+       "dias": 35,
+       "favorecido": "DIRETORIA DE FABRICACAO"
       },
       {
        "ne": "160336000012026NE000432",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 2723.78,
-       "dias": 5
+       "dias": 5,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000412",
-       "favorecido": "DIRETORIA DE FABRICACAO",
        "valor": 2277.5,
-       "dias": 19
+       "dias": 19,
+       "favorecido": "DIRETORIA DE FABRICACAO"
       },
       {
        "ne": "160336000012026NE000400",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 2197.46,
-       "dias": 28
+       "dias": 28,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000385",
-       "favorecido": "B2G PARTICIPACOES LTDA",
        "valor": 2120.74,
-       "dias": 35
+       "dias": 35,
+       "favorecido": "B2G PARTICIPACOES LTDA"
       },
       {
        "ne": "160336000012026NE000391",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 2022.6,
-       "dias": 34
+       "dias": 34,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000406",
-       "favorecido": "68.694.230 EDGARD DOS SANTOS NASCIMENTO",
        "valor": 1994.99,
-       "dias": 21
+       "dias": 21,
+       "favorecido": "68.694.230 EDGARD DOS SANTOS NASCIMENTO"
       },
       {
        "ne": "160336000012026NE000247",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 1980.54,
-       "dias": 144
+       "dias": 144,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000405",
-       "favorecido": "64.770.318 FERNANDO VINICIOS GOMES DA SILVA",
        "valor": 1950.0,
-       "dias": 22
+       "dias": 22,
+       "favorecido": "64.770.318 FERNANDO VINICIOS GOMES DA SILVA"
       },
       {
        "ne": "160336000012026NE000376",
-       "favorecido": "DIRETORIA DE FABRICACAO",
        "valor": 1880.0,
-       "dias": 36
+       "dias": 36,
+       "favorecido": "DIRETORIA DE FABRICACAO"
       },
       {
        "ne": "160336000012026NE000260",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 1822.76,
-       "dias": 134
+       "dias": 134,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000426",
-       "favorecido": "JCD COMERCIO LTDA",
        "valor": 1766.26,
-       "dias": 12
+       "dias": 12,
+       "favorecido": "JCD COMERCIO LTDA"
       },
       {
        "ne": "160336000012026NE000262",
-       "favorecido": "DIRETORIA DE FABRICACAO",
        "valor": 1622.5,
-       "dias": 119
+       "dias": 119,
+       "favorecido": "DIRETORIA DE FABRICACAO"
       },
       {
        "ne": "160336000012026NE000355",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 1538.44,
-       "dias": 56
+       "dias": 56,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000173",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 1531.18,
-       "dias": 195
+       "dias": 195,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000187",
-       "favorecido": "DIRETORIA DE FABRICACAO",
        "valor": 1515.15,
-       "dias": 187
+       "dias": 187,
+       "favorecido": "DIRETORIA DE FABRICACAO"
       }
      ]
     },
@@ -17961,243 +17961,243 @@
      "itens": [
       {
        "ne": "160336000012026NE000193",
-       "favorecido": "IDV BRASIL LTDA.",
        "valor": 80115707.54,
-       "dias": 186
+       "dias": 186,
+       "favorecido": "IDV BRASIL LTDA."
       },
       {
        "ne": "160336000012026NE000024",
-       "favorecido": "IVG BRASIL LTDA",
        "valor": 3232553.43,
-       "dias": 319
+       "dias": 319,
+       "favorecido": "IVG BRASIL LTDA"
       },
       {
        "ne": "160336000012026NE000219",
-       "favorecido": "EMBRAER S.A.",
        "valor": 2776750.0,
-       "dias": 166
+       "dias": 166,
+       "favorecido": "EMBRAER S.A."
       },
       {
        "ne": "160336000012026NE000267",
-       "favorecido": "IDV BRASIL LTDA.",
        "valor": 1871138.08,
-       "dias": 118
+       "dias": 118,
+       "favorecido": "IDV BRASIL LTDA."
       },
       {
        "ne": "160336000012026NE000310",
-       "favorecido": "EMBRAER S.A.",
        "valor": 1300898.0,
-       "dias": 92
+       "dias": 92,
+       "favorecido": "EMBRAER S.A."
       },
       {
        "ne": "160336000012026NE000092",
-       "favorecido": "SERVICO NACIONAL DE APRENDIZAGEM INDUSTRIAL SENAI",
        "valor": 824082.03,
-       "dias": 260
+       "dias": 260,
+       "favorecido": "SERVICO NACIONAL DE APRENDIZAGEM INDUSTRIAL SENAI"
       },
       {
        "ne": "160336000012026NE000342",
-       "favorecido": "IDV BRASIL LTDA.",
        "valor": 372869.34,
-       "dias": 74
+       "dias": 74,
+       "favorecido": "IDV BRASIL LTDA."
       },
       {
        "ne": "160336000012026NE000345",
-       "favorecido": "CRANFIELD UNIVERSITY",
        "valor": 30000.0,
-       "dias": 70
+       "dias": 70,
+       "favorecido": "CRANFIELD UNIVERSITY"
       },
       {
        "ne": "160336000012026NE000348",
-       "favorecido": "REDWOOD COMERCIO E SISTEMAS LTDA",
        "valor": 22750.0,
-       "dias": 63
+       "dias": 63,
+       "favorecido": "REDWOOD COMERCIO E SISTEMAS LTDA"
       },
       {
        "ne": "160336000012026NE000189",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 6136.47,
-       "dias": 187
+       "dias": 187,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000098",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 5000.0,
-       "dias": 257
+       "dias": 257,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000347",
-       "favorecido": "W P SISTEMAS REPROGRAFICOS E IMPRESSAO LTDA",
        "valor": 4959.48,
-       "dias": 68
+       "dias": 68,
+       "favorecido": "W P SISTEMAS REPROGRAFICOS E IMPRESSAO LTDA"
       },
       {
        "ne": "160336000012026NE000349",
-       "favorecido": "REDWOOD COMERCIO E SISTEMAS LTDA",
        "valor": 4550.0,
-       "dias": 62
+       "dias": 62,
+       "favorecido": "REDWOOD COMERCIO E SISTEMAS LTDA"
       },
       {
        "ne": "160336000012026NE000090",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 3825.82,
-       "dias": 264
+       "dias": 264,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000089",
-       "favorecido": "DIRETORIA DE FABRICACAO",
        "valor": 3635.0,
-       "dias": 264
+       "dias": 264,
+       "favorecido": "DIRETORIA DE FABRICACAO"
       },
       {
        "ne": "160336000012026NE000126",
-       "favorecido": "MARIA MARIAH FLORES LTDA",
        "valor": 3213.0,
-       "dias": 229
+       "dias": 229,
+       "favorecido": "MARIA MARIAH FLORES LTDA"
       },
       {
        "ne": "160336000012026NE000247",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 1980.54,
-       "dias": 144
+       "dias": 144,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000260",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 1822.76,
-       "dias": 134
+       "dias": 134,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000262",
-       "favorecido": "DIRETORIA DE FABRICACAO",
        "valor": 1622.5,
-       "dias": 119
+       "dias": 119,
+       "favorecido": "DIRETORIA DE FABRICACAO"
       },
       {
        "ne": "160336000012026NE000173",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 1531.18,
-       "dias": 195
+       "dias": 195,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000187",
-       "favorecido": "DIRETORIA DE FABRICACAO",
        "valor": 1515.15,
-       "dias": 187
+       "dias": 187,
+       "favorecido": "DIRETORIA DE FABRICACAO"
       },
       {
        "ne": "160336000012026NE000088",
-       "favorecido": "DIRETORIA DE FABRICACAO",
        "valor": 1455.0,
-       "dias": 264
+       "dias": 264,
+       "favorecido": "DIRETORIA DE FABRICACAO"
       },
       {
        "ne": "160336000012026NE000128",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 1388.18,
-       "dias": 223
+       "dias": 223,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000334",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 1347.59,
-       "dias": 76
+       "dias": 76,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000125",
-       "favorecido": "A ROSEIRAL DECORACOES LTDA",
        "valor": 1290.0,
-       "dias": 229
+       "dias": 229,
+       "favorecido": "A ROSEIRAL DECORACOES LTDA"
       },
       {
        "ne": "160336000012026NE000132",
-       "favorecido": "DIRETORIA DE FABRICACAO",
        "valor": 1055.04,
-       "dias": 221
+       "dias": 221,
+       "favorecido": "DIRETORIA DE FABRICACAO"
       },
       {
        "ne": "160336000012026NE000245",
-       "favorecido": "DIRETORIA DE FABRICACAO",
        "valor": 715.0,
-       "dias": 144
+       "dias": 144,
+       "favorecido": "DIRETORIA DE FABRICACAO"
       },
       {
        "ne": "160336000012026NE000135",
-       "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
        "valor": 700.0,
-       "dias": 217
+       "dias": 217,
+       "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS"
       },
       {
        "ne": "160336000012026NE000304",
-       "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
        "valor": 700.0,
-       "dias": 95
+       "dias": 95,
+       "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS"
       },
       {
        "ne": "160336000012026NE000250",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 634.92,
-       "dias": 141
+       "dias": 141,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000344",
-       "favorecido": "IDEIAS TURISMO LTDA",
        "valor": 627.09,
-       "dias": 71
+       "dias": 71,
+       "favorecido": "IDEIAS TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000127",
-       "favorecido": "DIRETORIA DE FABRICACAO",
        "valor": 520.0,
-       "dias": 223
+       "dias": 223,
+       "favorecido": "DIRETORIA DE FABRICACAO"
       },
       {
        "ne": "160336000012026NE000217",
-       "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
        "valor": 350.0,
-       "dias": 167
+       "dias": 167,
+       "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS"
       },
       {
        "ne": "160336000012026NE000272",
-       "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
        "valor": 350.0,
-       "dias": 113
+       "dias": 113,
+       "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS"
       },
       {
        "ne": "160336000012026NE000096",
-       "favorecido": "DIRETORIA DE FABRICACAO",
        "valor": 162.59,
-       "dias": 257
+       "dias": 257,
+       "favorecido": "DIRETORIA DE FABRICACAO"
       },
       {
        "ne": "160336000012026NE000213",
-       "favorecido": "DIRETORIA DE FABRICACAO",
        "valor": 147.5,
-       "dias": 167
+       "dias": 167,
+       "favorecido": "DIRETORIA DE FABRICACAO"
       },
       {
        "ne": "160336000012026NE000091",
-       "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
        "valor": 133.01,
-       "dias": 263
+       "dias": 263,
+       "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS"
       },
       {
        "ne": "160336000012026NE000215",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 95.3,
-       "dias": 167
+       "dias": 167,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000134",
-       "favorecido": "DIRETORIA DE FABRICACAO",
        "valor": 62.5,
-       "dias": 218
+       "dias": 218,
+       "favorecido": "DIRETORIA DE FABRICACAO"
       },
       {
        "ne": "160336000012026NE000186",
-       "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI",
        "valor": 17.05,
-       "dias": 188
+       "dias": 188,
+       "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI"
       }
      ]
     },
@@ -18328,87 +18328,87 @@
      "itens": [
       {
        "ne": "167336000012026NE000059",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 12509.0,
-       "dias": 77
+       "dias": 77,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "167336000012026NE000074",
-       "favorecido": "ATLAS COMERCIO LTDA",
        "valor": 6130.0,
-       "dias": 32
+       "dias": 32,
+       "favorecido": "ATLAS COMERCIO LTDA"
       },
       {
        "ne": "167336000012026NE000034",
-       "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI",
        "valor": 4430.0,
-       "dias": 138
+       "dias": 138,
+       "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI"
       },
       {
        "ne": "167336000012026NE000073",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 4000.0,
-       "dias": 33
+       "dias": 33,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "167336000012026NE000033",
-       "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI",
        "valor": 3264.4,
-       "dias": 138
+       "dias": 138,
+       "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI"
       },
       {
        "ne": "167336000012026NE000072",
-       "favorecido": "DIRETORIA DE FABRICACAO",
        "valor": 1500.0,
-       "dias": 33
+       "dias": 33,
+       "favorecido": "DIRETORIA DE FABRICACAO"
       },
       {
        "ne": "167336000012026NE000057",
-       "favorecido": "DIRETORIA DE FABRICACAO",
        "valor": 1246.84,
-       "dias": 77
+       "dias": 77,
+       "favorecido": "DIRETORIA DE FABRICACAO"
       },
       {
        "ne": "167336000012026NE000058",
-       "favorecido": "DIRETORIA DE FABRICACAO",
        "valor": 1045.0,
-       "dias": 77
+       "dias": 77,
+       "favorecido": "DIRETORIA DE FABRICACAO"
       },
       {
        "ne": "167336000012026NE000077",
-       "favorecido": "64.013.768 MARIANA BORGES DE MORAES",
        "valor": 758.4,
-       "dias": 12
+       "dias": 12,
+       "favorecido": "64.013.768 MARIANA BORGES DE MORAES"
       },
       {
        "ne": "167336000012026NE000035",
-       "favorecido": "DIRETORIA DE FABRICACAO",
        "valor": 725.0,
-       "dias": 131
+       "dias": 131,
+       "favorecido": "DIRETORIA DE FABRICACAO"
       },
       {
        "ne": "167336000012026NE000047",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 605.33,
-       "dias": 106
+       "dias": 106,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "167336000012026NE000078",
-       "favorecido": "61.902.637 MARCELA VICTORIA RODRIGUES LOPES SIMIONI",
        "valor": 447.18,
-       "dias": 12
+       "dias": 12,
+       "favorecido": "61.902.637 MARCELA VICTORIA RODRIGUES LOPES SIMIONI"
       },
       {
        "ne": "167336000012026NE000080",
-       "favorecido": "DIRETORIA DE FABRICACAO",
        "valor": 227.5,
-       "dias": 4
+       "dias": 4,
+       "favorecido": "DIRETORIA DE FABRICACAO"
       },
       {
        "ne": "167336000012026NE000079",
-       "favorecido": "ALAIDE ALVES DOS SANTOS",
        "valor": 54.54,
-       "dias": 12
+       "dias": 12,
+       "favorecido": "ALAIDE ALVES DOS SANTOS"
       }
      ]
     },
@@ -18423,45 +18423,45 @@
      "itens": [
       {
        "ne": "167336000012026NE000059",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 12509.0,
-       "dias": 77
+       "dias": 77,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "167336000012026NE000034",
-       "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI",
        "valor": 4430.0,
-       "dias": 138
+       "dias": 138,
+       "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI"
       },
       {
        "ne": "167336000012026NE000033",
-       "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI",
        "valor": 3264.4,
-       "dias": 138
+       "dias": 138,
+       "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI"
       },
       {
        "ne": "167336000012026NE000057",
-       "favorecido": "DIRETORIA DE FABRICACAO",
        "valor": 1246.84,
-       "dias": 77
+       "dias": 77,
+       "favorecido": "DIRETORIA DE FABRICACAO"
       },
       {
        "ne": "167336000012026NE000058",
-       "favorecido": "DIRETORIA DE FABRICACAO",
        "valor": 1045.0,
-       "dias": 77
+       "dias": 77,
+       "favorecido": "DIRETORIA DE FABRICACAO"
       },
       {
        "ne": "167336000012026NE000035",
-       "favorecido": "DIRETORIA DE FABRICACAO",
        "valor": 725.0,
-       "dias": 131
+       "dias": 131,
+       "favorecido": "DIRETORIA DE FABRICACAO"
       },
       {
        "ne": "167336000012026NE000047",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 605.33,
-       "dias": 106
+       "dias": 106,
+       "favorecido": "AIRES TURISMO LTDA"
       }
      ]
     },
@@ -18512,113 +18512,113 @@
      "itens": [
       {
        "ne": "160336000012025NE000496",
-       "favorecido": "IVG BRASIL LTDA",
-       "valor": 64651068.6
+       "valor": 64651068.6,
+       "favorecido": "IVG BRASIL LTDA"
       },
       {
        "ne": "160336000012025NE000424",
-       "favorecido": "ARES AEROESPACIAL E DEFESA S.A.",
-       "valor": 18453078.6
+       "valor": 18453078.6,
+       "favorecido": "ARES AEROESPACIAL E DEFESA S.A."
       },
       {
        "ne": "160336000012025NE000311",
-       "favorecido": "CONSORCIO FORCA TERRESTRE",
-       "valor": 15873789.76
+       "valor": 15873789.76,
+       "favorecido": "CONSORCIO FORCA TERRESTRE"
       },
       {
        "ne": "160336000012025NE000132",
-       "favorecido": "IVG BRASIL LTDA",
-       "valor": 9697660.29
+       "valor": 9697660.29,
+       "favorecido": "IVG BRASIL LTDA"
       },
       {
        "ne": "160336000012025NE000426",
-       "favorecido": "IVG BRASIL LTDA",
-       "valor": 3510272.87
+       "valor": 3510272.87,
+       "favorecido": "IVG BRASIL LTDA"
       },
       {
        "ne": "160336000012025NE000031",
-       "favorecido": "IVG BRASIL LTDA",
-       "valor": 3232553.43
+       "valor": 3232553.43,
+       "favorecido": "IVG BRASIL LTDA"
       },
       {
        "ne": "160336000012025NE000082",
-       "favorecido": "IVG BRASIL LTDA",
-       "valor": 3232553.43
+       "valor": 3232553.43,
+       "favorecido": "IVG BRASIL LTDA"
       },
       {
        "ne": "160336000012025NE000278",
-       "favorecido": "IVG BRASIL LTDA",
-       "valor": 3232553.43
+       "valor": 3232553.43,
+       "favorecido": "IVG BRASIL LTDA"
       },
       {
        "ne": "160336000012025NE000485",
-       "favorecido": "IVG BRASIL LTDA",
-       "valor": 3232553.43
+       "valor": 3232553.43,
+       "favorecido": "IVG BRASIL LTDA"
       },
       {
        "ne": "160336000012025NE000310",
-       "favorecido": "CONSORCIO FORCA TERRESTRE",
-       "valor": 1293000.0
+       "valor": 1293000.0,
+       "favorecido": "CONSORCIO FORCA TERRESTRE"
       },
       {
        "ne": "160336000012025NE000264",
-       "favorecido": "EMBRAER S.A.",
-       "valor": 1050000.0
+       "valor": 1050000.0,
+       "favorecido": "EMBRAER S.A."
       },
       {
        "ne": "160336000012025NE000181",
-       "favorecido": "EMBRAER S.A.",
-       "valor": 1000000.0
+       "valor": 1000000.0,
+       "favorecido": "EMBRAER S.A."
       },
       {
        "ne": "160336000012025NE000183",
-       "favorecido": "EMBRAER S.A.",
-       "valor": 848128.0
+       "valor": 848128.0,
+       "favorecido": "EMBRAER S.A."
       },
       {
        "ne": "160336000012025NE000431",
-       "favorecido": "EMBRAER S.A.",
-       "valor": 771186.54
+       "valor": 771186.54,
+       "favorecido": "EMBRAER S.A."
       },
       {
        "ne": "160336000012025NE000470",
-       "favorecido": "EMBRAER S.A.",
-       "valor": 575809.0
+       "valor": 575809.0,
+       "favorecido": "EMBRAER S.A."
       },
       {
        "ne": "160336000012025NE000276",
-       "favorecido": "SERVICO NACIONAL DE APRENDIZAGEM INDUSTRIAL SENAI",
-       "valor": 500000.0
+       "valor": 500000.0,
+       "favorecido": "SERVICO NACIONAL DE APRENDIZAGEM INDUSTRIAL SENAI"
       },
       {
        "ne": "160336000012025NE000423",
-       "favorecido": "ARES AEROESPACIAL E DEFESA S.A.",
-       "valor": 86895.21
+       "valor": 86895.21,
+       "favorecido": "ARES AEROESPACIAL E DEFESA S.A."
       },
       {
        "ne": "160336000012025NE000425",
-       "favorecido": "ARES AEROESPACIAL E DEFESA S.A.",
-       "valor": 13987.84
+       "valor": 13987.84,
+       "favorecido": "ARES AEROESPACIAL E DEFESA S.A."
       },
       {
        "ne": "160336000012025NE000420",
-       "favorecido": "W P SISTEMAS REPROGRAFICOS E IMPRESSAO LTDA",
-       "valor": 1179.07
+       "valor": 1179.07,
+       "favorecido": "W P SISTEMAS REPROGRAFICOS E IMPRESSAO LTDA"
       },
       {
        "ne": "160336000012025NE000504",
-       "favorecido": "27.454.615 DONIMARA RIBEIRO DO CARMO",
-       "valor": 748.28
+       "valor": 748.28,
+       "favorecido": "27.454.615 DONIMARA RIBEIRO DO CARMO"
       },
       {
        "ne": "160336000012025NE000262",
-       "favorecido": "UNITY SOLUCOES E SERVICOS LTDA",
-       "valor": 142.5
+       "valor": 142.5,
+       "favorecido": "UNITY SOLUCOES E SERVICOS LTDA"
       },
       {
        "ne": "160336000012025NE000489",
-       "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI",
-       "valor": 0.4
+       "valor": 0.4,
+       "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI"
       }
      ]
     },
@@ -18633,58 +18633,58 @@
      "itens": [
       {
        "ne": "160336000012024NE000125",
-       "favorecido": "CONSORCIO FORCA TERRESTRE",
-       "valor": 23710212.22
+       "valor": 23710212.22,
+       "favorecido": "CONSORCIO FORCA TERRESTRE"
       },
       {
        "ne": "160336000012024NE000505",
-       "favorecido": "IVG BRASIL LTDA",
-       "valor": 16162767.15
+       "valor": 16162767.15,
+       "favorecido": "IVG BRASIL LTDA"
       },
       {
        "ne": "160336000012024NE000426",
-       "favorecido": "IVG BRASIL LTDA",
-       "valor": 3232553.43
+       "valor": 3232553.43,
+       "favorecido": "IVG BRASIL LTDA"
       },
       {
        "ne": "160336000012024NE000445",
-       "favorecido": "IVG BRASIL LTDA",
-       "valor": 3232553.43
+       "valor": 3232553.43,
+       "favorecido": "IVG BRASIL LTDA"
       },
       {
        "ne": "160336000012024NE000508",
-       "favorecido": "IVG BRASIL LTDA",
-       "valor": 3232553.43
+       "valor": 3232553.43,
+       "favorecido": "IVG BRASIL LTDA"
       },
       {
        "ne": "160336000012024NE000341",
-       "favorecido": "SERVICO NACIONAL DE APRENDIZAGEM INDUSTRIAL SENAI",
-       "valor": 2571266.68
+       "valor": 2571266.68,
+       "favorecido": "SERVICO NACIONAL DE APRENDIZAGEM INDUSTRIAL SENAI"
       },
       {
        "ne": "160336000012024NE000455",
-       "favorecido": "EMBRAER S.A.",
-       "valor": 914839.75
+       "valor": 914839.75,
+       "favorecido": "EMBRAER S.A."
       },
       {
        "ne": "160336000012024NE000049",
-       "favorecido": "ARES AEROESPACIAL E DEFESA S.A.",
-       "valor": 285972.03
+       "valor": 285972.03,
+       "favorecido": "ARES AEROESPACIAL E DEFESA S.A."
       },
       {
        "ne": "160336000012024NE000391",
-       "favorecido": "ARES AEROESPACIAL E DEFESA S.A.",
-       "valor": 222280.04
+       "valor": 222280.04,
+       "favorecido": "ARES AEROESPACIAL E DEFESA S.A."
       },
       {
        "ne": "160336000012024NE000377",
-       "favorecido": "ARES AEROESPACIAL E DEFESA S.A.",
-       "valor": 79289.37
+       "valor": 79289.37,
+       "favorecido": "ARES AEROESPACIAL E DEFESA S.A."
       },
       {
        "ne": "160336000012024NE000222",
-       "favorecido": "ARES AEROESPACIAL E DEFESA S.A.",
-       "valor": 5669.4
+       "valor": 5669.4,
+       "favorecido": "ARES AEROESPACIAL E DEFESA S.A."
       }
      ]
     },
@@ -18715,33 +18715,33 @@
      "itens": [
       {
        "ne": "160336000012026NE000215",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 95.3,
-       "dias": 167
+       "dias": 167,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160336000012026NE000423",
-       "favorecido": "MARCOS E BERTA LTDA",
        "valor": 62.72,
-       "dias": 12
+       "dias": 12,
+       "favorecido": "MARCOS E BERTA LTDA"
       },
       {
        "ne": "160336000012026NE000134",
-       "favorecido": "DIRETORIA DE FABRICACAO",
        "valor": 62.5,
-       "dias": 218
+       "dias": 218,
+       "favorecido": "DIRETORIA DE FABRICACAO"
       },
       {
        "ne": "160336000012026NE000363",
-       "favorecido": "CLARO S.A.",
        "valor": 53.22,
-       "dias": 53
+       "dias": 53,
+       "favorecido": "CLARO S.A."
       },
       {
        "ne": "160336000012026NE000186",
-       "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI",
        "valor": 17.05,
-       "dias": 188
+       "dias": 188,
+       "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI"
       }
      ]
     },
@@ -18756,9 +18756,9 @@
      "itens": [
       {
        "ne": "167336000012026NE000079",
-       "favorecido": "ALAIDE ALVES DOS SANTOS",
        "valor": 54.54,
-       "dias": 12
+       "dias": 12,
+       "favorecido": "ALAIDE ALVES DOS SANTOS"
       }
      ]
     }
@@ -18775,13 +18775,13 @@
      "itens": [
       {
        "ne": "167285000012023NE000152",
-       "favorecido": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
-       "valor": 437360.0
+       "valor": 437360.0,
+       "favorecido": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA"
       },
       {
        "ne": "167285000012023NE000007",
-       "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
-       "valor": 761.61
+       "valor": 761.61,
+       "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS"
       }
      ]
     },
@@ -18796,363 +18796,363 @@
      "itens": [
       {
        "ne": "160285000012026NE000333",
-       "favorecido": "COMPANHIA DISTRIBUIDORA DE GAS DO RIO DE JANEIRO - CEG",
        "valor": 600000.0,
-       "dias": 32
+       "dias": 32,
+       "favorecido": "COMPANHIA DISTRIBUIDORA DE GAS DO RIO DE JANEIRO - CEG"
       },
       {
        "ne": "160285000012026NE000165",
-       "favorecido": "REPREMIG LTDA",
        "valor": 137500.0,
-       "dias": 77
+       "dias": 77,
+       "favorecido": "REPREMIG LTDA"
       },
       {
        "ne": "160285000012026NE000380",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
        "valor": 119960.44,
-       "dias": 13
+       "dias": 13,
+       "favorecido": "CAMALEAO ENGENHARIA LTDA"
       },
       {
        "ne": "160285000012026NE000153",
-       "favorecido": "LIGHT SERVICOS DE ELETRICIDADE S A",
        "valor": 113725.54,
-       "dias": 90
+       "dias": 90,
+       "favorecido": "LIGHT SERVICOS DE ELETRICIDADE S A"
       },
       {
        "ne": "160285000012026NE000155",
-       "favorecido": "MULTITEINER COMERCIO E LOCACAO DE CONTEINERES LTDA",
        "valor": 84000.0,
-       "dias": 81
+       "dias": 81,
+       "favorecido": "MULTITEINER COMERCIO E LOCACAO DE CONTEINERES LTDA"
       },
       {
        "ne": "160285000012026NE000358",
-       "favorecido": "JMP MATERIAIS E SOLUCOES LTDA",
        "valor": 72828.0,
-       "dias": 14
+       "dias": 14,
+       "favorecido": "JMP MATERIAIS E SOLUCOES LTDA"
       },
       {
        "ne": "160285000012026NE000276",
-       "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
        "valor": 67920.0,
-       "dias": 54
+       "dias": 54,
+       "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA"
       },
       {
        "ne": "160285000012026NE000381",
-       "favorecido": "JTA ASSESSORIA E MATERIAIS LTDA",
        "valor": 67153.91,
-       "dias": 1
+       "dias": 1,
+       "favorecido": "JTA ASSESSORIA E MATERIAIS LTDA"
       },
       {
        "ne": "160285000012026NE000291",
-       "favorecido": "AGUAS DO RIO 4 SPE S.A",
        "valor": 53235.0,
-       "dias": 42
+       "dias": 42,
+       "favorecido": "AGUAS DO RIO 4 SPE S.A"
       },
       {
        "ne": "160285000012026NE000290",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 52500.0,
-       "dias": 43
+       "dias": 43,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160285000012026NE000293",
-       "favorecido": "LIGHT SERVICOS DE ELETRICIDADE S A",
        "valor": 46364.67,
-       "dias": 41
+       "dias": 41,
+       "favorecido": "LIGHT SERVICOS DE ELETRICIDADE S A"
       },
       {
        "ne": "160285000012026NE000261",
-       "favorecido": "GGV COMERCIAL LTDA",
        "valor": 45226.15,
-       "dias": 55
+       "dias": 55,
+       "favorecido": "GGV COMERCIAL LTDA"
       },
       {
        "ne": "160285000012026NE000069",
-       "favorecido": "BISCHOFF & CIA LTDA",
        "valor": 36898.0,
-       "dias": 215
+       "dias": 215,
+       "favorecido": "BISCHOFF & CIA LTDA"
       },
       {
        "ne": "160285000012026NE000392",
-       "favorecido": "USIFLEX SERVICOS DE USINAGEM E COMERCIO LTDA",
        "valor": 32944.0,
-       "dias": 0
+       "dias": 0,
+       "favorecido": "USIFLEX SERVICOS DE USINAGEM E COMERCIO LTDA"
       },
       {
        "ne": "160285000012026NE000005",
-       "favorecido": "CHADA COMERCIO E SERVICOS LTDA",
        "valor": 32334.86,
-       "dias": 302
+       "dias": 302,
+       "favorecido": "CHADA COMERCIO E SERVICOS LTDA"
       },
       {
        "ne": "160285000012026NE000279",
-       "favorecido": "USIFLEX SERVICOS DE USINAGEM E COMERCIO LTDA",
        "valor": 31350.0,
-       "dias": 54
+       "dias": 54,
+       "favorecido": "USIFLEX SERVICOS DE USINAGEM E COMERCIO LTDA"
       },
       {
        "ne": "160285000012026NE000268",
-       "favorecido": "GGV COMERCIAL LTDA",
        "valor": 29988.84,
-       "dias": 54
+       "dias": 54,
+       "favorecido": "GGV COMERCIAL LTDA"
       },
       {
        "ne": "160285000012026NE000292",
-       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
        "valor": 28895.13,
-       "dias": 42
+       "dias": 42,
+       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A"
       },
       {
        "ne": "160285000012026NE000094",
-       "favorecido": "COMSUP COMERCIAL DE ALIMENTOS LTDA",
        "valor": 27550.2,
-       "dias": 183
+       "dias": 183,
+       "favorecido": "COMSUP COMERCIAL DE ALIMENTOS LTDA"
       },
       {
        "ne": "160285000012026NE000336",
-       "favorecido": "THALLYO YURI CAETANO PEREIRA",
        "valor": 27372.16,
-       "dias": 25
+       "dias": 25,
+       "favorecido": "THALLYO YURI CAETANO PEREIRA"
       },
       {
        "ne": "160285000012026NE000154",
-       "favorecido": "LIGHT SERVICOS DE ELETRICIDADE S A",
        "valor": 23600.0,
-       "dias": 90
+       "dias": 90,
+       "favorecido": "LIGHT SERVICOS DE ELETRICIDADE S A"
       },
       {
        "ne": "160285000012026NE000363",
-       "favorecido": "PRINCESS SOLUCOES EM SERVICOS E COMERCIO LTDA",
        "valor": 22711.0,
-       "dias": 14
+       "dias": 14,
+       "favorecido": "PRINCESS SOLUCOES EM SERVICOS E COMERCIO LTDA"
       },
       {
        "ne": "160285000012026NE000010",
-       "favorecido": "DELURB AMBIENTAL LTDA",
        "valor": 21433.51,
-       "dias": 299
+       "dias": 299,
+       "favorecido": "DELURB AMBIENTAL LTDA"
       },
       {
        "ne": "160285000012026NE000277",
-       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
        "valor": 20613.5,
-       "dias": 54
+       "dias": 54,
+       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA"
       },
       {
        "ne": "160285000012026NE000278",
-       "favorecido": "40MX COMERCIO E SERVICOS DE REFRIGERACAO E ALIMENTOS L",
        "valor": 19984.87,
-       "dias": 54
+       "dias": 54,
+       "favorecido": "40MX COMERCIO E SERVICOS DE REFRIGERACAO E ALIMENTOS L"
       },
       {
        "ne": "160285000012026NE000298",
-       "favorecido": "ISUPRY COMERCIAL E SERVICOS LTDA",
        "valor": 17247.0,
-       "dias": 35
+       "dias": 35,
+       "favorecido": "ISUPRY COMERCIAL E SERVICOS LTDA"
       },
       {
        "ne": "160285000012026NE000343",
-       "favorecido": "COMPANHIA DISTRIBUIDORA DE GAS DO RIO DE JANEIRO - CEG",
        "valor": 17213.62,
-       "dias": 20
+       "dias": 20,
+       "favorecido": "COMPANHIA DISTRIBUIDORA DE GAS DO RIO DE JANEIRO - CEG"
       },
       {
        "ne": "160285000012026NE000286",
-       "favorecido": "FERRAMENTAS E PNEUMATICOS 1001 LTDA",
        "valor": 17040.0,
-       "dias": 47
+       "dias": 47,
+       "favorecido": "FERRAMENTAS E PNEUMATICOS 1001 LTDA"
       },
       {
        "ne": "160285000012026NE000310",
-       "favorecido": "GALERIA HORT COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
        "valor": 16890.12,
-       "dias": 34
+       "dias": 34,
+       "favorecido": "GALERIA HORT COMERCIO DE PRODUTOS ALIMENTICIOS LTDA"
       },
       {
        "ne": "160285000012026NE000367",
-       "favorecido": "SANTOS & LIMA SOLUCOES LTDA",
        "valor": 16554.6,
-       "dias": 14
+       "dias": 14,
+       "favorecido": "SANTOS & LIMA SOLUCOES LTDA"
       },
       {
        "ne": "160285000012026NE000245",
-       "favorecido": "AJAX R2 COMERCIO DE MATERIAIS LTDA",
        "valor": 15692.5,
-       "dias": 60
+       "dias": 60,
+       "favorecido": "AJAX R2 COMERCIO DE MATERIAIS LTDA"
       },
       {
        "ne": "160285000012026NE000303",
-       "favorecido": "J D DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
        "valor": 14652.16,
-       "dias": 34
+       "dias": 34,
+       "favorecido": "J D DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA"
       },
       {
        "ne": "160285000012026NE000312",
-       "favorecido": "COMSUP COMERCIAL DE ALIMENTOS LTDA",
        "valor": 13932.4,
-       "dias": 34
+       "dias": 34,
+       "favorecido": "COMSUP COMERCIAL DE ALIMENTOS LTDA"
       },
       {
        "ne": "160285000012026NE000097",
-       "favorecido": "GALERIA HORT COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
        "valor": 13346.3,
-       "dias": 183
+       "dias": 183,
+       "favorecido": "GALERIA HORT COMERCIO DE PRODUTOS ALIMENTICIOS LTDA"
       },
       {
        "ne": "160285000012026NE000096",
-       "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L",
        "valor": 13123.36,
-       "dias": 183
+       "dias": 183,
+       "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L"
       },
       {
        "ne": "160285000012026NE000262",
-       "favorecido": "JW PECAS E ACESSORIOS LTDA",
        "valor": 12177.8,
-       "dias": 55
+       "dias": 55,
+       "favorecido": "JW PECAS E ACESSORIOS LTDA"
       },
       {
        "ne": "160285000012026NE000163",
-       "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA",
        "valor": 11604.92,
-       "dias": 77
+       "dias": 77,
+       "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA"
       },
       {
        "ne": "160285000012026NE000207",
-       "favorecido": "GALERIA HORT COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
        "valor": 11435.0,
-       "dias": 68
+       "dias": 68,
+       "favorecido": "GALERIA HORT COMERCIO DE PRODUTOS ALIMENTICIOS LTDA"
       },
       {
        "ne": "160285000012026NE000192",
-       "favorecido": "JTA ASSESSORIA E MATERIAIS LTDA",
        "valor": 11368.07,
-       "dias": 68
+       "dias": 68,
+       "favorecido": "JTA ASSESSORIA E MATERIAIS LTDA"
       },
       {
        "ne": "160285000012026NE000227",
-       "favorecido": "SUPRY OFFICE DISTRIBUIDORA DE MATERIAIS E SERVICOS LTDA",
        "valor": 10500.0,
-       "dias": 67
+       "dias": 67,
+       "favorecido": "SUPRY OFFICE DISTRIBUIDORA DE MATERIAIS E SERVICOS LTDA"
       },
       {
        "ne": "160285000012026NE000377",
-       "favorecido": "LIMP DESC COMERCIO DE MATERIAIS DE LIMPEZA E DESCARTAVE",
        "valor": 9798.55,
-       "dias": 13
+       "dias": 13,
+       "favorecido": "LIMP DESC COMERCIO DE MATERIAIS DE LIMPEZA E DESCARTAVE"
       },
       {
        "ne": "160285000012026NE000156",
-       "favorecido": "FNGTECH INFORMATICA LTDA",
        "valor": 9700.0,
-       "dias": 81
+       "dias": 81,
+       "favorecido": "FNGTECH INFORMATICA LTDA"
       },
       {
        "ne": "160285000012026NE000202",
-       "favorecido": "ISUPRY COMERCIAL E SERVICOS LTDA",
        "valor": 9585.0,
-       "dias": 68
+       "dias": 68,
+       "favorecido": "ISUPRY COMERCIAL E SERVICOS LTDA"
       },
       {
        "ne": "160285000012026NE000334",
-       "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
        "valor": 9200.0,
-       "dias": 32
+       "dias": 32,
+       "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA"
       },
       {
        "ne": "160285000012026NE000099",
-       "favorecido": "BTM DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
        "valor": 8583.7,
-       "dias": 183
+       "dias": 183,
+       "favorecido": "BTM DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA"
       },
       {
        "ne": "160285000012026NE000204",
-       "favorecido": "VISIONARIA COMERCIO E SERVICOS EM GERAL LTDA",
        "valor": 8320.5,
-       "dias": 68
+       "dias": 68,
+       "favorecido": "VISIONARIA COMERCIO E SERVICOS EM GERAL LTDA"
       },
       {
        "ne": "160285000012026NE000300",
-       "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L",
        "valor": 8250.0,
-       "dias": 35
+       "dias": 35,
+       "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L"
       },
       {
        "ne": "160285000012026NE000182",
-       "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
        "valor": 8100.0,
-       "dias": 71
+       "dias": 71,
+       "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA"
       },
       {
        "ne": "160285000012026NE000309",
-       "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L",
        "valor": 7951.8,
-       "dias": 34
+       "dias": 34,
+       "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L"
       },
       {
        "ne": "160285000012026NE000297",
-       "favorecido": "COMALTA COMERCIO DE ALIMENTOS LTDA",
        "valor": 7620.0,
-       "dias": 35
+       "dias": 35,
+       "favorecido": "COMALTA COMERCIO DE ALIMENTOS LTDA"
       },
       {
        "ne": "160285000012026NE000264",
-       "favorecido": "N C F COMERCIO E SERVICOS",
        "valor": 7564.0,
-       "dias": 55
+       "dias": 55,
+       "favorecido": "N C F COMERCIO E SERVICOS"
       },
       {
        "ne": "160285000012026NE000316",
-       "favorecido": "BTM DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
        "valor": 7560.69,
-       "dias": 34
+       "dias": 34,
+       "favorecido": "BTM DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA"
       },
       {
        "ne": "160285000012026NE000271",
-       "favorecido": "R. C. COMERCIO DE PRODUTOS METALURGICOS FERROVIARIOS LT",
        "valor": 7137.0,
-       "dias": 54
+       "dias": 54,
+       "favorecido": "R. C. COMERCIO DE PRODUTOS METALURGICOS FERROVIARIOS LT"
       },
       {
        "ne": "160285000012026NE000263",
-       "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
        "valor": 6710.0,
-       "dias": 55
+       "dias": 55,
+       "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA"
       },
       {
        "ne": "160285000012026NE000325",
-       "favorecido": "AJAX R2 COMERCIO DE MATERIAIS LTDA",
        "valor": 6528.08,
-       "dias": 34
+       "dias": 34,
+       "favorecido": "AJAX R2 COMERCIO DE MATERIAIS LTDA"
       },
       {
        "ne": "160285000012026NE000087",
-       "favorecido": "SEAOPEN REFRIGERACAO E MOVEIS LTDA",
        "valor": 6420.03,
-       "dias": 194
+       "dias": 194,
+       "favorecido": "SEAOPEN REFRIGERACAO E MOVEIS LTDA"
       },
       {
        "ne": "160285000012026NE000265",
-       "favorecido": "N C F COMERCIO E SERVICOS",
        "valor": 6340.74,
-       "dias": 54
+       "dias": 54,
+       "favorecido": "N C F COMERCIO E SERVICOS"
       },
       {
        "ne": "160285000012026NE000338",
-       "favorecido": "THALLYO YURI CAETANO PEREIRA",
        "valor": 6242.16,
-       "dias": 25
+       "dias": 25,
+       "favorecido": "THALLYO YURI CAETANO PEREIRA"
       },
       {
        "ne": "160285000012026NE000299",
-       "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L",
        "valor": 6015.0,
-       "dias": 35
+       "dias": 35,
+       "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L"
       },
       {
        "ne": "160285000012026NE000239",
-       "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L",
        "valor": 5925.0,
-       "dias": 60
+       "dias": 60,
+       "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L"
       }
      ]
     },
@@ -19167,363 +19167,363 @@
      "itens": [
       {
        "ne": "160285000012026NE000165",
-       "favorecido": "REPREMIG LTDA",
        "valor": 137500.0,
-       "dias": 77
+       "dias": 77,
+       "favorecido": "REPREMIG LTDA"
       },
       {
        "ne": "160285000012026NE000153",
-       "favorecido": "LIGHT SERVICOS DE ELETRICIDADE S A",
        "valor": 113725.54,
-       "dias": 90
+       "dias": 90,
+       "favorecido": "LIGHT SERVICOS DE ELETRICIDADE S A"
       },
       {
        "ne": "160285000012026NE000155",
-       "favorecido": "MULTITEINER COMERCIO E LOCACAO DE CONTEINERES LTDA",
        "valor": 84000.0,
-       "dias": 81
+       "dias": 81,
+       "favorecido": "MULTITEINER COMERCIO E LOCACAO DE CONTEINERES LTDA"
       },
       {
        "ne": "160285000012026NE000069",
-       "favorecido": "BISCHOFF & CIA LTDA",
        "valor": 36898.0,
-       "dias": 215
+       "dias": 215,
+       "favorecido": "BISCHOFF & CIA LTDA"
       },
       {
        "ne": "160285000012026NE000005",
-       "favorecido": "CHADA COMERCIO E SERVICOS LTDA",
        "valor": 32334.86,
-       "dias": 302
+       "dias": 302,
+       "favorecido": "CHADA COMERCIO E SERVICOS LTDA"
       },
       {
        "ne": "160285000012026NE000094",
-       "favorecido": "COMSUP COMERCIAL DE ALIMENTOS LTDA",
        "valor": 27550.2,
-       "dias": 183
+       "dias": 183,
+       "favorecido": "COMSUP COMERCIAL DE ALIMENTOS LTDA"
       },
       {
        "ne": "160285000012026NE000154",
-       "favorecido": "LIGHT SERVICOS DE ELETRICIDADE S A",
        "valor": 23600.0,
-       "dias": 90
+       "dias": 90,
+       "favorecido": "LIGHT SERVICOS DE ELETRICIDADE S A"
       },
       {
        "ne": "160285000012026NE000010",
-       "favorecido": "DELURB AMBIENTAL LTDA",
        "valor": 21433.51,
-       "dias": 299
+       "dias": 299,
+       "favorecido": "DELURB AMBIENTAL LTDA"
       },
       {
        "ne": "160285000012026NE000097",
-       "favorecido": "GALERIA HORT COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
        "valor": 13346.3,
-       "dias": 183
+       "dias": 183,
+       "favorecido": "GALERIA HORT COMERCIO DE PRODUTOS ALIMENTICIOS LTDA"
       },
       {
        "ne": "160285000012026NE000096",
-       "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L",
        "valor": 13123.36,
-       "dias": 183
+       "dias": 183,
+       "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L"
       },
       {
        "ne": "160285000012026NE000163",
-       "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA",
        "valor": 11604.92,
-       "dias": 77
+       "dias": 77,
+       "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA"
       },
       {
        "ne": "160285000012026NE000207",
-       "favorecido": "GALERIA HORT COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
        "valor": 11435.0,
-       "dias": 68
+       "dias": 68,
+       "favorecido": "GALERIA HORT COMERCIO DE PRODUTOS ALIMENTICIOS LTDA"
       },
       {
        "ne": "160285000012026NE000192",
-       "favorecido": "JTA ASSESSORIA E MATERIAIS LTDA",
        "valor": 11368.07,
-       "dias": 68
+       "dias": 68,
+       "favorecido": "JTA ASSESSORIA E MATERIAIS LTDA"
       },
       {
        "ne": "160285000012026NE000227",
-       "favorecido": "SUPRY OFFICE DISTRIBUIDORA DE MATERIAIS E SERVICOS LTDA",
        "valor": 10500.0,
-       "dias": 67
+       "dias": 67,
+       "favorecido": "SUPRY OFFICE DISTRIBUIDORA DE MATERIAIS E SERVICOS LTDA"
       },
       {
        "ne": "160285000012026NE000156",
-       "favorecido": "FNGTECH INFORMATICA LTDA",
        "valor": 9700.0,
-       "dias": 81
+       "dias": 81,
+       "favorecido": "FNGTECH INFORMATICA LTDA"
       },
       {
        "ne": "160285000012026NE000202",
-       "favorecido": "ISUPRY COMERCIAL E SERVICOS LTDA",
        "valor": 9585.0,
-       "dias": 68
+       "dias": 68,
+       "favorecido": "ISUPRY COMERCIAL E SERVICOS LTDA"
       },
       {
        "ne": "160285000012026NE000099",
-       "favorecido": "BTM DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
        "valor": 8583.7,
-       "dias": 183
+       "dias": 183,
+       "favorecido": "BTM DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA"
       },
       {
        "ne": "160285000012026NE000204",
-       "favorecido": "VISIONARIA COMERCIO E SERVICOS EM GERAL LTDA",
        "valor": 8320.5,
-       "dias": 68
+       "dias": 68,
+       "favorecido": "VISIONARIA COMERCIO E SERVICOS EM GERAL LTDA"
       },
       {
        "ne": "160285000012026NE000182",
-       "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
        "valor": 8100.0,
-       "dias": 71
+       "dias": 71,
+       "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA"
       },
       {
        "ne": "160285000012026NE000087",
-       "favorecido": "SEAOPEN REFRIGERACAO E MOVEIS LTDA",
        "valor": 6420.03,
-       "dias": 194
+       "dias": 194,
+       "favorecido": "SEAOPEN REFRIGERACAO E MOVEIS LTDA"
       },
       {
        "ne": "160285000012026NE000193",
-       "favorecido": "SANTOS & LIMA SOLUCOES LTDA",
        "valor": 5877.9,
-       "dias": 68
+       "dias": 68,
+       "favorecido": "SANTOS & LIMA SOLUCOES LTDA"
       },
       {
        "ne": "160285000012026NE000209",
-       "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L",
        "valor": 5425.0,
-       "dias": 68
+       "dias": 68,
+       "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L"
       },
       {
        "ne": "160285000012026NE000201",
-       "favorecido": "GALERIA HORT COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
        "valor": 5121.9,
-       "dias": 68
+       "dias": 68,
+       "favorecido": "GALERIA HORT COMERCIO DE PRODUTOS ALIMENTICIOS LTDA"
       },
       {
        "ne": "160285000012026NE000095",
-       "favorecido": "N S FATIMA DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
        "valor": 4883.92,
-       "dias": 183
+       "dias": 183,
+       "favorecido": "N S FATIMA DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA"
       },
       {
        "ne": "160285000012026NE000160",
-       "favorecido": "COMPANHIA DISTRIBUIDORA DE GAS DO RIO DE JANEIRO - CEG",
        "valor": 4431.98,
-       "dias": 77
+       "dias": 77,
+       "favorecido": "COMPANHIA DISTRIBUIDORA DE GAS DO RIO DE JANEIRO - CEG"
       },
       {
        "ne": "160285000012026NE000064",
-       "favorecido": "LIGHT SERVICOS DE ELETRICIDADE S A",
        "valor": 3628.63,
-       "dias": 231
+       "dias": 231,
+       "favorecido": "LIGHT SERVICOS DE ELETRICIDADE S A"
       },
       {
        "ne": "160285000012026NE000234",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 3446.4,
-       "dias": 61
+       "dias": 61,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160285000012026NE000208",
-       "favorecido": "N S FATIMA DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
        "valor": 3390.0,
-       "dias": 68
+       "dias": 68,
+       "favorecido": "N S FATIMA DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA"
       },
       {
        "ne": "160285000012026NE000004",
-       "favorecido": "ELEVADORES IVIMAIA LTDA",
        "valor": 3000.0,
-       "dias": 306
+       "dias": 306,
+       "favorecido": "ELEVADORES IVIMAIA LTDA"
       },
       {
        "ne": "160285000012026NE000199",
-       "favorecido": "COMALTA COMERCIO DE ALIMENTOS LTDA",
        "valor": 2927.5,
-       "dias": 68
+       "dias": 68,
+       "favorecido": "COMALTA COMERCIO DE ALIMENTOS LTDA"
       },
       {
        "ne": "160285000012026NE000162",
-       "favorecido": "HOPE RIO DISTRIBUIDORA LTDA",
        "valor": 2800.0,
-       "dias": 77
+       "dias": 77,
+       "favorecido": "HOPE RIO DISTRIBUIDORA LTDA"
       },
       {
        "ne": "160285000012026NE000105",
-       "favorecido": "ROJAO COMERCIAL DE ALIMENTOS LTDA",
        "valor": 2792.5,
-       "dias": 183
+       "dias": 183,
+       "favorecido": "ROJAO COMERCIAL DE ALIMENTOS LTDA"
       },
       {
        "ne": "160285000012026NE000051",
-       "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
        "valor": 2299.22,
-       "dias": 245
+       "dias": 245,
+       "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS"
       },
       {
        "ne": "160285000012026NE000223",
-       "favorecido": "HOPE RIO DISTRIBUIDORA LTDA",
        "valor": 2250.0,
-       "dias": 67
+       "dias": 67,
+       "favorecido": "HOPE RIO DISTRIBUIDORA LTDA"
       },
       {
        "ne": "160285000012026NE000200",
-       "favorecido": "FORTE AFONSOS DISTRIBUIDORA DE ALIMENTOS LTDA",
        "valor": 2214.6,
-       "dias": 68
+       "dias": 68,
+       "favorecido": "FORTE AFONSOS DISTRIBUIDORA DE ALIMENTOS LTDA"
       },
       {
        "ne": "160285000012026NE000215",
-       "favorecido": "LIMP DESC COMERCIO DE MATERIAIS DE LIMPEZA E DESCARTAVE",
        "valor": 1985.4,
-       "dias": 67
+       "dias": 67,
+       "favorecido": "LIMP DESC COMERCIO DE MATERIAIS DE LIMPEZA E DESCARTAVE"
       },
       {
        "ne": "160285000012026NE000158",
-       "favorecido": "LANCA PRODUTOS - COMERCIO E SERVICOS LTDA",
        "valor": 1578.0,
-       "dias": 81
+       "dias": 81,
+       "favorecido": "LANCA PRODUTOS - COMERCIO E SERVICOS LTDA"
       },
       {
        "ne": "160285000012026NE000100",
-       "favorecido": "FIEIS DA TERRA ATACADISTA LTDA",
        "valor": 1551.5,
-       "dias": 183
+       "dias": 183,
+       "favorecido": "FIEIS DA TERRA ATACADISTA LTDA"
       },
       {
        "ne": "160285000012026NE000205",
-       "favorecido": "BTM DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
        "valor": 1485.0,
-       "dias": 68
+       "dias": 68,
+       "favorecido": "BTM DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA"
       },
       {
        "ne": "160285000012026NE000233",
-       "favorecido": "ARSENAL DE GUERRA DO RIO",
        "valor": 1097.5,
-       "dias": 61
+       "dias": 61,
+       "favorecido": "ARSENAL DE GUERRA DO RIO"
       },
       {
        "ne": "160285000012026NE000198",
-       "favorecido": "ALK COMERCIO E SERVICOS DE ALIMENTACAO LTDA",
        "valor": 1085.0,
-       "dias": 68
+       "dias": 68,
+       "favorecido": "ALK COMERCIO E SERVICOS DE ALIMENTACAO LTDA"
       },
       {
        "ne": "160285000012026NE000194",
-       "favorecido": "POLO DISTRIBUIDORA E PRESTADORA DE SERVICOS LTDA",
        "valor": 1038.4,
-       "dias": 68
+       "dias": 68,
+       "favorecido": "POLO DISTRIBUIDORA E PRESTADORA DE SERVICOS LTDA"
       },
       {
        "ne": "160285000012026NE000135",
-       "favorecido": "REFINAR EMPRESARIAL ASSESSORIA EM CONTROLES ADMINISTRA",
        "valor": 977.18,
-       "dias": 110
+       "dias": 110,
+       "favorecido": "REFINAR EMPRESARIAL ASSESSORIA EM CONTROLES ADMINISTRA"
       },
       {
        "ne": "160285000012026NE000220",
-       "favorecido": "MATERIAIS DE CONSTRUCAO DINO LTDA",
        "valor": 750.4,
-       "dias": 67
+       "dias": 67,
+       "favorecido": "MATERIAIS DE CONSTRUCAO DINO LTDA"
       },
       {
        "ne": "160285000012026NE000195",
-       "favorecido": "JMP MATERIAIS E SOLUCOES LTDA",
        "valor": 750.0,
-       "dias": 68
+       "dias": 68,
+       "favorecido": "JMP MATERIAIS E SOLUCOES LTDA"
       },
       {
        "ne": "160285000012026NE000221",
-       "favorecido": "LABUTAR DISTRIBUIDORA E PRESTADORA DE SERVICO LTDA",
        "valor": 708.48,
-       "dias": 67
+       "dias": 67,
+       "favorecido": "LABUTAR DISTRIBUIDORA E PRESTADORA DE SERVICO LTDA"
       },
       {
        "ne": "160285000012026NE000001",
-       "favorecido": "AIRES TURISMO LTDA",
        "valor": 667.83,
-       "dias": 308
+       "dias": 308,
+       "favorecido": "AIRES TURISMO LTDA"
       },
       {
        "ne": "160285000012026NE000157",
-       "favorecido": "REFINAR EMPRESARIAL ASSESSORIA EM CONTROLES ADMINISTRA",
        "valor": 665.8,
-       "dias": 81
+       "dias": 81,
+       "favorecido": "REFINAR EMPRESARIAL ASSESSORIA EM CONTROLES ADMINISTRA"
       },
       {
        "ne": "160285000012026NE000214",
-       "favorecido": "RBX XAVIER COMERCIO E SERVICOS DE INFORMATICA LTDA",
        "valor": 641.63,
-       "dias": 67
+       "dias": 67,
+       "favorecido": "RBX XAVIER COMERCIO E SERVICOS DE INFORMATICA LTDA"
       },
       {
        "ne": "160285000012026NE000167",
-       "favorecido": "H&A  VENDAS E SERVICOS  LTDA",
        "valor": 638.0,
-       "dias": 77
+       "dias": 77,
+       "favorecido": "H&A  VENDAS E SERVICOS  LTDA"
       },
       {
        "ne": "160285000012026NE000070",
-       "favorecido": "C C S COMANDO COMERCIO SERVICOS LTDA",
        "valor": 597.0,
-       "dias": 215
+       "dias": 215,
+       "favorecido": "C C S COMANDO COMERCIO SERVICOS LTDA"
       },
       {
        "ne": "160285000012026NE000161",
-       "favorecido": "EREMASTER DISTRIBUIDORA DE FERRAGENS E FERRAMENTAS LTDA",
        "valor": 583.2,
-       "dias": 77
+       "dias": 77,
+       "favorecido": "EREMASTER DISTRIBUIDORA DE FERRAGENS E FERRAMENTAS LTDA"
       },
       {
        "ne": "160285000012026NE000206",
-       "favorecido": "FIEIS DA TERRA ATACADISTA LTDA",
        "valor": 500.0,
-       "dias": 68
+       "dias": 68,
+       "favorecido": "FIEIS DA TERRA ATACADISTA LTDA"
       },
       {
        "ne": "160285000012026NE000184",
-       "favorecido": "68.250.160 JOSIAS TIAGO DA SILVA PEREIRA",
        "valor": 496.0,
-       "dias": 71
+       "dias": 71,
+       "favorecido": "68.250.160 JOSIAS TIAGO DA SILVA PEREIRA"
       },
       {
        "ne": "160285000012026NE000044",
-       "favorecido": "CONSELHO REGIONAL DE ENGENHARIA E AGRONOMIA DO RIO DE J",
        "valor": 490.44,
-       "dias": 258
+       "dias": 258,
+       "favorecido": "CONSELHO REGIONAL DE ENGENHARIA E AGRONOMIA DO RIO DE J"
       },
       {
        "ne": "160285000012026NE000166",
-       "favorecido": "H&A  VENDAS E SERVICOS  LTDA",
        "valor": 479.0,
-       "dias": 77
+       "dias": 77,
+       "favorecido": "H&A  VENDAS E SERVICOS  LTDA"
       },
       {
        "ne": "160285000012026NE000103",
-       "favorecido": "ALK COMERCIO E SERVICOS DE ALIMENTACAO LTDA",
        "valor": 450.0,
-       "dias": 183
+       "dias": 183,
+       "favorecido": "ALK COMERCIO E SERVICOS DE ALIMENTACAO LTDA"
       },
       {
        "ne": "160285000012026NE000102",
-       "favorecido": "ISUPRY COMERCIAL E SERVICOS LTDA",
        "valor": 387.0,
-       "dias": 183
+       "dias": 183,
+       "favorecido": "ISUPRY COMERCIAL E SERVICOS LTDA"
       },
       {
        "ne": "160285000012026NE000196",
-       "favorecido": "LABUTAR DISTRIBUIDORA E PRESTADORA DE SERVICO LTDA",
        "valor": 363.32,
-       "dias": 68
+       "dias": 68,
+       "favorecido": "LABUTAR DISTRIBUIDORA E PRESTADORA DE SERVICO LTDA"
       },
       {
        "ne": "160285000012026NE000230",
-       "favorecido": "MATERIAIS DE CONSTRUCAO DINO LTDA",
        "valor": 328.3,
-       "dias": 63
+       "dias": 63,
+       "favorecido": "MATERIAIS DE CONSTRUCAO DINO LTDA"
       }
      ]
     },
@@ -19579,363 +19579,363 @@
      "itens": [
       {
        "ne": "167285000012026NE000095",
-       "favorecido": "ENGEFISI CONSTRUCAO, MANUTENCAO, PROJETO E REFORMA LTD",
        "valor": 1979766.76,
-       "dias": 0
+       "dias": 0,
+       "favorecido": "ENGEFISI CONSTRUCAO, MANUTENCAO, PROJETO E REFORMA LTD"
       },
       {
        "ne": "167285000012026NE000036",
-       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
        "valor": 1068202.92,
-       "dias": 83
+       "dias": 83,
+       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA"
       },
       {
        "ne": "167285000012026NE000023",
-       "favorecido": "ENGEFISI CONSTRUCAO, MANUTENCAO, PROJETO E REFORMA LTD",
        "valor": 844020.0,
-       "dias": 90
+       "dias": 90,
+       "favorecido": "ENGEFISI CONSTRUCAO, MANUTENCAO, PROJETO E REFORMA LTD"
       },
       {
        "ne": "167285000012026NE000024",
-       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
        "valor": 534055.66,
-       "dias": 90
+       "dias": 90,
+       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA"
       },
       {
        "ne": "167285000012026NE000071",
-       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
        "valor": 151140.0,
-       "dias": 56
+       "dias": 56,
+       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA"
       },
       {
        "ne": "167285000012026NE000053",
-       "favorecido": "DEBRIN BRASIL LTDA",
        "valor": 118500.0,
-       "dias": 68
+       "dias": 68,
+       "favorecido": "DEBRIN BRASIL LTDA"
       },
       {
        "ne": "167285000012026NE000033",
-       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
        "valor": 79200.0,
-       "dias": 88
+       "dias": 88,
+       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA"
       },
       {
        "ne": "167285000012026NE000034",
-       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
        "valor": 77220.0,
-       "dias": 88
+       "dias": 88,
+       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA"
       },
       {
        "ne": "167285000012026NE000056",
-       "favorecido": "HOPE RIO DISTRIBUIDORA LTDA",
        "valor": 60000.0,
-       "dias": 63
+       "dias": 63,
+       "favorecido": "HOPE RIO DISTRIBUIDORA LTDA"
       },
       {
        "ne": "167285000012026NE000004",
-       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
        "valor": 50172.0,
-       "dias": 285
+       "dias": 285,
+       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA"
       },
       {
        "ne": "167285000012026NE000072",
-       "favorecido": "DEBRIN BRASIL LTDA",
        "valor": 42540.0,
-       "dias": 56
+       "dias": 56,
+       "favorecido": "DEBRIN BRASIL LTDA"
       },
       {
        "ne": "167285000012026NE000081",
-       "favorecido": "ZIRTEC INDUSTRIA E COMERCIO LTDA",
        "valor": 27732.7,
-       "dias": 43
+       "dias": 43,
+       "favorecido": "ZIRTEC INDUSTRIA E COMERCIO LTDA"
       },
       {
        "ne": "167285000012026NE000055",
-       "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA",
        "valor": 24850.0,
-       "dias": 63
+       "dias": 63,
+       "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA"
       },
       {
        "ne": "167285000012026NE000087",
-       "favorecido": "COMPANHIA DISTRIBUIDORA DE GAS DO RIO DE JANEIRO - CEG",
        "valor": 22605.57,
-       "dias": 18
+       "dias": 18,
+       "favorecido": "COMPANHIA DISTRIBUIDORA DE GAS DO RIO DE JANEIRO - CEG"
       },
       {
        "ne": "167285000012026NE000028",
-       "favorecido": "GGV COMERCIAL LTDA",
        "valor": 20697.6,
-       "dias": 88
+       "dias": 88,
+       "favorecido": "GGV COMERCIAL LTDA"
       },
       {
        "ne": "167285000012026NE000086",
-       "favorecido": "UHP COMERCIO DE SISTEMAS ESPECIAIS LTDA",
        "valor": 20500.0,
-       "dias": 20
+       "dias": 20,
+       "favorecido": "UHP COMERCIO DE SISTEMAS ESPECIAIS LTDA"
       },
       {
        "ne": "167285000012026NE000064",
-       "favorecido": "BIG FIELD HOBBY AEROMODELISMO LTDA",
        "valor": 19929.4,
-       "dias": 56
+       "dias": 56,
+       "favorecido": "BIG FIELD HOBBY AEROMODELISMO LTDA"
       },
       {
        "ne": "167285000012026NE000085",
-       "favorecido": "ATELIER MARIO PITANGUY LTDA",
        "valor": 18900.0,
-       "dias": 20
+       "dias": 20,
+       "favorecido": "ATELIER MARIO PITANGUY LTDA"
       },
       {
        "ne": "167285000012026NE000054",
-       "favorecido": "EREMASTER DISTRIBUIDORA DE FERRAGENS E FERRAMENTAS LTDA",
        "valor": 14531.56,
-       "dias": 63
+       "dias": 63,
+       "favorecido": "EREMASTER DISTRIBUIDORA DE FERRAGENS E FERRAMENTAS LTDA"
       },
       {
        "ne": "167285000012026NE000027",
-       "favorecido": "JW PECAS E ACESSORIOS LTDA",
        "valor": 13895.4,
-       "dias": 88
+       "dias": 88,
+       "favorecido": "JW PECAS E ACESSORIOS LTDA"
       },
       {
        "ne": "167285000012026NE000066",
-       "favorecido": "BIG FIELD HOBBY AEROMODELISMO LTDA",
        "valor": 12018.96,
-       "dias": 56
+       "dias": 56,
+       "favorecido": "BIG FIELD HOBBY AEROMODELISMO LTDA"
       },
       {
        "ne": "167285000012026NE000079",
-       "favorecido": "ZIRTEC INDUSTRIA E COMERCIO LTDA",
        "valor": 8679.7,
-       "dias": 53
+       "dias": 53,
+       "favorecido": "ZIRTEC INDUSTRIA E COMERCIO LTDA"
       },
       {
        "ne": "167285000012026NE000019",
-       "favorecido": "HOPE RIO DISTRIBUIDORA LTDA",
        "valor": 7292.0,
-       "dias": 116
+       "dias": 116,
+       "favorecido": "HOPE RIO DISTRIBUIDORA LTDA"
       },
       {
        "ne": "167285000012026NE000076",
-       "favorecido": "GGV COMERCIAL LTDA",
        "valor": 7287.3,
-       "dias": 56
+       "dias": 56,
+       "favorecido": "GGV COMERCIAL LTDA"
       },
       {
        "ne": "167285000012026NE000070",
-       "favorecido": "R. C. COMERCIO DE PRODUTOS METALURGICOS FERROVIARIOS LT",
        "valor": 6600.0,
-       "dias": 56
+       "dias": 56,
+       "favorecido": "R. C. COMERCIO DE PRODUTOS METALURGICOS FERROVIARIOS LT"
       },
       {
        "ne": "167285000012026NE000059",
-       "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA",
        "valor": 6060.13,
-       "dias": 63
+       "dias": 63,
+       "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA"
       },
       {
        "ne": "167285000012026NE000025",
-       "favorecido": "N C F COMERCIO E SERVICOS",
        "valor": 5976.95,
-       "dias": 88
+       "dias": 88,
+       "favorecido": "N C F COMERCIO E SERVICOS"
       },
       {
        "ne": "167285000012026NE000092",
-       "favorecido": "PRINCESS SOLUCOES EM SERVICOS E COMERCIO LTDA",
        "valor": 5927.0,
-       "dias": 1
+       "dias": 1,
+       "favorecido": "PRINCESS SOLUCOES EM SERVICOS E COMERCIO LTDA"
       },
       {
        "ne": "167285000012026NE000045",
-       "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS",
        "valor": 5200.0,
-       "dias": 78
+       "dias": 78,
+       "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS"
       },
       {
        "ne": "167285000012026NE000035",
-       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
        "valor": 5040.0,
-       "dias": 88
+       "dias": 88,
+       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA"
       },
       {
        "ne": "167285000012026NE000093",
-       "favorecido": "JTA ASSESSORIA E MATERIAIS LTDA",
        "valor": 4790.58,
-       "dias": 0
+       "dias": 0,
+       "favorecido": "JTA ASSESSORIA E MATERIAIS LTDA"
       },
       {
        "ne": "167285000012026NE000030",
-       "favorecido": "BTS DISTRIBUIDORA E CONSTRUTORA LTDA",
        "valor": 4118.4,
-       "dias": 88
+       "dias": 88,
+       "favorecido": "BTS DISTRIBUIDORA E CONSTRUTORA LTDA"
       },
       {
        "ne": "167285000012026NE000063",
-       "favorecido": "BIG FIELD HOBBY AEROMODELISMO LTDA",
        "valor": 3359.11,
-       "dias": 56
+       "dias": 56,
+       "favorecido": "BIG FIELD HOBBY AEROMODELISMO LTDA"
       },
       {
        "ne": "167285000012026NE000029",
-       "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
        "valor": 3300.0,
-       "dias": 88
+       "dias": 88,
+       "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA"
       },
       {
        "ne": "167285000012026NE000041",
-       "favorecido": "CIRCULAR INSTALACOES DE REDES DE GASES LTDA",
        "valor": 3077.77,
-       "dias": 78
+       "dias": 78,
+       "favorecido": "CIRCULAR INSTALACOES DE REDES DE GASES LTDA"
       },
       {
        "ne": "167285000012026NE000078",
-       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
        "valor": 3039.68,
-       "dias": 56
+       "dias": 56,
+       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA"
       },
       {
        "ne": "167285000012026NE000042",
-       "favorecido": "LANCA PRODUTOS - COMERCIO E SERVICOS LTDA",
        "valor": 2994.0,
-       "dias": 78
+       "dias": 78,
+       "favorecido": "LANCA PRODUTOS - COMERCIO E SERVICOS LTDA"
       },
       {
        "ne": "167285000012026NE000082",
-       "favorecido": "MULTIFARMA COMERCIO E REPRESENTACOES LTDA.",
        "valor": 2844.0,
-       "dias": 34
+       "dias": 34,
+       "favorecido": "MULTIFARMA COMERCIO E REPRESENTACOES LTDA."
       },
       {
        "ne": "167285000012026NE000018",
-       "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA",
        "valor": 2700.0,
-       "dias": 116
+       "dias": 116,
+       "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA"
       },
       {
        "ne": "167285000012026NE000084",
-       "favorecido": "DIPAR FERRAGENS LTDA",
        "valor": 2520.0,
-       "dias": 25
+       "dias": 25,
+       "favorecido": "DIPAR FERRAGENS LTDA"
       },
       {
        "ne": "167285000012026NE000068",
-       "favorecido": "JW PECAS E ACESSORIOS LTDA",
        "valor": 2515.8,
-       "dias": 56
+       "dias": 56,
+       "favorecido": "JW PECAS E ACESSORIOS LTDA"
       },
       {
        "ne": "167285000012026NE000032",
-       "favorecido": "FERGAVI COMERCIAL LTDA",
        "valor": 2344.8,
-       "dias": 88
+       "dias": 88,
+       "favorecido": "FERGAVI COMERCIAL LTDA"
       },
       {
        "ne": "167285000012026NE000069",
-       "favorecido": "N C F COMERCIO E SERVICOS",
        "valor": 2139.0,
-       "dias": 56
+       "dias": 56,
+       "favorecido": "N C F COMERCIO E SERVICOS"
       },
       {
        "ne": "167285000012026NE000073",
-       "favorecido": "N C F COMERCIO E SERVICOS",
        "valor": 2023.54,
-       "dias": 56
+       "dias": 56,
+       "favorecido": "N C F COMERCIO E SERVICOS"
       },
       {
        "ne": "167285000012026NE000061",
-       "favorecido": "FERRAMENTAS E PNEUMATICOS 1001 LTDA",
        "valor": 1870.0,
-       "dias": 63
+       "dias": 63,
+       "favorecido": "FERRAMENTAS E PNEUMATICOS 1001 LTDA"
       },
       {
        "ne": "167285000012026NE000077",
-       "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
        "valor": 1650.0,
-       "dias": 56
+       "dias": 56,
+       "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA"
       },
       {
        "ne": "167285000012026NE000080",
-       "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA",
        "valor": 1604.6,
-       "dias": 47
+       "dias": 47,
+       "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA"
       },
       {
        "ne": "167285000012026NE000096",
-       "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS",
        "valor": 1569.81,
-       "dias": 0
+       "dias": 0,
+       "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS"
       },
       {
        "ne": "167285000012026NE000062",
-       "favorecido": "BIG FIELD HOBBY AEROMODELISMO LTDA",
        "valor": 1322.2,
-       "dias": 56
+       "dias": 56,
+       "favorecido": "BIG FIELD HOBBY AEROMODELISMO LTDA"
       },
       {
        "ne": "167285000012026NE000005",
-       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
        "valor": 1320.0,
-       "dias": 285
+       "dias": 285,
+       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA"
       },
       {
        "ne": "167285000012026NE000044",
-       "favorecido": "REVO FERRAMENTAS DE CORTE LTDA",
        "valor": 1212.38,
-       "dias": 78
+       "dias": 78,
+       "favorecido": "REVO FERRAMENTAS DE CORTE LTDA"
       },
       {
        "ne": "167285000012026NE000016",
-       "favorecido": "COMPANHIA DISTRIBUIDORA DE GAS DO RIO DE JANEIRO - CEG",
        "valor": 1099.95,
-       "dias": 137
+       "dias": 137,
+       "favorecido": "COMPANHIA DISTRIBUIDORA DE GAS DO RIO DE JANEIRO - CEG"
       },
       {
        "ne": "167285000012026NE000065",
-       "favorecido": "BIG FIELD HOBBY AEROMODELISMO LTDA",
        "valor": 1074.54,
-       "dias": 56
+       "dias": 56,
+       "favorecido": "BIG FIELD HOBBY AEROMODELISMO LTDA"
       },
       {
        "ne": "167285000012026NE000046",
-       "favorecido": "LANCA PRODUTOS - COMERCIO E SERVICOS LTDA",
        "valor": 1055.0,
-       "dias": 78
+       "dias": 78,
+       "favorecido": "LANCA PRODUTOS - COMERCIO E SERVICOS LTDA"
       },
       {
        "ne": "167285000012026NE000075",
-       "favorecido": "JW PECAS E ACESSORIOS LTDA",
        "valor": 1013.08,
-       "dias": 56
+       "dias": 56,
+       "favorecido": "JW PECAS E ACESSORIOS LTDA"
       },
       {
        "ne": "167285000012026NE000094",
-       "favorecido": "JTA ASSESSORIA E MATERIAIS LTDA",
        "valor": 744.07,
-       "dias": 0
+       "dias": 0,
+       "favorecido": "JTA ASSESSORIA E MATERIAIS LTDA"
       },
       {
        "ne": "167285000012026NE000043",
-       "favorecido": "BW OFFICE DISTRIBUICAO E IMPORTACAO LTDA",
        "valor": 689.63,
-       "dias": 78
+       "dias": 78,
+       "favorecido": "BW OFFICE DISTRIBUICAO E IMPORTACAO LTDA"
       },
       {
        "ne": "167285000012026NE000040",
-       "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS",
        "valor": 586.0,
-       "dias": 78
+       "dias": 78,
+       "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS"
       },
       {
        "ne": "167285000012026NE000048",
-       "favorecido": "A A COSTA CONSTRUCOES LTDA",
        "valor": 580.0,
-       "dias": 78
+       "dias": 78,
+       "favorecido": "A A COSTA CONSTRUCOES LTDA"
       },
       {
        "ne": "167285000012026NE000037",
-       "favorecido": "GENTILEZA COMERCIO DE MATERIAIS E SERVICOS LTDA",
        "valor": 539.8,
-       "dias": 78
+       "dias": 78,
+       "favorecido": "GENTILEZA COMERCIO DE MATERIAIS E SERVICOS LTDA"
       }
      ]
     },
@@ -19950,249 +19950,249 @@
      "itens": [
       {
        "ne": "167285000012026NE000036",
-       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
        "valor": 1068202.92,
-       "dias": 83
+       "dias": 83,
+       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA"
       },
       {
        "ne": "167285000012026NE000023",
-       "favorecido": "ENGEFISI CONSTRUCAO, MANUTENCAO, PROJETO E REFORMA LTD",
        "valor": 844020.0,
-       "dias": 90
+       "dias": 90,
+       "favorecido": "ENGEFISI CONSTRUCAO, MANUTENCAO, PROJETO E REFORMA LTD"
       },
       {
        "ne": "167285000012026NE000024",
-       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
        "valor": 534055.66,
-       "dias": 90
+       "dias": 90,
+       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA"
       },
       {
        "ne": "167285000012026NE000053",
-       "favorecido": "DEBRIN BRASIL LTDA",
        "valor": 118500.0,
-       "dias": 68
+       "dias": 68,
+       "favorecido": "DEBRIN BRASIL LTDA"
       },
       {
        "ne": "167285000012026NE000033",
-       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
        "valor": 79200.0,
-       "dias": 88
+       "dias": 88,
+       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA"
       },
       {
        "ne": "167285000012026NE000034",
-       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
        "valor": 77220.0,
-       "dias": 88
+       "dias": 88,
+       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA"
       },
       {
        "ne": "167285000012026NE000056",
-       "favorecido": "HOPE RIO DISTRIBUIDORA LTDA",
        "valor": 60000.0,
-       "dias": 63
+       "dias": 63,
+       "favorecido": "HOPE RIO DISTRIBUIDORA LTDA"
       },
       {
        "ne": "167285000012026NE000004",
-       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
        "valor": 50172.0,
-       "dias": 285
+       "dias": 285,
+       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA"
       },
       {
        "ne": "167285000012026NE000055",
-       "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA",
        "valor": 24850.0,
-       "dias": 63
+       "dias": 63,
+       "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA"
       },
       {
        "ne": "167285000012026NE000028",
-       "favorecido": "GGV COMERCIAL LTDA",
        "valor": 20697.6,
-       "dias": 88
+       "dias": 88,
+       "favorecido": "GGV COMERCIAL LTDA"
       },
       {
        "ne": "167285000012026NE000054",
-       "favorecido": "EREMASTER DISTRIBUIDORA DE FERRAGENS E FERRAMENTAS LTDA",
        "valor": 14531.56,
-       "dias": 63
+       "dias": 63,
+       "favorecido": "EREMASTER DISTRIBUIDORA DE FERRAGENS E FERRAMENTAS LTDA"
       },
       {
        "ne": "167285000012026NE000027",
-       "favorecido": "JW PECAS E ACESSORIOS LTDA",
        "valor": 13895.4,
-       "dias": 88
+       "dias": 88,
+       "favorecido": "JW PECAS E ACESSORIOS LTDA"
       },
       {
        "ne": "167285000012026NE000019",
-       "favorecido": "HOPE RIO DISTRIBUIDORA LTDA",
        "valor": 7292.0,
-       "dias": 116
+       "dias": 116,
+       "favorecido": "HOPE RIO DISTRIBUIDORA LTDA"
       },
       {
        "ne": "167285000012026NE000059",
-       "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA",
        "valor": 6060.13,
-       "dias": 63
+       "dias": 63,
+       "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA"
       },
       {
        "ne": "167285000012026NE000025",
-       "favorecido": "N C F COMERCIO E SERVICOS",
        "valor": 5976.95,
-       "dias": 88
+       "dias": 88,
+       "favorecido": "N C F COMERCIO E SERVICOS"
       },
       {
        "ne": "167285000012026NE000045",
-       "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS",
        "valor": 5200.0,
-       "dias": 78
+       "dias": 78,
+       "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS"
       },
       {
        "ne": "167285000012026NE000035",
-       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
        "valor": 5040.0,
-       "dias": 88
+       "dias": 88,
+       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA"
       },
       {
        "ne": "167285000012026NE000030",
-       "favorecido": "BTS DISTRIBUIDORA E CONSTRUTORA LTDA",
        "valor": 4118.4,
-       "dias": 88
+       "dias": 88,
+       "favorecido": "BTS DISTRIBUIDORA E CONSTRUTORA LTDA"
       },
       {
        "ne": "167285000012026NE000029",
-       "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
        "valor": 3300.0,
-       "dias": 88
+       "dias": 88,
+       "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA"
       },
       {
        "ne": "167285000012026NE000041",
-       "favorecido": "CIRCULAR INSTALACOES DE REDES DE GASES LTDA",
        "valor": 3077.77,
-       "dias": 78
+       "dias": 78,
+       "favorecido": "CIRCULAR INSTALACOES DE REDES DE GASES LTDA"
       },
       {
        "ne": "167285000012026NE000042",
-       "favorecido": "LANCA PRODUTOS - COMERCIO E SERVICOS LTDA",
        "valor": 2994.0,
-       "dias": 78
+       "dias": 78,
+       "favorecido": "LANCA PRODUTOS - COMERCIO E SERVICOS LTDA"
       },
       {
        "ne": "167285000012026NE000018",
-       "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA",
        "valor": 2700.0,
-       "dias": 116
+       "dias": 116,
+       "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA"
       },
       {
        "ne": "167285000012026NE000032",
-       "favorecido": "FERGAVI COMERCIAL LTDA",
        "valor": 2344.8,
-       "dias": 88
+       "dias": 88,
+       "favorecido": "FERGAVI COMERCIAL LTDA"
       },
       {
        "ne": "167285000012026NE000061",
-       "favorecido": "FERRAMENTAS E PNEUMATICOS 1001 LTDA",
        "valor": 1870.0,
-       "dias": 63
+       "dias": 63,
+       "favorecido": "FERRAMENTAS E PNEUMATICOS 1001 LTDA"
       },
       {
        "ne": "167285000012026NE000005",
-       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
        "valor": 1320.0,
-       "dias": 285
+       "dias": 285,
+       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA"
       },
       {
        "ne": "167285000012026NE000044",
-       "favorecido": "REVO FERRAMENTAS DE CORTE LTDA",
        "valor": 1212.38,
-       "dias": 78
+       "dias": 78,
+       "favorecido": "REVO FERRAMENTAS DE CORTE LTDA"
       },
       {
        "ne": "167285000012026NE000016",
-       "favorecido": "COMPANHIA DISTRIBUIDORA DE GAS DO RIO DE JANEIRO - CEG",
        "valor": 1099.95,
-       "dias": 137
+       "dias": 137,
+       "favorecido": "COMPANHIA DISTRIBUIDORA DE GAS DO RIO DE JANEIRO - CEG"
       },
       {
        "ne": "167285000012026NE000046",
-       "favorecido": "LANCA PRODUTOS - COMERCIO E SERVICOS LTDA",
        "valor": 1055.0,
-       "dias": 78
+       "dias": 78,
+       "favorecido": "LANCA PRODUTOS - COMERCIO E SERVICOS LTDA"
       },
       {
        "ne": "167285000012026NE000043",
-       "favorecido": "BW OFFICE DISTRIBUICAO E IMPORTACAO LTDA",
        "valor": 689.63,
-       "dias": 78
+       "dias": 78,
+       "favorecido": "BW OFFICE DISTRIBUICAO E IMPORTACAO LTDA"
       },
       {
        "ne": "167285000012026NE000040",
-       "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS",
        "valor": 586.0,
-       "dias": 78
+       "dias": 78,
+       "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS"
       },
       {
        "ne": "167285000012026NE000048",
-       "favorecido": "A A COSTA CONSTRUCOES LTDA",
        "valor": 580.0,
-       "dias": 78
+       "dias": 78,
+       "favorecido": "A A COSTA CONSTRUCOES LTDA"
       },
       {
        "ne": "167285000012026NE000037",
-       "favorecido": "GENTILEZA COMERCIO DE MATERIAIS E SERVICOS LTDA",
        "valor": 539.8,
-       "dias": 78
+       "dias": 78,
+       "favorecido": "GENTILEZA COMERCIO DE MATERIAIS E SERVICOS LTDA"
       },
       {
        "ne": "167285000012026NE000047",
-       "favorecido": "HOPE RIO DISTRIBUIDORA LTDA",
        "valor": 500.0,
-       "dias": 78
+       "dias": 78,
+       "favorecido": "HOPE RIO DISTRIBUIDORA LTDA"
       },
       {
        "ne": "167285000012026NE000050",
-       "favorecido": "HOPE RIO DISTRIBUIDORA LTDA",
        "valor": 500.0,
-       "dias": 78
+       "dias": 78,
+       "favorecido": "HOPE RIO DISTRIBUIDORA LTDA"
       },
       {
        "ne": "167285000012026NE000026",
-       "favorecido": "N C F COMERCIO E SERVICOS",
        "valor": 449.4,
-       "dias": 88
+       "dias": 88,
+       "favorecido": "N C F COMERCIO E SERVICOS"
       },
       {
        "ne": "167285000012026NE000038",
-       "favorecido": "A A COSTA CONSTRUCOES LTDA",
        "valor": 440.0,
-       "dias": 78
+       "dias": 78,
+       "favorecido": "A A COSTA CONSTRUCOES LTDA"
       },
       {
        "ne": "167285000012026NE000049",
-       "favorecido": "HOPE RIO DISTRIBUIDORA LTDA",
        "valor": 412.0,
-       "dias": 78
+       "dias": 78,
+       "favorecido": "HOPE RIO DISTRIBUIDORA LTDA"
       },
       {
        "ne": "167285000012026NE000039",
-       "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS",
        "valor": 334.8,
-       "dias": 78
+       "dias": 78,
+       "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS"
       },
       {
        "ne": "167285000012026NE000031",
-       "favorecido": "FERGAVI COMERCIAL LTDA",
        "valor": 322.8,
-       "dias": 88
+       "dias": 88,
+       "favorecido": "FERGAVI COMERCIAL LTDA"
       },
       {
        "ne": "167285000012026NE000022",
-       "favorecido": "VIDOR & HEINECKE REPRESENTACOES COMERCIAIS LTDA",
        "valor": 159.8,
-       "dias": 91
+       "dias": 91,
+       "favorecido": "VIDOR & HEINECKE REPRESENTACOES COMERCIAIS LTDA"
       },
       {
        "ne": "167285000012026NE000051",
-       "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS",
        "valor": 19.98,
-       "dias": 78
+       "dias": 78,
+       "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS"
       }
      ]
     },
@@ -20207,28 +20207,28 @@
      "itens": [
       {
        "ne": "160285000012024NE000350",
-       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
-       "valor": 808100.0
+       "valor": 808100.0,
+       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA"
       },
       {
        "ne": "160285000012024NE000359",
-       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
-       "valor": 419568.0
+       "valor": 419568.0,
+       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA"
       },
       {
        "ne": "160285000012024NE000204",
-       "favorecido": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
-       "valor": 4297.8
+       "valor": 4297.8,
+       "favorecido": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA"
       },
       {
        "ne": "160285000012024NE000057",
-       "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
-       "valor": 1060.78
+       "valor": 1060.78,
+       "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS"
       },
       {
        "ne": "160285000012024NE000287",
-       "favorecido": "SENAGRO INDUSTRIA E COMERCIO LTDA",
-       "valor": 1052.46
+       "valor": 1052.46,
+       "favorecido": "SENAGRO INDUSTRIA E COMERCIO LTDA"
       }
      ]
     },
@@ -20243,53 +20243,53 @@
      "itens": [
       {
        "ne": "160285000012025NE000179",
-       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
-       "valor": 180720.0
+       "valor": 180720.0,
+       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA"
       },
       {
        "ne": "160285000012025NE000343",
-       "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
-       "valor": 127094.4
+       "valor": 127094.4,
+       "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA"
       },
       {
        "ne": "160285000012025NE000029",
-       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
-       "valor": 95114.0
+       "valor": 95114.0,
+       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA"
       },
       {
        "ne": "160285000012025NE000016",
-       "favorecido": "AGUAS DO RIO 4 SPE S.A",
-       "valor": 62771.32
+       "valor": 62771.32,
+       "favorecido": "AGUAS DO RIO 4 SPE S.A"
       },
       {
        "ne": "160285000012025NE000267",
-       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
-       "valor": 46690.72
+       "valor": 46690.72,
+       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A"
       },
       {
        "ne": "160285000012025NE000342",
-       "favorecido": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
-       "valor": 24249.0
+       "valor": 24249.0,
+       "favorecido": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA"
       },
       {
        "ne": "160285000012025NE000344",
-       "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
-       "valor": 13800.0
+       "valor": 13800.0,
+       "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA"
       },
       {
        "ne": "160285000012025NE000104",
-       "favorecido": "EMPRESA BRASIL DE COMUNICACAO S.A",
-       "valor": 3110.64
+       "valor": 3110.64,
+       "favorecido": "EMPRESA BRASIL DE COMUNICACAO S.A"
       },
       {
        "ne": "160285000012025NE000256",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
-       "valor": 1358.72
+       "valor": 1358.72,
+       "favorecido": "CAMALEAO ENGENHARIA LTDA"
       },
       {
        "ne": "160285000012025NE000278",
-       "favorecido": "J D DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
-       "valor": 783.8
+       "valor": 783.8,
+       "favorecido": "J D DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA"
       }
      ]
     },
@@ -20312,63 +20312,63 @@
      "itens": [
       {
        "ne": "167285000012025NE000092",
-       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
-       "valor": 2021195.0
+       "valor": 2021195.0,
+       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA"
       },
       {
        "ne": "167285000012025NE000149",
-       "favorecido": "ARES AEROESPACIAL E DEFESA S.A.",
-       "valor": 1995000.0
+       "valor": 1995000.0,
+       "favorecido": "ARES AEROESPACIAL E DEFESA S.A."
       },
       {
        "ne": "167285000012025NE000041",
-       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
-       "valor": 703304.0
+       "valor": 703304.0,
+       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA"
       },
       {
        "ne": "167285000012025NE000091",
-       "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
-       "valor": 357588.0
+       "valor": 357588.0,
+       "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA"
       },
       {
        "ne": "167285000012025NE000142",
-       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
-       "valor": 130194.0
+       "valor": 130194.0,
+       "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA"
       },
       {
        "ne": "167285000012025NE000126",
-       "favorecido": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
-       "valor": 80080.0
+       "valor": 80080.0,
+       "favorecido": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA"
       },
       {
        "ne": "167285000012025NE000089",
-       "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
-       "valor": 68537.7
+       "valor": 68537.7,
+       "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA"
       },
       {
        "ne": "167285000012025NE000125",
-       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
-       "valor": 45870.0
+       "valor": 45870.0,
+       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA"
       },
       {
        "ne": "167285000012025NE000161",
-       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
-       "valor": 45870.0
+       "valor": 45870.0,
+       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA"
       },
       {
        "ne": "167285000012025NE000152",
-       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
-       "valor": 39872.0
+       "valor": 39872.0,
+       "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA"
       },
       {
        "ne": "167285000012025NE000081",
-       "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
-       "valor": 17879.4
+       "valor": 17879.4,
+       "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA"
       },
       {
        "ne": "167285000012025NE000005",
-       "favorecido": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
-       "valor": 3207.8
+       "valor": 3207.8,
+       "favorecido": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA"
       }
      ]
     },
@@ -20383,8 +20383,8 @@
      "itens": [
       {
        "ne": "167285000012024NE000008",
-       "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
-       "valor": 132000.0
+       "valor": 132000.0,
+       "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA"
       }
      ]
     },
@@ -20407,75 +20407,75 @@
      "itens": [
       {
        "ne": "160285000012026NE000246",
-       "favorecido": "SHEWLA COMERCIO E SERVICOS DE CONTROLE DE QUALIDADE LTD",
        "valor": 80.0,
-       "dias": 60
+       "dias": 60,
+       "favorecido": "SHEWLA COMERCIO E SERVICOS DE CONTROLE DE QUALIDADE LTD"
       },
       {
        "ne": "160285000012026NE000364",
-       "favorecido": "R T COSTA FELICIANO",
        "valor": 79.4,
-       "dias": 14
+       "dias": 14,
+       "favorecido": "R T COSTA FELICIANO"
       },
       {
        "ne": "160285000012026NE000185",
-       "favorecido": "66.017.417 VITORIA QUIRINO CUNHA",
        "valor": 76.0,
-       "dias": 71
+       "dias": 71,
+       "favorecido": "66.017.417 VITORIA QUIRINO CUNHA"
       },
       {
        "ne": "160285000012026NE000357",
-       "favorecido": "AJAX R2 COMERCIO DE MATERIAS E SERVICOS LTDA",
        "valor": 72.8,
-       "dias": 14
+       "dias": 14,
+       "favorecido": "AJAX R2 COMERCIO DE MATERIAS E SERVICOS LTDA"
       },
       {
        "ne": "160285000012026NE000222",
-       "favorecido": "RB COMERCIO VAREJISTA EM MATERAIS LTDA",
        "valor": 56.0,
-       "dias": 67
+       "dias": 67,
+       "favorecido": "RB COMERCIO VAREJISTA EM MATERAIS LTDA"
       },
       {
        "ne": "160285000012026NE000370",
-       "favorecido": "FGS COMERCIAL LTDA",
        "valor": 51.45,
-       "dias": 13
+       "dias": 13,
+       "favorecido": "FGS COMERCIAL LTDA"
       },
       {
        "ne": "160285000012026NE000247",
-       "favorecido": "LABUTAR DISTRIBUIDORA E PRESTADORA DE SERVICO LTDA",
        "valor": 46.24,
-       "dias": 60
+       "dias": 60,
+       "favorecido": "LABUTAR DISTRIBUIDORA E PRESTADORA DE SERVICO LTDA"
       },
       {
        "ne": "160285000012026NE000249",
-       "favorecido": "R T COSTA FELICIANO",
        "valor": 39.7,
-       "dias": 60
+       "dias": 60,
+       "favorecido": "R T COSTA FELICIANO"
       },
       {
        "ne": "160285000012026NE000375",
-       "favorecido": "SUPRY OFFICE DISTRIBUIDORA DE MATERIAIS E SERVICOS LTDA",
        "valor": 38.0,
-       "dias": 13
+       "dias": 13,
+       "favorecido": "SUPRY OFFICE DISTRIBUIDORA DE MATERIAIS E SERVICOS LTDA"
       },
       {
        "ne": "160285000012026NE000356",
-       "favorecido": "VRM COMERCIO E SERVICOS LTDA",
        "valor": 32.08,
-       "dias": 14
+       "dias": 14,
+       "favorecido": "VRM COMERCIO E SERVICOS LTDA"
       },
       {
        "ne": "160285000012026NE000060",
-       "favorecido": "AMAR TRANSPORTES DE CARGAS E COMERCIO DE ARMARINHOS EM",
        "valor": 30.0,
-       "dias": 244
+       "dias": 244,
+       "favorecido": "AMAR TRANSPORTES DE CARGAS E COMERCIO DE ARMARINHOS EM"
       },
       {
        "ne": "160285000012026NE000145",
-       "favorecido": "AGUAS DO RIO 4 SPE S.A",
        "valor": 1.0,
-       "dias": 97
+       "dias": 97,
+       "favorecido": "AGUAS DO RIO 4 SPE S.A"
       }
      ]
     },
@@ -20490,15 +20490,15 @@
      "itens": [
       {
        "ne": "167285000012026NE000083",
-       "favorecido": "MULTIFARMA COMERCIO E REPRESENTACOES LTDA.",
        "valor": 36.0,
-       "dias": 34
+       "dias": 34,
+       "favorecido": "MULTIFARMA COMERCIO E REPRESENTACOES LTDA."
       },
       {
        "ne": "167285000012026NE000051",
-       "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS",
        "valor": 19.98,
-       "dias": 78
+       "dias": 78,
+       "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS"
       }
      ]
     }
@@ -20515,363 +20515,363 @@
      "itens": [
       {
        "ne": "160529000012026NE000414",
-       "favorecido": "ADS ENGENHARIA LTDA",
        "valor": 1319900.0,
-       "dias": 74
+       "dias": 74,
+       "favorecido": "ADS ENGENHARIA LTDA"
       },
       {
        "ne": "160529000012026NE000513",
-       "favorecido": "ARSENAL DE GUERRA DE SAO PAULO",
        "valor": 731472.98,
-       "dias": 13
+       "dias": 13,
+       "favorecido": "ARSENAL DE GUERRA DE SAO PAULO"
       },
       {
        "ne": "160529000012026NE000385",
-       "favorecido": "ADS ENGENHARIA LTDA",
        "valor": 565900.0,
-       "dias": 88
+       "dias": 88,
+       "favorecido": "ADS ENGENHARIA LTDA"
       },
       {
        "ne": "160529000012026NE000462",
-       "favorecido": "ARSENAL DE GUERRA DE SAO PAULO",
        "valor": 281666.48,
-       "dias": 47
+       "dias": 47,
+       "favorecido": "ARSENAL DE GUERRA DE SAO PAULO"
       },
       {
        "ne": "160529000012026NE000465",
-       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
        "valor": 241882.9,
-       "dias": 46
+       "dias": 46,
+       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA"
       },
       {
        "ne": "160529000012026NE000207",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
        "valor": 226266.76,
-       "dias": 208
+       "dias": 208,
+       "favorecido": "CAMALEAO ENGENHARIA LTDA"
       },
       {
        "ne": "160529000012026NE000506",
-       "favorecido": "INDUSTRIA DE MATERIAL BELICO DO BRASIL/FI",
        "valor": 199996.16,
-       "dias": 20
+       "dias": 20,
+       "favorecido": "INDUSTRIA DE MATERIAL BELICO DO BRASIL/FI"
       },
       {
        "ne": "160529000012026NE000354",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
        "valor": 191830.03,
-       "dias": 109
+       "dias": 109,
+       "favorecido": "CAMALEAO ENGENHARIA LTDA"
       },
       {
        "ne": "160529000012026NE000525",
-       "favorecido": "R. C. COMERCIO DE PRODUTOS METALURGICOS FERROVIARIOS LT",
        "valor": 186614.56,
-       "dias": 1
+       "dias": 1,
+       "favorecido": "R. C. COMERCIO DE PRODUTOS METALURGICOS FERROVIARIOS LT"
       },
       {
        "ne": "160529000012026NE000487",
-       "favorecido": "COMPANHIA DE SANEAMENTO BASICO DO ESTADO DE SAO PAULO -",
        "valor": 165824.46,
-       "dias": 26
+       "dias": 26,
+       "favorecido": "COMPANHIA DE SANEAMENTO BASICO DO ESTADO DE SAO PAULO -"
       },
       {
        "ne": "160529000012026NE000475",
-       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
        "valor": 144936.92,
-       "dias": 40
+       "dias": 40,
+       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA"
       },
       {
        "ne": "160529000012026NE000468",
-       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
        "valor": 144422.77,
-       "dias": 46
+       "dias": 46,
+       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA"
       },
       {
        "ne": "160529000012026NE000523",
-       "favorecido": "TORCMETAL COMERCIO E SERVICOS DE MAQUINAS EQUIPAMENTOS",
        "valor": 134793.96,
-       "dias": 1
+       "dias": 1,
+       "favorecido": "TORCMETAL COMERCIO E SERVICOS DE MAQUINAS EQUIPAMENTOS"
       },
       {
        "ne": "160529000012026NE000443",
-       "favorecido": "RACINE COMPANY COMERCIO E REPRESENTACOES LTDA",
        "valor": 122150.0,
-       "dias": 55
+       "dias": 55,
+       "favorecido": "RACINE COMPANY COMERCIO E REPRESENTACOES LTDA"
       },
       {
        "ne": "160529000012026NE000467",
-       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
        "valor": 120217.62,
-       "dias": 46
+       "dias": 46,
+       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA"
       },
       {
        "ne": "160529000012026NE000469",
-       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
        "valor": 102213.51,
-       "dias": 46
+       "dias": 46,
+       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA"
       },
       {
        "ne": "160529000012026NE000012",
-       "favorecido": "TORCMETAL COMERCIO E SERVICOS DE MAQUINAS EQUIPAMENTOS",
        "valor": 100458.75,
-       "dias": 294
+       "dias": 294,
+       "favorecido": "TORCMETAL COMERCIO E SERVICOS DE MAQUINAS EQUIPAMENTOS"
       },
       {
        "ne": "160529000012026NE000473",
-       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
        "valor": 100000.0,
-       "dias": 40
+       "dias": 40,
+       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA"
       },
       {
        "ne": "160529000012026NE000474",
-       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
        "valor": 100000.0,
-       "dias": 40
+       "dias": 40,
+       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA"
       },
       {
        "ne": "160529000012026NE000365",
-       "favorecido": "IDV BRASIL LTDA.",
        "valor": 93615.85,
-       "dias": 97
+       "dias": 97,
+       "favorecido": "IDV BRASIL LTDA."
       },
       {
        "ne": "160529000012026NE000482",
-       "favorecido": "IDV BRASIL LTDA.",
        "valor": 89987.52,
-       "dias": 32
+       "dias": 32,
+       "favorecido": "IDV BRASIL LTDA."
       },
       {
        "ne": "160529000012026NE000324",
-       "favorecido": "COMPANHIA DE SANEAMENTO BASICO DO ESTADO DE SAO PAULO -",
        "valor": 89243.95,
-       "dias": 112
+       "dias": 112,
+       "favorecido": "COMPANHIA DE SANEAMENTO BASICO DO ESTADO DE SAO PAULO -"
       },
       {
        "ne": "160529000012026NE000291",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
        "valor": 74901.0,
-       "dias": 146
+       "dias": 146,
+       "favorecido": "CAMALEAO ENGENHARIA LTDA"
       },
       {
        "ne": "160529000012026NE000470",
-       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
        "valor": 74669.7,
-       "dias": 42
+       "dias": 42,
+       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA"
       },
       {
        "ne": "160529000012026NE000449",
-       "favorecido": "COMPANHIA DE SANEAMENTO BASICO DO ESTADO DE SAO PAULO -",
        "valor": 73290.0,
-       "dias": 53
+       "dias": 53,
+       "favorecido": "COMPANHIA DE SANEAMENTO BASICO DO ESTADO DE SAO PAULO -"
       },
       {
        "ne": "160529000012026NE000344",
-       "favorecido": "JCS COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
        "valor": 70340.0,
-       "dias": 110
+       "dias": 110,
+       "favorecido": "JCS COMERCIO DE PRODUTOS ALIMENTICIOS LTDA"
       },
       {
        "ne": "160529000012026NE000522",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
        "valor": 68527.02,
-       "dias": 1
+       "dias": 1,
+       "favorecido": "CAMALEAO ENGENHARIA LTDA"
       },
       {
        "ne": "160529000012026NE000415",
-       "favorecido": "FLEXWAYS SOLUCOES INDUSTRIAIS LTDA",
        "valor": 64831.32,
-       "dias": 74
+       "dias": 74,
+       "favorecido": "FLEXWAYS SOLUCOES INDUSTRIAIS LTDA"
       },
       {
        "ne": "160529000012026NE000297",
-       "favorecido": "AREA MILITAR COMERCIAL E SERVICOS LTDA",
        "valor": 61710.0,
-       "dias": 137
+       "dias": 137,
+       "favorecido": "AREA MILITAR COMERCIAL E SERVICOS LTDA"
       },
       {
        "ne": "160529000012026NE000445",
-       "favorecido": "VICENTE XISTO CUPERTINO LTDA",
        "valor": 59500.0,
-       "dias": 55
+       "dias": 55,
+       "favorecido": "VICENTE XISTO CUPERTINO LTDA"
       },
       {
        "ne": "160529000012026NE000417",
-       "favorecido": "PATRICIA CRISTINA DE ABREU",
        "valor": 56490.2,
-       "dias": 74
+       "dias": 74,
+       "favorecido": "PATRICIA CRISTINA DE ABREU"
       },
       {
        "ne": "160529000012026NE000197",
-       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
        "valor": 49160.18,
-       "dias": 215
+       "dias": 215,
+       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A"
       },
       {
        "ne": "160529000012026NE000374",
-       "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S.",
        "valor": 45991.15,
-       "dias": 95
+       "dias": 95,
+       "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S."
       },
       {
        "ne": "160529000012026NE000452",
-       "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S.",
        "valor": 45991.15,
-       "dias": 53
+       "dias": 53,
+       "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S."
       },
       {
        "ne": "160529000012026NE000373",
-       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
        "valor": 45988.85,
-       "dias": 95
+       "dias": 95,
+       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A"
       },
       {
        "ne": "160529000012026NE000451",
-       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
        "valor": 45988.85,
-       "dias": 53
+       "dias": 53,
+       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A"
       },
       {
        "ne": "160529000012026NE000296",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
        "valor": 42595.76,
-       "dias": 137
+       "dias": 137,
+       "favorecido": "CAMALEAO ENGENHARIA LTDA"
       },
       {
        "ne": "160529000012026NE000507",
-       "favorecido": "PEG COMERCIO E SERVICOS LTDA",
        "valor": 41867.0,
-       "dias": 20
+       "dias": 20,
+       "favorecido": "PEG COMERCIO E SERVICOS LTDA"
       },
       {
        "ne": "160529000012026NE000214",
-       "favorecido": "BRASTECNICA EQUIPAMENTOS INDUSTRIAIS E REFRIGERACAO LTD",
        "valor": 41079.0,
-       "dias": 208
+       "dias": 208,
+       "favorecido": "BRASTECNICA EQUIPAMENTOS INDUSTRIAIS E REFRIGERACAO LTD"
       },
       {
        "ne": "160529000012026NE000527",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
        "valor": 40000.0,
-       "dias": 0
+       "dias": 0,
+       "favorecido": "CAMALEAO ENGENHARIA LTDA"
       },
       {
        "ne": "160529000012026NE000466",
-       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
        "valor": 37786.55,
-       "dias": 46
+       "dias": 46,
+       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA"
       },
       {
        "ne": "160529000012026NE000351",
-       "favorecido": "MARISTELA DA SILVA SOUSA",
        "valor": 34954.93,
-       "dias": 110
+       "dias": 110,
+       "favorecido": "MARISTELA DA SILVA SOUSA"
       },
       {
        "ne": "160529000012026NE000439",
-       "favorecido": "NOVA MESA COMERCIO DE UTILIDADES E ALIMENTOS LTDA",
        "valor": 34336.2,
-       "dias": 55
+       "dias": 55,
+       "favorecido": "NOVA MESA COMERCIO DE UTILIDADES E ALIMENTOS LTDA"
       },
       {
        "ne": "160529000012026NE000316",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
        "valor": 33676.98,
-       "dias": 117
+       "dias": 117,
+       "favorecido": "CAMALEAO ENGENHARIA LTDA"
       },
       {
        "ne": "160529000012026NE000442",
-       "favorecido": "DSBRITO COMERCIO DE ARTEFATOS EM ACO INOX LTDA",
        "valor": 32600.0,
-       "dias": 55
+       "dias": 55,
+       "favorecido": "DSBRITO COMERCIO DE ARTEFATOS EM ACO INOX LTDA"
       },
       {
        "ne": "160529000012026NE000290",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
        "valor": 31000.0,
-       "dias": 146
+       "dias": 146,
+       "favorecido": "CAMALEAO ENGENHARIA LTDA"
       },
       {
        "ne": "160529000012026NE000347",
-       "favorecido": "NUTRITE COMERCIO DE ALIMENTOS LTDA",
        "valor": 29238.71,
-       "dias": 110
+       "dias": 110,
+       "favorecido": "NUTRITE COMERCIO DE ALIMENTOS LTDA"
       },
       {
        "ne": "160529000012026NE000446",
-       "favorecido": "TELES E SANTOS COMERCIO LTDA",
        "valor": 28700.0,
-       "dias": 55
+       "dias": 55,
+       "favorecido": "TELES E SANTOS COMERCIO LTDA"
       },
       {
        "ne": "160529000012026NE000418",
-       "favorecido": "D & C COMERCIO E SERVICOS LTDA",
        "valor": 27360.0,
-       "dias": 74
+       "dias": 74,
+       "favorecido": "D & C COMERCIO E SERVICOS LTDA"
       },
       {
        "ne": "160529000012026NE000267",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
        "valor": 27313.11,
-       "dias": 155
+       "dias": 155,
+       "favorecido": "CAMALEAO ENGENHARIA LTDA"
       },
       {
        "ne": "160529000012026NE000524",
-       "favorecido": "THADIG INDUSTRIA MECANICA LTDA",
        "valor": 26459.98,
-       "dias": 1
+       "dias": 1,
+       "favorecido": "THADIG INDUSTRIA MECANICA LTDA"
       },
       {
        "ne": "160529000012026NE000510",
-       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
        "valor": 25321.16,
-       "dias": 14
+       "dias": 14,
+       "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA"
       },
       {
        "ne": "160529000012026NE000210",
-       "favorecido": "FABIANE KROLOW LTDA",
        "valor": 24600.0,
-       "dias": 208
+       "dias": 208,
+       "favorecido": "FABIANE KROLOW LTDA"
       },
       {
        "ne": "160529000012026NE000329",
-       "favorecido": "AMA COMERCIO E SERVICOS DE INSTALACOES DE GAS LTDA.",
        "valor": 24270.0,
-       "dias": 112
+       "dias": 112,
+       "favorecido": "AMA COMERCIO E SERVICOS DE INSTALACOES DE GAS LTDA."
       },
       {
        "ne": "160529000012026NE000461",
-       "favorecido": "JCS COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
        "valor": 23322.62,
-       "dias": 49
+       "dias": 49,
+       "favorecido": "JCS COMERCIO DE PRODUTOS ALIMENTICIOS LTDA"
       },
       {
        "ne": "160529000012026NE000223",
-       "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S.",
        "valor": 22996.23,
-       "dias": 189
+       "dias": 189,
+       "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S."
       },
       {
        "ne": "160529000012026NE000326",
-       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
        "valor": 22995.08,
-       "dias": 112
+       "dias": 112,
+       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A"
       },
       {
        "ne": "160529000012026NE000325",
-       "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S.",
        "valor": 22994.92,
-       "dias": 112
+       "dias": 112,
+       "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S."
       },
       {
        "ne": "160529000012026NE000224",
-       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
        "valor": 22993.77,
-       "dias": 189
+       "dias": 189,
+       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A"
       },
       {
        "ne": "160529000012026NE000239",
-       "favorecido": "BRASTECNICA EQUIPAMENTOS INDUSTRIAIS E REFRIGERACAO LTD",
        "valor": 20970.0,
-       "dias": 169
+       "dias": 169,
+       "favorecido": "BRASTECNICA EQUIPAMENTOS INDUSTRIAIS E REFRIGERACAO LTD"
       }
      ]
     },
@@ -20886,363 +20886,363 @@
      "itens": [
       {
        "ne": "160529000012026NE000414",
-       "favorecido": "ADS ENGENHARIA LTDA",
        "valor": 1319900.0,
-       "dias": 74
+       "dias": 74,
+       "favorecido": "ADS ENGENHARIA LTDA"
       },
       {
        "ne": "160529000012026NE000385",
-       "favorecido": "ADS ENGENHARIA LTDA",
        "valor": 565900.0,
-       "dias": 88
+       "dias": 88,
+       "favorecido": "ADS ENGENHARIA LTDA"
       },
       {
        "ne": "160529000012026NE000207",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
        "valor": 226266.76,
-       "dias": 208
+       "dias": 208,
+       "favorecido": "CAMALEAO ENGENHARIA LTDA"
       },
       {
        "ne": "160529000012026NE000354",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
        "valor": 191830.03,
-       "dias": 109
+       "dias": 109,
+       "favorecido": "CAMALEAO ENGENHARIA LTDA"
       },
       {
        "ne": "160529000012026NE000012",
-       "favorecido": "TORCMETAL COMERCIO E SERVICOS DE MAQUINAS EQUIPAMENTOS",
        "valor": 100458.75,
-       "dias": 294
+       "dias": 294,
+       "favorecido": "TORCMETAL COMERCIO E SERVICOS DE MAQUINAS EQUIPAMENTOS"
       },
       {
        "ne": "160529000012026NE000365",
-       "favorecido": "IDV BRASIL LTDA.",
        "valor": 93615.85,
-       "dias": 97
+       "dias": 97,
+       "favorecido": "IDV BRASIL LTDA."
       },
       {
        "ne": "160529000012026NE000324",
-       "favorecido": "COMPANHIA DE SANEAMENTO BASICO DO ESTADO DE SAO PAULO -",
        "valor": 89243.95,
-       "dias": 112
+       "dias": 112,
+       "favorecido": "COMPANHIA DE SANEAMENTO BASICO DO ESTADO DE SAO PAULO -"
       },
       {
        "ne": "160529000012026NE000291",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
        "valor": 74901.0,
-       "dias": 146
+       "dias": 146,
+       "favorecido": "CAMALEAO ENGENHARIA LTDA"
       },
       {
        "ne": "160529000012026NE000344",
-       "favorecido": "JCS COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
        "valor": 70340.0,
-       "dias": 110
+       "dias": 110,
+       "favorecido": "JCS COMERCIO DE PRODUTOS ALIMENTICIOS LTDA"
       },
       {
        "ne": "160529000012026NE000415",
-       "favorecido": "FLEXWAYS SOLUCOES INDUSTRIAIS LTDA",
        "valor": 64831.32,
-       "dias": 74
+       "dias": 74,
+       "favorecido": "FLEXWAYS SOLUCOES INDUSTRIAIS LTDA"
       },
       {
        "ne": "160529000012026NE000297",
-       "favorecido": "AREA MILITAR COMERCIAL E SERVICOS LTDA",
        "valor": 61710.0,
-       "dias": 137
+       "dias": 137,
+       "favorecido": "AREA MILITAR COMERCIAL E SERVICOS LTDA"
       },
       {
        "ne": "160529000012026NE000417",
-       "favorecido": "PATRICIA CRISTINA DE ABREU",
        "valor": 56490.2,
-       "dias": 74
+       "dias": 74,
+       "favorecido": "PATRICIA CRISTINA DE ABREU"
       },
       {
        "ne": "160529000012026NE000197",
-       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
        "valor": 49160.18,
-       "dias": 215
+       "dias": 215,
+       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A"
       },
       {
        "ne": "160529000012026NE000374",
-       "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S.",
        "valor": 45991.15,
-       "dias": 95
+       "dias": 95,
+       "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S."
       },
       {
        "ne": "160529000012026NE000373",
-       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
        "valor": 45988.85,
-       "dias": 95
+       "dias": 95,
+       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A"
       },
       {
        "ne": "160529000012026NE000296",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
        "valor": 42595.76,
-       "dias": 137
+       "dias": 137,
+       "favorecido": "CAMALEAO ENGENHARIA LTDA"
       },
       {
        "ne": "160529000012026NE000214",
-       "favorecido": "BRASTECNICA EQUIPAMENTOS INDUSTRIAIS E REFRIGERACAO LTD",
        "valor": 41079.0,
-       "dias": 208
+       "dias": 208,
+       "favorecido": "BRASTECNICA EQUIPAMENTOS INDUSTRIAIS E REFRIGERACAO LTD"
       },
       {
        "ne": "160529000012026NE000351",
-       "favorecido": "MARISTELA DA SILVA SOUSA",
        "valor": 34954.93,
-       "dias": 110
+       "dias": 110,
+       "favorecido": "MARISTELA DA SILVA SOUSA"
       },
       {
        "ne": "160529000012026NE000316",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
        "valor": 33676.98,
-       "dias": 117
+       "dias": 117,
+       "favorecido": "CAMALEAO ENGENHARIA LTDA"
       },
       {
        "ne": "160529000012026NE000290",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
        "valor": 31000.0,
-       "dias": 146
+       "dias": 146,
+       "favorecido": "CAMALEAO ENGENHARIA LTDA"
       },
       {
        "ne": "160529000012026NE000347",
-       "favorecido": "NUTRITE COMERCIO DE ALIMENTOS LTDA",
        "valor": 29238.71,
-       "dias": 110
+       "dias": 110,
+       "favorecido": "NUTRITE COMERCIO DE ALIMENTOS LTDA"
       },
       {
        "ne": "160529000012026NE000418",
-       "favorecido": "D & C COMERCIO E SERVICOS LTDA",
        "valor": 27360.0,
-       "dias": 74
+       "dias": 74,
+       "favorecido": "D & C COMERCIO E SERVICOS LTDA"
       },
       {
        "ne": "160529000012026NE000267",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
        "valor": 27313.11,
-       "dias": 155
+       "dias": 155,
+       "favorecido": "CAMALEAO ENGENHARIA LTDA"
       },
       {
        "ne": "160529000012026NE000210",
-       "favorecido": "FABIANE KROLOW LTDA",
        "valor": 24600.0,
-       "dias": 208
+       "dias": 208,
+       "favorecido": "FABIANE KROLOW LTDA"
       },
       {
        "ne": "160529000012026NE000329",
-       "favorecido": "AMA COMERCIO E SERVICOS DE INSTALACOES DE GAS LTDA.",
        "valor": 24270.0,
-       "dias": 112
+       "dias": 112,
+       "favorecido": "AMA COMERCIO E SERVICOS DE INSTALACOES DE GAS LTDA."
       },
       {
        "ne": "160529000012026NE000223",
-       "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S.",
        "valor": 22996.23,
-       "dias": 189
+       "dias": 189,
+       "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S."
       },
       {
        "ne": "160529000012026NE000326",
-       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
        "valor": 22995.08,
-       "dias": 112
+       "dias": 112,
+       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A"
       },
       {
        "ne": "160529000012026NE000325",
-       "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S.",
        "valor": 22994.92,
-       "dias": 112
+       "dias": 112,
+       "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S."
       },
       {
        "ne": "160529000012026NE000224",
-       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
        "valor": 22993.77,
-       "dias": 189
+       "dias": 189,
+       "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A"
       },
       {
        "ne": "160529000012026NE000239",
-       "favorecido": "BRASTECNICA EQUIPAMENTOS INDUSTRIAIS E REFRIGERACAO LTD",
        "valor": 20970.0,
-       "dias": 169
+       "dias": 169,
+       "favorecido": "BRASTECNICA EQUIPAMENTOS INDUSTRIAIS E REFRIGERACAO LTD"
       },
       {
        "ne": "160529000012026NE000240",
-       "favorecido": "BRASTECNICA EQUIPAMENTOS INDUSTRIAIS E REFRIGERACAO LTD",
        "valor": 17350.0,
-       "dias": 169
+       "dias": 169,
+       "favorecido": "BRASTECNICA EQUIPAMENTOS INDUSTRIAIS E REFRIGERACAO LTD"
       },
       {
        "ne": "160529000012026NE000420",
-       "favorecido": "NUTRICELLI COMERCIO DE ALIMENTOS LTDA",
        "valor": 14630.4,
-       "dias": 74
+       "dias": 74,
+       "favorecido": "NUTRICELLI COMERCIO DE ALIMENTOS LTDA"
       },
       {
        "ne": "160529000012026NE000328",
-       "favorecido": "MARCELO DOS SANTOS BARBOSA",
        "valor": 11885.6,
-       "dias": 112
+       "dias": 112,
+       "favorecido": "MARCELO DOS SANTOS BARBOSA"
       },
       {
        "ne": "160529000012026NE000346",
-       "favorecido": "NUTRICELLI COMERCIO DE ALIMENTOS LTDA",
        "valor": 11297.81,
-       "dias": 110
+       "dias": 110,
+       "favorecido": "NUTRICELLI COMERCIO DE ALIMENTOS LTDA"
       },
       {
        "ne": "160529000012026NE000212",
-       "favorecido": "FOCUS SERVICOS DE CONTROLE DE PRAGAS URBANAS LTDA",
        "valor": 10635.0,
-       "dias": 208
+       "dias": 208,
+       "favorecido": "FOCUS SERVICOS DE CONTROLE DE PRAGAS URBANAS LTDA"
       },
       {
        "ne": "160529000012026NE000327",
-       "favorecido": "CASOLE COMERCIO E DISTRIBUIDORA DE ALIMENTOS LTDA",
        "valor": 9434.9,
-       "dias": 112
+       "dias": 112,
+       "favorecido": "CASOLE COMERCIO E DISTRIBUIDORA DE ALIMENTOS LTDA"
       },
       {
        "ne": "160529000012026NE000419",
-       "favorecido": "42.735.272 MURILO TOBIAS BOAVENTURA",
        "valor": 8940.0,
-       "dias": 74
+       "dias": 74,
+       "favorecido": "42.735.272 MURILO TOBIAS BOAVENTURA"
       },
       {
        "ne": "160529000012026NE000413",
-       "favorecido": "PROATIVA COMERCIO DE PECAS E ACESSORIOS AUTOMOTORES LT",
        "valor": 8745.05,
-       "dias": 75
+       "dias": 75,
+       "favorecido": "PROATIVA COMERCIO DE PECAS E ACESSORIOS AUTOMOTORES LT"
       },
       {
        "ne": "160529000012026NE000331",
-       "favorecido": "COOPERATIVA DE AGRICULTORES FAMILIARES DE ITARARE - AG",
        "valor": 8585.62,
-       "dias": 112
+       "dias": 112,
+       "favorecido": "COOPERATIVA DE AGRICULTORES FAMILIARES DE ITARARE - AG"
       },
       {
        "ne": "160529000012026NE000350",
-       "favorecido": "GLOBAL COMERCIO DE ARTIGOS EM GERAL LTDA",
        "valor": 7209.5,
-       "dias": 110
+       "dias": 110,
+       "favorecido": "GLOBAL COMERCIO DE ARTIGOS EM GERAL LTDA"
       },
       {
        "ne": "160529000012026NE000198",
-       "favorecido": "THADIG INDUSTRIA MECANICA LTDA",
        "valor": 6580.0,
-       "dias": 215
+       "dias": 215,
+       "favorecido": "THADIG INDUSTRIA MECANICA LTDA"
       },
       {
        "ne": "160529000012026NE000416",
-       "favorecido": "JCS COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
        "valor": 6167.2,
-       "dias": 74
+       "dias": 74,
+       "favorecido": "JCS COMERCIO DE PRODUTOS ALIMENTICIOS LTDA"
       },
       {
        "ne": "160529000012026NE000236",
-       "favorecido": "GRAFICA & EDITORA TRIUNFAL LTDA",
        "valor": 6160.0,
-       "dias": 172
+       "dias": 172,
+       "favorecido": "GRAFICA & EDITORA TRIUNFAL LTDA"
       },
       {
        "ne": "160529000012026NE000241",
-       "favorecido": "BRASTECNICA EQUIPAMENTOS INDUSTRIAIS E REFRIGERACAO LTD",
        "valor": 4900.0,
-       "dias": 169
+       "dias": 169,
+       "favorecido": "BRASTECNICA EQUIPAMENTOS INDUSTRIAIS E REFRIGERACAO LTD"
       },
       {
        "ne": "160529000012026NE000368",
-       "favorecido": "L. DE NARDIN LTDA",
        "valor": 4392.4,
-       "dias": 97
+       "dias": 97,
+       "favorecido": "L. DE NARDIN LTDA"
       },
       {
        "ne": "160529000012026NE000317",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
        "valor": 3807.29,
-       "dias": 117
+       "dias": 117,
+       "favorecido": "CAMALEAO ENGENHARIA LTDA"
       },
       {
        "ne": "160529000012026NE000411",
-       "favorecido": "PROATIVA COMERCIO DE PECAS E ACESSORIOS AUTOMOTORES LT",
        "valor": 3799.82,
-       "dias": 75
+       "dias": 75,
+       "favorecido": "PROATIVA COMERCIO DE PECAS E ACESSORIOS AUTOMOTORES LT"
       },
       {
        "ne": "160529000012026NE000330",
-       "favorecido": "COOPERATIVA DE MULHERES DA AGRICULTURA FAMILIAR DE PIL",
        "valor": 3668.4,
-       "dias": 112
+       "dias": 112,
+       "favorecido": "COOPERATIVA DE MULHERES DA AGRICULTURA FAMILIAR DE PIL"
       },
       {
        "ne": "160529000012026NE000150",
-       "favorecido": "CASOLE COMERCIO E DISTRIBUIDORA DE ALIMENTOS LTDA",
        "valor": 2599.3,
-       "dias": 235
+       "dias": 235,
+       "favorecido": "CASOLE COMERCIO E DISTRIBUIDORA DE ALIMENTOS LTDA"
       },
       {
        "ne": "160529000012026NE000151",
-       "favorecido": "MARCELO DOS SANTOS BARBOSA",
        "valor": 2385.5,
-       "dias": 235
+       "dias": 235,
+       "favorecido": "MARCELO DOS SANTOS BARBOSA"
       },
       {
        "ne": "160529000012026NE000424",
-       "favorecido": "ART COMUNIC COMERCIAL E SERVICOS LTDA",
        "valor": 1891.98,
-       "dias": 62
+       "dias": 62,
+       "favorecido": "ART COMUNIC COMERCIAL E SERVICOS LTDA"
       },
       {
        "ne": "160529000012026NE000168",
-       "favorecido": "EMPRESA BRASIL DE COMUNICACAO S.A",
        "valor": 1670.0,
-       "dias": 221
+       "dias": 221,
+       "favorecido": "EMPRESA BRASIL DE COMUNICACAO S.A"
       },
       {
        "ne": "160529000012026NE000315",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
        "valor": 1665.45,
-       "dias": 117
+       "dias": 117,
+       "favorecido": "CAMALEAO ENGENHARIA LTDA"
       },
       {
        "ne": "160529000012026NE000169",
-       "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S.",
        "valor": 1598.27,
-       "dias": 218
+       "dias": 218,
+       "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S."
       },
       {
        "ne": "160529000012026NE000400",
-       "favorecido": "BRAVE DISTRIBUIDORA LTDA",
        "valor": 1318.88,
-       "dias": 77
+       "dias": 77,
+       "favorecido": "BRAVE DISTRIBUIDORA LTDA"
       },
       {
        "ne": "160529000012026NE000422",
-       "favorecido": "ARSENAL DE GUERRA DE SAO PAULO",
        "valor": 1281.54,
-       "dias": 70
+       "dias": 70,
+       "favorecido": "ARSENAL DE GUERRA DE SAO PAULO"
       },
       {
        "ne": "160529000012026NE000372",
-       "favorecido": "PODIUM SOLUCOES LTDA",
        "valor": 1080.0,
-       "dias": 96
+       "dias": 96,
+       "favorecido": "PODIUM SOLUCOES LTDA"
       },
       {
        "ne": "160529000012026NE000345",
-       "favorecido": "TERRA NOVA ALIMENTOS & BEBIDAS LTDA",
        "valor": 870.0,
-       "dias": 110
+       "dias": 110,
+       "favorecido": "TERRA NOVA ALIMENTOS & BEBIDAS LTDA"
       },
       {
        "ne": "160529000012026NE000383",
-       "favorecido": "CLARO S.A.",
        "valor": 750.0,
-       "dias": 91
+       "dias": 91,
+       "favorecido": "CLARO S.A."
       },
       {
        "ne": "160529000012026NE000402",
-       "favorecido": "GCM COMERCIAL LTDA",
        "valor": 726.2,
-       "dias": 77
+       "dias": 77,
+       "favorecido": "GCM COMERCIAL LTDA"
       }
      ]
     },
@@ -21273,177 +21273,177 @@
      "itens": [
       {
        "ne": "167529000012026NE000141",
-       "favorecido": "MINAS STEEL MECANICA E COMERCIO LTDA",
        "valor": 48133.36,
-       "dias": 221
+       "dias": 221,
+       "favorecido": "MINAS STEEL MECANICA E COMERCIO LTDA"
       },
       {
        "ne": "167529000012026NE000380",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
        "valor": 26181.59,
-       "dias": 68
+       "dias": 68,
+       "favorecido": "CAMALEAO ENGENHARIA LTDA"
       },
       {
        "ne": "167529000012026NE000449",
-       "favorecido": "HQI SAUDE - SERVICOS MEDICOS LTDA",
        "valor": 21583.0,
-       "dias": 21
+       "dias": 21,
+       "favorecido": "HQI SAUDE - SERVICOS MEDICOS LTDA"
       },
       {
        "ne": "167529000012026NE000389",
-       "favorecido": "META PAPER COMERCIO DE PAPEIS E INSUMOS LTDA",
        "valor": 21078.04,
-       "dias": 53
+       "dias": 53,
+       "favorecido": "META PAPER COMERCIO DE PAPEIS E INSUMOS LTDA"
       },
       {
        "ne": "167529000012026NE000338",
-       "favorecido": "CLINICA DE OFTALMOLOGIA DE OSASCO LTDA",
        "valor": 3723.29,
-       "dias": 105
+       "dias": 105,
+       "favorecido": "CLINICA DE OFTALMOLOGIA DE OSASCO LTDA"
       },
       {
        "ne": "167529000012026NE000388",
-       "favorecido": "KLAS SUPRIMENTOS LTDA",
        "valor": 3564.6,
-       "dias": 57
+       "dias": 57,
+       "favorecido": "KLAS SUPRIMENTOS LTDA"
       },
       {
        "ne": "167529000012026NE000436",
-       "favorecido": "ECOLAB QUIMICA LTDA",
        "valor": 3211.0,
-       "dias": 33
+       "dias": 33,
+       "favorecido": "ECOLAB QUIMICA LTDA"
       },
       {
        "ne": "167529000012026NE000327",
-       "favorecido": "61.634.664 MARIA DE FATIMA DA COSTA SILVA",
        "valor": 3163.93,
-       "dias": 130
+       "dias": 130,
+       "favorecido": "61.634.664 MARIA DE FATIMA DA COSTA SILVA"
       },
       {
        "ne": "167529000012026NE000326",
-       "favorecido": "61.634.664 MARIA DE FATIMA DA COSTA SILVA",
        "valor": 3003.34,
-       "dias": 130
+       "dias": 130,
+       "favorecido": "61.634.664 MARIA DE FATIMA DA COSTA SILVA"
       },
       {
        "ne": "167529000012026NE000455",
-       "favorecido": "EMERSON TOMAZETTI GARLET",
        "valor": 2354.0,
-       "dias": 4
+       "dias": 4,
+       "favorecido": "EMERSON TOMAZETTI GARLET"
       },
       {
        "ne": "167529000012026NE000457",
-       "favorecido": "CLEITON DE OLIVEIRA ROSA",
        "valor": 2354.0,
-       "dias": 4
+       "dias": 4,
+       "favorecido": "CLEITON DE OLIVEIRA ROSA"
       },
       {
        "ne": "167529000012026NE000409",
-       "favorecido": "KLAS SUPRIMENTOS LTDA",
        "valor": 2053.85,
-       "dias": 35
+       "dias": 35,
+       "favorecido": "KLAS SUPRIMENTOS LTDA"
       },
       {
        "ne": "167529000012026NE000437",
-       "favorecido": "TORCMETAL COMERCIO E SERVICOS DE MAQUINAS EQUIPAMENTOS",
        "valor": 1786.4,
-       "dias": 33
+       "dias": 33,
+       "favorecido": "TORCMETAL COMERCIO E SERVICOS DE MAQUINAS EQUIPAMENTOS"
       },
       {
        "ne": "167529000012026NE000387",
-       "favorecido": "CBD DISTRIBUIDORA OFICIAL DE MEDICAMENTOS E MATERIAIS",
        "valor": 1551.0,
-       "dias": 57
+       "dias": 57,
+       "favorecido": "CBD DISTRIBUIDORA OFICIAL DE MEDICAMENTOS E MATERIAIS"
       },
       {
        "ne": "167529000012026NE000202",
-       "favorecido": "T.K.S. SISTEMAS HOSPITALARES E CONSULTORIOS MEDICOS LTD",
        "valor": 1534.54,
-       "dias": 208
+       "dias": 208,
+       "favorecido": "T.K.S. SISTEMAS HOSPITALARES E CONSULTORIOS MEDICOS LTD"
       },
       {
        "ne": "167529000012026NE000328",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
        "valor": 1299.91,
-       "dias": 127
+       "dias": 127,
+       "favorecido": "CAMALEAO ENGENHARIA LTDA"
       },
       {
        "ne": "167529000012026NE000458",
-       "favorecido": "LUCAS VIANNA GAMA",
        "valor": 1177.0,
-       "dias": 4
+       "dias": 4,
+       "favorecido": "LUCAS VIANNA GAMA"
       },
       {
        "ne": "167529000012026NE000456",
-       "favorecido": "WELLINGTON ROSA JUNIOR",
        "valor": 1166.4,
-       "dias": 4
+       "dias": 4,
+       "favorecido": "WELLINGTON ROSA JUNIOR"
       },
       {
        "ne": "167529000012026NE000454",
-       "favorecido": "CARLOS EDUARDO GOMES DO NASCIMENTO",
        "valor": 1147.62,
-       "dias": 4
+       "dias": 4,
+       "favorecido": "CARLOS EDUARDO GOMES DO NASCIMENTO"
       },
       {
        "ne": "167529000012026NE000459",
-       "favorecido": "WELLINGTON JEAN DE OLIVEIRA",
        "valor": 1039.4,
-       "dias": 4
+       "dias": 4,
+       "favorecido": "WELLINGTON JEAN DE OLIVEIRA"
       },
       {
        "ne": "167529000012026NE000340",
-       "favorecido": "T.K.S. SISTEMAS HOSPITALARES E CONSULTORIOS MEDICOS LTD",
        "valor": 1014.07,
-       "dias": 105
+       "dias": 105,
+       "favorecido": "T.K.S. SISTEMAS HOSPITALARES E CONSULTORIOS MEDICOS LTD"
       },
       {
        "ne": "167529000012026NE000410",
-       "favorecido": "KLAS SUPRIMENTOS LTDA",
        "valor": 962.1,
-       "dias": 35
+       "dias": 35,
+       "favorecido": "KLAS SUPRIMENTOS LTDA"
       },
       {
        "ne": "167529000012026NE000098",
-       "favorecido": "59.999.498 MARCIO AGUIAR BRAGA",
        "valor": 960.0,
-       "dias": 249
+       "dias": 249,
+       "favorecido": "59.999.498 MARCIO AGUIAR BRAGA"
       },
       {
        "ne": "167529000012026NE000308",
-       "favorecido": "T.K.S. SISTEMAS HOSPITALARES E CONSULTORIOS MEDICOS LTD",
        "valor": 593.04,
-       "dias": 133
+       "dias": 133,
+       "favorecido": "T.K.S. SISTEMAS HOSPITALARES E CONSULTORIOS MEDICOS LTD"
       },
       {
        "ne": "167529000012026NE000397",
-       "favorecido": "CLINICA DE OFTALMOLOGIA DE OSASCO LTDA",
        "valor": 590.71,
-       "dias": 47
+       "dias": 47,
+       "favorecido": "CLINICA DE OFTALMOLOGIA DE OSASCO LTDA"
       },
       {
        "ne": "167529000012026NE000461",
-       "favorecido": "INOVABRAS PRODUTOS INTELIGENTES LTDA",
        "valor": 504.0,
-       "dias": 0
+       "dias": 0,
+       "favorecido": "INOVABRAS PRODUTOS INTELIGENTES LTDA"
       },
       {
        "ne": "167529000012026NE000447",
-       "favorecido": "T.K.S. SISTEMAS HOSPITALARES E CONSULTORIOS MEDICOS LTD",
        "valor": 457.68,
-       "dias": 21
+       "dias": 21,
+       "favorecido": "T.K.S. SISTEMAS HOSPITALARES E CONSULTORIOS MEDICOS LTD"
       },
       {
        "ne": "167529000012026NE000453",
-       "favorecido": "SANDPLAST COMERCIO DE PLASTICOS LTDA",
        "valor": 450.0,
-       "dias": 19
+       "dias": 19,
+       "favorecido": "SANDPLAST COMERCIO DE PLASTICOS LTDA"
       },
       {
        "ne": "167529000012026NE000299",
-       "favorecido": "CLINICA CIRURGICA JANDIRA LTDA",
        "valor": 0.6,
-       "dias": 133
+       "dias": 133,
+       "favorecido": "CLINICA CIRURGICA JANDIRA LTDA"
       }
      ]
     },
@@ -21458,69 +21458,69 @@
      "itens": [
       {
        "ne": "167529000012026NE000141",
-       "favorecido": "MINAS STEEL MECANICA E COMERCIO LTDA",
        "valor": 48133.36,
-       "dias": 221
+       "dias": 221,
+       "favorecido": "MINAS STEEL MECANICA E COMERCIO LTDA"
       },
       {
        "ne": "167529000012026NE000380",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
        "valor": 26181.59,
-       "dias": 68
+       "dias": 68,
+       "favorecido": "CAMALEAO ENGENHARIA LTDA"
       },
       {
        "ne": "167529000012026NE000338",
-       "favorecido": "CLINICA DE OFTALMOLOGIA DE OSASCO LTDA",
        "valor": 3723.29,
-       "dias": 105
+       "dias": 105,
+       "favorecido": "CLINICA DE OFTALMOLOGIA DE OSASCO LTDA"
       },
       {
        "ne": "167529000012026NE000327",
-       "favorecido": "61.634.664 MARIA DE FATIMA DA COSTA SILVA",
        "valor": 3163.93,
-       "dias": 130
+       "dias": 130,
+       "favorecido": "61.634.664 MARIA DE FATIMA DA COSTA SILVA"
       },
       {
        "ne": "167529000012026NE000326",
-       "favorecido": "61.634.664 MARIA DE FATIMA DA COSTA SILVA",
        "valor": 3003.34,
-       "dias": 130
+       "dias": 130,
+       "favorecido": "61.634.664 MARIA DE FATIMA DA COSTA SILVA"
       },
       {
        "ne": "167529000012026NE000202",
-       "favorecido": "T.K.S. SISTEMAS HOSPITALARES E CONSULTORIOS MEDICOS LTD",
        "valor": 1534.54,
-       "dias": 208
+       "dias": 208,
+       "favorecido": "T.K.S. SISTEMAS HOSPITALARES E CONSULTORIOS MEDICOS LTD"
       },
       {
        "ne": "167529000012026NE000328",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
        "valor": 1299.91,
-       "dias": 127
+       "dias": 127,
+       "favorecido": "CAMALEAO ENGENHARIA LTDA"
       },
       {
        "ne": "167529000012026NE000340",
-       "favorecido": "T.K.S. SISTEMAS HOSPITALARES E CONSULTORIOS MEDICOS LTD",
        "valor": 1014.07,
-       "dias": 105
+       "dias": 105,
+       "favorecido": "T.K.S. SISTEMAS HOSPITALARES E CONSULTORIOS MEDICOS LTD"
       },
       {
        "ne": "167529000012026NE000098",
-       "favorecido": "59.999.498 MARCIO AGUIAR BRAGA",
        "valor": 960.0,
-       "dias": 249
+       "dias": 249,
+       "favorecido": "59.999.498 MARCIO AGUIAR BRAGA"
       },
       {
        "ne": "167529000012026NE000308",
-       "favorecido": "T.K.S. SISTEMAS HOSPITALARES E CONSULTORIOS MEDICOS LTD",
        "valor": 593.04,
-       "dias": 133
+       "dias": 133,
+       "favorecido": "T.K.S. SISTEMAS HOSPITALARES E CONSULTORIOS MEDICOS LTD"
       },
       {
        "ne": "167529000012026NE000299",
-       "favorecido": "CLINICA CIRURGICA JANDIRA LTDA",
        "valor": 0.6,
-       "dias": 133
+       "dias": 133,
+       "favorecido": "CLINICA CIRURGICA JANDIRA LTDA"
       }
      ]
     },
@@ -21543,58 +21543,58 @@
      "itens": [
       {
        "ne": "160529000012025NE000657",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
-       "valor": 159059.44
+       "valor": 159059.44,
+       "favorecido": "CAMALEAO ENGENHARIA LTDA"
       },
       {
        "ne": "160529000012025NE000653",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
-       "valor": 50112.66
+       "valor": 50112.66,
+       "favorecido": "CAMALEAO ENGENHARIA LTDA"
       },
       {
        "ne": "160529000012025NE000564",
-       "favorecido": "GTF COMERCIO DE PECAS E SERVICOS LTDA",
-       "valor": 42240.0
+       "valor": 42240.0,
+       "favorecido": "GTF COMERCIO DE PECAS E SERVICOS LTDA"
       },
       {
        "ne": "160529000012025NE000443",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
-       "valor": 28729.26
+       "valor": 28729.26,
+       "favorecido": "CAMALEAO ENGENHARIA LTDA"
       },
       {
        "ne": "160529000012025NE000654",
-       "favorecido": "CAMALEAO ENGENHARIA LTDA",
-       "valor": 28256.24
+       "valor": 28256.24,
+       "favorecido": "CAMALEAO ENGENHARIA LTDA"
       },
       {
        "ne": "160529000012025NE000205",
-       "favorecido": "SUPER FINISHING DO BRASIL COMERCIAL LTDA.",
-       "valor": 23076.05
+       "valor": 23076.05,
+       "favorecido": "SUPER FINISHING DO BRASIL COMERCIAL LTDA."
       },
       {
        "ne": "160529000012025NE000507",
-       "favorecido": "GASBALL ARMAZENADORA E DISTRIBUIDORA LTDA",
-       "valor": 4935.5
+       "valor": 4935.5,
+       "favorecido": "GASBALL ARMAZENADORA E DISTRIBUIDORA LTDA"
       },
       {
        "ne": "160529000012025NE000609",
-       "favorecido": "EMPRESA BRASIL DE COMUNICACAO S.A",
-       "valor": 2000.0
+       "valor": 2000.0,
+       "favorecido": "EMPRESA BRASIL DE COMUNICACAO S.A"
       },
       {
        "ne": "160529000012025NE000345",
-       "favorecido": "CLARO S.A.",
-       "valor": 557.8
+       "valor": 557.8,
+       "favorecido": "CLARO S.A."
       },
       {
        "ne": "160529000012025NE000493",
-       "favorecido": "CLARO S.A.",
-       "valor": 420.0
+       "valor": 420.0,
+       "favorecido": "CLARO S.A."
       },
       {
        "ne": "160529000012025NE000585",
-       "favorecido": "CLARO S.A.",
-       "valor": 420.0
+       "valor": 420.0,
+       "favorecido": "CLARO S.A."
       }
      ]
     },
@@ -21617,18 +21617,18 @@
      "itens": [
       {
        "ne": "167529000012025NE000009",
-       "favorecido": "SUPER FINISHING DO BRASIL COMERCIAL LTDA.",
-       "valor": 84479.33
+       "valor": 84479.33,
+       "favorecido": "SUPER FINISHING DO BRASIL COMERCIAL LTDA."
       },
       {
        "ne": "167529000012025NE000466",
-       "favorecido": "THADIG INDUSTRIA MECANICA LTDA",
-       "valor": 4900.0
+       "valor": 4900.0,
+       "favorecido": "THADIG INDUSTRIA MECANICA LTDA"
       },
       {
        "ne": "167529000012025NE000404",
-       "favorecido": "BIGI LAVANDERIA LTDA",
-       "valor": 4200.0
+       "valor": 4200.0,
+       "favorecido": "BIGI LAVANDERIA LTDA"
       }
      ]
     },
@@ -21643,21 +21643,21 @@
      "itens": [
       {
        "ne": "160529000012026NE000484",
-       "favorecido": "PEDRO HENRIQUE DE CASTRO PAULO",
        "valor": 95.0,
-       "dias": 28
+       "dias": 28,
+       "favorecido": "PEDRO HENRIQUE DE CASTRO PAULO"
       },
       {
        "ne": "160529000012026NE000490",
-       "favorecido": "NILZETE SALLES MACHADO COMERCIO DE MATERIAIS ELETRICOS",
        "valor": 81.0,
-       "dias": 26
+       "dias": 26,
+       "favorecido": "NILZETE SALLES MACHADO COMERCIO DE MATERIAIS ELETRICOS"
       },
       {
        "ne": "160529000012026NE000491",
-       "favorecido": "RM COMERCIO DE MERCADORIAS E MATERIAIS LTDA",
        "valor": 58.4,
-       "dias": 26
+       "dias": 26,
+       "favorecido": "RM COMERCIO DE MERCADORIAS E MATERIAIS LTDA"
       }
      ]
     },
@@ -21672,9 +21672,9 @@
      "itens": [
       {
        "ne": "167529000012026NE000299",
-       "favorecido": "CLINICA CIRURGICA JANDIRA LTDA",
        "valor": 0.6,
-       "dias": 133
+       "dias": 133,
+       "favorecido": "CLINICA CIRURGICA JANDIRA LTDA"
       }
      ]
     }
