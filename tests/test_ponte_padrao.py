@@ -377,3 +377,32 @@ def test_saneamento_so_toca_texto_livre_com_cpf():
                         "process.stdout.write(JSON.stringify(n.map(x=>c.ponteTGSanearTipo_(x))))", str(RODAR)],
                        capture_output=True, text=True, encoding="utf-8")
     assert json.loads(r.stdout) == ["utf8", "tg", "tg", "tg", None, None, None, None, None], r.stderr
+
+
+# ---------------------------------------------------------------- auditoria às cegas do LOG-142 (02/12/2026)
+
+def _mascarar(texto):
+    r = subprocess.run([NODE, "-e", "const r=require(process.argv[1]);const c=r.carregar(null);"
+                        "process.stdout.write(c.ponteTGMascararCpf_(process.argv[2]))", str(RODAR), texto],
+                       capture_output=True, text=True, encoding="utf-8")
+    assert r.returncode == 0, r.stderr
+    return r.stdout
+
+
+def test_mascara_nao_junta_celulas_nem_toca_valor_decimal():
+    """No texto inteiro, tabulação e quebra de linha não são separador; ddddddddd.dd é valor, não CPF."""
+    assert _mascarar("123\t456\t789\t01") == "123\t456\t789\t01"
+    assert _mascarar("123\n456\n789\n01") == "123\n456\n789\n01"
+    assert _mascarar('"(123456789.01)"') == '"(123456789.01)"'
+    assert _mascarar("CPF 529.982.247-25") == "CPF ***.982.247-**"
+    assert _mascarar("CPF 529 982 247 25") == "CPF ***.982.247-**"
+    assert _mascarar("CPF 52998224725.") == "CPF ***.982.247-**."
+
+
+def test_copiar_le_utf8_sem_bom_sem_corromper_acento(tmp_path):
+    ent = tmp_path / "regua.csv"
+    ent.write_bytes("UG,NC - Descrição,Valor\r\n160285,DIÁRIA FICTÍCIA 52998224725,10\r\n".encode())
+    sai = tmp_path / "saida.csv"
+    node("copiar", ent, sai)
+    t = sai.read_text(encoding="utf-8")
+    assert "Descrição" in t and "DIÁRIA FICTÍCIA ***.982.247-**" in t

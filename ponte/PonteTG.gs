@@ -1,5 +1,6 @@
 /**
- * PonteTG.gs (v1.2, 02dez2026: CPF mascarado também no texto livre — «Item Informação» da informação complementar e
+ * PonteTG.gs (v1.3, 02dez2026: auditoria às cegas do LOG-142 — a máscara não usa tabulação nem quebra de linha como
+ *   separador e não toca valor decimal ddddddddd.dd; CSV sem BOM em UTF-8 válido é lido como UTF-8; v1.2, 02dez2026: CPF mascarado também no texto livre — «Item Informação» da informação complementar e
  *   «NC - Descrição» dos relatórios copiados (régua e crédito) —, e ponteTGSanearPasta() para regravar os arquivos já
  *   gravados; P-022 do PAINEL GOF DF; v1.1, 01dez2026: correções da auditoria independente — A liquidar exige o corte, erro na Emissão não
  *   derruba as outras assinaturas, linha de largura diferente do cabeçalho recusa o arquivo, UTF-16 sem BOM, trava de
@@ -37,7 +38,7 @@
  * As funções marcadas PURA não usam serviço do Google e são testadas no CI (tests/test_ponte_padrao.py).
  */
 
-var PONTE_TG_VERSAO = 'PonteTG v1.2 (02dez2026)';
+var PONTE_TG_VERSAO = 'PonteTG v1.3 (02dez2026)';
 var PONTE_TG_REMETENTE = 'naoresponda@serpro.gov.br';
 var PONTE_TG_FUSO = 'America/Sao_Paulo';
 /** Rótulos de pessoa no cabeçalho do TG. Igual ao RE_PESSOA do motor (gof_rp_por_ano.py). */
@@ -63,8 +64,13 @@ var PONTE_TG_TIPOS = {
 /** PURA: CPF de 11 dígitos, com ou sem separador (ponto, espaço, travessão; hífen, ponto ou barra antes do DV)
  *  -> ***.ddd.ddd-** ; CNPJ não é tocado. Igual a gof_config.mascarar_cpf do motor. */
 function ponteTGMascararCpf_(texto) {
-  return String(texto).replace(/(^|[^\d*])(\d{3})[\s.–—]?(\d{3})[\s.–—]?(\d{3})[\s.\-–—\/]?(\d{2})(?![\d*])/g,
-    function (m, pre, a, b, c) { return pre + '***.' + b + '.' + c + '-**'; });
+  // separador só espaço, ponto ou travessão (v1.3: nunca tabulação nem quebra de linha, que juntariam células vizinhas no
+  // texto inteiro); 11 dígitos sem separador e com ponto antes dos 2 últimos é valor decimal (123456789.01), não CPF
+  return String(texto).replace(/(^|[^\d*])(\d{3})([ .–—]?)(\d{3})([ .–—]?)(\d{3})([ .\-–—\/]?)(\d{2})(?![\d*])/g,
+    function (m, pre, a, s1, b, s2, c, s3) {
+      if (!s1 && !s2 && s3 === '.') return m;
+      return pre + '***.' + b + '.' + c + '-**';
+    });
 }
 
 /** PURA: linhas -> TSV com todos os campos entre aspas (aspas internas dobradas). */
@@ -326,7 +332,9 @@ function ponteTGTexto_(blob) {
   }
   if (b.length >= 3 && (b[0] & 255) === 0xEF && (b[1] & 255) === 0xBB && (b[2] & 255) === 0xBF) return blob.getDataAsString('UTF-8');
   if (b.length >= 4 && b[0] !== 0 && b[1] === 0 && b[2] !== 0 && b[3] === 0) return blob.getDataAsString('UTF-16LE'); // UTF-16 sem BOM
-  return blob.getDataAsString('ISO-8859-1');
+  // sem BOM: UTF-8 se decodificar sem caractere inválido (v1.3); senão Latin-1 (exportação manual do TG)
+  var u = blob.getDataAsString('UTF-8');
+  return u.indexOf('\uFFFD') < 0 ? u : blob.getDataAsString('ISO-8859-1');
 }
 
 function ponteTGDia_(data) {
