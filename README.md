@@ -30,7 +30,7 @@
 <a href="#o-caminho-do-dinheiro">Dinheiro</a> ·
 <a href="#as-três-omds-cada-uma-com-duas-ug">OMDS</a> ·
 <a href="#um-dia-de-carga">Dia de carga</a> ·
-<a href="#o-que-a-df-tem-e-o-painel-mãe-não-tem">DF × painel-mãe</a> ·
+<a href="#o-que-a-df-tem-e-o-painel-da-baaplog-não-tem">DF × BaApLog</a> ·
 <a href="#os-avisos-do-encerramento">Avisos</a> ·
 <a href="#contratos-lei-prazo-e-fiscais">Contratos</a> ·
 <a href="#como-saber-todo-dia-que-está-funcionando">Saúde</a> ·
@@ -243,9 +243,9 @@ Medido em 27, 28 e 29/11/2026, em horário de Brasília:
 
 ---
 
-## O que a DF tem e o painel-mãe não tem
+## O que a DF tem e o painel da BaApLog não tem
 
-O motor é o mesmo do [painel GOF-BaApLog](https://github.com/marcelosaldanha-1978/painel-gof-baaplog), configurado por `config/om.json`. A DF liga blocos que lá estão desligados ou não existem (`rp_por_ano`, `contratos` e `vedados_rpnp`) e recebeu recursos que ainda não foram portados para lá.
+Desde 01/12/2026 este repositório é o **código padrão dos painéis GOF** (motor em `motor/`, ponte do TG em `ponte/`). O [painel GOF-BaApLog](https://github.com/marcelosaldanha-1978/painel-gof-baaplog) é espelho: recebe as mudanças daqui por PR, com teste de ouro que prova a saída dele idêntica. Cada OM usa o mesmo código e troca só a configuração (`config/om.json` e `ponte/config/<om>.gs`). A DF liga blocos que lá estão desligados ou não existem (`rp_por_ano`, `contratos` e `vedados_rpnp`) e tem recursos que ainda não foram espelhados lá.
 
 | Recurso | DF | Onde no código |
 |---|---|---|
@@ -256,7 +256,7 @@ O motor é o mesmo do [painel GOF-BaApLog](https://github.com/marcelosaldanha-19
 | **Contratos vigentes** da UASG de cada OMDS, com fornecedor, prazo e valor global como teto, em lista compacta | ✅ | `motor/gof_contratos.py` |
 | **Lei, termo vigente, vigência e limite legal** de cada contrato | ✅ natureza conferida na tabela; contrato novo com natureza presumida até a confirmação | `motor/gof_vigencia.py`, `config/contratos_natureza.json` e `motor/contratos_a_classificar.py` |
 | **Gestor e fiscais** de cada contrato, sem CPF, com o BI | ✅ | `gof_contratos.responsaveis()` |
-| Carteira GCALC, atas do PNCP, capacidade em atas, dispensa e vínculo NE → pregão | ⛔ retirados em 30/11/2026 | blocos só do painel-mãe; o código e os workflows saíram deste repositório e ficam no histórico do git |
+| Carteira GCALC, atas do PNCP, capacidade em atas, dispensa e vínculo NE → pregão | ⛔ retirados em 30/11/2026 | blocos só do painel da BaApLog; o código e os workflows saíram deste repositório e ficam no histórico do git |
 
 ---
 
@@ -520,4 +520,4 @@ python motor/prova_navegador.py --saida saida        # portão 6
 
 <sub>As figuras são SVG animados só por CSS, sem script, com variante clara e escura; quem pede menos movimento no sistema operacional vê cada uma parada no estado final. Os diagramas em Mermaid são desenhados pelo próprio GitHub. As figuras saem de <code>docs/figuras/gerar.py</code>, que lê os dados e o config deste repositório; valores marcados como exemplo nas figuras são ilustrativos.</sub>
 
-<sub>Cadeia isolada da BaApLog: repositório, conta de serviço, pasta do Drive, assuntos de e-mail e token de disparo próprios. Este repositório é a fonte do <b>código</b> do painel da DF; a governança e as decisões ficam na pasta do projeto. Segurança: <a href="SECURITY.md">SECURITY.md</a>. Normas: Lei nº 4.320/1964, Lei nº 8.666/1993, Lei nº 10.520/2002, Lei nº 14.133/2021, Lei Complementar nº 198/2023, Decreto nº 93.872/1986, Decreto nº 11.246/2022, IN SEGES/MPDG nº 5/2017, IN SEGES/ME nº 98/2022 e Portaria SEF/C Ex nº 399/2026.</sub>
+<sub>Cadeia isolada da BaApLog: repositório, conta de serviço, pasta do Drive, assuntos de e-mail e token de disparo próprios. Este repositório é a fonte do <b>código padrão dos painéis GOF</b> e do painel da DF; a governança e as decisões ficam na pasta do projeto. Segurança: <a href="SECURITY.md">SECURITY.md</a>. Normas: Lei nº 4.320/1964, Lei nº 8.666/1993, Lei nº 10.520/2002, Lei nº 14.133/2021, Lei Complementar nº 198/2023, Decreto nº 93.872/1986, Decreto nº 11.246/2022, IN SEGES/MPDG nº 5/2017, IN SEGES/ME nº 98/2022 e Portaria SEF/C Ex nº 399/2026.</sub>
