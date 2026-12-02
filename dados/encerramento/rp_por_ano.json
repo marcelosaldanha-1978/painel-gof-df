@@ -383,7 +383,15 @@
    "ne": "160336000012025NE000496",
    "ano": 2025,
    "favorecido": "IVG BRASIL LTDA",
-   "a_liquidar": 64651068.6
+   "a_liquidar": 64651068.6,
+   "inscrito": 64651068.6,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "44.90.52.53 CARRO DE COMBATE. 20 (VINTE) VIATURAS BLINDADA MULTITAREFA - LEVE SOBRE RODAS (VBMT - LSR) 4X4 PARCELA MAT 4 ENTREG (05) E PARCELA MAT 5 ENTREG (15). CTR Nº 05/2024-DF. VBMT-LSR 4X4 GUAICURUS. DFD Nº 147/2024 (PCA 2025). CONF DIEX SIMPL Nº 1882-SGC/DO/SUBDIR/DF, DE 17DEZ25. 2025NC002144 EME, DE 16DEZ25.",
+   "chave": "16033606000052024 - UASG MINUTA: 160336",
+   "modalidade": "06 · DISPENSA DE LICITACAO"
   },
   {
    "omds": "DF",
@@ -391,7 +399,15 @@
    "ne": "160336000012024NE000125",
    "ano": 2024,
    "favorecido": "CONSORCIO FORCA TERRESTRE",
-   "a_liquidar": 23710212.22
+   "a_liquidar": 23710212.22,
+   "inscrito": 25318620.69,
+   "liquidado": 1608408.47,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "44.90.39.05 - SERVICOS TECNICOS PROFISSIONAIS - SERVICO DE MODERNIZACAO DE 04 (QUATRO) VIATURAS BLINDADAS DE RECONHECIMENTO MEDIA SOBRE RODAS - EE-9 CASCAVEL. CONTRATO 03/2022-DF. CONF DIEX 2752-PRG EE F BLD/EPEX/EME, 04ABR24, DIEX Nº 2760-SEGER/6 SCH/EME DE 09ABR24 E DIEX Nº 29-SGC/DO/SUBDIR/DF, DE 17ABR24 DO MDNZ CASC GESTOR 03/22. 2024NC401012 DE 15ABR24 DO DCT (160035).",
+   "chave": "16033603000032022 - UASG MINUTA: 160336",
+   "modalidade": "04 · CONCORRENCIA"
   },
   {
    "omds": "DF",
@@ -399,7 +415,15 @@
    "ne": "160336000012025NE000424",
    "ano": 2025,
    "favorecido": "ARES AEROESPACIAL E DEFESA S.A.",
-   "a_liquidar": 18453078.6
+   "a_liquidar": 18453078.6,
+   "inscrito": 19286477.82,
+   "liquidado": 833399.22,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "44.90.39.05 SERVICOS TECNICOS PROFISSIONAIS. ATUALIZACAO TECNOLOGICA SARC UT30BR PARA A VERSAO UT30BR22 (PROTOTIPOS).  CTT 01/2023-DF. INEX Nº 01/2023-DF. DIEX Nº 1548 SGC/DO/SUBDIR/DF, DE 30OUT25. 2025NC403953 DCT, DE 29OUT25.",
+   "chave": "16033607000012023 - UASG MINUTA: 160336",
+   "modalidade": "07 · INEXIGIBILIDADE"
   },
   {
    "omds": "DF",
@@ -407,7 +431,15 @@
    "ne": "160336000012024NE000505",
    "ano": 2024,
    "favorecido": "IVG BRASIL LTDA",
-   "a_liquidar": 16162767.15
+   "a_liquidar": 16162767.15,
+   "inscrito": 19358576.99,
+   "liquidado": 3195809.84,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "44.90.52.53 - CARRO DE COMBATE - 01 (UMA) VIATURA BLINDADA MULTITAREFA - LEVE SOBRE RODAS (VBMT - LSR) 4X4 (1A) PARC MAT 1 E 05 (CINCO)VIATURAS BLINDADAS MULTITAREFA - LEVE SOBRE RODAS (VBMT - LSR) 4X4 (1A) PARC MAT 2  , CTT Nº 05/2024-DF VBMT-LSR 4X4 GUAICURUS. CONF SOLICITADO NO DIEX SIMPLIFICADO Nº 200-SGC/DO/SUBDIR/DF DE 03DEZ24.2024NC001447 DE 20SET24, 2024NC001832 DE 23OUT24 E 2024NC002341 DE 03DEZ24 AMBAS DO EME (160507).",
+   "chave": "16033606000052024 - UASG MINUTA: 160336",
+   "modalidade": "06 · DISPENSA DE LICITACAO"
   },
   {
    "omds": "DF",
@@ -415,7 +447,15 @@
    "ne": "160336000012025NE000311",
    "ano": 2025,
    "favorecido": "CONSORCIO FORCA TERRESTRE",
-   "a_liquidar": 15873789.76
+   "a_liquidar": 15873789.76,
+   "inscrito": 15873789.76,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "44.90.39.05. SERVICOS TECNICOS PROFISSIONAIS. CONTRATACAO DE LOTE PILOTO 03 (TRES UNIDADES) VIATURAS BLINDADAS DE RECONHECIMENTO MEDIA SOBRE RODAS - EE-9 CASCAVEL, DE ACORDO COM CONTRATO 03/2022-DF. CONF DIEX 11254 PRG EE F BLD/EPEX/EME, DE 12AGO25, DIEX SIMPLIFICADO Nº 11414 SERGER/6 SCH/EME, DE 14AGO25 E DIEX Nº 2967 SGC/DO/SUBDIR/DF, DE 20AGO25. 2025NC402631 DCT, DE 15AGO25.",
+   "chave": "16033603000032022 - UASG MINUTA: 160336",
+   "modalidade": "04 · CONCORRENCIA"
   },
   {
    "omds": "DF",
@@ -423,7 +463,15 @@
    "ne": "160336000012025NE000132",
    "ano": 2025,
    "favorecido": "IVG BRASIL LTDA",
-   "a_liquidar": 9697660.29
+   "a_liquidar": 9697660.29,
+   "inscrito": 9697660.29,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "44.90.52.53 - CARRO DE COMBATE - 03 (TRES) VIATURAS BLINDADAS MULTITAREFA - LEVE SOBRE RODAS (VBMT - LSR) 4X4 PARC MAT 2 ENTREG (1A) CTT Nº 05/2024-DF. VBMT-LSR 4X4 GUAICURUS. DFD Nº 147/2024 (PCA 2025) . CONF SOL DIEX SIMPL Nº 567-SGC/DO/SUBDIR/DF  DE 19MAIO25. 2025NC000443, DE 16MAIO25 DO EME (160507).",
+   "chave": "16033606000052024 - UASG MINUTA: 160336",
+   "modalidade": "06 · DISPENSA DE LICITACAO"
   },
   {
    "omds": "DF",
@@ -431,7 +479,15 @@
    "ne": "160336000012025NE000426",
    "ano": 2025,
    "favorecido": "IVG BRASIL LTDA",
-   "a_liquidar": 3510272.87
+   "a_liquidar": 3510272.87,
+   "inscrito": 4487093.11,
+   "liquidado": 976820.24,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "33.90.39.05 SERVICOS TECNICOS PROFISSIONAIS. CONTRATACAO DE SUPORTE LOGISTICO INICIAL PARA AS VBMT-LSR 4X4. REF CONTRATO Nº 04/2023-DF. CONF DIEX SIMPLIFICADO Nº 1549 DO/SUBDIR/DF/DIRECAO, DE 30OUT25. 2025NC403950 DCT, DE 29OUT25.",
+   "chave": "16033607000042023 - UASG MINUTA: 160336",
+   "modalidade": "07 · INEXIGIBILIDADE"
   },
   {
    "omds": "DF",
@@ -439,7 +495,15 @@
    "ne": "160336000012024NE000426",
    "ano": 2024,
    "favorecido": "IVG BRASIL LTDA",
-   "a_liquidar": 3232553.43
+   "a_liquidar": 3232553.43,
+   "inscrito": 3232553.43,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "44.90.52.53 - CARRO DE COMBATE - REFERENTE A PARCELA MAT 2 - 01 (UMA) VIATURAS BLINDADAS MULTITAREFA - LEVE SOBRE RODAS (VBMT - LSR) 4X4 (ENTREGAVEL 1A). DL 12/2024-DF, CTT Nº 05/2024-DF VBMT-LSR 4X4 GUAICURUS, CONF SOL DIEX SIMPLIFICADO Nº 142-SGC/DO/SUBDIR/DF, 08OUT24.  2024NC001402 DE 17SET24 E 2024NC001661 DE 09OUT24 AMBAS DO EME (160507).",
+   "chave": "16033606000052024 - UASG MINUTA: 160336",
+   "modalidade": "06 · DISPENSA DE LICITACAO"
   },
   {
    "omds": "DF",
@@ -447,7 +511,15 @@
    "ne": "160336000012024NE000445",
    "ano": 2024,
    "favorecido": "IVG BRASIL LTDA",
-   "a_liquidar": 3232553.43
+   "a_liquidar": 3232553.43,
+   "inscrito": 3232553.43,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "44.90.52.53 - CARRO DE COMBATE 44.90.52.38 - MAQ., FERRAMEN E UTENS DE OFIC - 01 (UMA) VIATURAS BLINDADAS MULTITAREFA - LEVE SOBRE RODAS (VBMT - LSR) 4X4 (1A) E 01 (UM) CONJ DE FERRAMENTAL ESPECIAL DE DIAGNOSE (3C), CTT Nº 05/2024-DF VBMT-LSR 4X4 GUAICURUS. CONF SOLICITADO NO DIEX SIMPLIFICADO Nº 157-SGC/DO/SUBDIR/DF DE 24OUT24. 2024NC001832 DE 23OUT24 DO EME (160507)",
+   "chave": "16033606000052024 - UASG MINUTA: 160336",
+   "modalidade": "06 · DISPENSA DE LICITACAO"
   },
   {
    "omds": "DF",
@@ -455,7 +527,15 @@
    "ne": "160336000012024NE000508",
    "ano": 2024,
    "favorecido": "IVG BRASIL LTDA",
-   "a_liquidar": 3232553.43
+   "a_liquidar": 3232553.43,
+   "inscrito": 3232553.43,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "44.90.52.53 - CARRO DE COMBATE - 01 (UMA) VIATURA BLINDADA MULTITAREFA - LEVE SOBRE RODAS (VBMT - LSR) 4X4 (1A) PARC MAT 2 CTT Nº 05/2024-DF VBMT-LSR 4X4 GUAICURUS. CONF SOLICITADO NO DIEX SIMPLIFICADO Nº 203-SGC/DO/SUBDIR/DF DE 04DEZ24. 2024NC002360, DE 4DEZ24 DO EME (160507).",
+   "chave": "16033606000052024 - UASG MINUTA: 160336",
+   "modalidade": "06 · DISPENSA DE LICITACAO"
   },
   {
    "omds": "DF",
@@ -463,7 +543,15 @@
    "ne": "160336000012025NE000031",
    "ano": 2025,
    "favorecido": "IVG BRASIL LTDA",
-   "a_liquidar": 3232553.43
+   "a_liquidar": 3232553.43,
+   "inscrito": 3232553.43,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "44.90.52.53 - CARRO DE COMBATE - 01 (UMA) VIATURA BLINDADA MULTITAREFA - LEVE SOBRE RODAS (VBMT - LSR) 4X4 PARC MAT 2 ENTREG (1A) CTT Nº 05/2024-DF. VBMT-LSR 4X4 GUAICURUS. DFD Nº 147/2024 (PCA 2025) . CONF SOL DIEX SIMPL Nº 72-SGC/DO/SUBDIR/DF DE 21FEV25. 2025NC400303, DE 18FEV25 DO DCT (160035).",
+   "chave": "16033606000052024 - UASG MINUTA: 160336",
+   "modalidade": "06 · DISPENSA DE LICITACAO"
   },
   {
    "omds": "DF",
@@ -471,7 +559,15 @@
    "ne": "160336000012025NE000082",
    "ano": 2025,
    "favorecido": "IVG BRASIL LTDA",
-   "a_liquidar": 3232553.43
+   "a_liquidar": 3232553.43,
+   "inscrito": 3232553.43,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "44.90.52.53 - CARRO DE COMBATE - 03 (TRES) VIATURAS BLINDADAS MULTITAREFA - LEVE SOBRE RODAS (VBMT - LSR) 4X4 PARC MAT 2 ENTREG (1A) CTT Nº 05/2024-DF. VBMT-LSR 4X4 GUAICURUS. DFD Nº 147/2024 (PCA 2025) . CONF SOL DIEX SIMPL Nº 343-SGC/DO/SUBDIR/DF DE 27MAR25. 2025NC400635, DE 27MAR25 DO DCT (160035).",
+   "chave": "16033606000052024 - UASG MINUTA: 160336",
+   "modalidade": "06 · DISPENSA DE LICITACAO"
   },
   {
    "omds": "DF",
@@ -479,7 +575,15 @@
    "ne": "160336000012025NE000278",
    "ano": 2025,
    "favorecido": "IVG BRASIL LTDA",
-   "a_liquidar": 3232553.43
+   "a_liquidar": 3232553.43,
+   "inscrito": 3232553.43,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "44.90.52.53 - CARRO DE COMBATE - 01 (UMA) VIATURA BLINDADA MULTITAREFA - LEVE SOBRE RODAS (VBMT - LSR) 4X4 PARC MAT 2 ENTREG (1A) CTT Nº 05/2024-DF. VBMT-LSR 4X4 GUAICURUS. DFD Nº 147/2024 (PCA 2025) . CONF SOL DIEX SIMPL Nº 1106-SGC/DO/SUBDIR/DF DE 18AGO25. 2025NC402629, DE 15AGO25 DO DCT (160035).",
+   "chave": "16033606000052024 - UASG MINUTA: 160336",
+   "modalidade": "06 · DISPENSA DE LICITACAO"
   },
   {
    "omds": "DF",
@@ -487,7 +591,15 @@
    "ne": "160336000012025NE000485",
    "ano": 2025,
    "favorecido": "IVG BRASIL LTDA",
-   "a_liquidar": 3232553.43
+   "a_liquidar": 3232553.43,
+   "inscrito": 3232553.43,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "44.90.52.53 - CARRO DE COMBATE - 01 (UMA) VIATURA BLINDADA MULTITAREFA - LEVE SOBRE RODAS (VBMT - LSR) 4X4 PARC MAT 4 ENTREG (15) CTT Nº 05/2024-DF. VBMT-LSR 4X4 GUAICURUS. DFD Nº 147/2024 (PCA 2025) . CONF SOL DIEX SIMPL Nº 1828-SGC/DO/SUBDIR/DF DE 10DEZ25. 2025NC002036 , DE 09DEZ25 DO EME (160507).",
+   "chave": "16033606000052024 - UASG MINUTA: 160336",
+   "modalidade": "06 · DISPENSA DE LICITACAO"
   },
   {
    "omds": "DF",
@@ -495,7 +607,15 @@
    "ne": "160336000012024NE000341",
    "ano": 2024,
    "favorecido": "SERVICO NACIONAL DE APRENDIZAGEM INDUSTRIAL SENAI",
-   "a_liquidar": 2571266.68
+   "a_liquidar": 2571266.68,
+   "inscrito": 2952905.67,
+   "liquidado": 381638.99,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "44.90.39.05 SERVICOS TECNICOS PROFISSIONAIS - PAGAMENTO DE ETAPAS DO DESENVOLVIMENTO DO SIMULADOR DE PROCEDIMENTO PARA MOTORISTA (SPM) GUARANI - CTT Nº 06/2020-DF. CONF DIEX Nº 1471 PRG EE F BLD/EPEX/EME, DE 31JUL24 E DIEX SIMPLIFICADO Nº 90 SGC/DO/SUBDIR/DF, DE 15AGO24. 2024NC402945 DCT, DE 13AGO24.",
+   "chave": "16033606000062020 - UASG MINUTA: 160336",
+   "modalidade": "06 · DISPENSA DE LICITACAO"
   },
   {
    "omds": "AGR",
@@ -503,7 +623,15 @@
    "ne": "167285000012025NE000092",
    "ano": 2025,
    "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
-   "a_liquidar": 2021195.0
+   "a_liquidar": 2021195.0,
+   "inscrito": 3073910.0,
+   "liquidado": 1052715.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2025NC400006 DE 29JAN25/DCT 30/FINALIDADE: (PDT1.5) AQUISICAO DE PECAS, COMPONENTES E MATERIAIS PARA FABRICACAO DE MRT 60 MM (AGR). ATENDE DIEX SIMPLIFICADO Nº 741-SGO/4 SCH/EME 23 JAN 25.SI 37:SOBRESSALENTES DE ARMAMENTO.PREGAO Nº 90001/2025-AGR. REQUISICAO Nº 55-GERENCIA DE PROJETOS DE 20 DE AGOSTO DE 2025. NUP:64004.004358/2025-11. PDR CONF NR NE SETEMBRO DE 2025.",
+   "chave": "16028505900012025 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGR",
@@ -511,7 +639,15 @@
    "ne": "167285000012025NE000149",
    "ano": 2025,
    "favorecido": "ARES AEROESPACIAL E DEFESA S.A.",
-   "a_liquidar": 1995000.0
+   "a_liquidar": 1995000.0,
+   "inscrito": 1995000.0,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2025NC400006 DE 29JAN25/167035-DCT/ FINALIDADE: (PDT1.5) AQUISICAO DE PECAS, COMPONENTES E MATERIAIS PARA FABRICACAO DE MRT 60 MM (AGR). ATENDE DIEX SIMPLIFICADO Nº 741-SGO/4 SCH/EME 23 JAN25. SI 37: SOBRESSALENTES DE ARMAMENTO. NUP: 64004.001343/2025-09. INEXIGIBILIDADE 120/2025 DO AGR. PDR CONF NR NE DEZEMBRO DE 2025.",
+   "chave": "16028507001202025 - UASG MINUTA: 160285",
+   "modalidade": "07 · INEXIGIBILIDADE"
   },
   {
    "omds": "DF",
@@ -519,7 +655,15 @@
    "ne": "160336000012025NE000310",
    "ano": 2025,
    "favorecido": "CONSORCIO FORCA TERRESTRE",
-   "a_liquidar": 1293000.0
+   "a_liquidar": 1293000.0,
+   "inscrito": 1293000.0,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "44.90.39.05. SERVICOS TECNICOS PROFISSIONAIS. REAJUSTE RELATIVO AO CONTRATO Nº 03/2022-DF. MODERNIZACAO DA VIATURA BLINDADA DE RECONHECIMENTO MEDIA SOBRE RODAS EE-9 CASCAVEL. CONF DIEX SIMPLIFICADO Nº 2967 SGC/DO/SUBDIR/DF, DE 20AGO25. 2025NC402627 DCT, DE 15AGO25.",
+   "chave": "16033603000032022 - UASG MINUTA: 160336",
+   "modalidade": "04 · CONCORRENCIA"
   },
   {
    "omds": "DF",
@@ -527,7 +671,15 @@
    "ne": "160336000012025NE000264",
    "ano": 2025,
    "favorecido": "EMBRAER S.A.",
-   "a_liquidar": 1050000.0
+   "a_liquidar": 1050000.0,
+   "inscrito": 1050000.0,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "44.90.39.05. SERVICOS TECNICOS PROFISSIONAIS. PAGAMENTO DA PARCELA DO CONTRATO Nº 03/2024-DF, ATUALIZACAO TECNOLOGICA DO RADAR SABER M60. CONF SOL DIEX SIMPL Nº 1068-SGC/DO/SUBDIR/DF DE 12AGO25. 2025NC402284 DCT, DE 11AGO25.",
+   "chave": "16033607000032024 - UASG MINUTA: 160336",
+   "modalidade": "07 · INEXIGIBILIDADE"
   },
   {
    "omds": "DF",
@@ -535,7 +687,15 @@
    "ne": "160336000012025NE000181",
    "ano": 2025,
    "favorecido": "EMBRAER S.A.",
-   "a_liquidar": 1000000.0
+   "a_liquidar": 1000000.0,
+   "inscrito": 1000000.0,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "44.90.39.05 - SERVICOS TECNICOS PROFISSIONAIS - REAJUSTE DA PARCELA DO CONTRATO Nº 03/2024-DF,  ATUALIZACAO TECNOLOGICA DO RADAR SABER M60. CONF SOL DIEX SIMPL Nº 773-SGC/DO/SUBDIR/DF DE 23JUN25. 2025NC401642 DE 23JUN25 DO DCT. (160035).",
+   "chave": "16033607000032024 - UASG MINUTA: 160336",
+   "modalidade": "07 · INEXIGIBILIDADE"
   },
   {
    "omds": "DF",
@@ -543,7 +703,15 @@
    "ne": "160336000012024NE000455",
    "ano": 2024,
    "favorecido": "EMBRAER S.A.",
-   "a_liquidar": 914839.75
+   "a_liquidar": 914839.75,
+   "inscrito": 7965563.02,
+   "liquidado": 7050723.27,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "44.90.39.05 SERVICOS TECNICOS PROFISSIONAIS. MELHORIA/MODERNIZACAO DO RADAR SABER M60 (ATUALIZACAO TECNOLOGICA). CONF DIEX SIMPLIFICADO Nº 1374 PRG EE ASTROS/EPEX/EME, DE 13JUN24, DIEX SIMPLIFICADO Nº 53 SGC/DO/SUBDIR/DF, DE 19JUN24 E DIEX SIMPLIFICADO Nº 165-SGC/DO/SUBDIR/DF, DE 31OUT24. 2024NC000677 EME, DE 14JUN24.",
+   "chave": "16033607000032024 - UASG MINUTA: 160336",
+   "modalidade": "07 · INEXIGIBILIDADE"
   },
   {
    "omds": "DF",
@@ -551,7 +719,15 @@
    "ne": "160336000012025NE000183",
    "ano": 2025,
    "favorecido": "EMBRAER S.A.",
-   "a_liquidar": 848128.0
+   "a_liquidar": 848128.0,
+   "inscrito": 848128.0,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "44.90.39.05 - SERVICOS TECNICOS PROFISSIONAIS - PAGAMENTO  DA PARCELA DO CONTRATO Nº 03/2024-DF,  ATUALIZACAO TECNOLOGICA DO RADAR SABER M60. CONF SOL DIEX SIMPL Nº 773-SGC/DO/SUBDIR/DF DE 23JUN25. 2025NC401643 DE 23JUN25 DO DCT. (160035).",
+   "chave": "16033607000032024 - UASG MINUTA: 160336",
+   "modalidade": "07 · INEXIGIBILIDADE"
   },
   {
    "omds": "AGR",
@@ -559,7 +735,15 @@
    "ne": "160285000012024NE000350",
    "ano": 2024,
    "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
-   "a_liquidar": 808100.0
+   "a_liquidar": 808100.0,
+   "inscrito": 837060.0,
+   "liquidado": 28960.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2024NC002266 DE 28NOV24/EME 30/FINALIDADE: AQUISICAO DE MATERIAL PARA FABRICACAO E APOIO A FABRICACAO DE MRT 81 MM.ATENDE DIEX Nº 1620-PRG EE F BLD/EPEX/EME, DE 27 NOV 24.SI 37:SOBRESSALENTES DE ARMAMENTO.PREGAO Nº 90005/2024-AGR.DIEX REQ Nº 36-DI/SUBDIR/DIR DE 28 DE NOVEMBRO DE 2024.PDR CONF NR NE DE NOVEMBRO DE 2024.",
+   "chave": "16028505900052024 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "DF",
@@ -567,7 +751,15 @@
    "ne": "160336000012025NE000431",
    "ano": 2025,
    "favorecido": "EMBRAER S.A.",
-   "a_liquidar": 771186.54
+   "a_liquidar": 771186.54,
+   "inscrito": 771186.54,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "44.90.39.05 - SERVICOS TECNICOS PROFISSIONAIS - PAGAMENTO DA PARCELA REFERENTE AO CONTRATO Nº 03/2024-DF, ATUALIZACAO TECNOLOGICA DO RADAR SABER M60, CONF DIEX Nº 1576- SGC/DO/SUBDIR/DF, DE 04NOV25. 2025NC404030 DE 03NOV25 DO DCT.",
+   "chave": "16033607000032024 - UASG MINUTA: 160336",
+   "modalidade": "07 · INEXIGIBILIDADE"
   },
   {
    "omds": "AGR",
@@ -575,7 +767,15 @@
    "ne": "167285000012025NE000041",
    "ano": 2025,
    "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
-   "a_liquidar": 703304.0
+   "a_liquidar": 703304.0,
+   "inscrito": 1602480.0,
+   "liquidado": 899176.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2025NC400005 DE 29JAN25/DCT 30/FINALIDADE: (PDT1.5) AQUISICAO DE PECAS, COMPONENTES E MATERIAIS PARA FABRICACAO DE MRT 81 MM (AGR).GR) ATENDE DIEX SIMPLIFICADO Nº 741-SGO/4 SCH/EME 23 JAN25.SI 37:SOBRESSALENTES DE ARMAMENTO.PREGAO Nº 90012/2024-AGR.DIEX REQ Nº830-GERENCIA DE PROJETOS/SPE/DI DE 09 DE ABRIL DE 2025.PDR CONF NR NE ABRIL DE 2025.",
+   "chave": "16028505900122024 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "DF",
@@ -583,7 +783,15 @@
    "ne": "160336000012025NE000470",
    "ano": 2025,
    "favorecido": "EMBRAER S.A.",
-   "a_liquidar": 575809.0
+   "a_liquidar": 575809.0,
+   "inscrito": 575809.0,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "44.90.39.05 - SERVICOS TECNICOS PROFISSIONAIS - PAGAMENTO DA PARCELA REFERENTE AO CONTRATO Nº 03/2024-DF, ATUALIZACAO TECNOLOGICA DO RADAR SABER M60, CONF SOL DIEX Nº 1752-SGC/DO/SUBDIR/DF, DE 29NOV25. 2025NC001963 EME DE 29NOV25.",
+   "chave": "16033607000032024 - UASG MINUTA: 160336",
+   "modalidade": "07 · INEXIGIBILIDADE"
   },
   {
    "omds": "DF",
@@ -591,7 +799,15 @@
    "ne": "160336000012025NE000276",
    "ano": 2025,
    "favorecido": "SERVICO NACIONAL DE APRENDIZAGEM INDUSTRIAL SENAI",
-   "a_liquidar": 500000.0
+   "a_liquidar": 500000.0,
+   "inscrito": 500000.0,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "44.90.39.05. SERVICOS TECNICOS PROFISSIONAIS. PAGAMENTO DE ETAPAS DO DESENVOLVIMENTO DO SIMULADOR DE PROCEDIMENTO PARA MOTORISTA (SPM) GUARANI - CTR Nº 06/2020-DF. CONF DIEX Nº 11254 PRG EE F BLD/EPEX/EME, DE 12AGO25 E DIEX SIMPLIFICADO Nº 1103 SGC/DO/SUBDIR/DF, DE 18AGO25. 2025NC402626 DCT, DE 15AGO25.",
+   "chave": "16033606000062020 - UASG MINUTA: 160336",
+   "modalidade": "06 · DISPENSA DE LICITACAO"
   },
   {
    "omds": "AGR",
@@ -599,7 +815,15 @@
    "ne": "167285000012023NE000152",
    "ano": 2023,
    "favorecido": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
-   "a_liquidar": 437360.0
+   "a_liquidar": 437360.0,
+   "inscrito": 588500.0,
+   "liquidado": 151140.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2023NC400169 DE 14NOV23/167035-DCT/FABRICACAO MRT 81 MM (ADIANTAMENTO DO PDR 24). ATENDE DIEX Nº 15752-SGOP/4 SCH/EME, DE 8 NOV 23. SI 37: SOBRESSALENTES DE ARMAMENTO. DIEX 3235-DI/SUBDIR/DIR/64004.006342/2023-81. PR 09/2023. PDR CONF NR NE NOV2023.",
+   "chave": "16028505000092023 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGR",
@@ -607,7 +831,15 @@
    "ne": "160285000012024NE000359",
    "ano": 2024,
    "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
-   "a_liquidar": 419568.0
+   "a_liquidar": 419568.0,
+   "inscrito": 452038.0,
+   "liquidado": 32470.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2024NC002266 DE 28NOV24/EME 30/FINALIDADE: AQUISICAO DE MATERIAL PARA FABRICACAO E APOIO A FABRICACAO DE MRT 81 MM.ATENDE DIEX Nº 1620-PRG EE F BLD/EPEX/EME, DE 27 NOV 24.SI 37:SOBRESSALENTES DE ARMAMENTO.PREGAO Nº 90005/2024-AGR.DIEX REQ Nº 36-DI/SUBDIR/DIR DE 28 DE NOVEMBRO DE 2024.PDR CONF NR NE DE NOVEMBRO DE 2024.",
+   "chave": "16028505900052024 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGR",
@@ -615,7 +847,15 @@
    "ne": "167285000012025NE000091",
    "ano": 2025,
    "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
-   "a_liquidar": 357588.0
+   "a_liquidar": 357588.0,
+   "inscrito": 357588.0,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2025NC400312 DE 22AGO25/DCT 39/ FINALIDADE: (PDT 1.5) SERVICO EM APOIO A ATIVIDADE INDUSTRIAL AGR. (ADIANTAMENTO PDR 2026). - ATENDE DIEX SIMPLIFICADO Nº 11562-SGO/4 SCH/EME, DE 18 AGO 25.SI 62:SERVICOS DE PRODUCAO INDUSTRIAL.PREGAO Nº 90007/2024-AGR.REQUISICAO Nº 64-GERENCIA DE PROJETOS DE 28 DE AGOSTO DE 2025.NUP:64004.004501/2025-74.PDR CONF NR NE SETEMBRO DE 2025.",
+   "chave": "16028505900072024 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "DF",
@@ -623,7 +863,15 @@
    "ne": "160336000012024NE000049",
    "ano": 2024,
    "favorecido": "ARES AEROESPACIAL E DEFESA S.A.",
-   "a_liquidar": 285972.03
+   "a_liquidar": 285972.03,
+   "inscrito": 285972.03,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "44.90.52.18 ¿ COLECOES E MATERIAIS BIBLIOGRAFICOS ¿ MANUAIS DE OPERACAO, MANUTENCAO DE 1º E 2º ESCALAO E CATALOGO DE PECAS DO SARC UT30BR2. REFERENTE AO ITEM Nº 6 DO CONTRATO Nº 01/2023-DF (ATT. TEC. DE 08 SISTEMAS DE ARMAS REMOTAMENTE CONTROLADOS UT30BR PARA UT30BR2), INEXIGIBILIDADE DE LICITACAO Nº 01/2023-DF. DIEX Nº 2719-PRG EE F BLD/EPEX/EME, DE 27FEV24. CONFORME DIEX Nº 2 - SGC/DO/SUBDIR/DF DE 04MAR24. 2024NC000111 DE 29FEV24 DO EME (160507).",
+   "chave": "16033607000012023 - UASG MINUTA: 160336",
+   "modalidade": "07 · INEXIGIBILIDADE"
   },
   {
    "omds": "DF",
@@ -631,7 +879,15 @@
    "ne": "160336000012024NE000391",
    "ano": 2024,
    "favorecido": "ARES AEROESPACIAL E DEFESA S.A.",
-   "a_liquidar": 222280.04
+   "a_liquidar": 222280.04,
+   "inscrito": 17598357.18,
+   "liquidado": 17376077.14,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "44.90.39.05 - SERVICOS TECNICOS PROFISSIONAIS - REFERENTE AO ITEM 3 DOOBJETO DO CONTRATO Nº 01/2023-DF (ATUALIZACAO TECNOLOGICA DE 08 SISTEMAS DE ARMAS REMOTAMENTE CONTROLADOS UT30BR PARA UT30BR2).  CONF SOL DIEX SIMPLIFICADO Nº 123-SGC/DO/SUBDIR/DF DE 18SET24. 2024NC403233 DE 18SET24 DO DCT (160035).",
+   "chave": "16033607000012023 - UASG MINUTA: 160336",
+   "modalidade": "07 · INEXIGIBILIDADE"
   },
   {
    "omds": "AGR",
@@ -639,7 +895,15 @@
    "ne": "160285000012025NE000179",
    "ano": 2025,
    "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
-   "a_liquidar": 180720.0
+   "a_liquidar": 180720.0,
+   "inscrito": 180720.0,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2025NC417510 DE 16OUT25/CMAT,ARMT-DF. AQUISICAO DE INSUMOS E SUPRIMENTOS PARA MANUTENCAO DE MORTEIROS. CFM REDAG 2025.SI 37: SOBRESSALENTES DE ARMAMENTO. PREGAO Nº 90006/2025 DO AGR. REQUISICAO Nº 96-GERENCIA DE PROJETOS/SPE/DI, 64004.005400/2025-11, DE 17OUT25. PDR CONF NR NE OUTUBRO DE 2025.",
+   "chave": "16028505900062025 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGSP",
@@ -647,7 +911,15 @@
    "ne": "160529000012025NE000657",
    "ano": 2025,
    "favorecido": "CAMALEAO ENGENHARIA LTDA",
-   "a_liquidar": 159059.44
+   "a_liquidar": 159059.44,
+   "inscrito": 579681.56,
+   "liquidado": 420622.12,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "CONTRATACAO DE SERVICO DE ADEQUACAO DO LAYOUT E REDE ELETRICA DO SETOR DE APROVISIONAMENTO - 2025NC422654 - 2025NC422655 CONF DIEX REQ Nº 97  (APROVISIONAMENTO) - PE 90002/2025 - 160491 UGP",
+   "chave": "16049105900022025 - UASG MINUTA: 160529",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGR",
@@ -655,7 +927,15 @@
    "ne": "167285000012024NE000008",
    "ano": 2024,
    "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
-   "a_liquidar": 132000.0
+   "a_liquidar": 132000.0,
+   "inscrito": 288280.0,
+   "liquidado": 156280.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2024NC400134 DE 17ABR24/167035/ SI: 37-SOBRESSALENTES DE ARMAMENTO/PR 30-2023. CONF DIEX 13-DI/SUBDIR/DIR DE 18ABR24/64004.002028/2024-18. CONF NR NE ABR24.",
+   "chave": "16028505000302023 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGR",
@@ -663,7 +943,15 @@
    "ne": "167285000012025NE000142",
    "ano": 2025,
    "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
-   "a_liquidar": 130194.0
+   "a_liquidar": 130194.0,
+   "inscrito": 244546.0,
+   "liquidado": 114352.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2025NC000201 DE 29NOV25/EME 30/ - FINALIDADE: (PDT 1.1) AQUISICAO DE INSUMOS P/ FABRICACAO DE MORTEIRO 81MM -ADIANTAMENTO DO PDR 2026.SI 37:SOBRESSALENTES DE ARMAMENTO.PREGAO Nº 90012/2024-AGR.REQUISICAO Nº 135-GERENCIA DE PROJETOS/SPE/DI DE 27 DE NOVEMBRO DE 2025.NUP:64004.006340/2025-53.PDR CONF NR NE NOVEMBRO DE 2025.",
+   "chave": "16028505900122024 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGR",
@@ -671,7 +959,15 @@
    "ne": "160285000012025NE000343",
    "ano": 2025,
    "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
-   "a_liquidar": 127094.4
+   "a_liquidar": 127094.4,
+   "inscrito": 127094.4,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2025NC404918 DE 08AGO25/160502-DEC 30.B6MNTCLVI-ENG COMPONENTES E ACESSSORIOS PARA EQUIPAGENS DE PORTADA TATICA LEVE E PASSADEIRA DE ALUMINIO. NC EME 2025NC002906 SI 33: MATERIAL P/ PRODUCAO INDUSTRIAL /REQUISICAO NR 206-GERENCIA DE PROJETOS/SPE/DI 64004.006869/2025-77 DE 23DEZ25. PREGAO NR 90009/2025 PDR CONF NR NE DEZ25.",
+   "chave": "16028505900092025 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGR",
@@ -679,7 +975,15 @@
    "ne": "160285000012025NE000029",
    "ano": 2025,
    "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
-   "a_liquidar": 95114.0
+   "a_liquidar": 95114.0,
+   "inscrito": 95114.0,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "CMAT/ARMT -AQS KIT SUP MNT DO MRT ME ACG 81MM. CFM PIT 2025.SI 37:SOBRESSALENTES DE ARMAMENTO. PREGAO Nº 90012/2024-AGR.DIEX REQ Nº 990-GERENCIA DE PROJETOS/SPE/DI, DE 24 DE ABRIL DE 2025. PDR CONF NR NE ABRIL DE 2025.",
+   "chave": "16028505900122024 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "DF",
@@ -687,7 +991,15 @@
    "ne": "160336000012025NE000423",
    "ano": 2025,
    "favorecido": "ARES AEROESPACIAL E DEFESA S.A.",
-   "a_liquidar": 86895.21
+   "a_liquidar": 86895.21,
+   "inscrito": 86895.21,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "33.90.39.05 SERVICOS TECNICOS PROFISSIONAIS.  INTEGRACAO DOS PROTOTIPOS SARC UT30BR2 A VBTP-MSR 6X6.  CTT 01/2023-DF. INEX Nº 01/2023-DF. DIEX Nº 1548 SGC/DO/SUBDIR/DF, DE 3030OUT25. 2025NC403963 DCT, DE 29OUT25.",
+   "chave": "16033607000012023 - UASG MINUTA: 160336",
+   "modalidade": "07 · INEXIGIBILIDADE"
   },
   {
    "omds": "AGSP",
@@ -695,7 +1007,15 @@
    "ne": "167529000012025NE000009",
    "ano": 2025,
    "favorecido": "SUPER FINISHING DO BRASIL COMERCIAL LTDA.",
-   "a_liquidar": 84479.33
+   "a_liquidar": 84479.33,
+   "inscrito": 84479.33,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "CONTRATACAO DE SERVICOS PARA REVITALIZACAO DE OBUSEIRO LG L118  - CONF DIEX REQ N°  01 - SUPRIMENTO - 2025NC400002 DE 29JAN2025 - PE 90025/2024 - UG 160529",
+   "chave": "16052905900252024 - UASG MINUTA: 160529",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGR",
@@ -703,7 +1023,15 @@
    "ne": "167285000012025NE000126",
    "ano": 2025,
    "favorecido": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
-   "a_liquidar": 80080.0
+   "a_liquidar": 80080.0,
+   "inscrito": 139888.0,
+   "liquidado": 59808.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2025NC400198 DE 16JUN25/DCT 30/(PDT 1.5) AQUISICAO DE PECAS, COMPONENTES E MATERIAIS PARA REVITALIZACAO - MRT 120.-ATENDE DIEX SIMPLIFICADO Nº 7494-SGO/4 SCH/EME, DE 9 JUN 25.SI 37:SOBRESSALENTES DE ARMAMENTO.PREGAO Nº 90006/2025-AGR. REQUISICAO Nº 89-GERENCIA DE PROJETOS, 64004.005100/2025-31, DE 27JUN25. PDR CONF NR NE OUTUBRO DE 2025.",
+   "chave": "16028505900062025 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "DF",
@@ -711,7 +1039,15 @@
    "ne": "160336000012024NE000377",
    "ano": 2024,
    "favorecido": "ARES AEROESPACIAL E DEFESA S.A.",
-   "a_liquidar": 79289.37
+   "a_liquidar": 79289.37,
+   "inscrito": 79289.37,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "33.90.39.05 SERVICOS TECNICOS PROFISSIONAIS. INTEGRACAO DE 03 TORRES SARC UT30BR2 A VBTP-MSR 6X6. REFERENTE AO ITEM Nº 5 DO CONTRATO Nº 01/2023-DF (ATUALIZACAO TECNOLOGICA DE 08 SISTEMAS DE ARMAS REMOTAMENTE CONTROLADOS UT30BR PARA UT30BR2), INEXIGIBILIDADE DE LICITACAO Nº 01/2023-DF. DIEX Nº 1498-PRG EE F BLD/EPEX/EME, DE 27AGO24. DIEX SIMPLIFICADO Nº 1723 - SEGER/6 SCH/EME DE 27AGO24. CONF DIEX Nº 165 SGC/DO/SUBDIR/DF, DE 3SET24. 2024NC403096 DCT, DE 29AGO24.",
+   "chave": "16033607000012023 - UASG MINUTA: 160336",
+   "modalidade": "07 · INEXIGIBILIDADE"
   },
   {
    "omds": "AGR",
@@ -719,7 +1055,15 @@
    "ne": "167285000012025NE000089",
    "ano": 2025,
    "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
-   "a_liquidar": 68537.7
+   "a_liquidar": 68537.7,
+   "inscrito": 68537.7,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2025NC400312 DE 22AGO25/DCT 39/ FINALIDADE: (PDT 1.5) SERVICO EM APOIO A ATIVIDADE INDUSTRIAL AGR. (ADIANTAMENTO PDR 2026). - ATENDE DIEX SIMPLIFICADO Nº 11562-SGO/4 SCH/EME, DE 18 AGO 25.SI 62:SERVICOS DE PRODUCAO INDUSTRIAL.PREGAO Nº 90007/2024-AGR.REQUISICAO Nº 65-GERENCIA DE PROJETOS DE 28 DE AGOSTO DE 2025.NUP:64004.004502/2025-19.PDR CONF NR NE SETEMBRO DE 2025.",
+   "chave": "16028505900072024 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGR",
@@ -727,7 +1071,15 @@
    "ne": "160285000012025NE000016",
    "ano": 2025,
    "favorecido": "AGUAS DO RIO 4 SPE S.A",
-   "a_liquidar": 62771.32
+   "a_liquidar": 62771.32,
+   "inscrito": 493242.09,
+   "liquidado": 430470.77,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2025NC004745 DE 18FEV25/DGO 39/ATD COMPLEMENTO DE CONCESSIONARIAS DE AGUA E ESGOTO.DOC DE REFERENCIA  DIEX NR 1209 SPAA SGS SDIR DE 14 NOV.SI 44:SERVICO DE AGUA E ESGOTO.INEXIGIBILIDADE Nº 09/2021.CONTRATO Nº 140/2021.TERMO ADITIVO Nº 01/2024.DIEX REQ Nº 415-MNT/DA/SUBDIR DE 19 FEVEREIRO DE 2025.PDR CONF NR NE FEV DE 2025.",
+   "chave": "16028507001402021 - UASG MINUTA: 160285",
+   "modalidade": "07 · INEXIGIBILIDADE"
   },
   {
    "omds": "AGSP",
@@ -735,7 +1087,15 @@
    "ne": "160529000012025NE000653",
    "ano": 2025,
    "favorecido": "CAMALEAO ENGENHARIA LTDA",
-   "a_liquidar": 50112.66
+   "a_liquidar": 50112.66,
+   "inscrito": 60000.0,
+   "liquidado": 9887.34,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "CONTRATACAO DE SERVICO DE ADEQUACAO DO ALOJAMENTO DE OFICIAIS SEG-FEM - 2025NC411660 - CONF DIEX REQ Nº 74 (SECAO DE MANUTENCAO) - PE 90002/2025 - 160491 UGP",
+   "chave": "16049105900022025 - UASG MINUTA: 160529",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGR",
@@ -743,7 +1103,15 @@
    "ne": "160285000012025NE000267",
    "ano": 2025,
    "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
-   "a_liquidar": 46690.72
+   "a_liquidar": 46690.72,
+   "inscrito": 177279.28,
+   "liquidado": 130588.56,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2025NC020313 DE 07NOV25/DGO 39/ATD DESP ENERGIA ELETRICA EXCLUSIVAMENTE CONTRATO MERC LIVRE ENERGIA.DOC DE REFERENCIA DIEX NR 1209 SPAA SGS SDIR DE 14 NOV 24.SI 43:SERVICO DE ENERGIA ELETRICA.PREGAO Nº 90004/2025-AGR.CONTRATO Nº 39/2025-AGR.REQUISICAO Nº 172-DA/SUBDIR/DIR DE 02 DE DEZEMBRO DE 2025.NUP:64004.001607/2025-16.PDR CONF NR NE DEZEMBRO DE 2025.",
+   "chave": "16028505900042025 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGR",
@@ -751,7 +1119,15 @@
    "ne": "167285000012025NE000125",
    "ano": 2025,
    "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
-   "a_liquidar": 45870.0
+   "a_liquidar": 45870.0,
+   "inscrito": 45870.0,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2025NC400198 DE 16JUN25/DCT 30/(PDT 1.5) AQUISICAO DE PECAS, COMPONENTES E MATERIAIS PARA REVITALIZACAO - MRT 120.-ATENDE DIEX SIMPLIFICADO Nº 7494-SGO/4 SCH/EME, DE 9 JUN 25. SI 37:SOBRESSALENTES DE ARMAMENTO. PREGAO Nº 90006/2025-AGR. REQUISICAO Nº 89-GERENCIA DE PROJETOS, 64004.005100/2025-31, DE 27JUN25. PDR CONF NR NE OUTUBRO DE 2025.",
+   "chave": "16028505900062025 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGR",
@@ -759,7 +1135,15 @@
    "ne": "167285000012025NE000161",
    "ano": 2025,
    "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
-   "a_liquidar": 45870.0
+   "a_liquidar": 45870.0,
+   "inscrito": 45870.0,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2025NC400536 DE 23DEZ25/167035. FINALIDADE (PDT 1.5) AQUISICAO DE INSUMOS MRT 120MM. ATENDE DIEX SIMPLIFICADO Nº 19200-PRG ESTRT/4 SCH/EME, DE 23 DEZ 25. SI 37: SOBRESSALENTES DE ARMAMENTO. REQ 202-GERENCIA DE PROJETOS/SPE/DI/64004.006839/2025-61. PR 90006/2025 DO AGR. PDR CONF NR NE DEZ25.",
+   "chave": "16028505900062025 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGSP",
@@ -767,7 +1151,15 @@
    "ne": "160529000012025NE000564",
    "ano": 2025,
    "favorecido": "GTF COMERCIO DE PECAS E SERVICOS LTDA",
-   "a_liquidar": 42240.0
+   "a_liquidar": 42240.0,
+   "inscrito": 52800.0,
+   "liquidado": 10560.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "SERVICO DE RECUPERACAO DO MECANISMO DE DISPARO ELETRICO L2A1 - 2025NC001768 - CONF DIEX REQ N º 29 DE 18 NOV 25 (SUPRIMENTO) PE 90018/2025 - 160529 UG",
+   "chave": "16052905900182025 - UASG MINUTA: 160529",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGR",
@@ -775,7 +1167,15 @@
    "ne": "167285000012025NE000152",
    "ano": 2025,
    "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
-   "a_liquidar": 39872.0
+   "a_liquidar": 39872.0,
+   "inscrito": 43283.0,
+   "liquidado": 3411.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2025NC400201 DE 16JUN25/167035-DCT/ FINALIDADE: (PDT1.5) AQUISICAO DE PECAS, COMPONENTES E MATERIAIS PARA FABRICACAO DE MRT 60 MM (AGR). ATENDE DIEX SIMPLIFICADO Nº 7494-SGO/4 SCH/EME 09JUN25. SI 37: SOBRESSALENTES DE ARMAMENTO. REQ NR 190 GERENCIA DE PROJETOS/SPE/DI/64004.006762/2025-29 DE 17DEZ25. PREGAO N° 90001/2025 - UG GERENCIADORA. PDR CONF NR NE DEZEMBRO DE 2025.",
+   "chave": "16028505900012025 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGSP",
@@ -783,7 +1183,15 @@
    "ne": "160529000012025NE000443",
    "ano": 2025,
    "favorecido": "CAMALEAO ENGENHARIA LTDA",
-   "a_liquidar": 28729.26
+   "a_liquidar": 28729.26,
+   "inscrito": 107471.68,
+   "liquidado": 78742.42,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "CONTRATACAO DE SERVICOS DE ENGENHARIA - 2025NC400559 DE 16JAN25 CONF DIEX REQ Nº 91 APROVISIONAMENTO - PE 90002/2025 - UGP 160491",
+   "chave": "16049105900022025 - UASG MINUTA: 160529",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGSP",
@@ -791,7 +1199,15 @@
    "ne": "160529000012025NE000654",
    "ano": 2025,
    "favorecido": "CAMALEAO ENGENHARIA LTDA",
-   "a_liquidar": 28256.24
+   "a_liquidar": 28256.24,
+   "inscrito": 32184.37,
+   "liquidado": 3928.13,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "CONTRATACAO DE SERVICO DE ADEQUACAO DO ALOJAMENTO DE SGT FEM - 2025NC411661 - CONF DIEX REQ Nº 74 (SECAO DE MANUTENCAO) - PE 90002/2025 - 160491 UGP",
+   "chave": "16049105900022025 - UASG MINUTA: 160529",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGR",
@@ -799,7 +1215,15 @@
    "ne": "160285000012025NE000342",
    "ano": 2025,
    "favorecido": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
-   "a_liquidar": 24249.0
+   "a_liquidar": 24249.0,
+   "inscrito": 24249.0,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2025NC404918 DE 08AGO25/160502-DEC 30.B6MNTCLVI-ENG COMPONENTES E ACESSSORIOS PARA EQUIPAGENS DE PORTADA TATICA LEVE E PASSADEIRA DE ALUMINIO. NC EME 2025NC002906 SI 33: MATERIAL P/ PRODUCAO INDUSTRIAL /REQUISICAO NR 206-GERENCIA DE PROJETOS/SPE/DI 64004.006869/2025-77 DE 23DEZ25. PREGAO NR 90009/2025 PDR CONF NR NE DEZ25.",
+   "chave": "16028505900092025 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGSP",
@@ -807,7 +1231,15 @@
    "ne": "160529000012025NE000205",
    "ano": 2025,
    "favorecido": "SUPER FINISHING DO BRASIL COMERCIAL LTDA.",
-   "a_liquidar": 23076.05
+   "a_liquidar": 23076.05,
+   "inscrito": 23076.05,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "CONTRATACAO DE SERVICOS DE REVITALIZACAO PARA OTO MELARA - CONF DIEX REQ N° 06 - SUPRIMENTO - 2025NC406717 DE 21MAIO2025- PE 90025/2024 - UG 160529",
+   "chave": "16052905900252024 - UASG MINUTA: 160529",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGR",
@@ -815,7 +1247,15 @@
    "ne": "167285000012025NE000081",
    "ano": 2025,
    "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
-   "a_liquidar": 17879.4
+   "a_liquidar": 17879.4,
+   "inscrito": 17879.4,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2025NC400012 DE 04FEV25/DCT 39/FINALIDADE:(PDT1.5) CONTRATACAO DE SERVICOS PARA FABRICACAO DE MRT 81 MM (AGR) ATENDE DIEX SIMPLIFICADO Nº 741-SGO/4 SCH/EME 23 JAN 25.SI 62:SERVICOS DE PRODUCAO INDUSTIAL.PREGAO Nº 90007/2024-AGR.REQUISICAO Nº 42-GERENCIA DE PROJETOS/SPE/DI DE 06 DE AGOSTO DE 2025.NUP:64004.003919/2025-64.PDR CONF NR NE AGOSTO DE 2025.",
+   "chave": "16028505900072024 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "DF",
@@ -823,7 +1263,15 @@
    "ne": "160336000012025NE000425",
    "ano": 2025,
    "favorecido": "ARES AEROESPACIAL E DEFESA S.A.",
-   "a_liquidar": 13987.84
+   "a_liquidar": 13987.84,
+   "inscrito": 13987.84,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "44.90.52.18 -  COLECOES E MATERIAIS BIBLIOGRAFICOS.  MANUAIS DE OPERACAO, MANUTENCAO (1º E 2º ESCALAO) E CATALOGO DE PECAS DO SARCUT30BR2.  CTT 01/2023-DF. INEX Nº 01/2023-DF. DIEX Nº 1548 SGC/DO/SUBDIR/DF, DE 30OUT25. 2025NC403954 DCT, DE 29OUT25.",
+   "chave": "16033607000012023 - UASG MINUTA: 160336",
+   "modalidade": "07 · INEXIGIBILIDADE"
   },
   {
    "omds": "AGR",
@@ -831,7 +1279,15 @@
    "ne": "160285000012025NE000344",
    "ano": 2025,
    "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
-   "a_liquidar": 13800.0
+   "a_liquidar": 13800.0,
+   "inscrito": 13800.0,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2025NC404918 DE 08AGO25/160502-DEC 30.B6MNTCLVI-ENG COMPONENTES E ACESSSORIOS PARA EQUIPAGENS DE PORTADA TATICA LEVE E PASSADEIRA DE ALUMINIO. NC EME 2025NC002906 SI 33: MATERIAL P/ PRODUCAO INDUSTRIAL /REQUISICAO NR 206-GERENCIA DE PROJETOS/SPE/DI 64004.006869/2025-77 DE 23DEZ25. PREGAO NR 90009/2025 PDR CONF NR NE DEZ25.",
+   "chave": "16028505900092025 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "DF",
@@ -839,7 +1295,15 @@
    "ne": "160336000012024NE000222",
    "ano": 2024,
    "favorecido": "ARES AEROESPACIAL E DEFESA S.A.",
-   "a_liquidar": 5669.4
+   "a_liquidar": 5669.4,
+   "inscrito": 5669.4,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "44.90.52.18 COLECOES E MATERIAIS BIBLIOGRAFICOS. COMPL MANUAIS DE OPERACAO, MANUTENCAO DE 1º E 2º ESCALAO E CATALOGO DE PECAS DO SARC UT30BR2. REF AO ITEM Nº 6 DO CONTRATO Nº 01/2023-DF (ATT TEC DE 08 SARC UT30BR PARA UT30BR2), INEXIGIBILIDADE DE LICITACAO Nº 01/2023-DF. DIEX Nº 2792 PRG EE F BLD/EPEX/EME, DE 22MAIO24. DIEX Nº 2796 SEGER/6 SCH/EME, DE 22MAIO24. CONF DIEX SIMPLIFICADO Nº 51 SGC/DO/SUBDIR/DF, DE 18JUN24. 2024NC401862 DCT, DE 10JUN24.",
+   "chave": "16033607000012023 - UASG MINUTA: 160336",
+   "modalidade": "07 · INEXIGIBILIDADE"
   },
   {
    "omds": "AGSP",
@@ -847,7 +1311,15 @@
    "ne": "160529000012025NE000507",
    "ano": 2025,
    "favorecido": "GASBALL ARMAZENADORA E DISTRIBUIDORA LTDA",
-   "a_liquidar": 4935.5
+   "a_liquidar": 4935.5,
+   "inscrito": 8000.0,
+   "liquidado": 3064.5,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "AQUISICAO DE GAS LIQUEFEITO PARA O SETOR DE APROVISIONAMENTO - 2025NC418526 DE 23OUT25 - DIEX 101 DE 27OUT25  - SETOR DE APROVISIONAMENTO - PE 90018/2024 - 160488 - UGP",
+   "chave": "16048805900182025 - UASG MINUTA: 160529",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGSP",
@@ -855,7 +1327,15 @@
    "ne": "167529000012025NE000466",
    "ano": 2025,
    "favorecido": "THADIG INDUSTRIA MECANICA LTDA",
-   "a_liquidar": 4900.0
+   "a_liquidar": 4900.0,
+   "inscrito": 18574.0,
+   "liquidado": 13674.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "AQUISICAO DE INSUMOS PARA A MANUTENCAO DE OBUSEIROS EM APOIO A ATV INDU - 2025NC400345 - CONF DIEX REQ N° 32 (SUPRIMENTO) PE 90019/2025 - 160529 UG",
+   "chave": "16052905900192025 - UASG MINUTA: 160529",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGR",
@@ -863,7 +1343,15 @@
    "ne": "160285000012024NE000204",
    "ano": 2024,
    "favorecido": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
-   "a_liquidar": 4297.8
+   "a_liquidar": 4297.8,
+   "inscrito": 4297.8,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "*CMAT*ARMT/ 2024NC409773 DE 13MAI24/COEX 30/ AQS FERRAMENTAL AVULSO PARA MNT MRT 120MM A SER REMETIDO AOS PQ R MNT E B LOG. CFM PIT REDAG 2024.SI 37: SOBRESSALENTES DE ARMAMENTO.PREGAO Nº 30/2023-AGR.CONFORME DIEX Nº 22-DI/SUBDIR/DIR DE 14 DE JUNHO DE 2024.PDR CONF NR NE JUN 2024.",
+   "chave": "16028505000302023 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGSP",
@@ -871,7 +1359,15 @@
    "ne": "167529000012025NE000404",
    "ano": 2025,
    "favorecido": "BIGI LAVANDERIA LTDA",
-   "a_liquidar": 4200.0
+   "a_liquidar": 4200.0,
+   "inscrito": 11844.0,
+   "liquidado": 7644.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "CONTRATACAO DE SERVICO DE LAVANDERIA - 2025NC419015 - CONF TERMO DE ABERTURA NUP 64005.006590/2025-83 - DI 35/2025 UG 160529",
+   "chave": "16052906000352025 - UASG MINUTA: 160529",
+   "modalidade": "06 · DISPENSA DE LICITACAO"
   },
   {
    "omds": "AGR",
@@ -879,7 +1375,15 @@
    "ne": "167285000012025NE000005",
    "ano": 2025,
    "favorecido": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
-   "a_liquidar": 3207.8
+   "a_liquidar": 3207.8,
+   "inscrito": 3207.8,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2025NC400003 DE 29JAN25/DCT 30/FINALIDADE: (PDT1.5) AQUISICAO DE PECAS, COMPONENTES E MATERIAIS PARA_REVITA DE MRT 120 MM (AGR) ATENDE DIEX SIMPLIFICADO Nº 741-SGO/4 SCH/EME 23 JAN 25.SI 37:SOBRESSALENTES DE ARMAMENTO.PREGAO Nº 30/2023-AGR.DIEX Nº 331-DI/SUBDIR/DIR DE 11 DE FEVEREIRO DE 2025.PDR CONF NR NE FEVEREIRO DE 2025.",
+   "chave": "16028505000302023 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGR",
@@ -887,7 +1391,15 @@
    "ne": "160285000012025NE000104",
    "ano": 2025,
    "favorecido": "EMPRESA BRASIL DE COMUNICACAO S.A",
-   "a_liquidar": 3110.64
+   "a_liquidar": 3110.64,
+   "inscrito": 3948.32,
+   "liquidado": 837.68,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2025NC401710 DE 25JUN25/DCT 39/DF. CONTRATACAO DE SV DE PUBLICACAO DE EDITAIS, CONFORME ITEM 4.A DO PDR DF/DCT.SI 90:SERVICOS DE PUBLICIDADE LEGAL.NUMERO DA CONTRATACAO:57/2025-PNCP.INEXIGIBILIDADE Nº 04/2025-AGR.CONFORME DESPACHO Nº 151-SECPAG/DP/SUBDIR DE 30 DE JULHO DE 2025.PDR CONF NR NE AGO 2025.",
+   "chave": "16028507000572025 - UASG MINUTA: 160285",
+   "modalidade": "07 · INEXIGIBILIDADE"
   },
   {
    "omds": "AGSP",
@@ -895,7 +1407,15 @@
    "ne": "160529000012025NE000609",
    "ano": 2025,
    "favorecido": "EMPRESA BRASIL DE COMUNICACAO S.A",
-   "a_liquidar": 2000.0
+   "a_liquidar": 2000.0,
+   "inscrito": 2000.0,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "SERVICO DE DIVULGACAO DE EDITAIS - 2025NC400282 - INEXIGIBILIDADE N º 58/2025 - UG 160529",
+   "chave": "16052907000582025 - UASG MINUTA: 160529",
+   "modalidade": "07 · INEXIGIBILIDADE"
   },
   {
    "omds": "AGR",
@@ -903,7 +1423,15 @@
    "ne": "160285000012025NE000256",
    "ano": 2025,
    "favorecido": "CAMALEAO ENGENHARIA LTDA",
-   "a_liquidar": 1358.72
+   "a_liquidar": 1358.72,
+   "inscrito": 62653.23,
+   "liquidado": 61294.51,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "B4DOM25RMD219D002*/2025NC410173 DE 26NOV25/DEC 39/ SV MNT BENS IMOVEIS BNH GDA.SI 16:MANUTENCAO E CONSERVACAO DE BENS IMOVEIS.PREGAO Nº 90002/2025-CRO/2 (160491)-UG NAO PARTICIPANTE.REQUISICAO Nº 139-MNT/DA/SUBDIR DE 27 DE NOVEMBRO DE 2025.NUP:64004.006169/2025-82.PDR CONF NR NE NOVEMBRO DE 2025.",
+   "chave": "16049105900022025 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "DF",
@@ -911,7 +1439,15 @@
    "ne": "160336000012025NE000420",
    "ano": 2025,
    "favorecido": "W P SISTEMAS REPROGRAFICOS E IMPRESSAO LTDA",
-   "a_liquidar": 1179.07
+   "a_liquidar": 1179.07,
+   "inscrito": 5689.07,
+   "liquidado": 4510.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "33.90.40.16 OUTSOURCING DE IMPRESSAO. REF TERMO ADITIVO 01/2025 DO CONTRATO Nº 06/2024. CONF DIEX SIMPLIFICADO Nº 1533 OD/DIRECAO, DE 28OUT25. UASG 168008. PR 90014/2024. PARTICIPANTE. 2025NC010761 DGO, DE 12JUN25 E 2025NC016456 DGO, DE 11AGO25.",
+   "chave": "16800805000062024 - UASG MINUTA: 160336",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGR",
@@ -919,7 +1455,15 @@
    "ne": "160285000012024NE000057",
    "ano": 2024,
    "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
-   "a_liquidar": 1060.78
+   "a_liquidar": 1060.78,
+   "inscrito": 1060.78,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2023NC006280 DE 08ABR24/DGO 39/ ATD COMPLEMENTO CORREIOS DE JUL ATE DEZ 24. DOC REFERENCIA: DIEX NR 904 SGS/SDIR/DIR DE 15 SET 2023.SI 47:SERVICOS DE COMUNICACAO EM GERAL. INEXIGIBILIDADE N° 02/2022. CONTRATO N° 99914/2022-AGR. PDR CONF NR NE ABR2024.",
+   "chave": "16028507999142022 - UASG MINUTA: 160285",
+   "modalidade": "07 · INEXIGIBILIDADE"
   },
   {
    "omds": "AGR",
@@ -927,7 +1471,15 @@
    "ne": "160285000012024NE000287",
    "ano": 2024,
    "favorecido": "SENAGRO INDUSTRIA E COMERCIO LTDA",
-   "a_liquidar": 1052.46
+   "a_liquidar": 1052.46,
+   "inscrito": 1052.46,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2024NC001404 DE 17SET24/160507/FINALIDADE: FABRICACAO DE KITS PARA TRANSPORTE DO MRT 81MM E MUNICAO(ATMM) NA VBTP GUARANI. ATENDE DIEX N 1514-PRG EE F BLD/EPEX/EME, DE 11SET24. SI 33: MATERIAL P/PRODUCAO INDUSTRIAL. DIEX Nº 30-DI-SUBDIR/DIR/64004.004696/2024-71 DE 19SET24. PREGAO 33/2023-AGR. PDR CONF NR NE SET24.",
+   "chave": "16028505000332023 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGR",
@@ -935,7 +1487,15 @@
    "ne": "160285000012025NE000278",
    "ano": 2025,
    "favorecido": "J D DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
-   "a_liquidar": 783.8
+   "a_liquidar": 783.8,
+   "inscrito": 956.0,
+   "liquidado": 172.2,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2025NC418217 DE 23OUT25/COEX 30/(000703-AGR)CSUP-DIV SUBS-SOL-QR DSP EXTRAORDINARIA. OBS REGRAS DO BT30.410-01(AQS SUPLEMENTAR DE QR). SI 07:GENEROS DE ALIMENTACAO. REQ NR 124-APROV/DA/SUBDIR/64004.005716/2025-11 DE 24NOV25. PREGAO N° 90004/2025-CMDO 1ª RM(160298)-UG PARTICIPANTE. PDR CONF NR NE DEZEMBRO DE 2025.",
+   "chave": "16029805900042025 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGR",
@@ -943,7 +1503,15 @@
    "ne": "167285000012023NE000007",
    "ano": 2023,
    "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
-   "a_liquidar": 761.61
+   "a_liquidar": 761.61,
+   "inscrito": 2540.53,
+   "liquidado": 1778.92,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2023NC000337 DE 10FEV23/FEX 39/ ATENDER AQUISICAO SERVICOS DE APOIO ADMINISTRATIVO. CONFORME DIEX Nº 236-SECCOMPRAS/DA/SUBDIR, DE 09 FEV 23.SI 47:SERVICOS DE COMUNICACAO EM GERAL.INEXIGIBILIDADE N° 02/2022.CONTRATO N° 99914/2022-AGR.PDR CONF NR NE FEV2023.",
+   "chave": "16028507999142022 - UASG MINUTA: 160285",
+   "modalidade": "07 · INEXIGIBILIDADE"
   },
   {
    "omds": "DF",
@@ -951,7 +1519,15 @@
    "ne": "160336000012025NE000504",
    "ano": 2025,
    "favorecido": "27.454.615 DONIMARA RIBEIRO DO CARMO",
-   "a_liquidar": 748.28
+   "a_liquidar": 748.28,
+   "inscrito": 1683.63,
+   "liquidado": 935.35,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "33.90.30.15 MATERIAL PARA FESTIVIDADES E HOMENAGENS. AQUISICAO DE MATERIAL DE CONSUMO (PLACAS DE DESPEDIDA) EM APOIO A EVENTOS INSTITUCIONAIS DA DIRETORIA DE FABRICACAO, ENTREGA POR DEMANDA. NUP: 64473.002021/2025-42 DE 29ABR25. DFD 098/2024 (PCA 2025). CONF DIEX SIMPL Nº 1904 OD/DIRECAO, DE 22DEZ25. DISP ELET 90022/2025. 2025NC405052 DCT, DE 22DEZ25.",
+   "chave": "16033606900222025 - UASG MINUTA: 160336",
+   "modalidade": "06 · DISPENSA DE LICITACAO"
   },
   {
    "omds": "AGSP",
@@ -959,7 +1535,15 @@
    "ne": "160529000012025NE000345",
    "ano": 2025,
    "favorecido": "CLARO S.A.",
-   "a_liquidar": 557.8
+   "a_liquidar": 557.8,
+   "inscrito": 1260.0,
+   "liquidado": 702.2,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "DESP CONCESSIONARIA - 2025NC015647 DE 11AGO25/ CONF DIEX 04/2025 DE 14AGO25 - FISCAL DE CONTRATO - CONTRATO 0004/2023 - 160529 - UG",
+   "chave": "20105705000042023 - UASG MINUTA: 160529",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGSP",
@@ -967,7 +1551,15 @@
    "ne": "160529000012025NE000493",
    "ano": 2025,
    "favorecido": "CLARO S.A.",
-   "a_liquidar": 420.0
+   "a_liquidar": 420.0,
+   "inscrito": 420.0,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "DESP CONCESSIONARIA - 2025NC018887 DE 14OUT25/ CONF DIEX 05/2025 DE 15OUT25 - FISCAL DE CONTRATO - CONTRATO 0004/2023 - 160529 - UG",
+   "chave": "20105705000042023 - UASG MINUTA: 160529",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGSP",
@@ -975,7 +1567,15 @@
    "ne": "160529000012025NE000585",
    "ano": 2025,
    "favorecido": "CLARO S.A.",
-   "a_liquidar": 420.0
+   "a_liquidar": 420.0,
+   "inscrito": 420.0,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "DESP CONCESSIONARIA - 2025NC024103 / CONF DIEX 06/2025 DE 29NOV25 - FISCAL DE CONTRATO - CONTRATO 0004/2023 - 160529 - UG",
+   "chave": "20105705000042023 - UASG MINUTA: 160529",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "DF",
@@ -983,7 +1583,15 @@
    "ne": "160336000012025NE000262",
    "ano": 2025,
    "favorecido": "UNITY SOLUCOES E SERVICOS LTDA",
-   "a_liquidar": 142.5
+   "a_liquidar": 142.5,
+   "inscrito": 142.5,
+   "liquidado": 0.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "33.90.30.15. MATERIAL PARA FESTIVIDADES E HOMENAGENS. AQUISICAO DE BOTOES DE ROSA PARA EVENTOS INSTITUCIONAIS (POR DEMANDA). NUP: 64473.002018/2025-29. CONF DFD 96/2025. DISP ELET 90023/2025. 2025NC015122 DGO, DE 11AGO25.",
+   "chave": "16033606900232025 - UASG MINUTA: 160336",
+   "modalidade": "06 · DISPENSA DE LICITACAO"
   },
   {
    "omds": "DF",
@@ -991,7 +1599,15 @@
    "ne": "160336000012025NE000489",
    "ano": 2025,
    "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI",
-   "a_liquidar": 0.4
+   "a_liquidar": 0.4,
+   "inscrito": 4500.0,
+   "liquidado": 4499.6,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "33.90.39.19 MANUTENCAO E CONSERVACAO DE VEICULOS. CONTRATACAO DE SERVICO DE MANUTENCAO DE VIATURAS NAO BLINDADAS DA DF. CONTRATO Nº 02/2025-DF. CONF DIEX SIMPLIFICADO Nº 1831 OD/DIRECAO, DE 10DEZ25. 2025NC404765 DCT, DE 11DEZ25.",
+   "chave": "16006805000022025 - UASG MINUTA: 160336",
+   "modalidade": "12 · PREGAO"
   }
  ],
  "data_dado": "2026-12-01",
