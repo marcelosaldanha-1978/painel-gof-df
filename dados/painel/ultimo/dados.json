@@ -33,7 +33,7 @@
    {
     "nome": "contratos",
     "arquivo": "contratos.json",
-    "sha256": "5592d217690a4a0ae67e7dc4bc5642ad7550530cdbef2f74055a119f5017ef5a",
+    "sha256": "30fe31ca7fd0f64b475f1719e337bde11d388d6431b6d8b2455c2e9a09632941",
     "data_dado": "2026-12-02"
    },
    {
@@ -7703,61 +7703,6 @@
     "indisponivel": false,
     "contratos": [
      {
-      "numero": "00004/2022",
-      "tipo": "Contrato",
-      "objeto": "CONTRATAÇÃO DE SERVIÇOS DE LIMPEZA, CONSERVAÇÃO DO ASSEIO, DESINFECÇÃO,  LAVAGEM E HIGIENIZAÇÃO DAS DEPENDÊNCIAS GERAIS DA DIRETORIA DE FABRICAÇÃO, INCLUINDO MÃO-DE-OBRA E O MATERIAL DE CONSUMO NECESS",
-      "vigencia_inicio": "2022-12-29",
-      "vigencia_fim": "2026-12-28",
-      "dias_para_vencer": 26,
-      "faixa": "até 90 dias",
-      "valor_global_teto": 192581.16,
-      "situacao_api": "Ativo",
-      "id_api": 175960,
-      "fornecedor": "SANT'COSTA LIMPEZA E TERCEIRIZACAO LTDA",
-      "documento": "22.774.230/0001-40",
-      "responsaveis": [
-       {
-        "nome": "Jose Giseldo Florencio Lins",
-        "bi": "ADT 01 AO BI NR 029 DE 11/04/2024",
-        "papel": "Gestor",
-        "subst": []
-       },
-       {
-        "papel": "Fiscal técnico",
-        "nome": null,
-        "falta": "red",
-        "motivo": "não cadastrado",
-        "subst": [],
-        "bi": ""
-       },
-       {
-        "papel": "Fiscal administrativo",
-        "nome": null,
-        "falta": "grey",
-        "motivo": "não cadastrado",
-        "subst": [],
-        "bi": ""
-       }
-      ],
-      "alertas_resp": [
-       "Sem fiscal ativo"
-      ],
-      "vigencia": {
-       "lei": "Lei 8.666/93",
-       "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
-       "inicio": "29/12/2022",
-       "meses_total": 48,
-       "meses_corridos": 47,
-       "termo": "TA 00001/2025, de 13/10/2025",
-       "natureza": "serviço contínuo",
-       "limite": "60 meses em 28/12/2027 · excepcional até 28/12/2028",
-       "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
-       "situacao": "cabe prorrogação ordinária",
-       "acao": null,
-       "cor": ""
-      }
-     },
-     {
       "numero": "00004/2023",
       "tipo": "Contrato",
       "objeto": "CONTRATAÇÃO DOS SERVIÇOS DE SUPORTE LOGÍSTICO INICIAL (SLI) PARA O 1º LOTE DE 32 (TRINTA E DUAS) PLATAFORMAS VEICULARES DE VBMT-LSR 4X4.",
@@ -7942,7 +7887,7 @@
       "vigencia_fim": "2027-05-13",
       "dias_para_vencer": 162,
       "faixa": "91 a 180 dias",
-      "valor_global_teto": 60142.12,
+      "valor_global_teto": 75177.65,
       "situacao_api": "Ativo",
       "id_api": 561708,
       "fornecedor": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTIVOS E AGRICOLAS LTDA",
@@ -8161,6 +8106,61 @@
        "acao": null,
        "cor": "",
        "conferir": "P&D (inexigibilidade, art. 25, II): escopo; o TA 00012/2025 se apoia no art. 57, §1º, II."
+      }
+     },
+     {
+      "numero": "00004/2022",
+      "tipo": "Contrato",
+      "objeto": "CONTRATAÇÃO DE SERVIÇOS DE LIMPEZA, CONSERVAÇÃO DO ASSEIO, DESINFECÇÃO,  LAVAGEM E HIGIENIZAÇÃO DAS DEPENDÊNCIAS GERAIS DA DIRETORIA DE FABRICAÇÃO, INCLUINDO MÃO-DE-OBRA E O MATERIAL DE CONSUMO NECESS",
+      "vigencia_inicio": "2022-12-29",
+      "vigencia_fim": "2027-12-28",
+      "dias_para_vencer": 391,
+      "faixa": "mais de 365 dias",
+      "valor_global_teto": 192581.16,
+      "situacao_api": "Ativo",
+      "id_api": 175960,
+      "fornecedor": "SANT'COSTA LIMPEZA E TERCEIRIZACAO LTDA",
+      "documento": "22.774.230/0001-40",
+      "responsaveis": [
+       {
+        "nome": "Jose Giseldo Florencio Lins",
+        "bi": "ADT 01 AO BI NR 029 DE 11/04/2024",
+        "papel": "Gestor",
+        "subst": []
+       },
+       {
+        "papel": "Fiscal técnico",
+        "nome": null,
+        "falta": "red",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       },
+       {
+        "papel": "Fiscal administrativo",
+        "nome": null,
+        "falta": "grey",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       }
+      ],
+      "alertas_resp": [
+       "Sem fiscal ativo"
+      ],
+      "vigencia": {
+       "lei": "Lei 8.666/93",
+       "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
+       "inicio": "29/12/2022",
+       "meses_total": 60,
+       "meses_corridos": 47,
+       "termo": "TA 00004/2026, de 11/11/2026",
+       "natureza": "serviço contínuo",
+       "limite": "60 meses em 28/12/2027 · excepcional até 28/12/2028",
+       "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+       "situacao": "60 meses ao fim deste termo: depois, só a excepcional (até 12 meses) ou contratação nova",
+       "acao": "excepcional",
+       "cor": "orange"
       }
      },
      {
@@ -8677,11 +8677,11 @@
      }
     ],
     "quantidade": 17,
-    "teto_total": 1976411603.58,
-    "vencem_90": 1,
-    "vencem_180": 5,
-    "vencem_365": 8,
-    "no_limite": 0
+    "teto_total": 1976426639.11,
+    "vencem_90": 0,
+    "vencem_180": 4,
+    "vencem_365": 7,
+    "no_limite": 1
    },
    {
     "omds": "AGR",
