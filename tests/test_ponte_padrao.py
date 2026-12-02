@@ -442,3 +442,14 @@ def test_texto_livre_pega_cpf_com_hifen_e_ponto_como_o_motor():
                             "process.stdout.write(c.ponteTGMascararCpfTexto_(process.argv[2]))", str(RODAR), caso],
                            capture_output=True, text=True, encoding="utf-8")
         assert r.stdout == cfg.mascarar_cpf_dv(caso), (caso, r.stdout)
+
+
+def test_config_baaplog_valida_e_completa():
+    """BaApLog no padrão (LOG-321/322 do GCALC): mesma ponte, configuração própria, favorecido mascarado, mesmas assinaturas."""
+    r = node("config", PONTE / "config" / "baaplog.gs")
+    assert r["problemas"] == []
+    c = r["config"]
+    assert c["FAVORECIDO"] == "mascarar" and c["REPO"].endswith("/painel-gof-baaplog")
+    df = node("config", CONFIG_DF)["config"]
+    assert {s["chave"] for s in c["ASSINATURAS"]} == {s["chave"] for s in df["ASSINATURAS"]}
+    assert all(s["assunto"].startswith(c["PREFIXO"]) and "(v" in s["assunto"] for s in c["ASSINATURAS"])
