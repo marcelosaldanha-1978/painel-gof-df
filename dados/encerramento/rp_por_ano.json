@@ -119,14 +119,14 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 15082524.24,
-   "liquidado": 9517126.34,
+   "liquidado": 9573926.34,
    "cancelado": 0.0,
-   "a_liquidar": 5565397.9,
+   "a_liquidar": 5508597.9,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 63.1
+   "indice": 63.48
   },
   {
    "omds": "AGSP",
@@ -151,9 +151,9 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 6106082.95,
-   "liquidado": 5725391.83,
+   "liquidado": 5725560.81,
    "cancelado": 40715.19,
-   "a_liquidar": 339975.93,
+   "a_liquidar": 339806.95,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
@@ -295,28 +295,28 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 19179744.96,
-   "liquidado": 13040693.06,
+   "liquidado": 13097493.06,
    "cancelado": 17961.4,
-   "a_liquidar": 6121090.5,
+   "a_liquidar": 6064290.5,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 68.09
+   "indice": 68.38
   },
   {
    "omds": "AGR",
    "rotulo": "AGR",
    "ano": "total",
    "inscrito": 34639889.49,
-   "liquidado": 26356879.98,
+   "liquidado": 26413679.98,
    "cancelado": 357718.36,
-   "a_liquidar": 7925291.15,
+   "a_liquidar": 7868491.15,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 77.12
+   "indice": 77.28
   },
   {
    "omds": "AGSP",
@@ -341,9 +341,9 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 7330865.16,
-   "liquidado": 6852172.84,
+   "liquidado": 6852341.82,
    "cancelado": 45137.06,
-   "a_liquidar": 433555.26,
+   "a_liquidar": 433386.28,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
@@ -355,9 +355,9 @@
    "rotulo": "AGSP",
    "ano": "total",
    "inscrito": 7356483.0,
-   "liquidado": 6877790.68,
+   "liquidado": 6877959.66,
    "cancelado": 45137.06,
-   "a_liquidar": 433555.26,
+   "a_liquidar": 433386.28,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
@@ -730,14 +730,6 @@
    "a_liquidar": 62771.32
   },
   {
-   "omds": "AGR",
-   "ug": "167285",
-   "ne": "167285000012025NE000015",
-   "ano": 2025,
-   "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
-   "a_liquidar": 56800.0
-  },
-  {
    "omds": "AGSP",
    "ug": "160529",
    "ne": "160529000012025NE000653",
@@ -967,7 +959,7 @@
    "ne": "160529000012025NE000345",
    "ano": 2025,
    "favorecido": "CLARO S.A.",
-   "a_liquidar": 726.78
+   "a_liquidar": 557.8
   },
   {
    "omds": "AGSP",
@@ -1002,10 +994,10 @@
    "a_liquidar": 0.4
   }
  ],
- "data_dado": "2026-11-30",
+ "data_dado": "2026-12-01",
  "avisos": {},
  "nes": 515,
  "conferencia": "Σ 631100000 por NE = item 43 da régua em todas as UG; Σ531 = Σ631 em cada NE",
  "criterio_indice": "(liquidado + cancelado) ÷ (inscrito + reinscrito), Diretriz 26-27",
- "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-01_rpnp_por_ne.csv (assinatura do TG via ponte))"
+ "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-02_rpnp_por_ne.csv (assinatura do TG via ponte))"
 }
