@@ -43,7 +43,7 @@
     "bloco": "contratos",
     "caminho": "dados/contratos/contratos.json",
     "arquivo": "contratos.json",
-    "sha256": "3ce418f034cd851af5def437f3b61b8fe63a24b8425f5d95a9edd49c6567be52",
+    "sha256": "30fe31ca7fd0f64b475f1719e337bde11d388d6431b6d8b2455c2e9a09632941",
     "data_dado": "2026-12-02"
    },
    {
@@ -62,7 +62,7 @@
   "fonte_b1_motivo": "TG fresco (1 dias uteis)",
   "data_portal": "2026-11-25",
   "data_tg": "2026-12-01",
-  "commit": "b9fd137ad359",
+  "commit": "3ff472e905a9",
   "rodape": {
    "dado_pessoal": "Favorecido identificado; CPF de pessoa física mascarado.",
    "fontes": [
@@ -99,7 +99,7 @@
      "bloco": "contratos",
      "caminho": "dados/contratos/contratos.json",
      "data_dado": "2026-12-02",
-     "sha256": "3ce418f034cd851af5def437f3b61b8fe63a24b8425f5d95a9edd49c6567be52"
+     "sha256": "30fe31ca7fd0f64b475f1719e337bde11d388d6431b6d8b2455c2e9a09632941"
     },
     {
      "nome": "vedados_rpnp",
@@ -113,7 +113,7 @@
     "Crédito em tela e RPNP: TG, assinaturas entregues em 02/12 (dados até 01/12). Vencido = saldo da célula coberto por NC de outra UG com prazo escrito anterior a 02/12; NC de «empenho imediato» conta como vencida; piso e teto porque o TG não dá saldo por NC; ajuste de ND da própria UG não é rastreado à NC de origem (piso conservador). Etiqueta pela Portaria: a UGR recolhe todo o crédito em tela em 26/11; depois disso, saldo sem prazo escrito futuro (ou prorrogação registrada) fica «fora da Portaria»; menos de R$ 10 é resíduo.",
     "Empenho e liquidação: TG, assinatura «PAINEL-DF-CONF-Emissao 5229 x execucao 6229 por NE» (contas 6229201xx), pela «Ponte TG DF»; a liquidar = 622920101 + 622920102; liquidado = 622920103 + 622920104; idade em dias corridos desde a emissão."
    ],
-   "versao": "Motor v0.5 · código b9fd137ad359"
+   "versao": "Motor v0.5 · código 3ff472e905a9"
   }
  },
  "b1": {
@@ -10170,8 +10170,988 @@
     "omds": "DF",
     "rotulo": "DF",
     "ug": "160336",
-    "indisponivel": true,
-    "contratos": []
+    "indisponivel": false,
+    "contratos": [
+     {
+      "numero": "00004/2023",
+      "tipo": "Contrato",
+      "objeto": "CONTRATAÇÃO DOS SERVIÇOS DE SUPORTE LOGÍSTICO INICIAL (SLI) PARA O 1º LOTE DE 32 (TRINTA E DUAS) PLATAFORMAS VEICULARES DE VBMT-LSR 4X4.",
+      "vigencia_inicio": "2023-09-20",
+      "vigencia_fim": "2027-04-20",
+      "dias_para_vencer": 139,
+      "faixa": "91 a 180 dias",
+      "valor_global_teto": 14286153.3,
+      "situacao_api": "Ativo",
+      "id_api": 219272,
+      "fornecedor": "IDV BRASIL LTDA.",
+      "documento": "60.055.695/0001-30",
+      "responsaveis": [
+       {
+        "nome": "Alessandro Cardoso Brites",
+        "bi": "BI NR 78 DE 11/10/2023 DA DF.",
+        "papel": "Gestor",
+        "subst": []
+       },
+       {
+        "papel": "Fiscal técnico",
+        "nome": null,
+        "falta": "red",
+        "motivo": "sem titular",
+        "subst": [
+         "Iasmin Camargo Mathias"
+        ],
+        "bi": "BI NR 47, DE 30/06/2026"
+       },
+       {
+        "papel": "Fiscal administrativo",
+        "nome": null,
+        "falta": "grey",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       }
+      ],
+      "alertas_resp": [
+       "Fiscal só substituto, sem titular"
+      ],
+      "vigencia": {
+       "lei": "Lei 14.133/21",
+       "lei_como": "amparo: art. 74",
+       "inicio": "20/09/2023",
+       "meses_total": 43,
+       "meses_corridos": 38,
+       "termo": "contrato original",
+       "natureza": "escopo",
+       "limite": "sem teto fixo",
+       "base": "Lei 14.133, art. 111",
+       "situacao": "prorrogação automática enquanto o objeto não for concluído",
+       "acao": null,
+       "cor": ""
+      }
+     },
+     {
+      "numero": "00002/2023",
+      "tipo": "Contrato",
+      "objeto": "CONTRATAÇÃO DE SERVIÇOS DE AGENCIAMENTO DE VIAGENS, COMPREENDENDO OS SERVIÇOS DE RESERVA, EMISSÃO, MARCAÇÃO, REMARCAÇÃO E\r\nCANCELAMENTO DE PASSAGEM AÉREA NACIONAL.",
+      "vigencia_inicio": "2023-05-05",
+      "vigencia_fim": "2027-05-04",
+      "dias_para_vencer": 153,
+      "faixa": "91 a 180 dias",
+      "valor_global_teto": 700007.0,
+      "situacao_api": "Ativo",
+      "id_api": 192861,
+      "fornecedor": "AIRES TURISMO LTDA",
+      "documento": "06.064.175/0001-49",
+      "responsaveis": [
+       {
+        "papel": "Gestor",
+        "nome": null,
+        "falta": "red",
+        "motivo": "sem titular",
+        "subst": [
+         "Matheus Ferreira Quintão"
+        ],
+        "bi": "BI NR 80 DE 21/10/2025"
+       },
+       {
+        "nome": "Rodrigo Verissimo Moura",
+        "bi": "BI NR 60, DE 03 DE MAIO DE 2023",
+        "papel": "Fiscal (tipo não informado)",
+        "subst": []
+       },
+       {
+        "nome": "Matheus Ferreira Quintão",
+        "bi": "BI NR 80 DE 21/10/2025",
+        "papel": "Fiscal (tipo não informado)",
+        "subst": []
+       },
+       {
+        "papel": "Fiscal administrativo",
+        "nome": null,
+        "falta": "grey",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       }
+      ],
+      "alertas_resp": [
+       "Gestor só substituto, sem titular"
+      ],
+      "vigencia": {
+       "lei": "Lei 8.666/93",
+       "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
+       "inicio": "05/05/2023",
+       "meses_total": 48,
+       "meses_corridos": 42,
+       "termo": "TA 00003/2026, de 15/04/2026",
+       "natureza": "serviço contínuo",
+       "limite": "60 meses em 04/05/2028 · excepcional até 04/05/2029",
+       "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+       "situacao": "cabe prorrogação ordinária",
+       "acao": null,
+       "cor": ""
+      }
+     },
+     {
+      "numero": "00003/2023",
+      "tipo": "Contrato",
+      "objeto": "CONTRATAÇÃO DE SERVIÇOS DE AGENCIAMENTO DE VIAGENS, COMPREENDENDO OS SERVIÇOS DE RESERVA, EMISSÃO, MARCAÇÃO, REMARCAÇÃO E\r\nCANCELAMENTO DE PASSAGEM AÉREA INTERNACIONAL.",
+      "vigencia_inicio": "2023-05-05",
+      "vigencia_fim": "2027-05-04",
+      "dias_para_vencer": 153,
+      "faixa": "91 a 180 dias",
+      "valor_global_teto": 300006.0,
+      "situacao_api": "Ativo",
+      "id_api": 192873,
+      "fornecedor": "IDEIAS TURISMO LTDA",
+      "documento": "02.676.310/0001-56",
+      "responsaveis": [
+       {
+        "papel": "Gestor",
+        "nome": null,
+        "falta": "red",
+        "motivo": "sem titular",
+        "subst": [
+         "Matheus Ferreira Quintão"
+        ],
+        "bi": "BI NR 80 DE 21/10/2025"
+       },
+       {
+        "nome": "Matheus Ferreira Quintão",
+        "bi": "BI NR 80",
+        "papel": "Fiscal (tipo não informado)",
+        "subst": []
+       },
+       {
+        "papel": "Fiscal administrativo",
+        "nome": null,
+        "falta": "grey",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       }
+      ],
+      "alertas_resp": [
+       "Gestor só substituto, sem titular"
+      ],
+      "vigencia": {
+       "lei": "Lei 8.666/93",
+       "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
+       "inicio": "05/05/2023",
+       "meses_total": 48,
+       "meses_corridos": 42,
+       "termo": "TA 00003/2026, de 15/04/2026",
+       "natureza": "serviço contínuo",
+       "limite": "60 meses em 04/05/2028 · excepcional até 04/05/2029",
+       "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+       "situacao": "cabe prorrogação ordinária",
+       "acao": null,
+       "cor": ""
+      }
+     },
+     {
+      "numero": "00002/2025",
+      "tipo": "Contrato",
+      "objeto": "O OBJETO DO PRESENTE INSTRUMENTO É A CONTRATAÇÃO DE SERVIÇOS COMUNS DE MANUTENÇÃO DE VIATURAS, COM FORNECIMENTO DE PEÇAS, UTILIZANDO A TABELA AUDATEX, CÍLIA, ORION OU OUTRAS\nSIMILARES, PARA ATENDER AS",
+      "vigencia_inicio": "2025-05-13",
+      "vigencia_fim": "2027-05-13",
+      "dias_para_vencer": 162,
+      "faixa": "91 a 180 dias",
+      "valor_global_teto": 75177.65,
+      "situacao_api": "Ativo",
+      "id_api": 561708,
+      "fornecedor": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTIVOS E AGRICOLAS LTDA",
+      "documento": "13.754.000/0001-29",
+      "responsaveis": [
+       {
+        "papel": "Gestor",
+        "nome": null,
+        "falta": "red",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       },
+       {
+        "papel": "Fiscal técnico",
+        "nome": null,
+        "falta": "red",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       },
+       {
+        "papel": "Fiscal administrativo",
+        "nome": null,
+        "falta": "grey",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       }
+      ],
+      "alertas_resp": [
+       "Sem gestor nem fiscal cadastrado"
+      ],
+      "vigencia": {
+       "lei": "Lei 14.133/21",
+       "lei_como": "amparo cadastrado sem artigo",
+       "inicio": "13/05/2025",
+       "meses_total": 24,
+       "meses_corridos": 18,
+       "termo": "TA 00001/2026, de 29/04/2026",
+       "natureza": "serviço contínuo",
+       "limite": "10 anos em 12/05/2035",
+       "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+       "situacao": "cabe prorrogação ordinária",
+       "acao": null,
+       "cor": ""
+      }
+     },
+     {
+      "numero": "00006/2024",
+      "tipo": "Contrato",
+      "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NA PRESTAÇÃO DE SERVIÇOS DE LOCAÇÃO DE IMPRESSORAS E SERVIÇO DE IMPRESSÃO (OUTSOURCING), COM FORNECIMENTO DE EQUIPAMENTOS, SISTEMA DE GERENCIAMENTO DE IMPRESSÕES E",
+      "vigencia_inicio": "2024-09-13",
+      "vigencia_fim": "2027-09-13",
+      "dias_para_vencer": 285,
+      "faixa": "181 a 365 dias",
+      "valor_global_teto": 5501.0,
+      "situacao_api": "Ativo",
+      "id_api": 313391,
+      "fornecedor": "W P SISTEMAS REPROGRAFICOS E IMPRESSAO LTDA",
+      "documento": "03.951.766/0001-40",
+      "responsaveis": [
+       {
+        "nome": "Nildo Duarte da Silva",
+        "bi": "BI NR 66, DE 27/08/2024.",
+        "papel": "Gestor",
+        "subst": [
+         "Fernando Augusto dos Santos Mota"
+        ]
+       },
+       {
+        "nome": "Fernando Augusto dos Santos Mota",
+        "bi": "BI NR 66, DE 27/08/2024.",
+        "papel": "Fiscal (tipo não informado)",
+        "subst": [
+         "Nildo Duarte da Silva"
+        ]
+       },
+       {
+        "papel": "Fiscal administrativo",
+        "nome": null,
+        "falta": "grey",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       }
+      ],
+      "alertas_resp": [],
+      "vigencia": {
+       "lei": "Lei 14.133/21",
+       "lei_como": "amparo: art. 28, I",
+       "inicio": "13/09/2024",
+       "meses_total": 36,
+       "meses_corridos": 26,
+       "termo": "TA 00002/2026, de 29/07/2026",
+       "natureza": "serviço contínuo",
+       "limite": "10 anos em 12/09/2034",
+       "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+       "situacao": "cabe prorrogação ordinária",
+       "acao": null,
+       "cor": ""
+      }
+     },
+     {
+      "numero": "00002/2026",
+      "tipo": "Contrato",
+      "objeto": "A CONTRATAÇÃO DE SERVIÇOS DE TRANSPORTE RODOVIÁRIO DE PASSAGEIROS PARA INTEGRANTES DA DIRETORIA DE FABRICAÇÃO (DF/EB) SE FAZ NECESSÁRIA PARA GARANTIR O DESLOCAMENTO DE MILITARES E SERVIDORES CIVIS — I",
+      "vigencia_inicio": "2026-10-01",
+      "vigencia_fim": "2027-10-01",
+      "dias_para_vencer": 303,
+      "faixa": "181 a 365 dias",
+      "valor_global_teto": 40159.5,
+      "situacao_api": "Ativo",
+      "id_api": 1025141,
+      "fornecedor": "PLANALTO TRANSPORTES LTDA",
+      "documento": "95.592.077/0001-04",
+      "responsaveis": [
+       {
+        "papel": "Gestor",
+        "nome": null,
+        "falta": "red",
+        "motivo": "sem titular",
+        "subst": [
+         "Cinthia da Silva Goncalves Henrique"
+        ],
+        "bi": "BI NR 79, DE 22/10/2026"
+       },
+       {
+        "nome": "Cinthia da Silva Goncalves Henrique",
+        "bi": "BI NR  79, DE 22/10/2026.",
+        "papel": "Fiscal (tipo não informado)",
+        "subst": []
+       },
+       {
+        "papel": "Fiscal administrativo",
+        "nome": null,
+        "falta": "grey",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       }
+      ],
+      "alertas_resp": [
+       "Gestor só substituto, sem titular"
+      ],
+      "vigencia": {
+       "lei": "Lei 14.133/21",
+       "lei_como": "amparo: art. 74, I",
+       "inicio": "01/10/2026",
+       "meses_total": 12,
+       "meses_corridos": 2,
+       "termo": "contrato original",
+       "natureza": "serviço contínuo",
+       "limite": "10 anos em 30/09/2036",
+       "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+       "situacao": "cabe prorrogação ordinária",
+       "acao": null,
+       "cor": ""
+      }
+     },
+     {
+      "numero": "00002/2012",
+      "tipo": "Contrato",
+      "objeto": "CONTRATAÇÃO DE PESQUISA E DESENVOLVIMENTO DE UM SISTEMA FOGUETE GUIADO COM ALCANCE SUPERIOR A 30(TRINTA) QUILOMETROS, COM A CAPACIDADE DE SER DISPARADO A PARTIR DA PLATAFORMA DO SISTEMA ASTROS, EM USO",
+      "vigencia_inicio": "2012-11-01",
+      "vigencia_fim": "2027-11-01",
+      "dias_para_vencer": 334,
+      "faixa": "181 a 365 dias",
+      "valor_global_teto": 41476007.76,
+      "situacao_api": "Ativo",
+      "id_api": 74063,
+      "fornecedor": "AVIBRAS DIVISAO AEREA E NAVAL S/A",
+      "documento": "00.435.091/0001-98",
+      "responsaveis": [
+       {
+        "nome": "Raquel Fernandesfickelscherer Gaio",
+        "bi": "ADITAMNETO 1/2022 AO BI 4 DE 27 DE JANEIRO DE 2022 DA DIRETORIA DE FABRICAÇÃO",
+        "papel": "Gestor",
+        "subst": [
+         "Gustavo de Oliveira Menezes"
+        ]
+       },
+       {
+        "papel": "Fiscal técnico",
+        "nome": null,
+        "falta": "red",
+        "motivo": "sem titular",
+        "subst": [
+         "Raquel Fernandesfickelscherer Gaio"
+        ],
+        "bi": "BI 43 DE 30 DE JUNHO DE 2022 DA DIRETORIA DE FABRICAÇÃO"
+       },
+       {
+        "papel": "Fiscal administrativo",
+        "nome": null,
+        "falta": "grey",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       }
+      ],
+      "alertas_resp": [
+       "Fiscal só substituto, sem titular"
+      ],
+      "vigencia": {
+       "lei": "Lei 8.666/93",
+       "lei_como": "amparo: art. 25, II",
+       "inicio": "01/11/2012",
+       "meses_total": 180,
+       "meses_corridos": 169,
+       "termo": "TA 00013/2026, de 30/10/2026",
+       "natureza": "escopo",
+       "limite": "sem teto fixo",
+       "base": "Lei 8.666, art. 57, §1º; IN 5/2017, Anexo IX, item 2",
+       "situacao": "prorrogação só pelos motivos do §1º, pelo prazo necessário à conclusão",
+       "acao": null,
+       "cor": "",
+       "conferir": "P&D (inexigibilidade, art. 25, II): escopo; o TA 00012/2025 se apoia no art. 57, §1º, II."
+      }
+     },
+     {
+      "numero": "00004/2022",
+      "tipo": "Contrato",
+      "objeto": "CONTRATAÇÃO DE SERVIÇOS DE LIMPEZA, CONSERVAÇÃO DO ASSEIO, DESINFECÇÃO,  LAVAGEM E HIGIENIZAÇÃO DAS DEPENDÊNCIAS GERAIS DA DIRETORIA DE FABRICAÇÃO, INCLUINDO MÃO-DE-OBRA E O MATERIAL DE CONSUMO NECESS",
+      "vigencia_inicio": "2022-12-29",
+      "vigencia_fim": "2027-12-28",
+      "dias_para_vencer": 391,
+      "faixa": "mais de 365 dias",
+      "valor_global_teto": 192581.16,
+      "situacao_api": "Ativo",
+      "id_api": 175960,
+      "fornecedor": "SANT'COSTA LIMPEZA E TERCEIRIZACAO LTDA",
+      "documento": "22.774.230/0001-40",
+      "responsaveis": [
+       {
+        "nome": "Jose Giseldo Florencio Lins",
+        "bi": "ADT 01 AO BI NR 029 DE 11/04/2024",
+        "papel": "Gestor",
+        "subst": []
+       },
+       {
+        "papel": "Fiscal técnico",
+        "nome": null,
+        "falta": "red",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       },
+       {
+        "papel": "Fiscal administrativo",
+        "nome": null,
+        "falta": "grey",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       }
+      ],
+      "alertas_resp": [
+       "Sem fiscal ativo"
+      ],
+      "vigencia": {
+       "lei": "Lei 8.666/93",
+       "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
+       "inicio": "29/12/2022",
+       "meses_total": 60,
+       "meses_corridos": 47,
+       "termo": "TA 00004/2026, de 11/11/2026",
+       "natureza": "serviço contínuo",
+       "limite": "60 meses em 28/12/2027 · excepcional até 28/12/2028",
+       "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+       "situacao": "60 meses ao fim deste termo: depois, só a excepcional (até 12 meses) ou contratação nova",
+       "acao": "excepcional",
+       "cor": "orange"
+      }
+     },
+     {
+      "numero": "00001/2023",
+      "tipo": "Contrato",
+      "objeto": "CONTRATAÇÃO DA ATUALIZAÇÃO TECNOLÓGICA DE 08 (OITO) SISTEMAS DE ARMAS REMOTAMENTE CONTROLADO (SARC) CANHÃO 30MM DA VERSÃO UT30BR PARA A VERSÃO UT30BR2 COM INTEGRAÇÃO À PLATAFORMA VEICULAR VBTP-MSR 6X6",
+      "vigencia_inicio": "2023-04-12",
+      "vigencia_fim": "2028-04-12",
+      "dias_para_vencer": 497,
+      "faixa": "mais de 365 dias",
+      "valor_global_teto": 51177319.25,
+      "situacao_api": "Ativo",
+      "id_api": 191003,
+      "fornecedor": "ARES AEROESPACIAL E DEFESA S.A.",
+      "documento": "33.966.391/0001-52",
+      "responsaveis": [
+       {
+        "papel": "Gestor",
+        "nome": null,
+        "falta": "red",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       },
+       {
+        "papel": "Fiscal técnico",
+        "nome": null,
+        "falta": "red",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       },
+       {
+        "papel": "Fiscal administrativo",
+        "nome": null,
+        "falta": "grey",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       }
+      ],
+      "alertas_resp": [
+       "Sem gestor nem fiscal cadastrado"
+      ],
+      "vigencia": {
+       "lei": "Lei 14.133/21",
+       "lei_como": "amparo: art. 74",
+       "inicio": "12/04/2023",
+       "meses_total": 60,
+       "meses_corridos": 43,
+       "termo": "contrato original",
+       "natureza": "escopo",
+       "limite": "sem teto fixo",
+       "base": "Lei 14.133, art. 111",
+       "situacao": "prorrogação automática enquanto o objeto não for concluído",
+       "acao": null,
+       "cor": ""
+      }
+     },
+     {
+      "numero": "00004/2012",
+      "tipo": "Contrato",
+      "objeto": "SERVIÇO DE CONTRATAÇÃO DE PESQUISA E DESENVOLVIMENTO DE UM SISTEMA MÍSSIL TÁTICO DE CRUZEIRO COM ALCANCE DE 30 (TRINTA) KM A, PELO MENOS, 300 (TREZENTOS) KM, COM CAPACIDADE DE SERDISPARADO A PARTIR DA",
+      "vigencia_inicio": "2012-11-30",
+      "vigencia_fim": "2028-04-30",
+      "dias_para_vencer": 515,
+      "faixa": "mais de 365 dias",
+      "valor_global_teto": 288914869.54,
+      "situacao_api": "Ativo",
+      "id_api": 74243,
+      "fornecedor": "AVIBRAS DIVISAO AEREA E NAVAL S/A",
+      "documento": "00.435.091/0001-98",
+      "responsaveis": [
+       {
+        "papel": "Gestor",
+        "nome": null,
+        "falta": "red",
+        "motivo": "sem titular",
+        "subst": [
+         "Raquel Fernandesfickelscherer Gaio"
+        ],
+        "bi": "BI NR 47, DE 30/06/2026"
+       },
+       {
+        "papel": "Fiscal técnico",
+        "nome": null,
+        "falta": "red",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       },
+       {
+        "papel": "Fiscal administrativo",
+        "nome": null,
+        "falta": "grey",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       }
+      ],
+      "alertas_resp": [
+       "Gestor só substituto, sem titular",
+       "Sem fiscal ativo"
+      ],
+      "vigencia": {
+       "lei": "Lei 8.666/93",
+       "lei_como": "assinado antes da Lei 14.133 (art. 190)",
+       "inicio": "30/11/2012",
+       "meses_total": 185,
+       "meses_corridos": 168,
+       "termo": "TA 00013/2026, de 29/04/2026",
+       "natureza": "escopo",
+       "limite": "sem teto fixo",
+       "base": "Lei 8.666, art. 57, §1º; IN 5/2017, Anexo IX, item 2",
+       "situacao": "prorrogação só pelos motivos do §1º, pelo prazo necessário à conclusão",
+       "acao": null,
+       "cor": "",
+       "conferir": "P&D de míssil: escopo, sem teto fixo; cada prorrogação exige motivo do art. 57, §1º."
+      }
+     },
+     {
+      "numero": "00003/2022",
+      "tipo": "Contrato",
+      "objeto": "CONTRATAÇÃO DO SERVIÇO DE MODERNIZAÇÃO DA VIATURA BLINDADA DE RECONHECIMENTO MÉDIA SOBRE RODAS – EE-9 CASCAVEL",
+      "vigencia_inicio": "2022-06-21",
+      "vigencia_fim": "2028-06-20",
+      "dias_para_vencer": 566,
+      "faixa": "mais de 365 dias",
+      "valor_global_teto": 74889505.78,
+      "situacao_api": "Ativo",
+      "id_api": 150584,
+      "fornecedor": "CONSORCIO FORCA TERRESTRE",
+      "documento": "46.694.942/0001-18",
+      "responsaveis": [
+       {
+        "papel": "Gestor",
+        "nome": null,
+        "falta": "red",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       },
+       {
+        "papel": "Fiscal técnico",
+        "nome": null,
+        "falta": "red",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       },
+       {
+        "papel": "Fiscal administrativo",
+        "nome": null,
+        "falta": "grey",
+        "motivo": "sem titular",
+        "subst": [
+         "Gustavo de Oliveira Menezes"
+        ],
+        "bi": "BI NR 47, DE 30/06/2026"
+       }
+      ],
+      "alertas_resp": [
+       "Sem gestor ativo",
+       "Fiscal só substituto, sem titular"
+      ],
+      "vigencia": {
+       "lei": "Lei 8.666/93",
+       "lei_como": "amparo: art. 23, I",
+       "inicio": "21/06/2022",
+       "meses_total": 72,
+       "meses_corridos": 53,
+       "termo": "contrato original",
+       "natureza": "escopo",
+       "limite": "sem teto fixo",
+       "base": "Lei 8.666, art. 57, §1º; IN 5/2017, Anexo IX, item 2",
+       "situacao": "prorrogação só pelos motivos do §1º, pelo prazo necessário à conclusão",
+       "acao": null,
+       "cor": ""
+      }
+     },
+     {
+      "numero": "00006/2020",
+      "tipo": "Contrato",
+      "objeto": "CONTRATAÇÃO DE SERVIÇO DE NATUREZA NÃO COMUM PARA OBTENÇÃO DE 4 (QUATRO) SIMULADORES DE PROCEDIMENTOS DE MOTORISTA (SPM) DA VTR BLI DADA DE TRANSPORTE DE PESSOAL - MÉDIA SOBRE RO AS (VBTP-MSR) GUARANI",
+      "vigencia_inicio": "2020-11-17",
+      "vigencia_fim": "2028-12-17",
+      "dias_para_vencer": 746,
+      "faixa": "mais de 365 dias",
+      "valor_global_teto": 17855292.38,
+      "situacao_api": "Ativo",
+      "id_api": 74340,
+      "fornecedor": "SERVICO NACIONAL DE APRENDIZAGEM INDUSTRIAL SENAI",
+      "documento": "03.848.688/0001-52",
+      "responsaveis": [
+       {
+        "nome": "Rodolfo Romualdo da Silva",
+        "bi": "BI NR 26, DE 04/04/2023, DA DIRETORIA DE FABRICAÇÃO",
+        "papel": "Gestor",
+        "subst": []
+       },
+       {
+        "nome": "Gustavo Carpejani Raimundo",
+        "bi": "BI NR 47, DE 30/06/2026",
+        "papel": "Fiscal técnico",
+        "subst": [
+         "Rodolfo Romualdo da Silva"
+        ]
+       },
+       {
+        "papel": "Fiscal administrativo",
+        "nome": null,
+        "falta": "grey",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       }
+      ],
+      "alertas_resp": [],
+      "vigencia": {
+       "lei": "Lei 8.666/93",
+       "lei_como": "assinado antes da Lei 14.133 (art. 190)",
+       "inicio": "17/11/2020",
+       "meses_total": 97,
+       "meses_corridos": 72,
+       "termo": "TA 00005/2026, de 23/09/2026",
+       "natureza": "escopo",
+       "limite": "sem teto fixo",
+       "base": "Lei 8.666, art. 57, §1º; IN 5/2017, Anexo IX, item 2",
+       "situacao": "prorrogação só pelos motivos do §1º, pelo prazo necessário à conclusão",
+       "acao": null,
+       "cor": "",
+       "conferir": "Sem amparo cadastrado; o próprio contrato invoca o art. 57, §1º, II (escopo). Se o inciso da dispensa for o XXVIII ou o XXXI do art. 24, vale o art. 57, V (120 meses)."
+      }
+     },
+     {
+      "numero": "00007/2024",
+      "tipo": "Contrato",
+      "objeto": "O PRESENTE INSTRUMENTO TEM POR OBJETO A CONTRATAÇÃO DE PRODUTOS E SERVIÇOS POR MEIO DE PACOTE DE SERVIÇOS DOS CORREIOS MEDIANTE ADESÃO AO TERMO DE CONDIÇÕES COMERCIAIS E ANEXOS, QUANDO CONTRATADOS SER",
+      "vigencia_inicio": "2024-12-18",
+      "vigencia_fim": "2029-12-16",
+      "dias_para_vencer": 1110,
+      "faixa": "mais de 365 dias",
+      "valor_global_teto": 4000.0,
+      "situacao_api": "Ativo",
+      "id_api": 357841,
+      "fornecedor": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
+      "documento": "34.028.316/0002-94",
+      "responsaveis": [
+       {
+        "nome": "Thiago Novaes dos Santos",
+        "bi": "BI 41 DF DE 03/06/2025",
+        "papel": "Gestor",
+        "subst": [
+         "Sabrina Alba Ribeiro da Silva"
+        ]
+       },
+       {
+        "nome": "Sabrina Alba Ribeiro da Silva",
+        "bi": "BI NR 09 DE 30/01/2025",
+        "papel": "Fiscal (tipo não informado)",
+        "subst": []
+       },
+       {
+        "papel": "Fiscal administrativo",
+        "nome": null,
+        "falta": "grey",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       }
+      ],
+      "alertas_resp": [],
+      "vigencia": {
+       "lei": "Lei 14.133/21",
+       "lei_como": "amparo: art. 75, IX",
+       "inicio": "18/12/2024",
+       "meses_total": 60,
+       "meses_corridos": 23,
+       "termo": "contrato original",
+       "natureza": "serviço contínuo",
+       "limite": "10 anos em 17/12/2034",
+       "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+       "situacao": "cabe prorrogação ordinária",
+       "acao": null,
+       "cor": ""
+      }
+     },
+     {
+      "numero": "00001/2026",
+      "tipo": "Contrato",
+      "objeto": "O OBJETO DO PRESENTE INSTRUMENTO É A CONTRATAÇÃO DE SERVIÇOS COMUNS DE SUPORTE LOGÍSTICO (SL) PARA 2 (DUAS) UNIDADES DO SIMULADOR DE PROCEDIMENTOS DE MOTORISTA (SPM) DA VIATURA BLINDADA DE TRANSPORTE ",
+      "vigencia_inicio": "2026-03-25",
+      "vigencia_fim": "2030-03-25",
+      "dias_para_vencer": 1209,
+      "faixa": "mais de 365 dias",
+      "valor_global_teto": 2635431.98,
+      "situacao_api": "Ativo",
+      "id_api": 843928,
+      "fornecedor": "SERVICO NACIONAL DE APRENDIZAGEM INDUSTRIAL SENAI",
+      "documento": "03.848.688/0001-52",
+      "responsaveis": [
+       {
+        "papel": "Gestor",
+        "nome": null,
+        "falta": "red",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       },
+       {
+        "papel": "Fiscal técnico",
+        "nome": null,
+        "falta": "red",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       },
+       {
+        "papel": "Fiscal administrativo",
+        "nome": null,
+        "falta": "grey",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       }
+      ],
+      "alertas_resp": [
+       "Sem gestor nem fiscal cadastrado"
+      ],
+      "vigencia": {
+       "lei": "Lei 14.133/21",
+       "lei_como": "amparo: art. 74",
+       "inicio": "25/03/2026",
+       "meses_total": 48,
+       "meses_corridos": 8,
+       "termo": "contrato original",
+       "natureza": "serviço contínuo",
+       "limite": "10 anos em 24/03/2036",
+       "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+       "situacao": "cabe prorrogação ordinária",
+       "acao": null,
+       "cor": ""
+      }
+     },
+     {
+      "numero": "00001/2025",
+      "tipo": "Contrato",
+      "objeto": "O OBJETO DO PRESENTE INSTRUMENTO É A CONTRATAÇÃO DE SERVIÇOS COMUNS DE TELEFONIA MÓVEL PESSOAL (SMP - DADOS MÓVEIS E VOZ), GESTÃO DE DISPOSITIVOS MÓVEIS (MDM) E OPÇÃO DE DISPOSITIVOS MÓVEIS EM COMODAT",
+      "vigencia_inicio": "2025-03-27",
+      "vigencia_fim": "2030-03-27",
+      "dias_para_vencer": 1211,
+      "faixa": "mais de 365 dias",
+      "valor_global_teto": 55945.2,
+      "situacao_api": "Ativo",
+      "id_api": 508498,
+      "fornecedor": "CLARO S.A.",
+      "documento": "40.432.544/0001-47",
+      "responsaveis": [
+       {
+        "nome": "Fernando Augusto dos Santos Mota",
+        "bi": "BI NR 35 DE 13/05/2025",
+        "papel": "Gestor",
+        "subst": [
+         "Lorrana de Sousa Cardoso"
+        ]
+       },
+       {
+        "nome": "Lorrana de Sousa Cardoso",
+        "bi": "BI NR 33 DE 06/05/2025",
+        "papel": "Fiscal (tipo não informado)",
+        "subst": [
+         "Fernando Augusto dos Santos Mota"
+        ]
+       },
+       {
+        "papel": "Fiscal administrativo",
+        "nome": null,
+        "falta": "grey",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       }
+      ],
+      "alertas_resp": [],
+      "vigencia": {
+       "lei": "Lei 14.133/21",
+       "lei_como": "amparo cadastrado sem artigo",
+       "inicio": "27/03/2025",
+       "meses_total": 60,
+       "meses_corridos": 20,
+       "termo": "contrato original",
+       "natureza": "serviço contínuo",
+       "limite": "10 anos em 26/03/2035",
+       "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+       "situacao": "cabe prorrogação ordinária",
+       "acao": null,
+       "cor": ""
+      }
+     },
+     {
+      "numero": "00003/2024",
+      "tipo": "Contrato",
+      "objeto": "CONTRATAÇÃO DE SERVIÇO DE ATUALIZAÇÃO TECNOLÓGICA DE 8 (OITO) RADARES SABER M60, QUE ESTÃO INDISPONÍVEIS E SEM A POSSIBILIDADE DE SEREM MANUTENIDOS POR MEIO DE APOIO DIRETO.",
+      "vigencia_inicio": "2024-05-03",
+      "vigencia_fim": "2030-12-03",
+      "dias_para_vencer": 1462,
+      "faixa": "mais de 365 dias",
+      "valor_global_teto": 38781686.39,
+      "situacao_api": "Ativo",
+      "id_api": 275136,
+      "fornecedor": "EMBRAER S.A.",
+      "documento": "07.689.002/0008-55",
+      "responsaveis": [
+       {
+        "papel": "Gestor",
+        "nome": null,
+        "falta": "red",
+        "motivo": "sem titular",
+        "subst": [
+         "Alexandre Lyrioviana de Melo"
+        ],
+        "bi": "BI NR 78 DE 08/10/2024 DA DF."
+       },
+       {
+        "papel": "Fiscal técnico",
+        "nome": null,
+        "falta": "red",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       },
+       {
+        "papel": "Fiscal administrativo",
+        "nome": null,
+        "falta": "grey",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       }
+      ],
+      "alertas_resp": [
+       "Gestor só substituto, sem titular",
+       "Sem fiscal ativo"
+      ],
+      "vigencia": {
+       "lei": "Lei 14.133/21",
+       "lei_como": "amparo: art. 74, I",
+       "inicio": "03/05/2024",
+       "meses_total": 79,
+       "meses_corridos": 30,
+       "termo": "TA 00002/2025, de 15/09/2025",
+       "natureza": "escopo",
+       "limite": "sem teto fixo",
+       "base": "Lei 14.133, art. 111",
+       "situacao": "prorrogação automática enquanto o objeto não for concluído",
+       "acao": null,
+       "cor": ""
+      }
+     },
+     {
+      "numero": "00005/2024",
+      "tipo": "Contrato",
+      "objeto": "OBTENÇÃO POR NACIONALIZAÇÃO DE 420 (QUATROCENTAS E VINTE) VIATURAS BLINDADAS MULTITAREFA - LEVE SOBRE RODAS (VBMT-LSR) 4X4 GUAICURUS, COM SERVIÇO DE INTEGRAÇÃO DOS SISTEMAS DE ARMAS AUTOMATIZADO E DE ",
+      "vigencia_inicio": "2024-07-09",
+      "vigencia_fim": "2034-07-07",
+      "dias_para_vencer": 2774,
+      "faixa": "mais de 365 dias",
+      "valor_global_teto": 1445036995.22,
+      "situacao_api": "Ativo",
+      "id_api": 287727,
+      "fornecedor": "IDV BRASIL LTDA.",
+      "documento": "60.055.695/0001-30",
+      "responsaveis": [
+       {
+        "nome": "Marcio Nascimento de Souza Leao",
+        "bi": "BI NR 53, DE 11/07/2024.",
+        "papel": "Gestor",
+        "subst": []
+       },
+       {
+        "papel": "Fiscal técnico",
+        "nome": null,
+        "falta": "red",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       },
+       {
+        "papel": "Fiscal administrativo",
+        "nome": null,
+        "falta": "grey",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       }
+      ],
+      "alertas_resp": [
+       "Sem fiscal ativo"
+      ],
+      "vigencia": {
+       "lei": "Lei 14.133/21",
+       "lei_como": "amparo: art. 75, IV, f",
+       "inicio": "09/07/2024",
+       "meses_total": 120,
+       "meses_corridos": 28,
+       "termo": "contrato original",
+       "natureza": "escopo (art. 108)",
+       "limite": "10 anos em 08/07/2034",
+       "base": "Lei 14.133, arts. 108 e 111",
+       "situacao": "se a entrega atrasar, verificar a prorrogação pelo art. 111",
+       "acao": null,
+       "cor": ""
+      }
+     }
+    ],
+    "quantidade": 17,
+    "teto_total": 1976426639.11,
+    "vencem_90": 0,
+    "vencem_180": 4,
+    "vencem_365": 7,
+    "no_limite": 1
    },
    {
     "omds": "AGR",
@@ -16592,9 +17572,7 @@
     "no_limite": 17
    }
   ],
-  "ressalvas": [
-   "DF: API do Contratos.gov.br não respondeu (.comprasnet.gov.br/api/contrato/ug/160336: HTTP Error 500: Internal Server Error)"
-  ],
+  "ressalvas": [],
   "fonte": "API pública do Contratos.gov.br (/contrato/ug/{ug}), UG 160 de cada OMDS",
   "regra": "vigente = fim da vigência na data da coleta ou depois; valor global como teto do instrumento; com fornecedor e documento (CPF mascarado); empenhado da API não exibido (a execução vem do TG)"
  },
