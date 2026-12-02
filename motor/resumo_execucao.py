@@ -11,11 +11,22 @@ import argparse
 import json
 import os
 import re
+import sys
+from pathlib import Path
 
 CHAVES = ("PONTE", "REGUA", "RECALCULO", "VERIFICACAO", "NAVEGADOR")
 ORIGEM = {"repository_dispatch": "evento (ponte do TG)", "schedule": "agenda (reserva)",
           "workflow_dispatch": "disparo manual", "push": "push"}
 
+
+def sigla_om():
+    """Sigla da OM no título (config/om.json ou GOF_CONFIG); falha de leitura não derruba o resumo."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import gof_config as cfg  # noqa: PLC0415
+        return cfg.carregar().get("sigla") or "?"
+    except (OSError, ValueError, KeyError):
+        return "?"
 
 def linhas_chave(textos):
     """Última linha de cada chave encontrada nos textos de log (sem prefixo de horário)."""
@@ -34,7 +45,7 @@ def montar(textos, dados, evento, resultado):
     b1 = (dados or {}).get("b1", {}) or {}
     rg = (dados or {}).get("regua", {}) or {}
     ok = resultado == "success"
-    out = ["### %s Montagem do painel GOF-DF" % ("✅" if ok else "⛔"), "",
+    out = ["### %s Montagem do painel GOF-%s" % ("✅" if ok else "⛔", sigla_om()), "",
            "| Item | Resultado |", "|---|---|",
            "| Origem | %s |" % ORIGEM.get(evento or "", evento or "—"),
            "| Publicação | %s |" % ("liberada (todos os portões passaram)" if ok else "não publicada; fica a versão anterior"),

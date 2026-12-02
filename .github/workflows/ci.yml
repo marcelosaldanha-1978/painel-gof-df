@@ -37,6 +37,8 @@ jobs:
         run: zizmor --min-severity low --min-confidence low .github
       - name: Lint (ruff)
         run: ruff check motor tests
+      - name: Espelho igual ao padrao (regra 5; no espelho reprova, no padrao so avisa)
+        run: python motor/conferir_espelho.py
       - name: 1 e 2. Suite (motor, ponte, blocos e portoes)
         run: python -m pytest tests -q -rs
       - name: 3, 4 e 5. Montagem de prova com os dados versionados + recalculo + verificador

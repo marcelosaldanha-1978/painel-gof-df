@@ -1,4 +1,4 @@
-# painel-gof-df — VIGIA: toda segunda e quinta confere, em dias uteis, se houve montagem e se o dado do B1 anda;
+# painel GOF (codigo comum) — VIGIA: toda segunda e quinta confere, em dias uteis, se houve montagem e se o dado do B1 anda;
 # v2 (23/11/2026): tambem a regua do encerramento e se a ponte do TG esta acionando a montagem por evento;
 # se nao, abre (ou atualiza) uma issue "VIGIA". Em outubro lembra de recadastrar a subscricao do TG (cancelamento anual
 # pela STN em 31/10). Somente leitura no repositorio; `issues: write` so neste job.

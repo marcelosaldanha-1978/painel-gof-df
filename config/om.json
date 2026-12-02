@@ -3,6 +3,7 @@
   "id": "df",
   "nome": "Diretoria de Fabricação",
   "sigla": "DF",
+  "espelhos": ["marcelosaldanha-1978/painel-gof-baaplog"],
   "coordenacao": "Diretoria de Fabricação",
   "exercicio": 2026,
   "metas": "metas/dtz_esp_econ_fin_cmt_ex_2026_2027.json",
