@@ -24,28 +24,8 @@ import gof_config as cfg  # noqa: E402
 RE_CPF = re.compile(r"(?<!\d)\d{3}\.\d{3}\.\d{3}-\d{2}(?!\d)|(?<!\d)\*{3}\.\d{3}\.\d{3}-\*{2}(?!\d)")
 # CPF inteiro com separador (ponto, espaço, travessão, hífen ou barra antes do DV): vale para o texto todo
 RE_CPF_INTEIRO = re.compile(r"(?<![\d*])\d{3}[\s.\u2013\u2014]\d{3}[\s.\u2013\u2014]\d{3}[\s.\-\u2013\u2014/]\d{2}(?![\d*])")
-# CPF inteiro também sem separador: só nos campos de texto (no resto, 11 dígitos podem ser hash)
-RE_CPF_SO_DIGITOS = cfg._RE_CPF
-CAMPOS_PESSOA = ("favorecido", "fornecedor", "documento", "objeto", "ressalva", "ressalvas", "ressalva_favorecido",
-                 "texto", "nome", "avisos", "regra")
 # onde a chave «favorecido» pode aparecer quando o config libera (detalhes por NE e contratos)
 CAMINHOS_FAVORECIDO = (("liquidacao", "por_ne"), ("rp_por_ano", "por_ne"), ("avisos", "por_omds"))  # avisos: detalhe por NE (26/11)
-
-
-def textos_de_pessoa(obj, acc, dentro=False):
-    """Textos dos campos de pessoa e de ressalva (onde CPF sem separador também conta)."""
-    if isinstance(obj, dict):
-        for k, v in obj.items():
-            alvo = dentro or k in CAMPOS_PESSOA
-            if alvo and isinstance(v, str):
-                acc.append(v)
-            textos_de_pessoa(v, acc, alvo)
-    elif isinstance(obj, list):
-        for v in obj:
-            if dentro and isinstance(v, str):
-                acc.append(v)
-            textos_de_pessoa(v, acc, dentro)
-    return acc
 
 
 def favorecido_fora_do_lugar(obj, caminho=()):
@@ -73,6 +53,11 @@ def chaves(obj, acc):
         for v in obj:
             chaves(v, acc)
     return acc
+
+
+def cpf_pontuado_com_dv(texto):
+    """True se o texto tem CPF pontuado (RE_CPF_INTEIRO) com DV válido fora de trecho de hash."""
+    return any(cfg.cpf_valido(m.group(0)) for parte in cfg._RE_HASH.split(texto) for m in RE_CPF_INTEIRO.finditer(parte))
 
 
 def cpf_inteiro_em_json(obj, caminho=""):
@@ -122,10 +107,19 @@ def main(argv=None):
     # 5. dado pessoal (o config da OM pode liberar o favorecido; CPF inteiro só com «cpf: completo»)
     dp = cfg.dados_pessoais()
     for nome, txt in (("dados.json", dados_txt), ("index.html", pagina)):
-        if (RE_CPF_INTEIRO if dp["favorecido"] else RE_CPF).search(txt):
+        if dp["favorecido"]:
+            # favorecido liberado (a regra dos painéis): só conta CPF com DV válido; código de 11 dígitos no texto da NE
+            # segue como vem do TG (mesma regra da ponte e do motor, mascarar_cpf_dv; 02/12/2026)
+            ruim = cpf_pontuado_com_dv(txt)
+        else:
+            ruim = bool(RE_CPF.search(txt))
+        if ruim:
             falhas.append("%s contém padrão de CPF" % nome)
-    if dp["favorecido"] and any(RE_CPF_SO_DIGITOS.search(x) for x in textos_de_pessoa(dados, [])):
-        falhas.append("dados.json tem CPF inteiro (sem máscara) em campo de texto")
+    if dp["favorecido"]:
+        achados = cpf_inteiro_em_json(dados)
+        if achados:
+            falhas.append("dados.json tem CPF inteiro (DV válido, sem máscara) em %d texto(s), por exemplo em %s"
+                          % (len(achados), ", ".join(sorted(set(achados))[:3])))
     if dp["favorecido"]:
         fora = favorecido_fora_do_lugar(dados)
         if fora:
