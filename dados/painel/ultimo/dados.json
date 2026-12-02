@@ -7,6 +7,8 @@
   "fontes": [
    {
     "nome": "execucao_tg",
+    "bloco": "execução (B1, TG)",
+    "caminho": "dados/execucao/ultimo.json",
     "arquivo": "ultimo.json",
     "sha256": "617cd396a0cf72cf31fb131b912f5cc9d431b4de25b18d09700f3999540d1bc5",
     "data_dado": "2026-12-01",
@@ -14,30 +16,40 @@
    },
    {
     "nome": "liquidacao",
+    "bloco": "liquidação",
+    "caminho": "dados/liquidacao/ultimo.json",
     "arquivo": "ultimo.json",
     "sha256": "f73b8c71af636a8910e883bf5c6bb19258a2003e166a5b4fea7c5577fa82dc3b",
     "data_dado": "2026-12-01"
    },
    {
     "nome": "regua",
+    "bloco": "régua (crédito em tela e RPNP)",
+    "caminho": "dados/encerramento/regua.json",
     "arquivo": "regua.json",
     "sha256": "d9db12a95e585e155d198c98f79d5bd5e8de4715b068d7ac5d21c6b553756b37",
     "data_dado": "2026-12-01"
    },
    {
     "nome": "rp_por_ano",
+    "bloco": "restos a pagar por ano",
+    "caminho": "dados/encerramento/rp_por_ano.json",
     "arquivo": "rp_por_ano.json",
     "sha256": "d9c8f87d80d83f92d1d8d302a94a5c279f20353690870b5891054ed4f1308556",
     "data_dado": "2026-12-01"
    },
    {
     "nome": "contratos",
+    "bloco": "contratos",
+    "caminho": "dados/contratos/contratos.json",
     "arquivo": "contratos.json",
     "sha256": "30fe31ca7fd0f64b475f1719e337bde11d388d6431b6d8b2455c2e9a09632941",
     "data_dado": "2026-12-02"
    },
    {
     "nome": "vedados_rpnp",
+    "bloco": "aviso 8 (diárias, ajuda de custo e suprimento)",
+    "caminho": "dados/encerramento/vedados_rpnp.json",
     "arquivo": "vedados_rpnp.json",
     "sha256": "a660b98f50abec9201ec5f30512ecec3880a48a8bd20b352b0a0ba42850e15bc",
     "data_dado": "2026-12-01"
@@ -49,7 +61,60 @@
   "dias_uteis_fresco": 2,
   "fonte_b1_motivo": "TG fresco (1 dias uteis)",
   "data_portal": "2026-11-25",
-  "data_tg": "2026-12-01"
+  "data_tg": "2026-12-01",
+  "commit": "e4a9e1b361aa",
+  "rodape": {
+   "dado_pessoal": "Favorecido identificado; CPF de pessoa física mascarado.",
+   "fontes": [
+    {
+     "nome": "execucao_tg",
+     "bloco": "execução (B1, TG)",
+     "caminho": "dados/execucao/ultimo.json",
+     "data_dado": "2026-12-01",
+     "sha256": "617cd396a0cf72cf31fb131b912f5cc9d431b4de25b18d09700f3999540d1bc5"
+    },
+    {
+     "nome": "liquidacao",
+     "bloco": "liquidação",
+     "caminho": "dados/liquidacao/ultimo.json",
+     "data_dado": "2026-12-01",
+     "sha256": "f73b8c71af636a8910e883bf5c6bb19258a2003e166a5b4fea7c5577fa82dc3b"
+    },
+    {
+     "nome": "regua",
+     "bloco": "régua (crédito em tela e RPNP)",
+     "caminho": "dados/encerramento/regua.json",
+     "data_dado": "2026-12-01",
+     "sha256": "d9db12a95e585e155d198c98f79d5bd5e8de4715b068d7ac5d21c6b553756b37"
+    },
+    {
+     "nome": "rp_por_ano",
+     "bloco": "restos a pagar por ano",
+     "caminho": "dados/encerramento/rp_por_ano.json",
+     "data_dado": "2026-12-01",
+     "sha256": "d9c8f87d80d83f92d1d8d302a94a5c279f20353690870b5891054ed4f1308556"
+    },
+    {
+     "nome": "contratos",
+     "bloco": "contratos",
+     "caminho": "dados/contratos/contratos.json",
+     "data_dado": "2026-12-02",
+     "sha256": "30fe31ca7fd0f64b475f1719e337bde11d388d6431b6d8b2455c2e9a09632941"
+    },
+    {
+     "nome": "vedados_rpnp",
+     "bloco": "aviso 8 (diárias, ajuda de custo e suprimento)",
+     "caminho": "dados/encerramento/vedados_rpnp.json",
+     "data_dado": "2026-12-01",
+     "sha256": "a660b98f50abec9201ec5f30512ecec3880a48a8bd20b352b0a0ba42850e15bc"
+    }
+   ],
+   "linhas": [
+    "Crédito em tela e RPNP: TG, assinaturas entregues em 02/12 (dados até 01/12). Vencido = saldo da célula coberto por NC de outra UG com prazo escrito anterior a 02/12; NC de «empenho imediato» conta como vencida; piso e teto porque o TG não dá saldo por NC; ajuste de ND da própria UG não é rastreado à NC de origem (piso conservador). Etiqueta pela Portaria: a UGR recolhe todo o crédito em tela em 26/11; depois disso, saldo sem prazo escrito futuro (ou prorrogação registrada) fica «fora da Portaria»; menos de R$ 10 é resíduo.",
+    "Empenho e liquidação: TG, assinatura «PAINEL-DF-CONF-Emissao 5229 x execucao 6229 por NE» (contas 6229201xx), pela «Ponte TG DF»; a liquidar = 622920101 + 622920102; liquidado = 622920103 + 622920104; idade em dias corridos desde a emissão."
+   ],
+   "versao": "Motor v0.5 · código e4a9e1b361aa"
+  }
  },
  "b1": {
   "fonte": "Tesouro Gerencial, empenhado LÍQUIDO (contas 6229201xx = item 23 «despesas empenhadas»: emissão + reforço − anulação), NE emitidas em 2026, UG 160xxx e 167xxx",
@@ -225,7 +290,7 @@
  },
  "liquidacao": {
   "data_dado": "2026-12-01",
-  "fonte": "TG, assinatura «Emissão 5229 x execução 6229 por NE 2026» (contas 6229201xx), pela ponte do TG",
+  "fonte": "TG, assinatura «PAINEL-DF-CONF-Emissao 5229 x execucao 6229 por NE» (contas 6229201xx), pela «Ponte TG DF»",
   "regra": "a liquidar = 622920101 + 622920102; liquidado = 622920103 + 622920104; idade em dias corridos desde a emissão",
   "por_omds": {
    "DF": {
@@ -375,7 +440,8 @@
     "favorecido": "IDV BRASIL LTDA.",
     "documento": "60055695000130",
     "a_liquidar": 80115707.54,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160336000012026NE000446",
@@ -386,7 +452,8 @@
     "favorecido": "EMBRAER S.A.",
     "documento": "07689002000855",
     "a_liquidar": 4237652.32,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "160336000012026NE000024",
@@ -397,7 +464,8 @@
     "favorecido": "IVG BRASIL LTDA",
     "documento": "36519422000115",
     "a_liquidar": 3232553.43,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160336000012026NE000219",
@@ -408,7 +476,8 @@
     "favorecido": "EMBRAER S.A.",
     "documento": "07689002000855",
     "a_liquidar": 2776750.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "167285000012026NE000095",
@@ -419,7 +488,8 @@
     "favorecido": "ENGEFISI CONSTRUCAO, MANUTENCAO, PROJETO E REFORMA LTD",
     "documento": "21893408000100",
     "a_liquidar": 1979766.76,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000267",
@@ -430,7 +500,8 @@
     "favorecido": "IDV BRASIL LTDA.",
     "documento": "60055695000130",
     "a_liquidar": 1871138.08,
-    "liquidado": 88969.7
+    "liquidado": 88969.7,
+    "modalidade": "06"
    },
    {
     "ne": "160336000012026NE000358",
@@ -441,7 +512,8 @@
     "favorecido": "SERVICO NACIONAL DE APRENDIZAGEM INDUSTRIAL SENAI",
     "documento": "03848688000152",
     "a_liquidar": 1454093.38,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160529000012026NE000414",
@@ -452,7 +524,8 @@
     "favorecido": "ADS ENGENHARIA LTDA",
     "documento": "24241060000164",
     "a_liquidar": 1319900.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000440",
@@ -463,7 +536,8 @@
     "favorecido": "IDV BRASIL LTDA.",
     "documento": "60055695000130",
     "a_liquidar": 1313413.48,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160336000012026NE000310",
@@ -474,7 +548,8 @@
     "favorecido": "EMBRAER S.A.",
     "documento": "07689002000855",
     "a_liquidar": 1300898.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "167285000012026NE000036",
@@ -485,7 +560,8 @@
     "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
     "documento": "27497726000138",
     "a_liquidar": 1068202.92,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000441",
@@ -496,7 +572,8 @@
     "favorecido": "IDV BRASIL LTDA.",
     "documento": "60055695000130",
     "a_liquidar": 1057991.4,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160336000012026NE000438",
@@ -507,7 +584,8 @@
     "favorecido": "IDV BRASIL LTDA.",
     "documento": "60055695000130",
     "a_liquidar": 1001378.31,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160336000012026NE000437",
@@ -518,7 +596,8 @@
     "favorecido": "IDV BRASIL LTDA.",
     "documento": "60055695000130",
     "a_liquidar": 853796.53,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "167285000012026NE000023",
@@ -529,7 +608,8 @@
     "favorecido": "ENGEFISI CONSTRUCAO, MANUTENCAO, PROJETO E REFORMA LTD",
     "documento": "21893408000100",
     "a_liquidar": 844020.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000092",
@@ -540,7 +620,8 @@
     "favorecido": "SERVICO NACIONAL DE APRENDIZAGEM INDUSTRIAL SENAI",
     "documento": "03848688000152",
     "a_liquidar": 824082.03,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "160529000012026NE000513",
@@ -551,7 +632,8 @@
     "favorecido": "ARSENAL DE GUERRA DE SAO PAULO",
     "documento": "160529",
     "a_liquidar": 731472.98,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160285000012026NE000333",
@@ -562,7 +644,8 @@
     "favorecido": "COMPANHIA DISTRIBUIDORA DE GAS DO RIO DE JANEIRO - CEG",
     "documento": "33938119000240",
     "a_liquidar": 600000.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "160529000012026NE000385",
@@ -573,7 +656,8 @@
     "favorecido": "ADS ENGENHARIA LTDA",
     "documento": "24241060000164",
     "a_liquidar": 565900.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000024",
@@ -584,7 +668,8 @@
     "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
     "documento": "27497726000138",
     "a_liquidar": 534055.66,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000342",
@@ -595,7 +680,8 @@
     "favorecido": "IDV BRASIL LTDA.",
     "documento": "60055695000130",
     "a_liquidar": 372869.34,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160529000012026NE000462",
@@ -606,7 +692,8 @@
     "favorecido": "ARSENAL DE GUERRA DE SAO PAULO",
     "documento": "160529",
     "a_liquidar": 281666.48,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160529000012026NE000465",
@@ -617,7 +704,8 @@
     "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
     "documento": "18387435000104",
     "a_liquidar": 241882.9,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000207",
@@ -628,7 +716,8 @@
     "favorecido": "CAMALEAO ENGENHARIA LTDA",
     "documento": "41569982000114",
     "a_liquidar": 226266.76,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000442",
@@ -639,7 +728,8 @@
     "favorecido": "IDV BRASIL LTDA.",
     "documento": "60055695000130",
     "a_liquidar": 201932.55,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160529000012026NE000506",
@@ -650,7 +740,8 @@
     "favorecido": "INDUSTRIA DE MATERIAL BELICO DO BRASIL/FI",
     "documento": "168005",
     "a_liquidar": 199996.16,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "160529000012026NE000354",
@@ -661,7 +752,8 @@
     "favorecido": "CAMALEAO ENGENHARIA LTDA",
     "documento": "41569982000114",
     "a_liquidar": 191830.03,
-    "liquidado": 51136.45
+    "liquidado": 51136.45,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000525",
@@ -672,7 +764,8 @@
     "favorecido": "R. C. COMERCIO DE PRODUTOS METALURGICOS FERROVIARIOS LT",
     "documento": "31189504000125",
     "a_liquidar": 186614.56,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000487",
@@ -683,7 +776,8 @@
     "favorecido": "COMPANHIA DE SANEAMENTO BASICO DO ESTADO DE SAO PAULO -",
     "documento": "43776517000180",
     "a_liquidar": 165824.46,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "167285000012026NE000071",
@@ -694,7 +788,8 @@
     "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
     "documento": "27497726000138",
     "a_liquidar": 151140.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000475",
@@ -705,7 +800,8 @@
     "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
     "documento": "18387435000104",
     "a_liquidar": 144936.92,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000468",
@@ -716,7 +812,8 @@
     "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
     "documento": "18387435000104",
     "a_liquidar": 144422.77,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000165",
@@ -727,7 +824,8 @@
     "favorecido": "REPREMIG LTDA",
     "documento": "65149197000251",
     "a_liquidar": 137500.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000523",
@@ -738,7 +836,8 @@
     "favorecido": "TORCMETAL COMERCIO E SERVICOS DE MAQUINAS EQUIPAMENTOS",
     "documento": "07453141000109",
     "a_liquidar": 134793.96,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000443",
@@ -749,7 +848,8 @@
     "favorecido": "RACINE COMPANY COMERCIO E REPRESENTACOES LTDA",
     "documento": "68340066000164",
     "a_liquidar": 122150.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000467",
@@ -760,7 +860,8 @@
     "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
     "documento": "18387435000104",
     "a_liquidar": 120217.62,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000380",
@@ -771,7 +872,8 @@
     "favorecido": "CAMALEAO ENGENHARIA LTDA",
     "documento": "41569982000114",
     "a_liquidar": 119960.44,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000053",
@@ -782,7 +884,8 @@
     "favorecido": "DEBRIN BRASIL LTDA",
     "documento": "00658540000167",
     "a_liquidar": 118500.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000153",
@@ -793,7 +896,8 @@
     "favorecido": "LIGHT SERVICOS DE ELETRICIDADE S A",
     "documento": "60444437000146",
     "a_liquidar": 113725.54,
-    "liquidado": 23474.46
+    "liquidado": 23474.46,
+    "modalidade": "07"
    },
    {
     "ne": "160529000012026NE000469",
@@ -804,7 +908,8 @@
     "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
     "documento": "18387435000104",
     "a_liquidar": 102213.51,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000012",
@@ -815,7 +920,8 @@
     "favorecido": "TORCMETAL COMERCIO E SERVICOS DE MAQUINAS EQUIPAMENTOS",
     "documento": "07453141000109",
     "a_liquidar": 100458.75,
-    "liquidado": 194549.94
+    "liquidado": 194549.94,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000473",
@@ -826,7 +932,8 @@
     "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
     "documento": "18387435000104",
     "a_liquidar": 100000.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000474",
@@ -837,7 +944,8 @@
     "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
     "documento": "18387435000104",
     "a_liquidar": 100000.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000365",
@@ -848,7 +956,8 @@
     "favorecido": "IDV BRASIL LTDA.",
     "documento": "60055695000130",
     "a_liquidar": 93615.85,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000482",
@@ -859,7 +968,8 @@
     "favorecido": "IDV BRASIL LTDA.",
     "documento": "60055695000130",
     "a_liquidar": 89987.52,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000324",
@@ -870,7 +980,8 @@
     "favorecido": "COMPANHIA DE SANEAMENTO BASICO DO ESTADO DE SAO PAULO -",
     "documento": "43776517000180",
     "a_liquidar": 89243.95,
-    "liquidado": 218756.05
+    "liquidado": 218756.05,
+    "modalidade": "07"
    },
    {
     "ne": "160285000012026NE000155",
@@ -881,7 +992,8 @@
     "favorecido": "MULTITEINER COMERCIO E LOCACAO DE CONTEINERES LTDA",
     "documento": "00240568000180",
     "a_liquidar": 84000.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000033",
@@ -892,7 +1004,8 @@
     "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
     "documento": "28374039000198",
     "a_liquidar": 79200.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000034",
@@ -903,7 +1016,8 @@
     "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
     "documento": "28374039000198",
     "a_liquidar": 77220.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000291",
@@ -914,7 +1028,8 @@
     "favorecido": "CAMALEAO ENGENHARIA LTDA",
     "documento": "41569982000114",
     "a_liquidar": 74901.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000470",
@@ -925,7 +1040,8 @@
     "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
     "documento": "18387435000104",
     "a_liquidar": 74669.7,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000449",
@@ -936,7 +1052,8 @@
     "favorecido": "COMPANHIA DE SANEAMENTO BASICO DO ESTADO DE SAO PAULO -",
     "documento": "43776517000180",
     "a_liquidar": 73290.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "160285000012026NE000358",
@@ -947,7 +1064,8 @@
     "favorecido": "JMP MATERIAIS E SOLUCOES LTDA",
     "documento": "62096844000135",
     "a_liquidar": 72828.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000344",
@@ -958,7 +1076,8 @@
     "favorecido": "JCS COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
     "documento": "37844936000109",
     "a_liquidar": 70340.0,
-    "liquidado": 13708.2
+    "liquidado": 13708.2,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000522",
@@ -969,7 +1088,8 @@
     "favorecido": "CAMALEAO ENGENHARIA LTDA",
     "documento": "41569982000114",
     "a_liquidar": 68527.02,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000276",
@@ -980,7 +1100,8 @@
     "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
     "documento": "02241899000160",
     "a_liquidar": 67920.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000381",
@@ -991,7 +1112,8 @@
     "favorecido": "JTA ASSESSORIA E MATERIAIS LTDA",
     "documento": "30737096000136",
     "a_liquidar": 67153.91,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000415",
@@ -1002,7 +1124,8 @@
     "favorecido": "FLEXWAYS SOLUCOES INDUSTRIAIS LTDA",
     "documento": "13536459000156",
     "a_liquidar": 64831.32,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000297",
@@ -1013,7 +1136,8 @@
     "favorecido": "AREA MILITAR COMERCIAL E SERVICOS LTDA",
     "documento": "18086233000114",
     "a_liquidar": 61710.0,
-    "liquidado": 35090.0
+    "liquidado": 35090.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000056",
@@ -1024,7 +1148,8 @@
     "favorecido": "HOPE RIO DISTRIBUIDORA LTDA",
     "documento": "47292532000103",
     "a_liquidar": 60000.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000445",
@@ -1035,7 +1160,8 @@
     "favorecido": "VICENTE XISTO CUPERTINO LTDA",
     "documento": "10417394000131",
     "a_liquidar": 59500.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000417",
@@ -1046,7 +1172,8 @@
     "favorecido": "PATRICIA CRISTINA DE ABREU",
     "documento": "20363508000161",
     "a_liquidar": 56490.2,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000291",
@@ -1057,7 +1184,8 @@
     "favorecido": "AGUAS DO RIO 4 SPE S.A",
     "documento": "42644220000106",
     "a_liquidar": 53235.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "160285000012026NE000290",
@@ -1068,7 +1196,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 52500.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000004",
@@ -1079,7 +1208,8 @@
     "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
     "documento": "28374039000198",
     "a_liquidar": 50172.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000197",
@@ -1090,7 +1220,8 @@
     "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
     "documento": "17858631000149",
     "a_liquidar": 49160.18,
-    "liquidado": 30199.29
+    "liquidado": 30199.29,
+    "modalidade": "12"
    },
    {
     "ne": "167529000012026NE000141",
@@ -1101,7 +1232,8 @@
     "favorecido": "MINAS STEEL MECANICA E COMERCIO LTDA",
     "documento": "42745079000120",
     "a_liquidar": 48133.36,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000293",
@@ -1112,7 +1244,8 @@
     "favorecido": "LIGHT SERVICOS DE ELETRICIDADE S A",
     "documento": "60444437000146",
     "a_liquidar": 46364.67,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "160529000012026NE000374",
@@ -1123,7 +1256,8 @@
     "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S.",
     "documento": "61695227000193",
     "a_liquidar": 45991.15,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "160529000012026NE000452",
@@ -1134,7 +1268,8 @@
     "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S.",
     "documento": "61695227000193",
     "a_liquidar": 45991.15,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "160529000012026NE000373",
@@ -1145,7 +1280,8 @@
     "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
     "documento": "17858631000149",
     "a_liquidar": 45988.85,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000451",
@@ -1156,7 +1292,8 @@
     "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
     "documento": "17858631000149",
     "a_liquidar": 45988.85,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000261",
@@ -1167,7 +1304,8 @@
     "favorecido": "GGV COMERCIAL LTDA",
     "documento": "35236131000157",
     "a_liquidar": 45226.15,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000452",
@@ -1178,7 +1316,8 @@
     "favorecido": "DSS COMERCIO E MANUTENCAO AUTOMOTIVA LTDA",
     "documento": "42114867000118",
     "a_liquidar": 44984.4,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160336000012026NE000421",
@@ -1189,7 +1328,8 @@
     "favorecido": "TAMANDARE INFORMATICA LTDA",
     "documento": "00162720000153",
     "a_liquidar": 44470.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000296",
@@ -1200,7 +1340,8 @@
     "favorecido": "CAMALEAO ENGENHARIA LTDA",
     "documento": "41569982000114",
     "a_liquidar": 42595.76,
-    "liquidado": 3171.6
+    "liquidado": 3171.6,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000072",
@@ -1211,7 +1352,8 @@
     "favorecido": "DEBRIN BRASIL LTDA",
     "documento": "00658540000167",
     "a_liquidar": 42540.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000507",
@@ -1222,7 +1364,8 @@
     "favorecido": "PEG COMERCIO E SERVICOS LTDA",
     "documento": "47231767000195",
     "a_liquidar": 41867.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160529000012026NE000214",
@@ -1233,7 +1376,8 @@
     "favorecido": "BRASTECNICA EQUIPAMENTOS INDUSTRIAIS E REFRIGERACAO LTD",
     "documento": "36445317000189",
     "a_liquidar": 41079.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000453",
@@ -1244,7 +1388,8 @@
     "favorecido": "IDV BRASIL LTDA.",
     "documento": "60055695000130",
     "a_liquidar": 40275.69,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160529000012026NE000527",
@@ -1255,7 +1400,8 @@
     "favorecido": "CAMALEAO ENGENHARIA LTDA",
     "documento": "41569982000114",
     "a_liquidar": 40000.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000466",
@@ -1266,7 +1412,8 @@
     "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
     "documento": "18387435000104",
     "a_liquidar": 37786.55,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000069",
@@ -1277,7 +1424,8 @@
     "favorecido": "BISCHOFF & CIA LTDA",
     "documento": "08022270000105",
     "a_liquidar": 36898.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000351",
@@ -1288,7 +1436,8 @@
     "favorecido": "MARISTELA DA SILVA SOUSA",
     "documento": "27423859000160",
     "a_liquidar": 34954.93,
-    "liquidado": 5809.8
+    "liquidado": 5809.8,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000439",
@@ -1299,7 +1448,8 @@
     "favorecido": "NOVA MESA COMERCIO DE UTILIDADES E ALIMENTOS LTDA",
     "documento": "47170510000170",
     "a_liquidar": 34336.2,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000316",
@@ -1310,7 +1460,8 @@
     "favorecido": "CAMALEAO ENGENHARIA LTDA",
     "documento": "41569982000114",
     "a_liquidar": 33676.98,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000392",
@@ -1321,7 +1472,8 @@
     "favorecido": "USIFLEX SERVICOS DE USINAGEM E COMERCIO LTDA",
     "documento": "42743580000157",
     "a_liquidar": 32944.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160529000012026NE000442",
@@ -1332,7 +1484,8 @@
     "favorecido": "DSBRITO COMERCIO DE ARTEFATOS EM ACO INOX LTDA",
     "documento": "34046586000147",
     "a_liquidar": 32600.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000005",
@@ -1343,7 +1496,8 @@
     "favorecido": "CHADA COMERCIO E SERVICOS LTDA",
     "documento": "02478800000148",
     "a_liquidar": 32334.86,
-    "liquidado": 69665.14
+    "liquidado": 69665.14,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000365",
@@ -1354,7 +1508,8 @@
     "favorecido": "SANT'COSTA LIMPEZA E TERCEIRIZACAO LTDA",
     "documento": "22774230000140",
     "a_liquidar": 32096.92,
-    "liquidado": 16422.74
+    "liquidado": 16422.74,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000279",
@@ -1365,7 +1520,8 @@
     "favorecido": "USIFLEX SERVICOS DE USINAGEM E COMERCIO LTDA",
     "documento": "42743580000157",
     "a_liquidar": 31350.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000290",
@@ -1376,7 +1532,8 @@
     "favorecido": "CAMALEAO ENGENHARIA LTDA",
     "documento": "41569982000114",
     "a_liquidar": 31000.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000345",
@@ -1387,7 +1544,8 @@
     "favorecido": "CRANFIELD UNIVERSITY",
     "documento": "EX8609618",
     "a_liquidar": 30000.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "160285000012026NE000268",
@@ -1398,7 +1556,8 @@
     "favorecido": "GGV COMERCIAL LTDA",
     "documento": "35236131000157",
     "a_liquidar": 29988.84,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000347",
@@ -1409,7 +1568,8 @@
     "favorecido": "NUTRITE COMERCIO DE ALIMENTOS LTDA",
     "documento": "10364908000138",
     "a_liquidar": 29238.71,
-    "liquidado": 10007.59
+    "liquidado": 10007.59,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000292",
@@ -1420,7 +1580,8 @@
     "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
     "documento": "17858631000149",
     "a_liquidar": 28895.13,
-    "liquidado": 14704.87
+    "liquidado": 14704.87,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000446",
@@ -1431,7 +1592,8 @@
     "favorecido": "TELES E SANTOS COMERCIO LTDA",
     "documento": "40953007000142",
     "a_liquidar": 28700.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000081",
@@ -1442,7 +1604,8 @@
     "favorecido": "ZIRTEC INDUSTRIA E COMERCIO LTDA",
     "documento": "00847022000191",
     "a_liquidar": 27732.7,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000094",
@@ -1453,7 +1616,8 @@
     "favorecido": "COMSUP COMERCIAL DE ALIMENTOS LTDA",
     "documento": "10626575000178",
     "a_liquidar": 27550.2,
-    "liquidado": 5916.7
+    "liquidado": 5916.7,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000336",
@@ -1464,7 +1628,8 @@
     "favorecido": "THALLYO YURI CAETANO PEREIRA",
     "documento": "***.793.131-**",
     "a_liquidar": 27372.16,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160529000012026NE000418",
@@ -1475,7 +1640,8 @@
     "favorecido": "D & C COMERCIO E SERVICOS LTDA",
     "documento": "10567947000132",
     "a_liquidar": 27360.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000267",
@@ -1486,7 +1652,8 @@
     "favorecido": "CAMALEAO ENGENHARIA LTDA",
     "documento": "41569982000114",
     "a_liquidar": 27313.11,
-    "liquidado": 38216.83
+    "liquidado": 38216.83,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000352",
@@ -1497,7 +1664,8 @@
     "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI",
     "documento": "13754000000129",
     "a_liquidar": 26755.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000524",
@@ -1508,7 +1676,8 @@
     "favorecido": "THADIG INDUSTRIA MECANICA LTDA",
     "documento": "00593602000108",
     "a_liquidar": 26459.98,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167529000012026NE000380",
@@ -1519,7 +1688,8 @@
     "favorecido": "CAMALEAO ENGENHARIA LTDA",
     "documento": "41569982000114",
     "a_liquidar": 26181.59,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000510",
@@ -1530,7 +1700,8 @@
     "favorecido": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
     "documento": "18387435000104",
     "a_liquidar": 25321.16,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000055",
@@ -1541,7 +1712,8 @@
     "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA",
     "documento": "54620460000141",
     "a_liquidar": 24850.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000210",
@@ -1552,7 +1724,8 @@
     "favorecido": "FABIANE KROLOW LTDA",
     "documento": "35798947000174",
     "a_liquidar": 24600.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000329",
@@ -1563,7 +1736,8 @@
     "favorecido": "AMA COMERCIO E SERVICOS DE INSTALACOES DE GAS LTDA.",
     "documento": "74261652000116",
     "a_liquidar": 24270.0,
-    "liquidado": 10031.6
+    "liquidado": 10031.6,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000154",
@@ -1574,7 +1748,8 @@
     "favorecido": "LIGHT SERVICOS DE ELETRICIDADE S A",
     "documento": "60444437000146",
     "a_liquidar": 23600.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160529000012026NE000461",
@@ -1585,7 +1760,8 @@
     "favorecido": "JCS COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
     "documento": "37844936000109",
     "a_liquidar": 23322.62,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000223",
@@ -1596,7 +1772,8 @@
     "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S.",
     "documento": "61695227000193",
     "a_liquidar": 22996.23,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "160529000012026NE000326",
@@ -1607,7 +1784,8 @@
     "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
     "documento": "17858631000149",
     "a_liquidar": 22995.08,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000325",
@@ -1618,7 +1796,8 @@
     "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S.",
     "documento": "61695227000193",
     "a_liquidar": 22994.92,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "160529000012026NE000224",
@@ -1629,7 +1808,8 @@
     "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
     "documento": "17858631000149",
     "a_liquidar": 22993.77,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000348",
@@ -1640,7 +1820,8 @@
     "favorecido": "REDWOOD COMERCIO E SISTEMAS LTDA",
     "documento": "49631909000137",
     "a_liquidar": 22750.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000363",
@@ -1651,7 +1832,8 @@
     "favorecido": "PRINCESS SOLUCOES EM SERVICOS E COMERCIO LTDA",
     "documento": "49935709000178",
     "a_liquidar": 22711.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000087",
@@ -1662,7 +1844,8 @@
     "favorecido": "COMPANHIA DISTRIBUIDORA DE GAS DO RIO DE JANEIRO - CEG",
     "documento": "33938119000240",
     "a_liquidar": 22605.57,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "167529000012026NE000449",
@@ -1673,7 +1856,8 @@
     "favorecido": "HQI SAUDE - SERVICOS MEDICOS LTDA",
     "documento": "09009524000118",
     "a_liquidar": 21583.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "160285000012026NE000010",
@@ -1684,7 +1868,8 @@
     "favorecido": "DELURB AMBIENTAL LTDA",
     "documento": "24219106000149",
     "a_liquidar": 21433.51,
-    "liquidado": 17580.61
+    "liquidado": 17580.61,
+    "modalidade": "12"
    },
    {
     "ne": "167529000012026NE000389",
@@ -1695,7 +1880,8 @@
     "favorecido": "META PAPER COMERCIO DE PAPEIS E INSUMOS LTDA",
     "documento": "54884755000125",
     "a_liquidar": 21078.04,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000239",
@@ -1706,7 +1892,8 @@
     "favorecido": "BRASTECNICA EQUIPAMENTOS INDUSTRIAIS E REFRIGERACAO LTD",
     "documento": "36445317000189",
     "a_liquidar": 20970.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000028",
@@ -1717,7 +1904,8 @@
     "favorecido": "GGV COMERCIAL LTDA",
     "documento": "35236131000157",
     "a_liquidar": 20697.6,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000277",
@@ -1728,7 +1916,8 @@
     "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
     "documento": "28374039000198",
     "a_liquidar": 20613.5,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000086",
@@ -1739,7 +1928,8 @@
     "favorecido": "UHP COMERCIO DE SISTEMAS ESPECIAIS LTDA",
     "documento": "18138094000125",
     "a_liquidar": 20500.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160285000012026NE000278",
@@ -1750,7 +1940,8 @@
     "favorecido": "40MX COMERCIO E SERVICOS DE REFRIGERACAO E ALIMENTOS L",
     "documento": "10522729000181",
     "a_liquidar": 19984.87,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000064",
@@ -1761,7 +1952,8 @@
     "favorecido": "BIG FIELD HOBBY AEROMODELISMO LTDA",
     "documento": "04167713000103",
     "a_liquidar": 19929.4,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "167285000012026NE000085",
@@ -1772,7 +1964,8 @@
     "favorecido": "ATELIER MARIO PITANGUY LTDA",
     "documento": "43960588000138",
     "a_liquidar": 18900.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "160529000012026NE000240",
@@ -1783,7 +1976,8 @@
     "favorecido": "BRASTECNICA EQUIPAMENTOS INDUSTRIAIS E REFRIGERACAO LTD",
     "documento": "36445317000189",
     "a_liquidar": 17350.0,
-    "liquidado": 11775.0
+    "liquidado": 11775.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000298",
@@ -1794,7 +1988,8 @@
     "favorecido": "ISUPRY COMERCIAL E SERVICOS LTDA",
     "documento": "27621519000143",
     "a_liquidar": 17247.0,
-    "liquidado": 1035.0
+    "liquidado": 1035.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000343",
@@ -1805,7 +2000,8 @@
     "favorecido": "COMPANHIA DISTRIBUIDORA DE GAS DO RIO DE JANEIRO - CEG",
     "documento": "33938119000240",
     "a_liquidar": 17213.62,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "160285000012026NE000286",
@@ -1816,7 +2012,8 @@
     "favorecido": "FERRAMENTAS E PNEUMATICOS 1001 LTDA",
     "documento": "54152070000194",
     "a_liquidar": 17040.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000310",
@@ -1827,7 +2024,8 @@
     "favorecido": "GALERIA HORT COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
     "documento": "23441012000157",
     "a_liquidar": 16890.12,
-    "liquidado": 549.25
+    "liquidado": 549.25,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000440",
@@ -1838,7 +2036,8 @@
     "favorecido": "TOPEMA COZINHAS PROFISSIONAIS INDUSTRIA E COMERCIO LTDA",
     "documento": "60726403000144",
     "a_liquidar": 16850.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000367",
@@ -1849,7 +2048,8 @@
     "favorecido": "SANTOS & LIMA SOLUCOES LTDA",
     "documento": "55755189000114",
     "a_liquidar": 16554.6,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000483",
@@ -1860,7 +2060,8 @@
     "favorecido": "CAMALEAO ENGENHARIA LTDA",
     "documento": "41569982000114",
     "a_liquidar": 15835.49,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000245",
@@ -1871,7 +2072,8 @@
     "favorecido": "AJAX R2 COMERCIO DE MATERIAIS LTDA",
     "documento": "34168349000159",
     "a_liquidar": 15692.5,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000395",
@@ -1882,7 +2084,8 @@
     "favorecido": "HOMEOFFICE CADEIRAS LTDA",
     "documento": "26242393000133",
     "a_liquidar": 14997.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000303",
@@ -1893,7 +2096,8 @@
     "favorecido": "J D DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
     "documento": "48927533000140",
     "a_liquidar": 14652.16,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000420",
@@ -1904,7 +2108,8 @@
     "favorecido": "NUTRICELLI COMERCIO DE ALIMENTOS LTDA",
     "documento": "12433700000159",
     "a_liquidar": 14630.4,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000054",
@@ -1915,7 +2120,8 @@
     "favorecido": "EREMASTER DISTRIBUIDORA DE FERRAGENS E FERRAMENTAS LTDA",
     "documento": "37278673000118",
     "a_liquidar": 14531.56,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000441",
@@ -1926,7 +2132,8 @@
     "favorecido": "INOVARE COMERCIO E PLANEJAMENTO ADMINISTRATIVO LTDA",
     "documento": "14378714000142",
     "a_liquidar": 14208.3,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000420",
@@ -1937,7 +2144,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 14000.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000312",
@@ -1948,7 +2156,8 @@
     "favorecido": "COMSUP COMERCIAL DE ALIMENTOS LTDA",
     "documento": "10626575000178",
     "a_liquidar": 13932.4,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000027",
@@ -1959,7 +2168,8 @@
     "favorecido": "JW PECAS E ACESSORIOS LTDA",
     "documento": "51350391000105",
     "a_liquidar": 13895.4,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000392",
@@ -1970,7 +2180,8 @@
     "favorecido": "REDWOOD COMERCIO E SISTEMAS LTDA",
     "documento": "49631909000137",
     "a_liquidar": 13650.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000463",
@@ -1981,7 +2192,8 @@
     "favorecido": "E-COSE SHOPP LTDA",
     "documento": "34833356000128",
     "a_liquidar": 13510.5,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160285000012026NE000097",
@@ -1992,7 +2204,8 @@
     "favorecido": "GALERIA HORT COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
     "documento": "23441012000157",
     "a_liquidar": 13346.3,
-    "liquidado": 23263.9
+    "liquidado": 23263.9,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000096",
@@ -2003,7 +2216,8 @@
     "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L",
     "documento": "32540714000189",
     "a_liquidar": 13123.36,
-    "liquidado": 32184.64
+    "liquidado": 32184.64,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000495",
@@ -2014,7 +2228,8 @@
     "favorecido": "COMERCIAL DE EMBALAGENS SERVICOS HIGIENE E LIMPEZA LTD",
     "documento": "30046594000132",
     "a_liquidar": 12556.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167336000012026NE000059",
@@ -2025,7 +2240,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 12509.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000262",
@@ -2036,7 +2252,8 @@
     "favorecido": "JW PECAS E ACESSORIOS LTDA",
     "documento": "51350391000105",
     "a_liquidar": 12177.8,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000066",
@@ -2047,7 +2264,8 @@
     "favorecido": "BIG FIELD HOBBY AEROMODELISMO LTDA",
     "documento": "04167713000103",
     "a_liquidar": 12018.96,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160529000012026NE000328",
@@ -2058,7 +2276,8 @@
     "favorecido": "MARCELO DOS SANTOS BARBOSA",
     "documento": "05637139000164",
     "a_liquidar": 11885.6,
-    "liquidado": 688.4
+    "liquidado": 688.4,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000163",
@@ -2069,7 +2288,8 @@
     "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA",
     "documento": "54620460000141",
     "a_liquidar": 11604.92,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000444",
@@ -2080,7 +2300,8 @@
     "favorecido": "REVINOX COMERCIO E INSTALACAO LTDA",
     "documento": "24390855000134",
     "a_liquidar": 11600.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000207",
@@ -2091,7 +2312,8 @@
     "favorecido": "GALERIA HORT COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
     "documento": "23441012000157",
     "a_liquidar": 11435.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000192",
@@ -2102,7 +2324,8 @@
     "favorecido": "JTA ASSESSORIA E MATERIAIS LTDA",
     "documento": "30737096000136",
     "a_liquidar": 11368.07,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000408",
@@ -2113,7 +2336,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 11298.21,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000346",
@@ -2124,7 +2348,8 @@
     "favorecido": "NUTRICELLI COMERCIO DE ALIMENTOS LTDA",
     "documento": "12433700000159",
     "a_liquidar": 11297.81,
-    "liquidado": 9460.24
+    "liquidado": 9460.24,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000212",
@@ -2135,7 +2360,8 @@
     "favorecido": "FOCUS SERVICOS DE CONTROLE DE PRAGAS URBANAS LTDA",
     "documento": "18096637000199",
     "a_liquidar": 10635.0,
-    "liquidado": 9705.0
+    "liquidado": 9705.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000227",
@@ -2146,7 +2372,8 @@
     "favorecido": "SUPRY OFFICE DISTRIBUIDORA DE MATERIAIS E SERVICOS LTDA",
     "documento": "18593064000109",
     "a_liquidar": 10500.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000496",
@@ -2157,7 +2384,8 @@
     "favorecido": "GTMAX TECNOLOGIA EM ELETRONICA LTDA",
     "documento": "07483598000166",
     "a_liquidar": 10395.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000377",
@@ -2168,7 +2396,8 @@
     "favorecido": "LIMP DESC COMERCIO DE MATERIAIS DE LIMPEZA E DESCARTAVE",
     "documento": "31957234000155",
     "a_liquidar": 9798.55,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000156",
@@ -2179,7 +2408,8 @@
     "favorecido": "FNGTECH INFORMATICA LTDA",
     "documento": "62933319000127",
     "a_liquidar": 9700.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000489",
@@ -2190,7 +2420,8 @@
     "favorecido": "G. H. DE MOURA MATERIAIS PARA CONSTRUCAO",
     "documento": "34567456000150",
     "a_liquidar": 9680.79,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000202",
@@ -2201,7 +2432,8 @@
     "favorecido": "ISUPRY COMERCIAL E SERVICOS LTDA",
     "documento": "27621519000143",
     "a_liquidar": 9585.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000327",
@@ -2212,7 +2444,8 @@
     "favorecido": "CASOLE COMERCIO E DISTRIBUIDORA DE ALIMENTOS LTDA",
     "documento": "05880227000192",
     "a_liquidar": 9434.9,
-    "liquidado": 117.0
+    "liquidado": 117.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000334",
@@ -2223,7 +2456,8 @@
     "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
     "documento": "31540818000120",
     "a_liquidar": 9200.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000419",
@@ -2234,7 +2468,8 @@
     "favorecido": "42.735.272 MURILO TOBIAS BOAVENTURA",
     "documento": "42735272000180",
     "a_liquidar": 8940.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000409",
@@ -2245,7 +2480,8 @@
     "favorecido": "61.574.995 RICARDO BRAGA DA SILVA",
     "documento": "61574995000199",
     "a_liquidar": 8763.98,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160529000012026NE000413",
@@ -2256,7 +2492,8 @@
     "favorecido": "PROATIVA COMERCIO DE PECAS E ACESSORIOS AUTOMOTORES LT",
     "documento": "13365229000171",
     "a_liquidar": 8745.05,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000079",
@@ -2267,7 +2504,8 @@
     "favorecido": "ZIRTEC INDUSTRIA E COMERCIO LTDA",
     "documento": "00847022000191",
     "a_liquidar": 8679.7,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000331",
@@ -2278,7 +2516,8 @@
     "favorecido": "COOPERATIVA DE AGRICULTORES FAMILIARES DE ITARARE - AG",
     "documento": "11858978000105",
     "a_liquidar": 8585.62,
-    "liquidado": 6228.78
+    "liquidado": 6228.78,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000099",
@@ -2289,7 +2528,8 @@
     "favorecido": "BTM DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
     "documento": "62389339000189",
     "a_liquidar": 8583.7,
-    "liquidado": 14475.3
+    "liquidado": 14475.3,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000512",
@@ -2300,7 +2540,8 @@
     "favorecido": "ARSENAL DE GUERRA DE SAO PAULO",
     "documento": "160529",
     "a_liquidar": 8500.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160285000012026NE000204",
@@ -2311,7 +2552,8 @@
     "favorecido": "VISIONARIA COMERCIO E SERVICOS EM GERAL LTDA",
     "documento": "09211999000192",
     "a_liquidar": 8320.5,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000300",
@@ -2322,7 +2564,8 @@
     "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L",
     "documento": "32540714000189",
     "a_liquidar": 8250.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000444",
@@ -2333,7 +2576,8 @@
     "favorecido": "FLORIANRIUS COMERCIO & INSTALACOES DE MOVEIS LTDA",
     "documento": "72426141000181",
     "a_liquidar": 8170.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160285000012026NE000182",
@@ -2344,7 +2588,8 @@
     "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
     "documento": "31540818000120",
     "a_liquidar": 8100.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160285000012026NE000309",
@@ -2355,7 +2600,8 @@
     "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L",
     "documento": "32540714000189",
     "a_liquidar": 7951.8,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000454",
@@ -2366,7 +2612,8 @@
     "favorecido": "PROATIVA COMERCIO DE PECAS E ACESSORIOS AUTOMOTORES LT",
     "documento": "13365229000171",
     "a_liquidar": 7708.45,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000297",
@@ -2377,7 +2624,8 @@
     "favorecido": "COMALTA COMERCIO DE ALIMENTOS LTDA",
     "documento": "10787920000155",
     "a_liquidar": 7620.0,
-    "liquidado": 338.5
+    "liquidado": 338.5,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000264",
@@ -2388,7 +2636,8 @@
     "favorecido": "N C F COMERCIO E SERVICOS",
     "documento": "32480783000144",
     "a_liquidar": 7564.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000316",
@@ -2399,7 +2648,8 @@
     "favorecido": "BTM DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
     "documento": "62389339000189",
     "a_liquidar": 7560.69,
-    "liquidado": 445.5
+    "liquidado": 445.5,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000394",
@@ -2410,7 +2660,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 7500.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000436",
@@ -2421,7 +2672,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 7500.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000019",
@@ -2432,7 +2684,8 @@
     "favorecido": "HOPE RIO DISTRIBUIDORA LTDA",
     "documento": "47292532000103",
     "a_liquidar": 7292.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000076",
@@ -2443,7 +2696,8 @@
     "favorecido": "GGV COMERCIAL LTDA",
     "documento": "35236131000157",
     "a_liquidar": 7287.3,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000350",
@@ -2454,7 +2708,8 @@
     "favorecido": "GLOBAL COMERCIO DE ARTIGOS EM GERAL LTDA",
     "documento": "57812230000172",
     "a_liquidar": 7209.5,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000271",
@@ -2465,7 +2720,8 @@
     "favorecido": "R. C. COMERCIO DE PRODUTOS METALURGICOS FERROVIARIOS LT",
     "documento": "31189504000125",
     "a_liquidar": 7137.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000263",
@@ -2476,7 +2732,8 @@
     "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
     "documento": "31540818000120",
     "a_liquidar": 6710.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000070",
@@ -2487,7 +2744,8 @@
     "favorecido": "R. C. COMERCIO DE PRODUTOS METALURGICOS FERROVIARIOS LT",
     "documento": "31189504000125",
     "a_liquidar": 6600.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000198",
@@ -2498,7 +2756,8 @@
     "favorecido": "THADIG INDUSTRIA MECANICA LTDA",
     "documento": "00593602000108",
     "a_liquidar": 6580.0,
-    "liquidado": 14915.0
+    "liquidado": 14915.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000325",
@@ -2509,7 +2768,8 @@
     "favorecido": "AJAX R2 COMERCIO DE MATERIAIS LTDA",
     "documento": "34168349000159",
     "a_liquidar": 6528.08,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000087",
@@ -2520,7 +2780,8 @@
     "favorecido": "SEAOPEN REFRIGERACAO E MOVEIS LTDA",
     "documento": "24487206000156",
     "a_liquidar": 6420.03,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000265",
@@ -2531,7 +2792,8 @@
     "favorecido": "N C F COMERCIO E SERVICOS",
     "documento": "32480783000144",
     "a_liquidar": 6340.74,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000338",
@@ -2542,7 +2804,8 @@
     "favorecido": "THALLYO YURI CAETANO PEREIRA",
     "documento": "***.793.131-**",
     "a_liquidar": 6242.16,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160529000012026NE000416",
@@ -2553,7 +2816,8 @@
     "favorecido": "JCS COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
     "documento": "37844936000109",
     "a_liquidar": 6167.2,
-    "liquidado": 1299.6
+    "liquidado": 1299.6,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000236",
@@ -2564,7 +2828,8 @@
     "favorecido": "GRAFICA & EDITORA TRIUNFAL LTDA",
     "documento": "03002566000140",
     "a_liquidar": 6160.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000189",
@@ -2575,7 +2840,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 6136.47,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167336000012026NE000074",
@@ -2586,7 +2852,8 @@
     "favorecido": "ATLAS COMERCIO LTDA",
     "documento": "64564049000150",
     "a_liquidar": 6130.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000059",
@@ -2597,7 +2864,8 @@
     "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA",
     "documento": "54620460000141",
     "a_liquidar": 6060.13,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000299",
@@ -2608,7 +2876,8 @@
     "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L",
     "documento": "32540714000189",
     "a_liquidar": 6015.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000025",
@@ -2619,7 +2888,8 @@
     "favorecido": "N C F COMERCIO E SERVICOS",
     "documento": "32480783000144",
     "a_liquidar": 5976.95,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000092",
@@ -2630,7 +2900,8 @@
     "favorecido": "PRINCESS SOLUCOES EM SERVICOS E COMERCIO LTDA",
     "documento": "49935709000178",
     "a_liquidar": 5927.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000239",
@@ -2641,7 +2912,8 @@
     "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L",
     "documento": "32540714000189",
     "a_liquidar": 5925.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000274",
@@ -2652,7 +2924,8 @@
     "favorecido": "FERGAVI COMERCIAL LTDA",
     "documento": "14968227000130",
     "a_liquidar": 5882.22,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000193",
@@ -2663,7 +2936,8 @@
     "favorecido": "SANTOS & LIMA SOLUCOES LTDA",
     "documento": "55755189000114",
     "a_liquidar": 5877.9,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000248",
@@ -2674,7 +2948,8 @@
     "favorecido": "GALERIA HORT COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
     "documento": "23441012000157",
     "a_liquidar": 5677.28,
-    "liquidado": 1113.92
+    "liquidado": 1113.92,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000451",
@@ -2685,7 +2960,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 5600.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000209",
@@ -2696,7 +2972,8 @@
     "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L",
     "documento": "32540714000189",
     "a_liquidar": 5425.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000434",
@@ -2707,7 +2984,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 5361.48,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000509",
@@ -2718,7 +2996,8 @@
     "favorecido": "CAMALEAO ENGENHARIA LTDA",
     "documento": "41569982000114",
     "a_liquidar": 5203.14,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000045",
@@ -2729,7 +3008,8 @@
     "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS",
     "documento": "14102351000118",
     "a_liquidar": 5200.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000201",
@@ -2740,7 +3020,8 @@
     "favorecido": "GALERIA HORT COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
     "documento": "23441012000157",
     "a_liquidar": 5121.9,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000035",
@@ -2751,7 +3032,8 @@
     "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
     "documento": "27497726000138",
     "a_liquidar": 5040.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000098",
@@ -2762,7 +3044,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 5000.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000353",
@@ -2773,7 +3056,8 @@
     "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI",
     "documento": "13754000000129",
     "a_liquidar": 5000.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000347",
@@ -2784,7 +3068,8 @@
     "favorecido": "W P SISTEMAS REPROGRAFICOS E IMPRESSAO LTDA",
     "documento": "03951766000140",
     "a_liquidar": 4959.48,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000241",
@@ -2795,7 +3080,8 @@
     "favorecido": "BRASTECNICA EQUIPAMENTOS INDUSTRIAIS E REFRIGERACAO LTD",
     "documento": "36445317000189",
     "a_liquidar": 4900.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000095",
@@ -2806,7 +3092,8 @@
     "favorecido": "N S FATIMA DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
     "documento": "62018948000121",
     "a_liquidar": 4883.92,
-    "liquidado": 9939.08
+    "liquidado": 9939.08,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000402",
@@ -2817,7 +3104,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 4842.96,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000485",
@@ -2828,7 +3116,8 @@
     "favorecido": "ECOLAB QUIMICA LTDA",
     "documento": "00536772000142",
     "a_liquidar": 4806.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000093",
@@ -2839,7 +3128,8 @@
     "favorecido": "JTA ASSESSORIA E MATERIAIS LTDA",
     "documento": "30737096000136",
     "a_liquidar": 4790.58,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000349",
@@ -2850,7 +3140,8 @@
     "favorecido": "REDWOOD COMERCIO E SISTEMAS LTDA",
     "documento": "49631909000137",
     "a_liquidar": 4550.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000429",
@@ -2861,7 +3152,8 @@
     "favorecido": "REDWOOD COMERCIO E SISTEMAS LTDA",
     "documento": "49631909000137",
     "a_liquidar": 4550.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000341",
@@ -2872,7 +3164,8 @@
     "favorecido": "LIMP DESC COMERCIO DE MATERIAIS DE LIMPEZA E DESCARTAVE",
     "documento": "31957234000155",
     "a_liquidar": 4495.55,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000411",
@@ -2883,7 +3176,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 4476.84,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000160",
@@ -2894,7 +3188,8 @@
     "favorecido": "COMPANHIA DISTRIBUIDORA DE GAS DO RIO DE JANEIRO - CEG",
     "documento": "33938119000240",
     "a_liquidar": 4431.98,
-    "liquidado": 10568.02
+    "liquidado": 10568.02,
+    "modalidade": "07"
    },
    {
     "ne": "167336000012026NE000034",
@@ -2905,7 +3200,8 @@
     "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI",
     "documento": "13754000000129",
     "a_liquidar": 4430.0,
-    "liquidado": 3570.0
+    "liquidado": 3570.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000368",
@@ -2916,7 +3212,8 @@
     "favorecido": "L. DE NARDIN LTDA",
     "documento": "47363565000105",
     "a_liquidar": 4392.4,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000238",
@@ -2927,7 +3224,8 @@
     "favorecido": "ALZEMIR JUNIOR CORACAO DOS SANTOS",
     "documento": "***.241.797-**",
     "a_liquidar": 4298.4,
-    "liquidado": 5476.6
+    "liquidado": 5476.6,
+    "modalidade": "06"
    },
    {
     "ne": "160285000012026NE000317",
@@ -2938,7 +3236,8 @@
     "favorecido": "RL ALIMENTOS E LATICINIOS COMERCIO LTDA",
     "documento": "50545463000107",
     "a_liquidar": 4250.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000366",
@@ -2949,7 +3248,8 @@
     "favorecido": "N C F COMERCIO E SERVICOS",
     "documento": "32480783000144",
     "a_liquidar": 4232.5,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000383",
@@ -2960,7 +3260,8 @@
     "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS",
     "documento": "14102351000118",
     "a_liquidar": 4170.02,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000318",
@@ -2971,7 +3272,8 @@
     "favorecido": "RL ALIMENTOS E LATICINIOS COMERCIO LTDA",
     "documento": "50545463000107",
     "a_liquidar": 4169.99,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000030",
@@ -2982,7 +3284,8 @@
     "favorecido": "BTS DISTRIBUIDORA E CONSTRUTORA LTDA",
     "documento": "44387697000170",
     "a_liquidar": 4118.4,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000413",
@@ -2993,7 +3296,8 @@
     "favorecido": "62.921.672 JEAN SILVA DA CUNHA",
     "documento": "62921672000197",
     "a_liquidar": 4088.82,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160285000012026NE000254",
@@ -3004,7 +3308,8 @@
     "favorecido": "ROJAO COMERCIAL DE ALIMENTOS LTDA",
     "documento": "17471773000159",
     "a_liquidar": 4075.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000415",
@@ -3015,7 +3320,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 4047.11,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167336000012026NE000073",
@@ -3026,7 +3332,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 4000.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000327",
@@ -3037,7 +3344,8 @@
     "favorecido": "D BRIZIO SERVICOS E COMERCIO DE PECAS AUTOMOTIVAS LTDA",
     "documento": "11911729000136",
     "a_liquidar": 3999.84,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000090",
@@ -3048,7 +3356,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 3825.82,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000317",
@@ -3059,7 +3368,8 @@
     "favorecido": "CAMALEAO ENGENHARIA LTDA",
     "documento": "41569982000114",
     "a_liquidar": 3807.29,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000411",
@@ -3070,7 +3380,8 @@
     "favorecido": "PROATIVA COMERCIO DE PECAS E ACESSORIOS AUTOMOTORES LT",
     "documento": "13365229000171",
     "a_liquidar": 3799.82,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000251",
@@ -3081,7 +3392,8 @@
     "favorecido": "REFISERVI REFEICOES INDUSTRIAIS LTDA",
     "documento": "73373243000149",
     "a_liquidar": 3742.0,
-    "liquidado": 128.0
+    "liquidado": 128.0,
+    "modalidade": "12"
    },
    {
     "ne": "167529000012026NE000338",
@@ -3092,7 +3404,8 @@
     "favorecido": "CLINICA DE OFTALMOLOGIA DE OSASCO LTDA",
     "documento": "01624743000103",
     "a_liquidar": 3723.29,
-    "liquidado": 11483.49
+    "liquidado": 11483.49,
+    "modalidade": "07"
    },
    {
     "ne": "160529000012026NE000526",
@@ -3103,7 +3416,8 @@
     "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
     "documento": "31540818000120",
     "a_liquidar": 3703.83,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000330",
@@ -3114,7 +3428,8 @@
     "favorecido": "COOPERATIVA DE MULHERES DA AGRICULTURA FAMILIAR DE PIL",
     "documento": "59585354000198",
     "a_liquidar": 3668.4,
-    "liquidado": 4299.6
+    "liquidado": 4299.6,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000089",
@@ -3125,7 +3440,8 @@
     "favorecido": "DIRETORIA DE FABRICACAO",
     "documento": "160336",
     "a_liquidar": 3635.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160285000012026NE000064",
@@ -3136,7 +3452,8 @@
     "favorecido": "LIGHT SERVICOS DE ELETRICIDADE S A",
     "documento": "60444437000146",
     "a_liquidar": 3628.63,
-    "liquidado": 41856.51
+    "liquidado": 41856.51,
+    "modalidade": "08"
    },
    {
     "ne": "160285000012026NE000361",
@@ -3147,7 +3464,8 @@
     "favorecido": "POLO DISTRIBUIDORA E PRESTADORA DE SERVICOS LTDA",
     "documento": "31173839000155",
     "a_liquidar": 3591.3,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167529000012026NE000388",
@@ -3158,7 +3476,8 @@
     "favorecido": "KLAS SUPRIMENTOS LTDA",
     "documento": "53804203000105",
     "a_liquidar": 3564.6,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000255",
@@ -3169,7 +3488,8 @@
     "favorecido": "BIG FIELD HOBBY AEROMODELISMO LTDA",
     "documento": "04167713000103",
     "a_liquidar": 3506.44,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160285000012026NE000234",
@@ -3180,7 +3500,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 3446.4,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000208",
@@ -3191,7 +3512,8 @@
     "favorecido": "N S FATIMA DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
     "documento": "62018948000121",
     "a_liquidar": 3390.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000063",
@@ -3202,7 +3524,8 @@
     "favorecido": "BIG FIELD HOBBY AEROMODELISMO LTDA",
     "documento": "04167713000103",
     "a_liquidar": 3359.11,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160285000012026NE000393",
@@ -3213,7 +3536,8 @@
     "favorecido": "JD AMERICA CONSTRUTORA E REFORMAS LTDA",
     "documento": "64032700000140",
     "a_liquidar": 3310.89,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "167285000012026NE000029",
@@ -3224,7 +3548,8 @@
     "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
     "documento": "31540818000120",
     "a_liquidar": 3300.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167336000012026NE000033",
@@ -3235,7 +3560,8 @@
     "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI",
     "documento": "13754000000129",
     "a_liquidar": 3264.4,
-    "liquidado": 23735.6
+    "liquidado": 23735.6,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000296",
@@ -3246,7 +3572,8 @@
     "favorecido": "ALK COMERCIO E SERVICOS DE ALIMENTACAO LTDA",
     "documento": "33697852000139",
     "a_liquidar": 3255.0,
-    "liquidado": 1085.0
+    "liquidado": 1085.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000126",
@@ -3257,7 +3584,8 @@
     "favorecido": "MARIA MARIAH FLORES LTDA",
     "documento": "58613592000105",
     "a_liquidar": 3213.0,
-    "liquidado": 535.5
+    "liquidado": 535.5,
+    "modalidade": "06"
    },
    {
     "ne": "167529000012026NE000436",
@@ -3268,7 +3596,8 @@
     "favorecido": "ECOLAB QUIMICA LTDA",
     "documento": "00536772000142",
     "a_liquidar": 3211.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167529000012026NE000327",
@@ -3279,7 +3608,8 @@
     "favorecido": "61.634.664 MARIA DE FATIMA DA COSTA SILVA",
     "documento": "61634664000105",
     "a_liquidar": 3163.93,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160285000012026NE000273",
@@ -3290,7 +3620,8 @@
     "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
     "documento": "27497726000138",
     "a_liquidar": 3108.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000252",
@@ -3301,7 +3632,8 @@
     "favorecido": "ALK COMERCIO E SERVICOS DE ALIMENTACAO LTDA",
     "documento": "33697852000139",
     "a_liquidar": 3087.5,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000041",
@@ -3312,7 +3644,8 @@
     "favorecido": "CIRCULAR INSTALACOES DE REDES DE GASES LTDA",
     "documento": "09121530000162",
     "a_liquidar": 3077.77,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000313",
@@ -3323,7 +3656,8 @@
     "favorecido": "FIEIS DA TERRA ATACADISTA LTDA",
     "documento": "04906377000165",
     "a_liquidar": 3067.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000078",
@@ -3334,7 +3668,8 @@
     "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
     "documento": "27497726000138",
     "a_liquidar": 3039.68,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167529000012026NE000326",
@@ -3345,7 +3680,8 @@
     "favorecido": "61.634.664 MARIA DE FATIMA DA COSTA SILVA",
     "documento": "61634664000105",
     "a_liquidar": 3003.34,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160285000012026NE000267",
@@ -3356,7 +3692,8 @@
     "favorecido": "JW PECAS E ACESSORIOS LTDA",
     "documento": "51350391000105",
     "a_liquidar": 3001.56,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000004",
@@ -3367,7 +3704,8 @@
     "favorecido": "ELEVADORES IVIMAIA LTDA",
     "documento": "05531749000189",
     "a_liquidar": 3000.0,
-    "liquidado": 9000.0
+    "liquidado": 9000.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000381",
@@ -3378,7 +3716,8 @@
     "favorecido": "DIRETORIA DE FABRICACAO",
     "documento": "160336",
     "a_liquidar": 3000.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "167285000012026NE000042",
@@ -3389,7 +3728,8 @@
     "favorecido": "LANCA PRODUTOS - COMERCIO E SERVICOS LTDA",
     "documento": "44258379000100",
     "a_liquidar": 2994.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000319",
@@ -3400,7 +3740,8 @@
     "favorecido": "VISIONARIA COMERCIO E SERVICOS EM GERAL LTDA",
     "documento": "09211999000192",
     "a_liquidar": 2968.8,
-    "liquidado": 1138.04
+    "liquidado": 1138.04,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000250",
@@ -3411,7 +3752,8 @@
     "favorecido": "FORTE AFONSOS DISTRIBUIDORA DE ALIMENTOS LTDA",
     "documento": "26361172000184",
     "a_liquidar": 2960.1,
-    "liquidado": 934.48
+    "liquidado": 934.48,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000199",
@@ -3422,7 +3764,8 @@
     "favorecido": "COMALTA COMERCIO DE ALIMENTOS LTDA",
     "documento": "10787920000155",
     "a_liquidar": 2927.5,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000082",
@@ -3433,7 +3776,8 @@
     "favorecido": "MULTIFARMA COMERCIO E REPRESENTACOES LTDA.",
     "documento": "21681325000157",
     "a_liquidar": 2844.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000162",
@@ -3444,7 +3788,8 @@
     "favorecido": "HOPE RIO DISTRIBUIDORA LTDA",
     "documento": "47292532000103",
     "a_liquidar": 2800.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000105",
@@ -3455,7 +3800,8 @@
     "favorecido": "ROJAO COMERCIAL DE ALIMENTOS LTDA",
     "documento": "17471773000159",
     "a_liquidar": 2792.5,
-    "liquidado": 2357.5
+    "liquidado": 2357.5,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000432",
@@ -3466,7 +3812,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 2723.78,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000018",
@@ -3477,7 +3824,8 @@
     "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA",
     "documento": "54620460000141",
     "a_liquidar": 2700.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000150",
@@ -3488,7 +3836,8 @@
     "favorecido": "CASOLE COMERCIO E DISTRIBUIDORA DE ALIMENTOS LTDA",
     "documento": "05880227000192",
     "a_liquidar": 2599.3,
-    "liquidado": 4349.1
+    "liquidado": 4349.1,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000308",
@@ -3499,7 +3848,8 @@
     "favorecido": "N S FATIMA DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
     "documento": "62018948000121",
     "a_liquidar": 2570.11,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000498",
@@ -3510,7 +3860,8 @@
     "favorecido": "TORCMETAL COMERCIO E SERVICOS DE MAQUINAS EQUIPAMENTOS",
     "documento": "07453141000109",
     "a_liquidar": 2541.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000084",
@@ -3521,7 +3872,8 @@
     "favorecido": "DIPAR FERRAGENS LTDA",
     "documento": "16868674000142",
     "a_liquidar": 2520.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000242",
@@ -3532,7 +3884,8 @@
     "favorecido": "SANTOS & LIMA SOLUCOES LTDA",
     "documento": "55755189000114",
     "a_liquidar": 2519.1,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000068",
@@ -3543,7 +3896,8 @@
     "favorecido": "JW PECAS E ACESSORIOS LTDA",
     "documento": "51350391000105",
     "a_liquidar": 2515.8,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000240",
@@ -3554,7 +3908,8 @@
     "favorecido": "JTA ASSESSORIA E MATERIAIS LTDA",
     "documento": "30737096000136",
     "a_liquidar": 2495.43,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000321",
@@ -3565,7 +3920,8 @@
     "favorecido": "VIRTUS COMERCIO E SERVICOS DE MAQUINAS E EQUIPAMENTOS L",
     "documento": "32540714000189",
     "a_liquidar": 2464.8,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000151",
@@ -3576,7 +3932,8 @@
     "favorecido": "MARCELO DOS SANTOS BARBOSA",
     "documento": "05637139000164",
     "a_liquidar": 2385.5,
-    "liquidado": 4986.5
+    "liquidado": 4986.5,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000269",
@@ -3587,7 +3944,8 @@
     "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
     "documento": "31540818000120",
     "a_liquidar": 2383.2,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167529000012026NE000455",
@@ -3598,7 +3956,8 @@
     "favorecido": "EMERSON TOMAZETTI GARLET",
     "documento": "***.988.390-**",
     "a_liquidar": 2354.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "167529000012026NE000457",
@@ -3609,7 +3968,8 @@
     "favorecido": "CLEITON DE OLIVEIRA ROSA",
     "documento": "***.015.386-**",
     "a_liquidar": 2354.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "167285000012026NE000032",
@@ -3620,7 +3980,8 @@
     "favorecido": "FERGAVI COMERCIAL LTDA",
     "documento": "14968227000130",
     "a_liquidar": 2344.8,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000051",
@@ -3631,7 +3992,8 @@
     "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
     "documento": "34028316000294",
     "a_liquidar": 2299.22,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "160336000012026NE000412",
@@ -3642,7 +4004,8 @@
     "favorecido": "DIRETORIA DE FABRICACAO",
     "documento": "160336",
     "a_liquidar": 2277.5,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160285000012026NE000223",
@@ -3653,7 +4016,8 @@
     "favorecido": "HOPE RIO DISTRIBUIDORA LTDA",
     "documento": "47292532000103",
     "a_liquidar": 2250.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000388",
@@ -3664,7 +4028,8 @@
     "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS",
     "documento": "14102351000118",
     "a_liquidar": 2230.4,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000200",
@@ -3675,7 +4040,8 @@
     "favorecido": "FORTE AFONSOS DISTRIBUIDORA DE ALIMENTOS LTDA",
     "documento": "26361172000184",
     "a_liquidar": 2214.6,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000400",
@@ -3686,7 +4052,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 2197.46,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000460",
@@ -3697,7 +4064,8 @@
     "favorecido": "M A M VIDAL LTDA",
     "documento": "04576614000177",
     "a_liquidar": 2195.84,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000069",
@@ -3708,7 +4076,8 @@
     "favorecido": "N C F COMERCIO E SERVICOS",
     "documento": "32480783000144",
     "a_liquidar": 2139.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000385",
@@ -3719,7 +4088,8 @@
     "favorecido": "B2G PARTICIPACOES LTDA",
     "documento": "58959886000185",
     "a_liquidar": 2120.74,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160529000012026NE000431",
@@ -3730,7 +4100,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 2100.88,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000355",
@@ -3741,7 +4112,8 @@
     "favorecido": "HOPE RIO DISTRIBUIDORA LTDA",
     "documento": "47292532000103",
     "a_liquidar": 2090.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000390",
@@ -3752,7 +4124,8 @@
     "favorecido": "LIMP DESC COMERCIO DE MATERIAIS DE LIMPEZA E DESCARTAVE",
     "documento": "31957234000155",
     "a_liquidar": 2078.5,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167529000012026NE000409",
@@ -3763,7 +4136,8 @@
     "favorecido": "KLAS SUPRIMENTOS LTDA",
     "documento": "53804203000105",
     "a_liquidar": 2053.85,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000073",
@@ -3774,7 +4148,8 @@
     "favorecido": "N C F COMERCIO E SERVICOS",
     "documento": "32480783000144",
     "a_liquidar": 2023.54,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000391",
@@ -3785,7 +4160,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 2022.6,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000406",
@@ -3796,7 +4172,8 @@
     "favorecido": "68.694.230 EDGARD DOS SANTOS NASCIMENTO",
     "documento": "68694230000131",
     "a_liquidar": 1994.99,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160285000012026NE000215",
@@ -3807,7 +4184,8 @@
     "favorecido": "LIMP DESC COMERCIO DE MATERIAIS DE LIMPEZA E DESCARTAVE",
     "documento": "31957234000155",
     "a_liquidar": 1985.4,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000247",
@@ -3818,7 +4196,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 1980.54,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000253",
@@ -3829,7 +4208,8 @@
     "favorecido": "COMSUP COMERCIAL DE ALIMENTOS LTDA",
     "documento": "10626575000178",
     "a_liquidar": 1980.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000405",
@@ -3840,7 +4220,8 @@
     "favorecido": "64.770.318 FERNANDO VINICIOS GOMES DA SILVA",
     "documento": "64770318000134",
     "a_liquidar": 1950.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160529000012026NE000424",
@@ -3851,7 +4232,8 @@
     "favorecido": "ART COMUNIC COMERCIAL E SERVICOS LTDA",
     "documento": "35764215000163",
     "a_liquidar": 1891.98,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160336000012026NE000376",
@@ -3862,7 +4244,8 @@
     "favorecido": "DIRETORIA DE FABRICACAO",
     "documento": "160336",
     "a_liquidar": 1880.0,
-    "liquidado": 1880.0
+    "liquidado": 1880.0,
+    "modalidade": "08"
    },
    {
     "ne": "167285000012026NE000061",
@@ -3873,7 +4256,8 @@
     "favorecido": "FERRAMENTAS E PNEUMATICOS 1001 LTDA",
     "documento": "54152070000194",
     "a_liquidar": 1870.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000320",
@@ -3884,7 +4268,8 @@
     "favorecido": "FORTE AFONSOS DISTRIBUIDORA DE ALIMENTOS LTDA",
     "documento": "26361172000184",
     "a_liquidar": 1865.76,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000260",
@@ -3895,7 +4280,8 @@
     "favorecido": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
     "documento": "02241899000160",
     "a_liquidar": 1863.4,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000260",
@@ -3906,7 +4292,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 1822.76,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000386",
@@ -3917,7 +4304,8 @@
     "favorecido": "JTA ASSESSORIA E MATERIAIS LTDA",
     "documento": "30737096000136",
     "a_liquidar": 1804.38,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167529000012026NE000437",
@@ -3928,7 +4316,8 @@
     "favorecido": "TORCMETAL COMERCIO E SERVICOS DE MAQUINAS EQUIPAMENTOS",
     "documento": "07453141000109",
     "a_liquidar": 1786.4,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000426",
@@ -3939,7 +4328,8 @@
     "favorecido": "JCD COMERCIO LTDA",
     "documento": "41840518000110",
     "a_liquidar": 1766.26,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160529000012026NE000521",
@@ -3950,7 +4340,8 @@
     "favorecido": "H2T TECNOLOGIA LTDA",
     "documento": "58971574000197",
     "a_liquidar": 1744.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000295",
@@ -3961,7 +4352,8 @@
     "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA",
     "documento": "54620460000141",
     "a_liquidar": 1700.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000168",
@@ -3972,7 +4364,8 @@
     "favorecido": "EMPRESA BRASIL DE COMUNICACAO S.A",
     "documento": "115406",
     "a_liquidar": 1670.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "160529000012026NE000315",
@@ -3983,7 +4376,8 @@
     "favorecido": "CAMALEAO ENGENHARIA LTDA",
     "documento": "41569982000114",
     "a_liquidar": 1665.45,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000272",
@@ -3994,7 +4388,8 @@
     "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
     "documento": "31540818000120",
     "a_liquidar": 1650.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000307",
@@ -4005,7 +4400,8 @@
     "favorecido": "LCV PINHEIRO COMERCIO DE GENEROS ALIMENTICIOS",
     "documento": "40336507000135",
     "a_liquidar": 1650.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000077",
@@ -4016,7 +4412,8 @@
     "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
     "documento": "31540818000120",
     "a_liquidar": 1650.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000262",
@@ -4027,7 +4424,8 @@
     "favorecido": "DIRETORIA DE FABRICACAO",
     "documento": "160336",
     "a_liquidar": 1622.5,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "167285000012026NE000080",
@@ -4038,7 +4436,8 @@
     "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA",
     "documento": "54620460000141",
     "a_liquidar": 1604.6,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000169",
@@ -4049,7 +4448,8 @@
     "favorecido": "ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S.",
     "documento": "61695227000193",
     "a_liquidar": 1598.27,
-    "liquidado": 77402.52
+    "liquidado": 77402.52,
+    "modalidade": "07"
    },
    {
     "ne": "160285000012026NE000158",
@@ -4060,7 +4460,8 @@
     "favorecido": "LANCA PRODUTOS - COMERCIO E SERVICOS LTDA",
     "documento": "44258379000100",
     "a_liquidar": 1578.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000096",
@@ -4071,7 +4472,8 @@
     "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS",
     "documento": "14102351000118",
     "a_liquidar": 1569.81,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000100",
@@ -4082,7 +4484,8 @@
     "favorecido": "FIEIS DA TERRA ATACADISTA LTDA",
     "documento": "04906377000165",
     "a_liquidar": 1551.5,
-    "liquidado": 8032.5
+    "liquidado": 8032.5,
+    "modalidade": "12"
    },
    {
     "ne": "167529000012026NE000387",
@@ -4093,7 +4496,8 @@
     "favorecido": "CBD DISTRIBUIDORA OFICIAL DE MEDICAMENTOS E MATERIAIS",
     "documento": "60278402000184",
     "a_liquidar": 1551.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000355",
@@ -4104,7 +4508,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 1538.44,
-    "liquidado": 2461.56
+    "liquidado": 2461.56,
+    "modalidade": "12"
    },
    {
     "ne": "167529000012026NE000202",
@@ -4115,7 +4520,8 @@
     "favorecido": "T.K.S. SISTEMAS HOSPITALARES E CONSULTORIOS MEDICOS LTD",
     "documento": "02162577000125",
     "a_liquidar": 1534.54,
-    "liquidado": 2900.88
+    "liquidado": 2900.88,
+    "modalidade": "07"
    },
    {
     "ne": "160336000012026NE000173",
@@ -4126,7 +4532,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 1531.18,
-    "liquidado": 3468.82
+    "liquidado": 3468.82,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000323",
@@ -4137,7 +4544,8 @@
     "favorecido": "GALERIA HORT COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
     "documento": "23441012000157",
     "a_liquidar": 1525.14,
-    "liquidado": 439.56
+    "liquidado": 439.56,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000187",
@@ -4148,7 +4556,8 @@
     "favorecido": "DIRETORIA DE FABRICACAO",
     "documento": "160336",
     "a_liquidar": 1515.15,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160336000012026NE000417",
@@ -4159,7 +4568,8 @@
     "favorecido": "DIRETORIA DE FABRICACAO",
     "documento": "160336",
     "a_liquidar": 1500.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160529000012026NE000493",
@@ -4170,7 +4580,8 @@
     "favorecido": "MMC SERVICOS DIVERSOS LTDA",
     "documento": "54349003000164",
     "a_liquidar": 1500.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167336000012026NE000072",
@@ -4181,7 +4592,8 @@
     "favorecido": "DIRETORIA DE FABRICACAO",
     "documento": "167336",
     "a_liquidar": 1500.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160285000012026NE000205",
@@ -4192,7 +4604,8 @@
     "favorecido": "BTM DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
     "documento": "62389339000189",
     "a_liquidar": 1485.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000270",
@@ -4203,7 +4616,8 @@
     "favorecido": "MASTERTEC SOLUCOES INDUSTRIAIS LTDA",
     "documento": "54620460000141",
     "a_liquidar": 1467.48,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000088",
@@ -4214,7 +4628,8 @@
     "favorecido": "DIRETORIA DE FABRICACAO",
     "documento": "160336",
     "a_liquidar": 1455.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160336000012026NE000128",
@@ -4225,7 +4640,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 1388.18,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000334",
@@ -4236,7 +4652,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 1347.59,
-    "liquidado": 4621.1
+    "liquidado": 4621.1,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000322",
@@ -4247,7 +4664,8 @@
     "favorecido": "N S APARECIDA DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS E",
     "documento": "35385417000102",
     "a_liquidar": 1329.0,
-    "liquidado": 64.0
+    "liquidado": 64.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000062",
@@ -4258,7 +4676,8 @@
     "favorecido": "BIG FIELD HOBBY AEROMODELISMO LTDA",
     "documento": "04167713000103",
     "a_liquidar": 1322.2,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "167285000012026NE000005",
@@ -4269,7 +4688,8 @@
     "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
     "documento": "28374039000198",
     "a_liquidar": 1320.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000400",
@@ -4280,7 +4700,8 @@
     "favorecido": "BRAVE DISTRIBUIDORA LTDA",
     "documento": "43892634000109",
     "a_liquidar": 1318.88,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167529000012026NE000328",
@@ -4291,7 +4712,8 @@
     "favorecido": "CAMALEAO ENGENHARIA LTDA",
     "documento": "41569982000114",
     "a_liquidar": 1299.91,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000305",
@@ -4302,7 +4724,8 @@
     "favorecido": "RL ALIMENTOS E LATICINIOS COMERCIO LTDA",
     "documento": "50545463000107",
     "a_liquidar": 1297.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000125",
@@ -4313,7 +4736,8 @@
     "favorecido": "A ROSEIRAL DECORACOES LTDA",
     "documento": "35750471000100",
     "a_liquidar": 1290.0,
-    "liquidado": 2580.0
+    "liquidado": 2580.0,
+    "modalidade": "06"
    },
    {
     "ne": "160529000012026NE000422",
@@ -4324,7 +4748,8 @@
     "favorecido": "ARSENAL DE GUERRA DE SAO PAULO",
     "documento": "160529",
     "a_liquidar": 1281.54,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160285000012026NE000339",
@@ -4335,7 +4760,8 @@
     "favorecido": "DIPAR FERRAGENS LTDA",
     "documento": "16868674000142",
     "a_liquidar": 1260.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000352",
@@ -4346,7 +4772,8 @@
     "favorecido": "ELETROQUIP COMERCIO E LICITACOES LTDA",
     "documento": "05854663000197",
     "a_liquidar": 1260.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167336000012026NE000057",
@@ -4357,7 +4784,8 @@
     "favorecido": "DIRETORIA DE FABRICACAO",
     "documento": "167336",
     "a_liquidar": 1246.84,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160285000012026NE000365",
@@ -4368,7 +4796,8 @@
     "favorecido": "FERGAVI COMERCIAL LTDA",
     "documento": "14968227000130",
     "a_liquidar": 1220.18,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000332",
@@ -4379,7 +4808,8 @@
     "favorecido": "SUPRY OFFICE DISTRIBUIDORA DE MATERIAIS E SERVICOS LTDA",
     "documento": "18593064000109",
     "a_liquidar": 1214.63,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000044",
@@ -4390,7 +4820,8 @@
     "favorecido": "REVO FERRAMENTAS DE CORTE LTDA",
     "documento": "16576583000133",
     "a_liquidar": 1212.38,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000492",
@@ -4401,7 +4832,8 @@
     "favorecido": "62.106.839 KRISLAINE DA SILVA CURTY",
     "documento": "62106839000166",
     "a_liquidar": 1203.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167529000012026NE000458",
@@ -4412,7 +4844,8 @@
     "favorecido": "LUCAS VIANNA GAMA",
     "documento": "***.951.424-**",
     "a_liquidar": 1177.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "167529000012026NE000456",
@@ -4423,7 +4856,8 @@
     "favorecido": "WELLINGTON ROSA JUNIOR",
     "documento": "***.424.206-**",
     "a_liquidar": 1166.4,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "167529000012026NE000454",
@@ -4434,7 +4868,8 @@
     "favorecido": "CARLOS EDUARDO GOMES DO NASCIMENTO",
     "documento": "***.889.887-**",
     "a_liquidar": 1147.62,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160285000012026NE000337",
@@ -4445,7 +4880,8 @@
     "favorecido": "THALLYO YURI CAETANO PEREIRA",
     "documento": "***.793.131-**",
     "a_liquidar": 1130.92,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160336000012026NE000422",
@@ -4456,7 +4892,8 @@
     "favorecido": "TT MATERIAL DE CONSTRUCAO LTDA",
     "documento": "30820280000145",
     "a_liquidar": 1117.08,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "167285000012026NE000016",
@@ -4467,7 +4904,8 @@
     "favorecido": "COMPANHIA DISTRIBUIDORA DE GAS DO RIO DE JANEIRO - CEG",
     "documento": "33938119000240",
     "a_liquidar": 1099.95,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "160285000012026NE000233",
@@ -4478,7 +4916,8 @@
     "favorecido": "ARSENAL DE GUERRA DO RIO",
     "documento": "160285",
     "a_liquidar": 1097.5,
-    "liquidado": 4032.5
+    "liquidado": 4032.5,
+    "modalidade": "08"
    },
    {
     "ne": "160285000012026NE000198",
@@ -4489,7 +4928,8 @@
     "favorecido": "ALK COMERCIO E SERVICOS DE ALIMENTACAO LTDA",
     "documento": "33697852000139",
     "a_liquidar": 1085.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000372",
@@ -4500,7 +4940,8 @@
     "favorecido": "PODIUM SOLUCOES LTDA",
     "documento": "52982929000167",
     "a_liquidar": 1080.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000065",
@@ -4511,7 +4952,8 @@
     "favorecido": "BIG FIELD HOBBY AEROMODELISMO LTDA",
     "documento": "04167713000103",
     "a_liquidar": 1074.54,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160336000012026NE000132",
@@ -4522,7 +4964,8 @@
     "favorecido": "DIRETORIA DE FABRICACAO",
     "documento": "160336",
     "a_liquidar": 1055.04,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "167285000012026NE000046",
@@ -4533,7 +4976,8 @@
     "favorecido": "LANCA PRODUTOS - COMERCIO E SERVICOS LTDA",
     "documento": "44258379000100",
     "a_liquidar": 1055.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000419",
@@ -4544,7 +4988,8 @@
     "favorecido": "DIRETORIA DE FABRICACAO",
     "documento": "160336",
     "a_liquidar": 1045.0,
-    "liquidado": 4705.0
+    "liquidado": 4705.0,
+    "modalidade": "08"
    },
    {
     "ne": "167336000012026NE000058",
@@ -4555,7 +5000,8 @@
     "favorecido": "DIRETORIA DE FABRICACAO",
     "documento": "167336",
     "a_liquidar": 1045.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "167529000012026NE000459",
@@ -4566,7 +5012,8 @@
     "favorecido": "WELLINGTON JEAN DE OLIVEIRA",
     "documento": "***.820.966-**",
     "a_liquidar": 1039.4,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160285000012026NE000194",
@@ -4577,7 +5024,8 @@
     "favorecido": "POLO DISTRIBUIDORA E PRESTADORA DE SERVICOS LTDA",
     "documento": "31173839000155",
     "a_liquidar": 1038.4,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167529000012026NE000340",
@@ -4588,7 +5036,8 @@
     "favorecido": "T.K.S. SISTEMAS HOSPITALARES E CONSULTORIOS MEDICOS LTD",
     "documento": "02162577000125",
     "a_liquidar": 1014.07,
-    "liquidado": 105.5
+    "liquidado": 105.5,
+    "modalidade": "07"
    },
    {
     "ne": "167285000012026NE000075",
@@ -4599,7 +5048,8 @@
     "favorecido": "JW PECAS E ACESSORIOS LTDA",
     "documento": "51350391000105",
     "a_liquidar": 1013.08,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000135",
@@ -4610,7 +5060,8 @@
     "favorecido": "REFINAR EMPRESARIAL ASSESSORIA EM CONTROLES ADMINISTRA",
     "documento": "52386933000162",
     "a_liquidar": 977.18,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160285000012026NE000256",
@@ -4621,7 +5072,8 @@
     "favorecido": "BIG FIELD HOBBY AEROMODELISMO LTDA",
     "documento": "04167713000103",
     "a_liquidar": 972.38,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "167529000012026NE000410",
@@ -4632,7 +5084,8 @@
     "favorecido": "KLAS SUPRIMENTOS LTDA",
     "documento": "53804203000105",
     "a_liquidar": 962.1,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000287",
@@ -4643,7 +5096,8 @@
     "favorecido": "N C F COMERCIO E SERVICOS",
     "documento": "32480783000144",
     "a_liquidar": 960.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167529000012026NE000098",
@@ -4654,7 +5108,8 @@
     "favorecido": "59.999.498 MARCIO AGUIAR BRAGA",
     "documento": "59999498000190",
     "a_liquidar": 960.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000447",
@@ -4665,7 +5120,8 @@
     "favorecido": "DIRETORIA DE FABRICACAO",
     "documento": "160336",
     "a_liquidar": 932.5,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160336000012026NE000450",
@@ -4676,7 +5132,8 @@
     "favorecido": "DIRETORIA DE FABRICACAO",
     "documento": "160336",
     "a_liquidar": 900.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160529000012026NE000497",
@@ -4687,7 +5144,8 @@
     "favorecido": "TORCMETAL COMERCIO E SERVICOS DE MAQUINAS EQUIPAMENTOS",
     "documento": "07453141000109",
     "a_liquidar": 882.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000314",
@@ -4698,7 +5156,8 @@
     "favorecido": "ROJAO COMERCIAL DE ALIMENTOS LTDA",
     "documento": "17471773000159",
     "a_liquidar": 880.08,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000390",
@@ -4709,7 +5168,8 @@
     "favorecido": "DIRETORIA DE FABRICACAO",
     "documento": "160336",
     "a_liquidar": 880.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160529000012026NE000345",
@@ -4720,7 +5180,8 @@
     "favorecido": "TERRA NOVA ALIMENTOS & BEBIDAS LTDA",
     "documento": "51560262000141",
     "a_liquidar": 870.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000330",
@@ -4731,7 +5192,8 @@
     "favorecido": "POLO DISTRIBUIDORA E PRESTADORA DE SERVICOS LTDA",
     "documento": "31173839000155",
     "a_liquidar": 837.5,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000275",
@@ -4742,7 +5204,8 @@
     "favorecido": "USIFLEX SERVICOS DE USINAGEM E COMERCIO LTDA",
     "documento": "42743580000157",
     "a_liquidar": 819.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000360",
@@ -4753,7 +5216,8 @@
     "favorecido": "MAKTUB DISTRIBUIDORA LTDA",
     "documento": "38485259000142",
     "a_liquidar": 796.2,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000448",
@@ -4764,7 +5228,8 @@
     "favorecido": "DIRETORIA DE FABRICACAO",
     "documento": "160336",
     "a_liquidar": 769.91,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160285000012026NE000335",
@@ -4775,7 +5240,8 @@
     "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
     "documento": "31540818000120",
     "a_liquidar": 761.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167336000012026NE000077",
@@ -4786,7 +5252,8 @@
     "favorecido": "64.013.768 MARIANA BORGES DE MORAES",
     "documento": "64013768000182",
     "a_liquidar": 758.4,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160285000012026NE000220",
@@ -4797,7 +5264,8 @@
     "favorecido": "MATERIAIS DE CONSTRUCAO DINO LTDA",
     "documento": "33922923000150",
     "a_liquidar": 750.4,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000195",
@@ -4808,7 +5276,8 @@
     "favorecido": "JMP MATERIAIS E SOLUCOES LTDA",
     "documento": "62096844000135",
     "a_liquidar": 750.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000306",
@@ -4819,7 +5288,8 @@
     "favorecido": "ROJAO COMERCIAL DE ALIMENTOS LTDA",
     "documento": "17471773000159",
     "a_liquidar": 750.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000383",
@@ -4830,7 +5300,8 @@
     "favorecido": "CLARO S.A.",
     "documento": "40432544000147",
     "a_liquidar": 750.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000094",
@@ -4841,7 +5312,8 @@
     "favorecido": "JTA ASSESSORIA E MATERIAIS LTDA",
     "documento": "30737096000136",
     "a_liquidar": 744.07,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000425",
@@ -4852,7 +5324,8 @@
     "favorecido": "64.998.046 KEVEN JACAUNA FERNANDES",
     "documento": "64998046000124",
     "a_liquidar": 737.98,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160529000012026NE000402",
@@ -4863,7 +5336,8 @@
     "favorecido": "GCM COMERCIAL LTDA",
     "documento": "43471316000174",
     "a_liquidar": 726.2,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167336000012026NE000035",
@@ -4874,7 +5348,8 @@
     "favorecido": "DIRETORIA DE FABRICACAO",
     "documento": "167336",
     "a_liquidar": 725.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160285000012026NE000368",
@@ -4885,7 +5360,8 @@
     "favorecido": "SHEWLA COMERCIO E SERVICOS DE CONTROLE DE QUALIDADE LTD",
     "documento": "05408073000130",
     "a_liquidar": 720.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000245",
@@ -4896,7 +5372,8 @@
     "favorecido": "DIRETORIA DE FABRICACAO",
     "documento": "160336",
     "a_liquidar": 715.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160285000012026NE000221",
@@ -4907,7 +5384,8 @@
     "favorecido": "LABUTAR DISTRIBUIDORA E PRESTADORA DE SERVICO LTDA",
     "documento": "22965625000120",
     "a_liquidar": 708.48,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000135",
@@ -4918,7 +5396,8 @@
     "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
     "documento": "34028316000294",
     "a_liquidar": 700.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160336000012026NE000304",
@@ -4929,7 +5408,8 @@
     "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
     "documento": "34028316000294",
     "a_liquidar": 700.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160285000012026NE000378",
@@ -4940,7 +5420,8 @@
     "favorecido": "LIMP DESC COMERCIO DE MATERIAIS DE LIMPEZA E DESCARTAVE",
     "documento": "31957234000155",
     "a_liquidar": 699.75,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000373",
@@ -4951,7 +5432,8 @@
     "favorecido": "R. C. COMERCIO DE PRODUTOS METALURGICOS FERROVIARIOS LT",
     "documento": "31189504000125",
     "a_liquidar": 697.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000043",
@@ -4962,7 +5444,8 @@
     "favorecido": "BW OFFICE DISTRIBUICAO E IMPORTACAO LTDA",
     "documento": "55469601000130",
     "a_liquidar": 689.63,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000424",
@@ -4973,7 +5456,8 @@
     "favorecido": "INOVARE GOURMET LTDA",
     "documento": "31206933000163",
     "a_liquidar": 671.58,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160285000012026NE000001",
@@ -4984,7 +5468,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 667.83,
-    "liquidado": 1672.17
+    "liquidado": 1672.17,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000315",
@@ -4995,7 +5480,8 @@
     "favorecido": "REFISERVI REFEICOES INDUSTRIAIS LTDA",
     "documento": "73373243000149",
     "a_liquidar": 667.2,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000157",
@@ -5006,7 +5492,8 @@
     "favorecido": "REFINAR EMPRESARIAL ASSESSORIA EM CONTROLES ADMINISTRA",
     "documento": "52386933000162",
     "a_liquidar": 665.8,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000353",
@@ -5017,7 +5504,8 @@
     "favorecido": "FERGAVI COMERCIAL LTDA",
     "documento": "14968227000130",
     "a_liquidar": 642.6,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000214",
@@ -5028,7 +5516,8 @@
     "favorecido": "RBX XAVIER COMERCIO E SERVICOS DE INFORMATICA LTDA",
     "documento": "41367726000144",
     "a_liquidar": 641.63,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000167",
@@ -5039,7 +5528,8 @@
     "favorecido": "H&A  VENDAS E SERVICOS  LTDA",
     "documento": "36522055000109",
     "a_liquidar": 638.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000250",
@@ -5050,7 +5540,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 634.92,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000344",
@@ -5061,7 +5552,8 @@
     "favorecido": "IDEIAS TURISMO LTDA",
     "documento": "02676310000156",
     "a_liquidar": 627.09,
-    "liquidado": 872.91
+    "liquidado": 872.91,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000259",
@@ -5072,7 +5564,8 @@
     "favorecido": "MARINE METALURGICA LTDA",
     "documento": "07560240000190",
     "a_liquidar": 625.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000398",
@@ -5083,7 +5576,8 @@
     "favorecido": "F A DE OLIVEIRA METAIS",
     "documento": "58924171000197",
     "a_liquidar": 620.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167336000012026NE000047",
@@ -5094,7 +5588,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 605.33,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000070",
@@ -5105,7 +5600,8 @@
     "favorecido": "C C S COMANDO COMERCIO SERVICOS LTDA",
     "documento": "00773768000106",
     "a_liquidar": 597.0,
-    "liquidado": 4397.0
+    "liquidado": 4397.0,
+    "modalidade": "12"
    },
    {
     "ne": "167529000012026NE000308",
@@ -5116,7 +5612,8 @@
     "favorecido": "T.K.S. SISTEMAS HOSPITALARES E CONSULTORIOS MEDICOS LTD",
     "documento": "02162577000125",
     "a_liquidar": 593.04,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "167529000012026NE000397",
@@ -5127,7 +5624,8 @@
     "favorecido": "CLINICA DE OFTALMOLOGIA DE OSASCO LTDA",
     "documento": "01624743000103",
     "a_liquidar": 590.71,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "167285000012026NE000040",
@@ -5138,7 +5636,8 @@
     "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS",
     "documento": "14102351000118",
     "a_liquidar": 586.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000161",
@@ -5149,7 +5648,8 @@
     "favorecido": "EREMASTER DISTRIBUIDORA DE FERRAGENS E FERRAMENTAS LTDA",
     "documento": "37278673000118",
     "a_liquidar": 583.2,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000048",
@@ -5160,7 +5660,8 @@
     "favorecido": "A A COSTA CONSTRUCOES LTDA",
     "documento": "09664031000111",
     "a_liquidar": 580.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000445",
@@ -5171,7 +5672,8 @@
     "favorecido": "IDV BRASIL LTDA.",
     "documento": "60055695000130",
     "a_liquidar": 548.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160285000012026NE000362",
@@ -5182,7 +5684,8 @@
     "favorecido": "POLO DISTRIBUIDORA E PRESTADORA DE SERVICOS LTDA",
     "documento": "31173839000155",
     "a_liquidar": 541.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000037",
@@ -5193,7 +5696,8 @@
     "favorecido": "GENTILEZA COMERCIO DE MATERIAIS E SERVICOS LTDA",
     "documento": "50391734000117",
     "a_liquidar": 539.8,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000342",
@@ -5204,7 +5708,8 @@
     "favorecido": "LIMP DESC COMERCIO DE MATERIAIS DE LIMPEZA E DESCARTAVE",
     "documento": "31957234000155",
     "a_liquidar": 538.17,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000304",
@@ -5215,7 +5720,8 @@
     "favorecido": "N S FATIMA DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
     "documento": "62018948000121",
     "a_liquidar": 538.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000127",
@@ -5226,7 +5732,8 @@
     "favorecido": "DIRETORIA DE FABRICACAO",
     "documento": "160336",
     "a_liquidar": 520.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160285000012026NE000241",
@@ -5237,7 +5744,8 @@
     "favorecido": "N S APARECIDA DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS E",
     "documento": "35385417000102",
     "a_liquidar": 516.6,
-    "liquidado": 221.4
+    "liquidado": 221.4,
+    "modalidade": "12"
    },
    {
     "ne": "167529000012026NE000461",
@@ -5248,7 +5756,8 @@
     "favorecido": "INOVABRAS PRODUTOS INTELIGENTES LTDA",
     "documento": "18467445000141",
     "a_liquidar": 504.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000206",
@@ -5259,7 +5768,8 @@
     "favorecido": "FIEIS DA TERRA ATACADISTA LTDA",
     "documento": "04906377000165",
     "a_liquidar": 500.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000047",
@@ -5270,7 +5780,8 @@
     "favorecido": "HOPE RIO DISTRIBUIDORA LTDA",
     "documento": "47292532000103",
     "a_liquidar": 500.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000050",
@@ -5281,7 +5792,8 @@
     "favorecido": "HOPE RIO DISTRIBUIDORA LTDA",
     "documento": "47292532000103",
     "a_liquidar": 500.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000184",
@@ -5292,7 +5804,8 @@
     "favorecido": "68.250.160 JOSIAS TIAGO DA SILVA PEREIRA",
     "documento": "68250160000122",
     "a_liquidar": 496.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160285000012026NE000044",
@@ -5303,7 +5816,8 @@
     "favorecido": "CONSELHO REGIONAL DE ENGENHARIA E AGRONOMIA DO RIO DE J",
     "documento": "34260596000180",
     "a_liquidar": 490.44,
-    "liquidado": 509.56
+    "liquidado": 509.56,
+    "modalidade": "08"
    },
    {
     "ne": "160285000012026NE000324",
@@ -5314,7 +5828,8 @@
     "favorecido": "ROJAO COMERCIAL DE ALIMENTOS LTDA",
     "documento": "17471773000159",
     "a_liquidar": 480.85,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000166",
@@ -5325,7 +5840,8 @@
     "favorecido": "H&A  VENDAS E SERVICOS  LTDA",
     "documento": "36522055000109",
     "a_liquidar": 479.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167529000012026NE000447",
@@ -5336,7 +5852,8 @@
     "favorecido": "T.K.S. SISTEMAS HOSPITALARES E CONSULTORIOS MEDICOS LTD",
     "documento": "02162577000125",
     "a_liquidar": 457.68,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "160285000012026NE000103",
@@ -5347,7 +5864,8 @@
     "favorecido": "ALK COMERCIO E SERVICOS DE ALIMENTACAO LTDA",
     "documento": "33697852000139",
     "a_liquidar": 450.0,
-    "liquidado": 450.0
+    "liquidado": 450.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000387",
@@ -5358,7 +5876,8 @@
     "favorecido": "PRINCESS SOLUCOES EM SERVICOS E COMERCIO LTDA",
     "documento": "49935709000178",
     "a_liquidar": 450.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000511",
@@ -5369,7 +5888,8 @@
     "favorecido": "ARSENAL DE GUERRA DE SAO PAULO",
     "documento": "160529",
     "a_liquidar": 450.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "167529000012026NE000453",
@@ -5380,7 +5900,8 @@
     "favorecido": "SANDPLAST COMERCIO DE PLASTICOS LTDA",
     "documento": "17586131000103",
     "a_liquidar": 450.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000026",
@@ -5391,7 +5912,8 @@
     "favorecido": "N C F COMERCIO E SERVICOS",
     "documento": "32480783000144",
     "a_liquidar": 449.4,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000372",
@@ -5402,7 +5924,8 @@
     "favorecido": "MATERIAIS DE CONSTRUCAO DINO LTDA",
     "documento": "33922923000150",
     "a_liquidar": 447.9,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167336000012026NE000078",
@@ -5413,7 +5936,8 @@
     "favorecido": "61.902.637 MARCELA VICTORIA RODRIGUES LOPES SIMIONI",
     "documento": "61902637000168",
     "a_liquidar": 447.18,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160336000012026NE000449",
@@ -5424,7 +5948,8 @@
     "favorecido": "IDV BRASIL LTDA.",
     "documento": "60055695000130",
     "a_liquidar": 441.15,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "167285000012026NE000038",
@@ -5435,7 +5960,8 @@
     "favorecido": "A A COSTA CONSTRUCOES LTDA",
     "documento": "09664031000111",
     "a_liquidar": 440.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000369",
@@ -5446,7 +5972,8 @@
     "favorecido": "FERRAMENTAS E PNEUMATICOS 1001 LTDA",
     "documento": "54152070000194",
     "a_liquidar": 425.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000528",
@@ -5457,7 +5984,8 @@
     "favorecido": "R. C. COMERCIO DE PRODUTOS METALURGICOS FERROVIARIOS LT",
     "documento": "31189504000125",
     "a_liquidar": 418.51,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000416",
@@ -5468,7 +5996,8 @@
     "favorecido": "PLANALTO TRANSPORTES LTDA - EM RECUPERACAO JUDICIAL",
     "documento": "95592077000104",
     "a_liquidar": 413.15,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "167285000012026NE000049",
@@ -5479,7 +6008,8 @@
     "favorecido": "HOPE RIO DISTRIBUIDORA LTDA",
     "documento": "47292532000103",
     "a_liquidar": 412.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000376",
@@ -5490,7 +6020,8 @@
     "favorecido": "SUPRY OFFICE DISTRIBUIDORA DE MATERIAIS E SERVICOS LTDA",
     "documento": "18593064000109",
     "a_liquidar": 406.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000326",
@@ -5501,7 +6032,8 @@
     "favorecido": "COMALTA COMERCIO DE ALIMENTOS LTDA",
     "documento": "10787920000155",
     "a_liquidar": 395.0,
-    "liquidado": 426.6
+    "liquidado": 426.6,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000301",
@@ -5512,7 +6044,8 @@
     "favorecido": "FIEIS DA TERRA ATACADISTA LTDA",
     "documento": "04906377000165",
     "a_liquidar": 390.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000102",
@@ -5523,7 +6056,8 @@
     "favorecido": "ISUPRY COMERCIAL E SERVICOS LTDA",
     "documento": "27621519000143",
     "a_liquidar": 387.0,
-    "liquidado": 2752.5
+    "liquidado": 2752.5,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000399",
@@ -5534,7 +6068,8 @@
     "favorecido": "TREDE CENTER COMMERCE LTDA",
     "documento": "59095876000101",
     "a_liquidar": 384.6,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000261",
@@ -5545,7 +6080,8 @@
     "favorecido": "CLARO S.A.",
     "documento": "40432544000147",
     "a_liquidar": 375.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000352",
@@ -5556,7 +6092,8 @@
     "favorecido": "CLARO S.A.",
     "documento": "40432544000147",
     "a_liquidar": 375.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000450",
@@ -5567,7 +6104,8 @@
     "favorecido": "CLARO S.A.",
     "documento": "40432544000147",
     "a_liquidar": 375.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000384",
@@ -5578,7 +6116,8 @@
     "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS",
     "documento": "14102351000118",
     "a_liquidar": 367.92,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000196",
@@ -5589,7 +6128,8 @@
     "favorecido": "LABUTAR DISTRIBUIDORA E PRESTADORA DE SERVICO LTDA",
     "documento": "22965625000120",
     "a_liquidar": 363.32,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000067",
@@ -5600,7 +6140,8 @@
     "favorecido": "N C F COMERCIO E SERVICOS",
     "documento": "32480783000144",
     "a_liquidar": 361.45,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000331",
@@ -5611,7 +6152,8 @@
     "favorecido": "POLO DISTRIBUIDORA E PRESTADORA DE SERVICOS LTDA",
     "documento": "31173839000155",
     "a_liquidar": 360.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000288",
@@ -5622,7 +6164,8 @@
     "favorecido": "ARSENAL DE GUERRA DO RIO",
     "documento": "160285",
     "a_liquidar": 352.5,
-    "liquidado": 27132.5
+    "liquidado": 27132.5,
+    "modalidade": "08"
    },
    {
     "ne": "160336000012026NE000217",
@@ -5633,7 +6176,8 @@
     "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
     "documento": "34028316000294",
     "a_liquidar": 350.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160336000012026NE000272",
@@ -5644,7 +6188,8 @@
     "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
     "documento": "34028316000294",
     "a_liquidar": 350.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160336000012026NE000362",
@@ -5655,7 +6200,8 @@
     "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
     "documento": "34028316000294",
     "a_liquidar": 350.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160336000012026NE000428",
@@ -5666,7 +6212,8 @@
     "favorecido": "DIRETORIA DE FABRICACAO",
     "documento": "160336",
     "a_liquidar": 335.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "167285000012026NE000039",
@@ -5677,7 +6224,8 @@
     "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS",
     "documento": "14102351000118",
     "a_liquidar": 334.8,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000230",
@@ -5688,7 +6236,8 @@
     "favorecido": "MATERIAIS DE CONSTRUCAO DINO LTDA",
     "documento": "33922923000150",
     "a_liquidar": 328.3,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000031",
@@ -5699,7 +6248,8 @@
     "favorecido": "FERGAVI COMERCIAL LTDA",
     "documento": "14968227000130",
     "a_liquidar": 322.8,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000203",
@@ -5710,7 +6260,8 @@
     "favorecido": "N S APARECIDA DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS E",
     "documento": "35385417000102",
     "a_liquidar": 320.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000448",
@@ -5721,7 +6272,8 @@
     "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
     "documento": "34028316003129",
     "a_liquidar": 315.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "160285000012026NE000219",
@@ -5732,7 +6284,8 @@
     "favorecido": "POLO DISTRIBUIDORA E PRESTADORA DE SERVICOS LTDA",
     "documento": "31173839000155",
     "a_liquidar": 300.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000382",
@@ -5743,7 +6296,8 @@
     "favorecido": "CLARO S.A.",
     "documento": "40432544000147",
     "a_liquidar": 298.71,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000374",
@@ -5754,7 +6308,8 @@
     "favorecido": "RB COMERCIO VAREJISTA EM MATERAIS LTDA",
     "documento": "28148886000134",
     "a_liquidar": 280.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000354",
@@ -5765,7 +6320,8 @@
     "favorecido": "GENTILEZA COMERCIO DE MATERIAIS E SERVICOS LTDA",
     "documento": "50391734000117",
     "a_liquidar": 269.9,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000391",
@@ -5776,7 +6332,8 @@
     "favorecido": "LIMP DESC COMERCIO DE MATERIAIS DE LIMPEZA E DESCARTAVE",
     "documento": "31957234000155",
     "a_liquidar": 268.95,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000203",
@@ -5787,7 +6344,8 @@
     "favorecido": "THADIG INDUSTRIA MECANICA LTDA",
     "documento": "00593602000108",
     "a_liquidar": 267.0,
-    "liquidado": 15825.0
+    "liquidado": 15825.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000386",
@@ -5798,7 +6356,8 @@
     "favorecido": "PLANALTO TRANSPORTES LTDA - EM RECUPERACAO JUDICIAL",
     "documento": "95592077000104",
     "a_liquidar": 265.95,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "160285000012026NE000243",
@@ -5809,7 +6368,8 @@
     "favorecido": "LCV PINHEIRO COMERCIO DE GENEROS ALIMENTICIOS",
     "documento": "40336507000135",
     "a_liquidar": 247.5,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000049",
@@ -5820,7 +6380,8 @@
     "favorecido": "ARSENAL DE GUERRA DO RIO",
     "documento": "160285",
     "a_liquidar": 245.0,
-    "liquidado": 1337.5
+    "liquidado": 1337.5,
+    "modalidade": "08"
    },
    {
     "ne": "160285000012026NE000379",
@@ -5831,7 +6392,8 @@
     "favorecido": "LIMP DESC COMERCIO DE MATERIAIS DE LIMPEZA E DESCARTAVE",
     "documento": "31957234000155",
     "a_liquidar": 244.5,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000359",
@@ -5842,7 +6404,8 @@
     "favorecido": "LABUTAR DISTRIBUIDORA E PRESTADORA DE SERVICO LTDA",
     "documento": "22965625000120",
     "a_liquidar": 242.76,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000329",
@@ -5853,7 +6416,8 @@
     "favorecido": "SUPRY OFFICE DISTRIBUIDORA DE MATERIAIS E SERVICOS LTDA",
     "documento": "18593064000109",
     "a_liquidar": 233.7,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000389",
@@ -5864,7 +6428,8 @@
     "favorecido": "AJAX R2 COMERCIO DE MATERIAS E SERVICOS LTDA",
     "documento": "46143523000198",
     "a_liquidar": 230.16,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000373",
@@ -5875,7 +6440,8 @@
     "favorecido": "DIRETORIA DE FABRICACAO",
     "documento": "160336",
     "a_liquidar": 230.04,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160285000012026NE000302",
@@ -5886,7 +6452,8 @@
     "favorecido": "COMSUP COMERCIAL DE ALIMENTOS LTDA",
     "documento": "10626575000178",
     "a_liquidar": 229.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167336000012026NE000080",
@@ -5897,7 +6464,8 @@
     "favorecido": "DIRETORIA DE FABRICACAO",
     "documento": "167336",
     "a_liquidar": 227.5,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160285000012026NE000266",
@@ -5908,7 +6476,8 @@
     "favorecido": "N C F COMERCIO E SERVICOS",
     "documento": "32480783000144",
     "a_liquidar": 224.7,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000074",
@@ -5919,7 +6488,8 @@
     "favorecido": "N C F COMERCIO E SERVICOS",
     "documento": "32480783000144",
     "a_liquidar": 224.7,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000371",
@@ -5930,7 +6500,8 @@
     "favorecido": "MAKTUB DISTRIBUIDORA LTDA",
     "documento": "38485259000142",
     "a_liquidar": 220.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000101",
@@ -5941,7 +6512,8 @@
     "favorecido": "REFISERVI REFEICOES INDUSTRIAIS LTDA",
     "documento": "73373243000149",
     "a_liquidar": 212.4,
-    "liquidado": 3297.6
+    "liquidado": 3297.6,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000340",
@@ -5952,7 +6524,8 @@
     "favorecido": "DIPAR FERRAGENS LTDA",
     "documento": "16868674000142",
     "a_liquidar": 210.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000236",
@@ -5963,7 +6536,8 @@
     "favorecido": "JOSE ANTONIO RODRIGUES DOS SANTOS",
     "documento": "***.841.497-**",
     "a_liquidar": 203.0,
-    "liquidado": 2131.6
+    "liquidado": 2131.6,
+    "modalidade": "06"
    },
    {
     "ne": "160285000012026NE000385",
@@ -5974,7 +6548,8 @@
     "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS",
     "documento": "14102351000118",
     "a_liquidar": 200.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000486",
@@ -5985,7 +6560,8 @@
     "favorecido": "TORCMETAL COMERCIO E SERVICOS DE MAQUINAS EQUIPAMENTOS",
     "documento": "07453141000109",
     "a_liquidar": 191.2,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000079",
@@ -5996,7 +6572,8 @@
     "favorecido": "DEPARTAMENTO DE TRANSITO DO DISTRITO FEDERAL",
     "documento": "00475855000179",
     "a_liquidar": 179.92,
-    "liquidado": 245.46
+    "liquidado": 245.46,
+    "modalidade": "08"
    },
    {
     "ne": "160529000012026NE000113",
@@ -6007,7 +6584,8 @@
     "favorecido": "CASOLE COMERCIO E DISTRIBUIDORA DE ALIMENTOS LTDA",
     "documento": "05880227000192",
     "a_liquidar": 169.7,
-    "liquidado": 6954.5
+    "liquidado": 6954.5,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000096",
@@ -6018,7 +6596,8 @@
     "favorecido": "DIRETORIA DE FABRICACAO",
     "documento": "160336",
     "a_liquidar": 162.59,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160529000012026NE000382",
@@ -6029,7 +6608,8 @@
     "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
     "documento": "34028316003129",
     "a_liquidar": 160.5,
-    "liquidado": 469.5
+    "liquidado": 469.5,
+    "modalidade": "07"
    },
    {
     "ne": "167285000012026NE000022",
@@ -6040,7 +6620,8 @@
     "favorecido": "VIDOR & HEINECKE REPRESENTACOES COMERCIAIS LTDA",
     "documento": "37201772000100",
     "a_liquidar": 159.8,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000328",
@@ -6051,7 +6632,8 @@
     "favorecido": "RBX XAVIER COMERCIO E SERVICOS DE INFORMATICA LTDA",
     "documento": "41367726000144",
     "a_liquidar": 154.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000244",
@@ -6062,7 +6644,8 @@
     "favorecido": "POLO DISTRIBUIDORA E PRESTADORA DE SERVICOS LTDA",
     "documento": "31173839000155",
     "a_liquidar": 149.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000213",
@@ -6073,7 +6656,8 @@
     "favorecido": "DIRETORIA DE FABRICACAO",
     "documento": "160336",
     "a_liquidar": 147.5,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160285000012026NE000050",
@@ -6084,7 +6668,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 146.14,
-    "liquidado": 2113.0
+    "liquidado": 2113.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000488",
@@ -6095,7 +6680,8 @@
     "favorecido": "GCM COMERCIAL LTDA",
     "documento": "43471316000174",
     "a_liquidar": 133.67,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000091",
@@ -6106,7 +6692,8 @@
     "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
     "documento": "34028316000294",
     "a_liquidar": 133.01,
-    "liquidado": 390.02
+    "liquidado": 390.02,
+    "modalidade": "06"
    },
    {
     "ne": "160285000012026NE000046",
@@ -6117,7 +6704,8 @@
     "favorecido": "TIM S A",
     "documento": "02421421000111",
     "a_liquidar": 115.38,
-    "liquidado": 2586.39
+    "liquidado": 2586.39,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000197",
@@ -6128,7 +6716,8 @@
     "favorecido": "RB COMERCIO VAREJISTA EM MATERAIS LTDA",
     "documento": "28148886000134",
     "a_liquidar": 112.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000124",
@@ -6139,7 +6728,8 @@
     "favorecido": "RBX XAVIER COMERCIO E SERVICOS DE INFORMATICA LTDA",
     "documento": "41367726000144",
     "a_liquidar": 105.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000215",
@@ -6150,7 +6740,8 @@
     "favorecido": "AIRES TURISMO LTDA",
     "documento": "06064175000149",
     "a_liquidar": 95.3,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160529000012026NE000484",
@@ -6161,7 +6752,8 @@
     "favorecido": "PEDRO HENRIQUE DE CASTRO PAULO",
     "documento": "***.322.217-**",
     "a_liquidar": 95.0,
-    "liquidado": 1062.5
+    "liquidado": 1062.5,
+    "modalidade": "08"
    },
    {
     "ne": "160529000012026NE000490",
@@ -6172,7 +6764,8 @@
     "favorecido": "NILZETE SALLES MACHADO COMERCIO DE MATERIAIS ELETRICOS",
     "documento": "26307347000175",
     "a_liquidar": 81.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000246",
@@ -6183,7 +6776,8 @@
     "favorecido": "SHEWLA COMERCIO E SERVICOS DE CONTROLE DE QUALIDADE LTD",
     "documento": "05408073000130",
     "a_liquidar": 80.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000364",
@@ -6194,7 +6788,8 @@
     "favorecido": "R T COSTA FELICIANO",
     "documento": "23533848000181",
     "a_liquidar": 79.4,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000185",
@@ -6205,7 +6800,8 @@
     "favorecido": "66.017.417 VITORIA QUIRINO CUNHA",
     "documento": "66017417000175",
     "a_liquidar": 76.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160285000012026NE000357",
@@ -6216,7 +6812,8 @@
     "favorecido": "AJAX R2 COMERCIO DE MATERIAS E SERVICOS LTDA",
     "documento": "46143523000198",
     "a_liquidar": 72.8,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000423",
@@ -6227,7 +6824,8 @@
     "favorecido": "MARCOS E BERTA LTDA",
     "documento": "09035549000196",
     "a_liquidar": 62.72,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160336000012026NE000134",
@@ -6238,7 +6836,8 @@
     "favorecido": "DIRETORIA DE FABRICACAO",
     "documento": "160336",
     "a_liquidar": 62.5,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "08"
    },
    {
     "ne": "160529000012026NE000491",
@@ -6249,7 +6848,8 @@
     "favorecido": "RM COMERCIO DE MERCADORIAS E MATERIAIS LTDA",
     "documento": "20784313000195",
     "a_liquidar": 58.4,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000222",
@@ -6260,7 +6860,8 @@
     "favorecido": "RB COMERCIO VAREJISTA EM MATERAIS LTDA",
     "documento": "28148886000134",
     "a_liquidar": 56.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167336000012026NE000079",
@@ -6271,7 +6872,8 @@
     "favorecido": "ALAIDE ALVES DOS SANTOS",
     "documento": "03177123000190",
     "a_liquidar": 54.54,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "06"
    },
    {
     "ne": "160336000012026NE000363",
@@ -6282,7 +6884,8 @@
     "favorecido": "CLARO S.A.",
     "documento": "40432544000147",
     "a_liquidar": 53.22,
-    "liquidado": 886.78
+    "liquidado": 886.78,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000370",
@@ -6293,7 +6896,8 @@
     "favorecido": "FGS COMERCIAL LTDA",
     "documento": "39988022000147",
     "a_liquidar": 51.45,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000247",
@@ -6304,7 +6908,8 @@
     "favorecido": "LABUTAR DISTRIBUIDORA E PRESTADORA DE SERVICO LTDA",
     "documento": "22965625000120",
     "a_liquidar": 46.24,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000249",
@@ -6315,7 +6920,8 @@
     "favorecido": "R T COSTA FELICIANO",
     "documento": "23533848000181",
     "a_liquidar": 39.7,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000375",
@@ -6326,7 +6932,8 @@
     "favorecido": "SUPRY OFFICE DISTRIBUIDORA DE MATERIAIS E SERVICOS LTDA",
     "documento": "18593064000109",
     "a_liquidar": 38.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000083",
@@ -6337,7 +6944,8 @@
     "favorecido": "MULTIFARMA COMERCIO E REPRESENTACOES LTDA.",
     "documento": "21681325000157",
     "a_liquidar": 36.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000356",
@@ -6348,7 +6956,8 @@
     "favorecido": "VRM COMERCIO E SERVICOS LTDA",
     "documento": "31868626000148",
     "a_liquidar": 32.08,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000060",
@@ -6359,7 +6968,8 @@
     "favorecido": "AMAR TRANSPORTES DE CARGAS E COMERCIO DE ARMARINHOS EM",
     "documento": "24827291000154",
     "a_liquidar": 30.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "167285000012026NE000051",
@@ -6370,7 +6980,8 @@
     "favorecido": "14.102.351 INGRID PIMENTA DOS SANTOS",
     "documento": "14102351000118",
     "a_liquidar": 19.98,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "12"
    },
    {
     "ne": "160336000012026NE000186",
@@ -6381,7 +6992,8 @@
     "favorecido": "G4 SERVICO E COMERCIO DE PRODUTOS INDUSTRIAIS, AUTOMOTI",
     "documento": "13754000000129",
     "a_liquidar": 17.05,
-    "liquidado": 982.95
+    "liquidado": 982.95,
+    "modalidade": "12"
    },
    {
     "ne": "160285000012026NE000145",
@@ -6392,7 +7004,8 @@
     "favorecido": "AGUAS DO RIO 4 SPE S.A",
     "documento": "42644220000106",
     "a_liquidar": 1.0,
-    "liquidado": 0.0
+    "liquidado": 0.0,
+    "modalidade": "07"
    },
    {
     "ne": "167529000012026NE000299",
@@ -6403,7 +7016,8 @@
     "favorecido": "CLINICA CIRURGICA JANDIRA LTDA",
     "documento": "59054098000102",
     "a_liquidar": 0.6,
-    "liquidado": 1001.0
+    "liquidado": 1001.0,
+    "modalidade": "07"
    }
   ],
   "fonte_favorecido": {
@@ -6688,7 +7302,31 @@
   "fonte": "TG, assinaturas «Execução Crédito e RPNP por UG», «Crédito e empenho por UG, PI, ND e UGR» e «NC recebidas documento», pela ponte; NC ligadas às células pelo endereço (UG, PI, grupo da ND, UGR)",
   "regra_vencido": "vencido = saldo da célula coberto por NC de outra UG com prazo escrito anterior a 02/12; NC de «empenho imediato» conta como vencida; piso e teto porque o TG não dá saldo por NC; ajuste de ND da própria UG não é rastreado à NC de origem (piso conservador)",
   "atualizacao": "diária (assinaturas do TG, pela ponte)",
-  "regra_estado": "etiqueta pela Portaria: a UGR recolhe todo o crédito em tela em 26/11; depois disso, saldo sem prazo escrito futuro (ou prorrogação registrada) fica «fora da Portaria»; menos de R$ 10 é resíduo"
+  "regra_estado": "a UGR recolhe todo o crédito em tela em 26/11; depois disso, saldo sem prazo escrito futuro (ou prorrogação registrada) fica «fora da Portaria»; menos de R$ 10 é resíduo"
+ },
+ "concentracao": {
+  "limiar_pct": 40.0,
+  "liquidado": {
+   "ne": "160336000012026NE000193",
+   "ne_curta": "160336…NE000193",
+   "omds": "DF",
+   "ug": "160336",
+   "contrato": null,
+   "valor": 80115707.54,
+   "pct_do_total": 62.11,
+   "pct_liquidado_sem": 25.92
+  },
+  "mais60": {
+   "ne": "160336000012026NE000193",
+   "ne_curta": "160336…NE000193",
+   "omds": "DF",
+   "ug": "160336",
+   "contrato": null,
+   "valor": 80115707.54,
+   "pct_do_total": 81.74,
+   "mais60_sem": 17891413.72,
+   "mais60_ne_sem": 238
+  }
  },
  "rp_por_ano": {
   "por_ug": [
@@ -6739,6 +7377,70 @@
     "excetuado": 0.0,
     "a_classificar": 0.0,
     "indice": 1.39
+   },
+   {
+    "omds": "DF",
+    "ug": "167336",
+    "ano": 2023,
+    "bloqueio": "2025-06-30",
+    "cancelamento": "2026-12-31",
+    "inscrito": 0.0,
+    "liquidado": 0.0,
+    "cancelado": 0.0,
+    "a_liquidar": 0.0,
+    "em_liquidacao": 0.0,
+    "bloqueado": 0.0,
+    "excetuado": 0.0,
+    "a_classificar": 0.0,
+    "indice": null
+   },
+   {
+    "omds": "DF",
+    "ug": "167336",
+    "ano": 2024,
+    "bloqueio": "2026-06-30",
+    "cancelamento": "2027-12-31",
+    "inscrito": 0.0,
+    "liquidado": 0.0,
+    "cancelado": 0.0,
+    "a_liquidar": 0.0,
+    "em_liquidacao": 0.0,
+    "bloqueado": 0.0,
+    "excetuado": 0.0,
+    "a_classificar": 0.0,
+    "indice": null
+   },
+   {
+    "omds": "DF",
+    "ug": "167336",
+    "ano": 2025,
+    "bloqueio": "2027-06-30",
+    "cancelamento": "2028-12-31",
+    "inscrito": 0.0,
+    "liquidado": 0.0,
+    "cancelado": 0.0,
+    "a_liquidar": 0.0,
+    "em_liquidacao": 0.0,
+    "bloqueado": 0.0,
+    "excetuado": 0.0,
+    "a_classificar": 0.0,
+    "indice": null
+   },
+   {
+    "omds": "AGR",
+    "ug": "160285",
+    "ano": 2023,
+    "bloqueio": "2025-06-30",
+    "cancelamento": "2026-12-31",
+    "inscrito": 0.0,
+    "liquidado": 0.0,
+    "cancelado": 0.0,
+    "a_liquidar": 0.0,
+    "em_liquidacao": 0.0,
+    "bloqueado": 0.0,
+    "excetuado": 0.0,
+    "a_classificar": 0.0,
+    "indice": null
    },
    {
     "omds": "AGR",
@@ -6823,6 +7525,22 @@
    {
     "omds": "AGSP",
     "ug": "160529",
+    "ano": 2023,
+    "bloqueio": "2025-06-30",
+    "cancelamento": "2026-12-31",
+    "inscrito": 0.0,
+    "liquidado": 0.0,
+    "cancelado": 0.0,
+    "a_liquidar": 0.0,
+    "em_liquidacao": 0.0,
+    "bloqueado": 0.0,
+    "excetuado": 0.0,
+    "a_classificar": 0.0,
+    "indice": null
+   },
+   {
+    "omds": "AGSP",
+    "ug": "160529",
     "ano": 2024,
     "bloqueio": "2026-06-30",
     "cancelamento": "2027-12-31",
@@ -6851,6 +7569,22 @@
     "excetuado": 0.0,
     "a_classificar": 0.0,
     "indice": 94.43
+   },
+   {
+    "omds": "AGSP",
+    "ug": "167529",
+    "ano": 2023,
+    "bloqueio": "2025-06-30",
+    "cancelamento": "2026-12-31",
+    "inscrito": 0.0,
+    "liquidado": 0.0,
+    "cancelado": 0.0,
+    "a_liquidar": 0.0,
+    "em_liquidacao": 0.0,
+    "bloqueado": 0.0,
+    "excetuado": 0.0,
+    "a_classificar": 0.0,
+    "indice": null
    },
    {
     "omds": "AGSP",
@@ -7009,6 +7743,22 @@
     "excetuado": 0.0,
     "a_classificar": 0.0,
     "indice": 77.28
+   },
+   {
+    "omds": "AGSP",
+    "rotulo": "AGSP",
+    "ano": 2023,
+    "bloqueio": "2025-06-30",
+    "cancelamento": "2026-12-31",
+    "inscrito": 0.0,
+    "liquidado": 0.0,
+    "cancelado": 0.0,
+    "a_liquidar": 0.0,
+    "em_liquidacao": 0.0,
+    "bloqueado": 0.0,
+    "excetuado": 0.0,
+    "a_classificar": 0.0,
+    "indice": null
    },
    {
     "omds": "AGSP",
@@ -7691,7 +8441,13 @@
   "nes": 515,
   "conferencia": "Σ 631100000 por NE = item 43 da régua em todas as UG; Σ531 = Σ631 em cada NE",
   "criterio_indice": "(liquidado + cancelado) ÷ (inscrito + reinscrito), Diretriz 26-27",
-  "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-02_rpnp_por_ne.csv (assinatura do TG via ponte))"
+  "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-02_rpnp_por_ne.csv (assinatura do TG via ponte))",
+  "anos": [
+   2023,
+   2024,
+   2025
+  ],
+  "ano_inicial": 2023
  },
  "contratos": {
   "data_coleta": "2026-12-02",
