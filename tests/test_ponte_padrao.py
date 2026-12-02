@@ -310,3 +310,70 @@ def test_regra_sem_campo_vale_mascarar(tmp_path):
 def test_cortar_e_excecao_com_motivo(tmp_path):
     assert any("MOTIVO_CORTAR" in p for p in config_alterado(tmp_path, "PONTE_TG_CONFIG.FAVORECIDO = 'cortar';"))
     assert config_alterado(tmp_path, "PONTE_TG_CONFIG.FAVORECIDO = 'cortar'; PONTE_TG_CONFIG.MOTIVO_CORTAR = 'x';") == []
+
+
+# ---------------------------------------------------------------- informação complementar (texto livre com CPF; 02/12/2026)
+
+# Amostra SINTÉTICA no leiaute da assinatura «NE Informação Complementar» (vírgula): título, linha vazia, cabeçalho,
+# 2 NE. Nomes e CPF fictícios (52998224725 e 111.444.777-35 são CPF de exemplo, com DV válido). A chave tem 17 dígitos.
+INFO_SINTETICA = (
+    "PAINEL-DF-CONF-NE Informacao Complementar (v1.0, 25nov2026),,,,,,,,,\r\n"
+    ",,,,,,,,,\r\n"
+    "Ano Lançamento,UG Executora,,NE - Modalidade Licitação,,NE,NE - Informação Complementar,Item Informação,23,Total\r\n"
+    '2026,160285,AGR,08,DISPENSA,160285000012026NE000101,12345678901234567 - UASG MINUTA: 160285,'
+    '"DIARIA FULANO DE TAL FICTICIO 52998224725 MISSAO X",100,"1.234,56"\r\n'
+    '2026,160285,AGR,08,DISPENSA,160285000012026NE000102,SEM INFORMACAO,'
+    '"AJUDA DE CUSTO BELTRANO FICTICIO CPF 111.444.777-35",0,"10,00"\r\n'
+)
+
+
+def test_info_complementar_mascara_cpf_e_preserva_chave(tmp_path):
+    """O «Item Informação» traz nome e CPF de pessoa física: a ponte grava com o CPF mascarado; a chave segue intacta."""
+    ent = tmp_path / "info.csv"
+    ent.write_bytes(INFO_SINTETICA.encode("latin-1"))
+    sai = tmp_path / "info_complementar.tsv"
+    assert node("info", ent, sai)["linhas"] == 5
+    texto = sai.read_text(encoding="utf-8")
+    assert not RE_CPF_INTEIRO.search(texto), "CPF inteiro na informação complementar gravada"
+    assert "***.982.247-**" in texto and "***.444.777-**" in texto
+    info = pt.ler_info(texto)
+    assert info["160285000012026NE000101"]["chave"] == "12345678901234567 - UASG MINUTA: 160285"
+    assert info["160285000012026NE000102"]["chave"] == "SEM INFORMACAO"
+
+
+def test_motor_ler_info_mascara_cpf_segunda_barreira():
+    """Mesmo se a ponte gravar o CPF inteiro (versão antiga), o motor mascara a descrição ao ler."""
+    linhas = [l.split(",") for l in INFO_SINTETICA.replace('"', "").replace("1.234,56", "1234.56").replace("10,00", "10")
+              .strip().split("\r\n")]
+    tsv = "\n".join("\t".join(l[:10]) for l in linhas)
+    info = pt.ler_info(tsv)
+    assert info["160285000012026NE000101"]["desc"] == "DIARIA FULANO DE TAL FICTICIO ***.982.247-** MISSAO X"
+    assert "***.444.777-**" in info["160285000012026NE000102"]["desc"]
+
+
+# ---------------------------------------------------------------- relatórios copiados (régua e crédito; 02/12/2026)
+
+def test_copiar_mascara_cpf_na_descricao_da_nc(tmp_path):
+    """A «NC - Descrição» é texto livre com CPF: a cópia sai com o CPF mascarado; NC, data e valor intactos."""
+    ent = tmp_path / "credito_movimento.csv"
+    linha = ('160285,2026NC000123,"PAGTO DIARIA FICTICIO CPF 529.982.247-25 E 11144477735 PRAZO 31/12/2026",'
+             '"1.234.567,89"\r\n')
+    ent.write_bytes(b"\xff\xfe" + ("UG Executora,NC,NC - Descrição,Valor\r\n" + linha).encode("utf-16-le"))
+    sai = tmp_path / "saida.csv"
+    node("copiar", ent, sai)
+    t = sai.read_text(encoding="utf-8")
+    assert not RE_CPF_INTEIRO.search(t), "CPF inteiro na cópia"
+    assert "***.982.247-**" in t and "***.444.777-**" in t
+    for intacto in ("2026NC000123", "31/12/2026", "1.234.567,89", "160285"):
+        assert intacto in t
+
+
+def test_saneamento_so_toca_texto_livre_com_cpf():
+    """ponteTGSanearPasta regrava só a informação complementar (UTF-8) e as cópias do TG; o resto já sai mascarado."""
+    r = subprocess.run([NODE, "-e", "const r=require(process.argv[1]);const c=r.carregar(null);"
+                        "const n=['2026-12-01_info_complementar.tsv','2026-12-01_credito_movimento.csv','2026-12-01_regua_por_ug.csv',"
+                        "'2026-12-01_credito_por_nc.csv','2026-12-01_emissao_sem_pessoa.tsv','2026-12-01_favorecido_por_ne.tsv',"
+                        "'2026-12-01_rpnp_por_ne.csv','2026-12-01_a_liquidar_natureza.csv','x_info_complementar.tsv'];"
+                        "process.stdout.write(JSON.stringify(n.map(x=>c.ponteTGSanearTipo_(x))))", str(RODAR)],
+                       capture_output=True, text=True, encoding="utf-8")
+    assert json.loads(r.stdout) == ["utf8", "tg", "tg", "tg", None, None, None, None, None], r.stderr

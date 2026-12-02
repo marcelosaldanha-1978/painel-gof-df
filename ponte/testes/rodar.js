@@ -67,6 +67,19 @@ function main(argv) {
     return;
   }
   const ctx = carregar(null);
+  if (op === 'copiar') {
+    const saida = vm.runInContext('ponteTGCopiarTexto_', ctx)(texto(argv[1]));
+    fs.writeFileSync(argv[2], saida, 'utf8');
+    process.stdout.write(JSON.stringify({ caracteres: saida.length }));
+    return;
+  }
+  if (op === 'info') {
+    ctx.__linhas = parseCsv(texto(argv[1]), ',');
+    const linhas = vm.runInContext('ponteTGInfo_(__linhas)', ctx);
+    fs.writeFileSync(argv[2], ctx.ponteTGTsv_(linhas), 'utf8');
+    process.stdout.write(JSON.stringify({ linhas: linhas.length }));
+    return;
+  }
   ctx.__linhas = parseCsv(texto(argv[1]), '\t');
   if (op === 'emissao') {
     ctx.__modo = argv[2];
