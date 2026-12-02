@@ -343,9 +343,9 @@ def test_info_complementar_mascara_cpf_e_preserva_chave(tmp_path):
 
 def test_motor_ler_info_mascara_cpf_segunda_barreira():
     """Mesmo se a ponte gravar o CPF inteiro (versão antiga), o motor mascara a descrição ao ler."""
-    linhas = [l.split(",") for l in INFO_SINTETICA.replace('"', "").replace("1.234,56", "1234.56").replace("10,00", "10")
+    linhas = [linha.split(",") for linha in INFO_SINTETICA.replace('"', "").replace("1.234,56", "1234.56").replace("10,00", "10")
               .strip().split("\r\n")]
-    tsv = "\n".join("\t".join(l[:10]) for l in linhas)
+    tsv = "\n".join("\t".join(campos[:10]) for campos in linhas)
     info = pt.ler_info(tsv)
     assert info["160285000012026NE000101"]["desc"] == "DIARIA FULANO DE TAL FICTICIO ***.982.247-** MISSAO X"
     assert "***.444.777-**" in info["160285000012026NE000102"]["desc"]
