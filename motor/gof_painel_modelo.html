@@ -190,9 +190,8 @@ var QNOME=(function(q){var x=["","uma","duas","três","quatro","cinco","seis","s
 var UGNOME=__UGNOME_JS__;
 var BR={};try{BR=JSON.parse(document.getElementById("brasoes").textContent)||{};}catch(e){BR={};}
 (function(){function lk(r,h,s){var l=document.createElement("link");l.rel=r;l.href=h;if(s)l.setAttribute("sizes",s);document.head.appendChild(l);}if(BR._icone)lk("icon",BR._icone,"64x64");if(BR._apple)lk("apple-touch-icon",BR._apple,"180x180");var mk=document.getElementById("marca");if(mk&&ORDEM.length)mk.innerHTML=brasao(ORDEM[0],"brh");})();  // ícone da aba/tela inicial e brasão do topo
-(function(){function lk(r,h,s){var l=document.createElement("link");l.rel=r;l.href=h;if(s)l.setAttribute("sizes",s);document.head.appendChild(l);}if(BR._icone)lk("icon",BR._icone,"64x64");if(BR._apple)lk("apple-touch-icon",BR._apple,"180x180");var mk=document.getElementById("marca");if(mk&&ORDEM.length)mk.innerHTML=brasao(ORDEM[0],"brh");})();  // ícone da aba/tela inicial e brasão do topo
 function slug(s){return "o-"+String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"-").toLowerCase();}
-function brasao(nome,cls){return BR[nome]?'<img class="'+(cls||"br")+'" src="'+BR[nome]+'" alt="Brasão '+esc(nome)+'">':"";}
+function brasao(nome,cls){if(!BR[nome]&&NOME[nome])nome=NOME[nome];return BR[nome]?'<img class="'+(cls||"br")+'" src="'+BR[nome]+'" alt="Brasão '+esc(nome)+'">':"";}
 
 // ---------- cabeçalho
 var tg=(D.meta&&D.meta.fonte_b1==="portal")?"Portal da Transparência (reserva)":"Tesouro Gerencial";
