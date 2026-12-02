@@ -65,10 +65,31 @@ MODOS_CPF = ("mascarado", "completo")
 SEP_CPF = r"[\s.\u2013\u2014]?"          # espaço, ponto ou travessão entre os grupos
 SEP_DV = r"[\s.\-\u2013\u2014/]?"        # antes do dígito verificador, também hífen e barra
 _RE_CPF = re.compile(r"(?<![\d*])(\d{3})" + SEP_CPF + r"(\d{3})" + SEP_CPF + r"(\d{3})" + SEP_DV + r"(\d{2})(?![\d*])")
-# texto de fora (PNCP, contratos): também hífen entre os grupos; só vale com o DV de CPF conferido (mascarar_cpf_dv)
-_RE_CPF_LARGO = re.compile(r"(?<![\d*])(\d{3})[\s.\-–—]?(\d{3})[\s.\-–—]?(\d{3})" + SEP_DV + r"(\d{2})(?![\d*])")
-# hash (sha256, md5) guardado como texto: nunca é CPF e não pode ser alterado
+# texto de fora (TG, PNCP, contratos): só vale com o DV de CPF conferido (mascarar_cpf_dv). Entre os grupos, até 2
+# separadores (espaço, ponto, hífen, travessões, sinal de menos, barra, sublinhado ou vírgula); antes do DV os mesmos,
+# menos a vírgula (valor em reais «123.456.789,01» não é CPF). Ampliado em 02/12/2026 (auditoria do portão, LOG-148).
+SEP_LARGO = r"[\s.\-‐‑‒–—−/_,]{0,2}"
+SEP_LARGO_DV = r"[\s.\-‐‑‒–—−/_]{0,2}"
+_RE_CPF_LARGO = re.compile(r"(?<![\d*])(\d{3})" + SEP_LARGO + r"(\d{3})" + SEP_LARGO + r"(\d{3})" + SEP_LARGO_DV
+                           + r"(\d{2})(?![\d*])")
+# hash (md5, sha1, sha256…) guardado como texto e imagem embutida (data:…;base64): nunca são CPF e não podem ser
+# alterados. Só conta como hash a corrida hexadecimal de tamanho conhecido (um CPF colado em letras a-f não se esconde).
 _RE_HASH = re.compile(r"(?<![0-9a-fA-F])[0-9a-fA-F]{32,}(?![0-9a-fA-F])")
+_RE_PROTEGIDO = re.compile(r"data:[\w/+.\-]+;base64,[A-Za-z0-9+/=]+|" + _RE_HASH.pattern)
+_TAM_HASH = frozenset({32, 40, 56, 64, 96, 128})
+
+
+def trechos(texto):
+    """[(protegido, trecho)] do texto: imagem embutida e hash de tamanho conhecido ficam protegidos; o resto é examinado."""
+    texto, out, i = str(texto), [], 0
+    for m in _RE_PROTEGIDO.finditer(texto):
+        t = m.group(0)
+        if not t.startswith("data:") and len(t) not in _TAM_HASH:
+            continue
+        out += [(False, texto[i:m.start()]), (True, t)]
+        i = m.end()
+    out.append((False, texto[i:]))
+    return out
 
 
 def dados_pessoais(caminho=None):
@@ -113,18 +134,13 @@ def mascarar_cpf_dv(texto):
     outros números de 11 dígitos (códigos, catálogos) não podem ser tocados. CPF de MEI vem no próprio nome do fornecedor."""
     def troca(m):
         return "***.%s.%s-**" % (m.group(2), m.group(3)) if cpf_valido(m.group(0)) else m.group(0)
-    # trechos de hash (sha256 etc.), inteiros ou no meio do texto, ficam como estão
-    partes = _RE_HASH.split(str(texto))
-    hashes = _RE_HASH.findall(str(texto))
-    out = [_RE_CPF_LARGO.sub(troca, partes[0])]
-    for h, resto in zip(hashes, partes[1:], strict=True):
-        out += [h, _RE_CPF_LARGO.sub(troca, resto)]
-    return "".join(out)
+    # hash e imagem embutida, inteiros ou no meio do texto, ficam como estão
+    return "".join(t if prot else _RE_CPF_LARGO.sub(troca, t) for prot, t in trechos(texto))
 
 
 def tem_cpf_inteiro(texto):
-    """True se o texto tem 11 dígitos com DV de CPF válido fora de trecho de hash."""
-    return any(cpf_valido(m.group(0)) for parte in _RE_HASH.split(str(texto)) for m in _RE_CPF_LARGO.finditer(parte))
+    """True se o texto tem 11 dígitos com DV de CPF válido fora de hash e de imagem embutida."""
+    return any(cpf_valido(m.group(0)) for prot, t in trechos(texto) if not prot for m in _RE_CPF_LARGO.finditer(t))
 
 
 def mascarar_cpf_json(obj):
