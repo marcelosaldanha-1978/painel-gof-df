@@ -22,8 +22,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gof_config as cfg  # noqa: E402
 
 RE_CPF = re.compile(r"(?<!\d)\d{3}\.\d{3}\.\d{3}-\d{2}(?!\d)|(?<!\d)\*{3}\.\d{3}\.\d{3}-\*{2}(?!\d)")
-# CPF inteiro com separador (ponto, espaço, travessão, hífen ou barra antes do DV): vale para o texto todo
-RE_CPF_INTEIRO = re.compile(r"(?<![\d*])\d{3}[\s.\u2013\u2014]\d{3}[\s.\u2013\u2014]\d{3}[\s.\-\u2013\u2014/]\d{2}(?![\d*])")
 # onde a chave «favorecido» pode aparecer quando o config libera (detalhes por NE e contratos)
 CAMINHOS_FAVORECIDO = (("liquidacao", "por_ne"), ("rp_por_ano", "por_ne"), ("avisos", "por_omds"))  # avisos: detalhe por NE (26/11)
 
@@ -55,9 +53,9 @@ def chaves(obj, acc):
     return acc
 
 
-def cpf_pontuado_com_dv(texto):
-    """True se o texto tem CPF pontuado (RE_CPF_INTEIRO) com DV válido fora de trecho de hash."""
-    return any(cfg.cpf_valido(m.group(0)) for parte in cfg._RE_HASH.split(texto) for m in RE_CPF_INTEIRO.finditer(parte))
+def cpf_na_pagina(pagina):
+    """True se o HTML, fora do JSON embutido (que é conferido campo a campo), tem CPF com DV válido em qualquer forma."""
+    return cfg.tem_cpf_inteiro(re.sub(r'<script type="application/json" id="dados">.*?</script>', "", pagina, flags=re.S))
 
 
 def cpf_inteiro_em_json(obj, caminho=""):
@@ -66,12 +64,16 @@ def cpf_inteiro_em_json(obj, caminho=""):
     out = []
     if isinstance(obj, dict):
         for k, v in obj.items():
+            if cfg.tem_cpf_inteiro(k):
+                out.append("%s/(chave)" % caminho)
             out += cpf_inteiro_em_json(v, "%s/%s" % (caminho, k))
     elif isinstance(obj, list):
         for v in obj:
             out += cpf_inteiro_em_json(v, caminho + "[]")
     elif isinstance(obj, str) and cfg.tem_cpf_inteiro(obj):
         out.append(caminho)
+    elif isinstance(obj, int) and not isinstance(obj, bool) and 10**9 <= obj < 10**11 and cfg.tem_cpf_inteiro("%011d" % obj):
+        out.append(caminho)  # inteiro de 10 ou 11 dígitos (o zero à esquerda some no número) com DV de CPF válido
     return out
 
 
@@ -109,8 +111,9 @@ def main(argv=None):
     for nome, txt in (("dados.json", dados_txt), ("index.html", pagina)):
         if dp["favorecido"]:
             # favorecido liberado (a regra dos painéis): só conta CPF com DV válido; código de 11 dígitos no texto da NE
-            # segue como vem do TG (mesma regra da ponte e do motor, mascarar_cpf_dv; 02/12/2026)
-            ruim = cpf_pontuado_com_dv(txt)
+            # segue como vem do TG (mesma regra do motor, mascarar_cpf_dv). O dados.json é conferido campo a campo
+            # abaixo (cpf_inteiro_em_json); aqui, o que a página escreve fora dele (02/12/2026)
+            ruim = nome == "index.html" and cpf_na_pagina(txt)
         else:
             ruim = bool(RE_CPF.search(txt))
         if ruim:
