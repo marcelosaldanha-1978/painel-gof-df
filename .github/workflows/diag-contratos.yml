@@ -1,15 +1,21 @@
-# Diagnóstico manual do acesso à API do Contratos.gov.br a partir do GitHub Actions (somente leitura; nada grava).
-# 30/11/2026: curl recebe 200; o urllib da montagem (Python 3.14, OpenSSL 3.5) recebe «Connection reset by peer».
-# Hipótese em teste: o ClientHello com X25519MLKEM768 (pós-quântico, padrão do OpenSSL 3.5) é derrubado no caminho.
+# Diagnóstico do acesso à API do Contratos.gov.br a partir do GitHub Actions (somente leitura; nada grava).
+# 30/11/2026: no Python 3.14 com OpenSSL 3.5, o ClientHello com X25519MLKEM768 (pós-quântico) é derrubado pelo servidor;
+# gof_http.contexto_tls() tira essa troca. Roda à mão ou quando o cliente HTTP muda.
+# O passo «corrigido» falha se alguma UG 160 do config não for lida; os demais só informam (veio do espelho, 02/12/2026).
 name: diag-contratos
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - motor/gof_http.py
+      - tests/diag_contratos_tls.py
+      - .github/workflows/diag-contratos.yml
 permissions:
   contents: read
 jobs:
   diag:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -17,16 +23,19 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.14'
-      - name: Hipotese do TLS pos-quantico
+      - name: Antes da correcao (so informa)
         run: |
           set +e
-          U=https://contratos.comprasnet.gov.br/api/contrato/ug/160336
+          ug="$(python -c "import json;print(json.load(open('config/om.json',encoding='utf-8'))['omds'][0]['ug160'])")"
+          U="https://contratos.comprasnet.gov.br/api/contrato/ug/${ug}"
           curl --version | head -1
-          echo "curl padrao: $(curl -s -o /dev/null -w '%{http_code}' --max-time 40 $U)"
-          echo "curl com MLKEM: $(curl -s -o /dev/null -w '%{http_code}' --max-time 40 --curves X25519MLKEM768 $U)"
-          echo "curl sem MLKEM: $(curl -s -o /dev/null -w '%{http_code}' --max-time 40 --curves X25519:prime256v1 $U)"
-          printf '%s\n' 'openssl_conf = oi' '[oi]' 'ssl_conf = ss' '[ss]' 'system_default = sd' '[sd]' 'Groups = X25519:P-256:P-384' > /tmp/ossl.cnf
+          echo "curl padrao: $(curl -s -o /dev/null -w '%{http_code}' --max-time 40 "$U")"
+          echo "curl com MLKEM: $(curl -s -o /dev/null -w '%{http_code}' --max-time 40 --curves X25519MLKEM768 "$U")"
+          echo "curl sem MLKEM: $(curl -s -o /dev/null -w '%{http_code}' --max-time 40 --curves X25519:prime256v1 "$U")"
           cd motor
           python ../tests/diag_contratos_tls.py padrao
-          OPENSSL_CONF=/tmp/ossl.cnf python ../tests/diag_contratos_tls.py sem_mlkem
+          exit 0
+      - name: Com o contexto TLS corrigido (todas as UG 160 do config precisam responder)
+        run: |
+          cd motor
           python ../tests/diag_contratos_tls.py corrigido

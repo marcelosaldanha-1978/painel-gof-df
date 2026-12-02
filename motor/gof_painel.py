@@ -340,6 +340,7 @@ def render_html(dados):
     # textos e tabelas da OM injetados no modelo (config/om.json e calendário)
     trocas = {"__NOME_JS__": cfg.js_objeto(cfg.rotulo_por_chave()), "__ORDEM_JS__": cfg.js_lista(cfg.ordem_rotulos()),
               "__UGNOME_JS__": cfg.js_objeto(cfg.ug_nome()), "__EYEBROW__": html.escape(cfg.eyebrow(), quote=False),
+              "__EXTRAS_JS__": cfg.js_objeto(cfg.brasoes_extras()),
               "__TITULO_H1__": html.escape(cfg.texto("titulo"), quote=False),
               "__NORMA_CURTA__": html.escape(cal.get("diploma_curto", ""), quote=False),
               "__NORMA_RODAPE__": html.escape(cal.get("diploma_rodape", ""), quote=False),

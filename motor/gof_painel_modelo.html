@@ -68,6 +68,7 @@ h2{font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.03em;margin:0
 .oh .tag{margin-left:auto}
 .ot{display:flex;align-items:center;gap:14px;min-width:0}
 img.br{width:auto;height:56px;flex:none}
+.mini-br{display:inline-flex;gap:4px;vertical-align:middle;margin-left:6px}img.brs{width:auto;height:20px}
 img.brh{display:block;width:auto;height:64px;margin:0 0 16px}img.brn{width:auto;height:18px;flex:none}
 .th2{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}.trio{display:flex;gap:10px;align-items:center}img.brt{width:auto;height:44px;flex:none}
 h3.cb{display:flex;align-items:center;gap:12px;margin:0 0 14px}img.brm{width:auto;height:36px;flex:none}
@@ -223,6 +224,7 @@ var NOME=__NOME_JS__;
 var ORDEM=__ORDEM_JS__;
 var QNOME=(function(q){var x=["","uma","duas","três","quatro","cinco","seis","sete","oito","nove","dez"][q];return x||String(q);})(ORDEM.length);  // «três», «seis»: sai do config
 var UGNOME=__UGNOME_JS__;
+var EXTRAS=__EXTRAS_JS__;  // brasões vinculados à UG sem serem OMDS (config omds[].brasoes_extras)
 var BR={};try{BR=JSON.parse(document.getElementById("brasoes").textContent)||{};}catch(e){BR={};}
 (function(){function lk(r,h,s){var l=document.createElement("link");l.rel=r;l.href=h;if(s)l.setAttribute("sizes",s);document.head.appendChild(l);}if(BR._icone)lk("icon",BR._icone,"64x64");if(BR._apple)lk("apple-touch-icon",BR._apple,"180x180");var mk=document.getElementById("marca");if(mk&&ORDEM.length)mk.innerHTML=brasao(ORDEM[0],"brh");})();  // ícone da aba/tela inicial e brasão do topo
 function slug(s){return "o-"+String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"-").toLowerCase();}
@@ -272,7 +274,7 @@ ORDEM.forEach(function(o){var g=G&&G.por_omds[o],l=L&&L.por_omds[o],e=b1[o];if(!
  ugs.forEach(function(u){var gu=g&&g.por_ug&&g.por_ug[u],lu=l&&l.por_ug&&l.por_ug[u],is160=u.slice(0,3)==="160";
   var emp=lu?lu.empenhado:(e?(is160?e.valor160:e.valor167):0),nne=e?(is160?e.ne160:e.ne167):null;
   function val(v,cls){return Math.abs(v||0)<0.005?'<b class="zero">—</b>':'<b'+(cls?' class="'+cls+'"':'')+'>'+rs(v);}
-  h+='<div class="ug"><h4>UG <b>'+esc(u)+'</b>'+(UGNOME[u]?' <span class="un">· '+esc(UGNOME[u])+'</span>':'')+'</h4>';
+  h+='<div class="ug"><h4>UG <b>'+esc(u)+'</b>'+(UGNOME[u]?' <span class="un">· '+esc(UGNOME[u])+'</span>'+((EXTRAS[o]||[]).length?'<span class="mini-br">'+EXTRAS[o].map(function(x){return brasao(x,"brs");}).join("")+'</span>':''):'')+'</h4>';
   // 1º o que a Portaria cobra agora (6.a): crédito em tela e o vencido
   if(gu&&gu.estado){var es=gu.estado,cv={red:"red",orange:"orange",amber:"amber",green:"green"}[es.cor]||"",vv=es.material?'<b>'+rs(es.valor)+'</b>':rs(es.valor),
     fx=es.faixa?(Math.abs(es.faixa[0]-es.faixa[1])<0.01?rs(es.faixa[1]):rs(es.faixa[0])+' a '+rs(es.faixa[1])):'',
