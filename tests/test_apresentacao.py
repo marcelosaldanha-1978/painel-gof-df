@@ -164,7 +164,7 @@ def _pagina(n_liq=549, n_rp=77, objeto_len=300):
 def test_pagina_com_objeto_cabe_em_2_mb():
     h = gp.render_html(_pagina(objeto_len=500))
     assert len(h.encode("utf-8")) < 2 * 1024 * 1024
-    assert "listaDisc(LQ.por_ne,false)" in h and "listaDisc(RP.por_ne,true)" in h
+    assert "triagemLQ(LQ)" in h and "listaDisc(P,false)" in h and "listaDisc(RP.por_ne,true)" in h
     assert "bloqueado '+mi(G.total.rpnp_bloqueado)" in h and "bloqueado '+rs(G.total" not in h  # 2c
 
 
