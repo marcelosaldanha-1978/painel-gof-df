@@ -287,7 +287,7 @@ def anexar_info(por_ne, info):
         i = (info or {}).get(x["ne"])
         if not i:
             continue
-        x["objeto"] = cfg.mascarar_cpf(i.get("desc") or "")
+        x["objeto"] = cfg.mascarar_cpf_dv(i.get("desc") or "")
         x["chave"] = i.get("chave") or ""
         if i.get("mod"):
             x["modalidade"] = i["mod"] + (" · " + i["mod_nome"] if i.get("mod_nome") else "")

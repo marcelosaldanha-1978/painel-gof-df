@@ -26,7 +26,8 @@ var PONTE_TG_CONFIG = {
     { chave: 'credito_por_nc', assunto: 'PAINEL-DF-CONF-Credito e empenho por UG PI ND e UGR (v1.0' },       // P-016
     { chave: 'credito_movimento', assunto: 'PAINEL-DF-CONF-NC recebidas documento (v1.0' },                  // P-016
     { chave: 'rpnp_por_ne', assunto: 'PAINEL-DF-CONF-RPNP por NE 2026 (v1.0' },                              // LOG-080
-    { chave: 'a_liquidar_natureza', assunto: 'PAINEL-DF-CONF-A liquidar por NE e natureza detalhada 2026 (v1.0' } // LOG-088
+    { chave: 'a_liquidar_natureza', assunto: 'PAINEL-DF-CONF-A liquidar por NE e natureza detalhada 2026 (v1.0' }, // LOG-088
+    { chave: 'rpnp_info', assunto: 'PAINEL-DF-CONF-NE Informacao Complementar 2023 a 2025 (v1.0' }    // objeto das NE de RPNP, LOG-146
   ],
   // Outras OM na mesma conta Google: a ponte recusa rodar se pasta, prefixo, repositório ou conta de serviço colidirem.
   OUTRAS_OM: [

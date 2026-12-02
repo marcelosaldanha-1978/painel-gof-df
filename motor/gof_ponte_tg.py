@@ -132,7 +132,7 @@ def liquidacao(em, data_exec, favorecidos=None, info=None):
                                "a_liquidar": round(aliq, 2), "liquidado": round(liqd, 2)})
                 i = (info or {}).get(v["ne"])
                 if i:
-                    por_ne[-1].update({"objeto": cfg.mascarar_cpf(i.get("desc") or ""), "chave": i.get("chave") or "",
+                    por_ne[-1].update({"objeto": cfg.mascarar_cpf_dv(i.get("desc") or ""), "chave": i.get("chave") or "",
                                        "modalidade": (i.get("mod") or "") + (" · " + i["mod_nome"] if i.get("mod_nome") else "")})
         for r in (por[o], por_ug.setdefault(o, {}).setdefault(v["ug"], dict(base))):  # OMDS e a UG (160xxx/167xxx)
             r["empenhado"] += v["liq"]
@@ -190,7 +190,7 @@ def ler_info(texto):
                 raise ValueError("NE repetida na informação complementar: %s" % ne)
             # «Item Informação» é texto livre com CPF de pessoa física: segunda barreira, além da ponte
             out[ne] = {"mod": r[3].strip(), "mod_nome": r[4].strip(), "chave": r[6].strip(),
-                       "desc": cfg.mascarar_cpf(r[7].strip()), "item23": num(r[8])}
+                       "desc": cfg.mascarar_cpf_dv(r[7].strip()), "item23": num(r[8])}
     return out
 
 
