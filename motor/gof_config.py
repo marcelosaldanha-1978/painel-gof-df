@@ -65,6 +65,10 @@ MODOS_CPF = ("mascarado", "completo")
 SEP_CPF = r"[\s.\u2013\u2014]?"          # espaço, ponto ou travessão entre os grupos
 SEP_DV = r"[\s.\-\u2013\u2014/]?"        # antes do dígito verificador, também hífen e barra
 _RE_CPF = re.compile(r"(?<![\d*])(\d{3})" + SEP_CPF + r"(\d{3})" + SEP_CPF + r"(\d{3})" + SEP_DV + r"(\d{2})(?![\d*])")
+# texto de fora (PNCP, contratos): também hífen entre os grupos; só vale com o DV de CPF conferido (mascarar_cpf_dv)
+_RE_CPF_LARGO = re.compile(r"(?<![\d*])(\d{3})[\s.\-–—]?(\d{3})[\s.\-–—]?(\d{3})" + SEP_DV + r"(\d{2})(?![\d*])")
+# hash (sha256, md5) guardado como texto: nunca é CPF e não pode ser alterado
+_RE_HASH = re.compile(r"(?<![0-9a-fA-F])[0-9a-fA-F]{32,}(?![0-9a-fA-F])")
 
 
 def dados_pessoais(caminho=None):
@@ -102,7 +106,18 @@ def mascarar_cpf_dv(texto):
     outros números de 11 dígitos (códigos, catálogos) não podem ser tocados. CPF de MEI vem no próprio nome do fornecedor."""
     def troca(m):
         return "***.%s.%s-**" % (m.group(2), m.group(3)) if cpf_valido(m.group(0)) else m.group(0)
-    return _RE_CPF.sub(troca, str(texto))
+    # trechos de hash (sha256 etc.), inteiros ou no meio do texto, ficam como estão
+    partes = _RE_HASH.split(str(texto))
+    hashes = _RE_HASH.findall(str(texto))
+    out = [_RE_CPF_LARGO.sub(troca, partes[0])]
+    for h, resto in zip(hashes, partes[1:], strict=True):
+        out += [h, _RE_CPF_LARGO.sub(troca, resto)]
+    return "".join(out)
+
+
+def tem_cpf_inteiro(texto):
+    """True se o texto tem 11 dígitos com DV de CPF válido fora de trecho de hash."""
+    return any(cpf_valido(m.group(0)) for parte in _RE_HASH.split(str(texto)) for m in _RE_CPF_LARGO.finditer(parte))
 
 
 def mascarar_cpf_json(obj):
