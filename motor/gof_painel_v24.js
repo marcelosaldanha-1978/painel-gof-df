@@ -13,11 +13,12 @@ function vigHTML(k){var V=k.vigencia;if(!V)return '';var como=V.lei_como?'<em>'+
  +'<span class="rl"><i>Vigência</i> · desde '+esc(V.inicio)+' · '+n(V.meses_corridos)+' de '+n(V.meses_total)+' meses</span>'+lim
  +(V.conferir?'<em class="cf">Conferir: '+esc(/^[A-ZÀ-Ú][a-zà-ú]/.test(V.conferir)?V.conferir.charAt(0).toLowerCase()+V.conferir.slice(1):V.conferir)+'</em>':'')+'</span>';}
 function sec(id,tid){var s=document.createElement("section");s.id=id;s.setAttribute("aria-labelledby",tid);mainEl.appendChild(s);return s;}
+// Número curto da NE: UG…AANE000000; os 2 dígitos do ano distinguem NE de mesmo número (decisão do usuário, 02/12/2026).
 // Lista de NE recolhida, padrão Apple (02/12/2026): uma linha por NE, do maior saldo a liquidar para o menor; um toque
 // (ou Enter/Espaço) abre o detalhe, uma NE aberta por vez. <button aria-expanded aria-controls>; o detalhe só é montado
 // na 1ª abertura (549 NE não pesam no carregamento). rp = restos a pagar (inscrito, cancelado, bloqueado; sem dia de emissão).
 var LD={},nLD=0;
-function neCurta(ne){ne=String(ne||'');return ne.length>14?ne.slice(0,6)+'\u2026'+ne.slice(-8):ne;}
+function neCurta(ne){ne=String(ne||'');return ne.length>14?ne.slice(0,6)+'\u2026'+ne.slice(-10):ne;}
 function listaDisc(L,rp){var id='ld'+(++nLD),R=L.slice().sort(function(a,b){return (b.a_liquidar||0)-(a.a_liquidar||0)||(a.ne<b.ne?-1:1);});LD[id]={L:R,rp:rp};
  return '<div class="nel" id="'+id+'">'+R.map(function(x,i){var p=id+'-'+i,cor=rp?'':(x.dias>90?'red':(x.dias>60?'orange':'')),meta=rp?'inscrito em '+esc(x.ano):n(x.dias)+'\u00a0dias';
   return '<div class="ner"><button type="button" class="neb" id="'+p+'b" aria-expanded="false" aria-controls="'+p+'"><span class="nen">'+esc(neCurta(x.ne))+'</span><span class="neo">'+esc(NOME[x.omds]||x.omds)+'</span><span class="nef">'+esc(x.favorecido||'')+'</span><span class="ned '+cor+'">'+meta+'</span><span class="nev">'+rs(x.a_liquidar)+'</span><svg class="nec" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nep" id="'+p+'" role="region" aria-labelledby="'+p+'b"><div class="nei"></div></div></div>';}).join('')+'</div>';}

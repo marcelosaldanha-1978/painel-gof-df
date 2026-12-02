@@ -195,9 +195,10 @@ TOL = 0.005
 
 
 def ne_curta(ne):
-    """160336000012026NE000193 -> 160336…NE000193 (UG e o número da NE; o meio é o ano e a gestão)."""
+    """160336000012026NE000193 -> 160336…26NE000193 (UG, os 2 últimos dígitos do ano e o número da NE: o ano distingue
+    NE de mesmo número em anos diferentes, decisão do usuário de 02/12/2026; o meio omitido é a gestão)."""
     ne = str(ne or "")
-    return "%s…%s" % (ne[:6], ne[-8:]) if len(ne) > 14 else ne
+    return "%s…%s" % (ne[:6], ne[-10:]) if len(ne) > 14 else ne
 
 
 def concentracao(liq, limiar=None):
