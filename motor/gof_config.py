@@ -291,6 +291,12 @@ def referencia_regional(cfg=None):
     return (cfg or carregar()).get("referencia_regional")
 
 
+def brasoes_extras(cfg=None):
+    """Brasões que acompanham a UG de uma OMDS sem serem OMDS (`omds[].brasoes_extras`; na BaApLog, Cia Cmdo e HCmp,
+    vinculados ao Cmdo BaApLog): {rótulo da OMDS: [nomes no arquivo de brasões]}. Sem o campo: {}."""
+    return {o["rotulo"]: list(o["brasoes_extras"]) for o in omds(cfg) if o.get("brasoes_extras")}
+
+
 def calendario(cfg=None):
     return (cfg or carregar())["_calendario"]
 

@@ -47,17 +47,25 @@ def _av(ug, nivel, titulo, texto, valor, fund, det=None):
 MAX_ITENS = 60  # NE por aviso no detalhe (as de maior saldo); o resto vira «e mais N»
 
 
+def _fav(item, fonte):
+    """Favorecido só quando a lista de origem o traz (o config da OM liberou); sem ele, a chave nem aparece.
+    Com o favorecido desligado, a chave vazia reprovaria o portão 5 (verificar_saida: chave proibida pela presença).
+    Subido do espelho painel-gof-baaplog (sincronização inicial, regra 5-h, 02/12/2026)."""
+    if fonte.get("favorecido"):
+        item["favorecido"] = fonte["favorecido"]
+    return item
+
+
 def itens(det, ug, rp, liquidacao, vedados):
     """NE que compõem o aviso (maior saldo primeiro). Só usa listas por NE que já vão ao dados.json da OM."""
     k = det[0]
     if k == "rp":
-        ls = [{"ne": x["ne"], "favorecido": x.get("favorecido") or "", "valor": x.get("a_liquidar") or 0}
+        ls = [_fav({"ne": x["ne"], "valor": x.get("a_liquidar") or 0}, x)
               for x in (rp or {}).get("por_ne") or [] if x.get("ug") == ug and x.get("ano") == det[1]]
     elif k == "liq":
         f = {"todas": lambda x: True, "mais60": lambda x: (x.get("dias") or 0) > 60,
              "resid": lambda x: (x.get("a_liquidar") or 0) < RESIDUAL}[det[1]]
-        ls = [{"ne": x["ne"], "favorecido": x.get("favorecido") or "", "valor": x.get("a_liquidar") or 0,
-               "dias": x.get("dias")}
+        ls = [_fav({"ne": x["ne"], "valor": x.get("a_liquidar") or 0, "dias": x.get("dias")}, x)
               for x in (liquidacao or {}).get("por_ne") or []
               if x.get("ug") == ug and (x.get("a_liquidar") or 0) > TOL and f(x)]
     elif k == "ved":

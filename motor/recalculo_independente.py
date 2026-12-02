@@ -130,6 +130,10 @@ def conferir_v24(D):
                 campos = ("objeto",)
             if doc and any(doc.search(str(c.get(k) or "")) for c in cs for k in campos):
                 falhas.append("Contratos %s: CPF/CNPJ indevido no texto" % o["omds"])
+            # gestor e fiscais (01/12/2026): só nome, nunca dígito ou asterisco de CPF mascarado
+            nomes = [n for c in cs for r in c.get("responsaveis") or [] for n in [r.get("nome")] + list(r.get("subst") or []) if n]
+            if any(any(ch.isdigit() or ch == "*" for ch in n) for n in nomes):
+                falhas.append("Contratos %s: nome de gestor ou fiscal com dígito ou CPF" % o["omds"])
     return falhas
 
 

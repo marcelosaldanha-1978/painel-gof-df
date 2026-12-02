@@ -429,7 +429,7 @@ def main(argv=None):
                                "conta como vencida; piso e teto porque o TG não dá saldo por NC; ajuste de ND da própria UG não é rastreado "
                                "à NC de origem (piso conservador)" % (entrega[8:] + "/" + entrega[5:7]),
               "atualizacao": "diária (assinaturas do TG, pela ponte)"})
-    if ant.get("referencia_1rm"):
+    if ant.get("referencia_1rm") and cfg.referencia_regional():  # comparação regional só com o config pedindo (02/12/2026)
         r["referencia_1rm"] = ant["referencia_1rm"]
     saida.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
     print("REGUA: dados até %s — em tela R$ %.2f, vencido (piso) R$ %.2f, RPNP R$ %.2f"
