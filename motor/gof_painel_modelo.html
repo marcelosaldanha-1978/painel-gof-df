@@ -170,7 +170,7 @@ try{D=JSON.parse(document.getElementById("dados").textContent);}catch(e){
  document.querySelector("main").innerHTML='<section><h2>Dados ilegíveis</h2><p class="sub">O bloco de dados embutido está corrompido. Use a última versão boa do painel.</p></section>';return;}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function rs(v){return "R$\u00a0"+Number(v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});}
-function mi(v){v=Number(v||0);return Math.abs(v)>=1e6?"R$\u00a0"+(v/1e6).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+"\u00a0mi":"R$\u00a0"+(v/1e3).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+"\u00a0mil";}
+function mi(v){v=Number(v||0);if(Math.abs(v)<1e3)return "R$ "+v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});return Math.abs(v)>=1e6?"R$\u00a0"+(v/1e6).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+"\u00a0mi":"R$\u00a0"+(v/1e3).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+"\u00a0mil";}
 function pc(v){return Number(v||0).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+"%";}
 function n(v){return Number(v||0).toLocaleString("pt-BR");}
 function dbr(iso){if(!iso)return "—";var p=String(iso).slice(0,10).split("-");return p.length===3?p[2]+"/"+p[1]:esc(iso);}

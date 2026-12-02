@@ -79,9 +79,10 @@ function ponteTGMascararCpf_(texto) {
  *  números de 11 dígitos que não são CPF ficam como vieram do TG (v1.4, decisão do usuário: «só CPF mascarado»). Campos de
  *  pessoa (favorecido, documento) seguem com ponteTGMascararCpf_, que mascara sempre. */
 function ponteTGMascararCpfTexto_(texto) {
-  return String(texto).replace(/(^|[^\d*])(\d{3})([ .–—]?)(\d{3})([ .–—]?)(\d{3})([ .\-–—\/]?)(\d{2})(?![\d*])/g,
+  // como gof_config.mascarar_cpf_dv do motor: hífen também entre os grupos e «ddddddddd.dd» conta, porque aqui o DV decide
+  // (auditoria às cegas de 02/12); sem DV de CPF, nada muda
+  return String(texto).replace(/(^|[^\d*])(\d{3})([ .\-–—]?)(\d{3})([ .\-–—]?)(\d{3})([ .\-–—\/]?)(\d{2})(?![\d*])/g,
     function (m, pre, a, s1, b, s2, c, s3, d) {
-      if (!s1 && !s2 && s3 === '.') return m;
       if (!ponteTGCpfValido_(a + b + c + d)) return m;
       return pre + '***.' + b + '.' + c + '-**';
     });

@@ -432,3 +432,13 @@ def test_motor_objeto_so_mascara_cpf_valido():
                                 "OBJETO CODIGO 12345678901 E CPF 529.982.247-25", "10", "10"])])
     d = pt.ler_info(tsv)["160336000012025NE000001"]["desc"]
     assert d == "OBJETO CODIGO 12345678901 E CPF ***.982.247-**"
+
+
+def test_texto_livre_pega_cpf_com_hifen_e_ponto_como_o_motor():
+    """Auditoria às cegas (02/12): a ponte mascara no texto livre o mesmo que o motor (mascarar_cpf_dv)."""
+    for caso in ("CPF 529-982-247-25 X", "CPF 529982247.25 X", "CPF 529.982.247-25 X", "COD 12345678901 X",
+                 "VALOR 123456789.01 X", "CHAVE 12345678901234567 X"):
+        r = subprocess.run([NODE, "-e", "const r=require(process.argv[1]);const c=r.carregar(null);"
+                            "process.stdout.write(c.ponteTGMascararCpfTexto_(process.argv[2]))", str(RODAR), caso],
+                           capture_output=True, text=True, encoding="utf-8")
+        assert r.stdout == cfg.mascarar_cpf_dv(caso), (caso, r.stdout)

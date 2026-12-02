@@ -25,7 +25,7 @@ import gof_config as cfg  # noqa: E402
 RE_DATA = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 RE_SHA = re.compile(r"^[0-9a-f]{64}$")
 RE_COMMIT = re.compile(r"^[0-9a-f]{7,40}$")
-RE_DUPLA = re.compile(r"\b(\w{2,})[\s:,;]+\1\b", re.I | re.U)  # palavra repetida em sequência (espaço, dois-pontos, vírgula)
+RE_DUPLA = re.compile(r"\b([^\W\d_]{2,})[\s:,;]+\1\b", re.I | re.U)  # só palavras (sem números: «2026, 2026» é legítimo)  # palavra repetida em sequência (espaço, dois-pontos, vírgula)
 RE_NOME = re.compile(r"\b(assinaturas?|ponte|pela)\s+((?:«[^»]+»(?:,\s*|\s+e\s+)?)+)", re.I)
 RE_PENDENCIA = re.compile(r"\bP-\d{3}\b")
 

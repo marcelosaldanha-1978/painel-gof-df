@@ -417,7 +417,9 @@ def main(argv=None):
         r = calcular(b, regua, data_dado)
         # objeto, chave e modalidade das NE de restos a pagar: arquivo OPCIONAL da ponte (02/12/2026); sem ele, a página
         # mostra «objeto não disponível»
-        nome_info = "%s_rpnp_info.tsv" % entrega
+        # o objeto muda pouco: vale o rpnp_info mais recente até a entrega (o e-mail pode chegar noutro dia; auditoria 02/12)
+        infos = sorted(n for n in arqs if re.fullmatch(r"\d{4}-\d{2}-\d{2}_rpnp_info\.tsv", n) and n[:10] <= entrega)
+        nome_info = infos[-1] if infos else "%s_rpnp_info.tsv" % entrega
         if r.get("por_ne") and nome_info in arqs:
             try:
                 bi = pt._get("https://www.googleapis.com/drive/v3/files/%s?alt=media" % arqs[nome_info], tok)
