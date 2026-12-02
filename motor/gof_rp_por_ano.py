@@ -262,12 +262,77 @@ def identidade_regua(res, regua):
 
 
 def detalhe_ne(linhas_ne, config=None):
-    """NE com saldo a liquidar (conta 631100000) e o favorecido, do maior para o menor (só quando o config permite)."""
+    """NE com saldo a liquidar (conta 631100000) e o favorecido, do maior para o menor (só quando o config permite).
+    Desde 02/12/2026 cada NE traz também inscrito, liquidado, cancelado, bloqueado e em liquidação (o detalhe que abre
+    no toque); `a_liquidar` continua sendo só a conta 631100000 (a que confere com o item 43 da régua)."""
     chave = cfg.ug_para_chave_intercalado(config)
-    out = [{"omds": chave[x["ug"]], "ug": x["ug"], "ne": x["ne"], "ano": x["ano"], "favorecido": x.get("favorecido") or "",
-            "a_liquidar": round(x["contas"].get("631100000", 0.0), 2)}
-           for x in linhas_ne if abs(round(x["contas"].get("631100000", 0.0), 2)) > TOL]
+    out = []
+    for x in linhas_ne:
+        aliq = round(x["contas"].get("631100000", 0.0), 2)
+        if abs(aliq) <= TOL:
+            continue
+        c = classificar(x["contas"])
+        out.append({"omds": chave[x["ug"]], "ug": x["ug"], "ne": x["ne"], "ano": x["ano"],
+                    "favorecido": x.get("favorecido") or "", "a_liquidar": aliq,
+                    **{k: round(c[k], 2) for k in ("inscrito", "liquidado", "cancelado", "bloqueado", "em_liquidacao")}})
     return sorted(out, key=lambda d: (-d["a_liquidar"], d["ne"]))
+
+
+def anexar_info(por_ne, info):
+    """Objeto (texto da NE, CPF mascarado), chave SIASG e modalidade de cada NE do detalhe, lidos do arquivo opcional
+    `<entrega>_rpnp_info.tsv` da ponte (mesmo leiaute de `info_complementar.tsv`, lido por gof_ponte_tg.ler_info).
+    -> quantas NE ganharam o objeto."""
+    n = 0
+    for x in por_ne or []:
+        i = (info or {}).get(x["ne"])
+        if not i:
+            continue
+        x["objeto"] = cfg.mascarar_cpf(i.get("desc") or "")
+        x["chave"] = i.get("chave") or ""
+        if i.get("mod"):
+            x["modalidade"] = i["mod"] + (" · " + i["mod_nome"] if i.get("mod_nome") else "")
+        n += 1
+    return n
+
+
+def completar_anos(res, ano_inicial=None, config=None):
+    """Mesmos anos em todas as OMDS e as duas UG de cada OMDS (pedido do usuário, 02/12/2026).
+
+    Anos: de `ano_inicial` (config `rp_ano_inicial`) até o último ano inscrito no dado, mais qualquer ano anterior que já
+    venha no dado (tem movimento). Cada OMDS ganha todos esses anos e o total; cada UG do config (160 e 167), todos os
+    anos. O que falta entra zerado, com o prazo legal pela mesma regra e índice None («—» na página). Valor nenhum muda:
+    as linhas novas são zero, e as somas por OMDS e o item 43 continuam fechando."""
+    if not res or res.get("ausente"):
+        return res
+    os_ = cfg.omds(config)
+    rot = cfg.rotulo_por_chave(config)
+    anos = {x["ano"] for x in res.get("por_ug") or []}
+    if ano_inicial is not None:
+        ultimo = max(anos) if anos else cfg.exercicio(config) - 1
+        anos |= set(range(int(ano_inicial), ultimo + 1))
+    anos = sorted(anos)
+    zero = dict.fromkeys(CAMPOS, 0.0)
+    pu = {(x["ug"], x["ano"]): x for x in res.get("por_ug") or []}
+    po = {(x["omds"], x["ano"]): x for x in res.get("por_omds") or []}
+    por_ug, usados = [], set()
+    for o in os_:
+        for ug in [o["ug160"]] + ([o["ug167"]] if o.get("ug167") else []):
+            for a in anos:
+                usados.add((ug, a))
+                por_ug.append(pu.get((ug, a)) or _linha({"omds": o["chave"], "ug": ug, "ano": a, **datas_legais(a)}, zero))
+    por_ug += [x for k, x in pu.items() if k not in usados]  # UG fora do config: nunca some do dado
+    por_omds, usados = [], set()
+    for o in os_:
+        for a in anos + ["total"]:
+            usados.add((o["chave"], a))
+            b = {"omds": o["chave"], "rotulo": rot[o["chave"]], "ano": a}
+            if a != "total":
+                b.update(datas_legais(a))
+            por_omds.append(po.get((o["chave"], a)) or _linha(b, zero))
+    por_omds += [x for k, x in po.items() if k not in usados]
+    out = dict(res)
+    out.update({"por_ug": por_ug, "por_omds": por_omds, "anos": anos, "ano_inicial": ano_inicial})
+    return out
 
 
 def calcular(b, regua, data_dado, config=None, permitir_favorecido=None):
@@ -350,6 +415,19 @@ def main(argv=None):
             b = z.read(z.namelist()[0])
         origem = nome + " (assinatura do TG via ponte)"
         r = calcular(b, regua, data_dado)
+        # objeto, chave e modalidade das NE de restos a pagar: arquivo OPCIONAL da ponte (02/12/2026); sem ele, a página
+        # mostra «objeto não disponível»
+        nome_info = "%s_rpnp_info.tsv" % entrega
+        if r.get("por_ne") and nome_info in arqs:
+            try:
+                bi = pt._get("https://www.googleapis.com/drive/v3/files/%s?alt=media" % arqs[nome_info], tok)
+                try:
+                    ti = bi.decode("utf-8")
+                except UnicodeDecodeError:
+                    ti = bi.decode("cp1252")
+                print("RP_POR_ANO: objeto de %d NE (%s)" % (anexar_info(r["por_ne"], pt.ler_info(ti)), nome_info))
+            except (OSError, ValueError) as e:
+                print("RP_POR_ANO: aviso — %s ilegível (%s); detalhe sem objeto" % (nome_info, e))
     except (OSError, ValueError, RuntimeError, KeyError, StopIteration) as e:
         print("RP_POR_ANO: falhou (%s: %s); vigente (%s) mantido" % (type(e).__name__, e, ant.get("data_dado")))
         return 2

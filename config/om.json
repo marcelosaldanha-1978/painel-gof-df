@@ -41,6 +41,8 @@
     }
   ],
   "referencia_regional": null,
+  "rp_ano_inicial": 2023,
+  "concentracao_limiar_pct": 40,
   "blocos": {
     "rp_por_ano": true,
     "contratos": true,
@@ -58,7 +60,12 @@
   },
   "assinaturas_tg": {
     "prefixo_assunto": "PAINEL-DF-CONF-",
-    "pasta_drive": "PONTE_TG_SEM_PESSOA_DF"
+    "pasta_drive": "PONTE_TG_SEM_PESSOA_DF",
+    "ponte": "Ponte TG DF",
+    "relatorios": {
+      "execucao_por_ne": "Emissao 5229 x execucao 6229 por NE",
+      "info_complementar": "NE Informacao Complementar"
+    }
   },
   "dados_pessoais": {
     "favorecido": true,
@@ -66,7 +73,6 @@
   },
   "textos": {
     "titulo_pagina": "Painel GOF-DF",
-    "eyebrow": "DF · 3 OMDS · 6 UG (160 e 167)",
     "titulo": "Encerramento do exercício de 2026",
     "b1_marco": "Marco de empenho da Tabela 2 da Diretriz 26-27 (a validar com o Ordenador de Despesas da DF)."
   }

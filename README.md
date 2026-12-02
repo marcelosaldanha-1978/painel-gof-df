@@ -415,6 +415,7 @@ Na DF, o escopo inclui o contrato do art. 108. Dos 18 no limite, 16, todos do AG
 | 3 · recálculo | refaz, sem o código de cálculo do motor (só o leitor do config), o B1, os restos a pagar por ano, a liquidação e a contagem dos contratos; o B1, os restos a pagar e os contratos conferem **ao centavo**, e a soma por NE, com folga de meio centavo por NE para o arredondamento | `motor/recalculo_independente.py` |
 | 4 · JSON e hash | o JSON embutido na página é o `dados.json`, com o hash certo | `motor/verificar_saida.py` |
 | 5 · dado pessoal | nenhum CPF inteiro e nenhum favorecido fora do lugar autorizado, na página e no `dados.json` | `motor/verificar_saida.py` |
+| 5b · rodapé | «Fontes e método» gerado dos dados: cada fonte com bloco, caminho, data e sha256; versão com o commit do código; nomes de assinatura e de ponte só os do config; frase de dado pessoal coerente com o config; sem palavra repetida | `motor/verificar_rodape.py` |
 | 6 · navegador | a 390 px (iPhone) e a 1280 px, com os detalhes fechados: nenhuma rolagem lateral, nenhum erro de JavaScript, nenhum pedido externo, página com menos de 2 MB, os blocos e as 6 UG renderizados | `motor/prova_navegador.py` |
 
 Na montagem a ordem é 7, 2 e 1; depois a coleta das fontes; então 0, a montagem da página, 3, 4 e 5 (`motor/portao.sh`); por fim, 6. Todos passam: publica. Um reprova: nada é publicado e fica a página anterior.

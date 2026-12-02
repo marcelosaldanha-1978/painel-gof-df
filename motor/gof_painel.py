@@ -25,6 +25,9 @@ import datetime as dt
 import hashlib
 import html
 import json
+import os
+import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -32,9 +35,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gof_avisos  # noqa: E402
 import gof_config as cfg  # noqa: E402
 import gof_estado_tela  # noqa: E402
+import gof_rp_por_ano  # noqa: E402
 import gof_transparencia as tr  # noqa: E402
 
-VERSAO_MOTOR = "0.5"  # gravada em meta; a página mostra no rodapé
+VERSAO_MOTOR = "0.5"  # gravada em meta; o rodapé mostra junto o commit do código (versao_codigo), nunca só este texto
 DIAS_UTEIS_FRESCO = 2  # até 2 dias úteis o dado do TG é fresco; depois, o Portal pode entrar como reserva
 # OMDS, rótulos, exercício e calendário vêm de config/om.json: nada da OM fica fixo no código
 OMDS = cfg.chaves_omds()
@@ -186,6 +190,130 @@ def base_do_extrato(extrato):
     return "liquido" if extrato.get("versao") == 2 and extrato.get("base") == "liquido_6229201" else "emissao"
 
 
+# ------------------------------------------------------------------ apresentação (pedido do usuário, 02/12/2026)
+TOL = 0.005
+
+
+def ne_curta(ne):
+    """160336000012026NE000193 -> 160336…NE000193 (UG e o número da NE; o meio é o ano e a gestão)."""
+    ne = str(ne or "")
+    return "%s…%s" % (ne[:6], ne[-8:]) if len(ne) > 14 else ne
+
+
+def concentracao(liq, limiar=None):
+    """Nota dos cartões «Liquidado do empenhado» e «A liquidar há mais de 60 dias»: quando UMA NE responde por mais de
+    `limiar`% do empenhado (1º) ou do a liquidar há mais de 60 dias (2º), o cartão mostra o número sem ela.
+    1º: % liquidado sem a NE = (liquidado − liquidado da NE) ÷ (empenhado − empenhado da NE); empenhado da NE = a liquidar
+    + liquidado (contas 6229201xx). 2º: a liquidar há mais de 60 dias menos o a liquidar da NE.
+    Só olha `liquidacao.por_ne` (NE com saldo a liquidar). Sem caso, a chave vem None e a linha não aparece."""
+    limiar = cfg.limiar_concentracao() if limiar is None else float(limiar)
+    out = {"limiar_pct": limiar, "liquidado": None, "mais60": None}
+    L = (liq or {}).get("por_ne") or []
+    t = (liq or {}).get("total") or {}
+    if not L or not t:
+        return out
+
+    def base(x, valor, pct):
+        return {"ne": x["ne"], "ne_curta": ne_curta(x["ne"]), "omds": x.get("omds"), "ug": x.get("ug"),
+                "contrato": x.get("contrato"), "valor": round(valor, 2), "pct_do_total": round(pct, 2)}
+
+    emp = t.get("empenhado") or 0.0
+    if emp > TOL:
+        x = max(L, key=lambda r: ((r.get("a_liquidar") or 0) + (r.get("liquidado") or 0), r["ne"]))
+        e_ne = (x.get("a_liquidar") or 0) + (x.get("liquidado") or 0)
+        resto = emp - e_ne
+        if 100 * e_ne / emp > limiar and resto > TOL:
+            d = base(x, e_ne, 100 * e_ne / emp)
+            d["pct_liquidado_sem"] = round(100 * ((t.get("liquidado") or 0) - (x.get("liquidado") or 0)) / resto, 2)
+            out["liquidado"] = d
+    m60 = t.get("mais60_valor") or 0.0
+    M = [r for r in L if (r.get("dias") or 0) > 60 and (r.get("a_liquidar") or 0) > TOL]
+    if m60 > TOL and M:
+        x = max(M, key=lambda r: (r["a_liquidar"], r["ne"]))
+        if 100 * x["a_liquidar"] / m60 > limiar:
+            d = base(x, x["a_liquidar"], 100 * x["a_liquidar"] / m60)
+            d["mais60_sem"] = round(m60 - x["a_liquidar"], 2)
+            d["mais60_ne_sem"] = max(0, (t.get("mais60_ne") or 0) - 1)
+            out["mais60"] = d
+    return out
+
+
+def enriquecer_por_ne(liq, extrato):
+    """Completa `liquidacao.por_ne` com a modalidade do extrato do TG quando a ponte ainda não a trouxe (dados de antes
+    de 02/12/2026). Não muda valor nenhum."""
+    if not liq or not liq.get("por_ne") or not extrato:
+        return liq
+    mod = {x["documento"]: x.get("modalidade") or "" for x in extrato.get("ne") or []}
+    for x in liq["por_ne"]:
+        if not x.get("modalidade") and mod.get(x["ne"]):
+            x["modalidade"] = mod[x["ne"]]
+    return liq
+
+
+# ------------------------------------------------------------------ rodapé «Fontes e método» (P-021, 02/12/2026)
+# rótulo legível de cada fonte do meta.fontes: o nome do arquivo sozinho («ultimo.json») repetia e não dizia o bloco
+ROTULO_FONTE = {"execucao_tg": "execução (B1, TG)", "execucao_portal": "execução (B1, Portal da Transparência, reserva)",
+                "liquidacao": "liquidação", "regua": "régua (crédito em tela e RPNP)", "rp_por_ano": "restos a pagar por ano",
+                "contratos": "contratos", "vedados_rpnp": "aviso 8 (diárias, ajuda de custo e suprimento)"}
+
+
+def caminho_legivel(caminho):
+    """Caminho da fonte relativo à raiz do repositório (dados/execucao/ultimo.json); fora dela, o caminho dado."""
+    p = Path(caminho)
+    try:
+        return p.resolve().relative_to(cfg.RAIZ).as_posix()
+    except ValueError:
+        return p.as_posix()
+
+
+def fonte(nome, caminho, data_dado, **extra):
+    """Entrada de meta.fontes: bloco (nome e rótulo), caminho legível, arquivo, sha256 e data do dado."""
+    d = {"nome": nome, "bloco": ROTULO_FONTE.get(nome, nome), "caminho": caminho_legivel(caminho),
+         "arquivo": Path(caminho).name, "sha256": sha256(caminho), "data_dado": data_dado}
+    d.update(extra)
+    return d
+
+
+def versao_codigo():
+    """Commit do código que montou a página: GITHUB_SHA na montagem; fora dela, `git rev-parse`. Sem nenhum: None
+    (o portão do rodapé reprova: a versão nunca é um texto parado)."""
+    sha = (os.environ.get("GITHUB_SHA") or "").strip()
+    if not re.fullmatch(r"[0-9a-f]{7,40}", sha):
+        try:
+            sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=cfg.RAIZ, capture_output=True, text=True,
+                                 timeout=10, check=True).stdout.strip()
+        except (OSError, subprocess.SubprocessError):
+            sha = ""
+    return sha[:12] if re.fullmatch(r"[0-9a-f]{7,40}", sha) else None
+
+
+def fonte_liquidacao(c=None):
+    """Fonte do bloco de liquidação com os nomes do config da OM (assinatura e ponte), nunca os do painel-mãe."""
+    nome, ponte = cfg.nome_assinatura("execucao_por_ne", c), cfg.nome_ponte(c)
+    return "TG, assinatura %s (contas 6229201xx), pela %s" % (
+        "«%s»" % nome if nome else "de emissão × execução por NE", "«%s»" % ponte if ponte else "ponte do TG")
+
+
+def rodape(dados, c=None):
+    """Texto do rodapé, gerado dos dados e do config; o navegador só desenha. Conferido por verificar_rodape.py."""
+    m = dados["meta"]
+    linhas = []
+    g, lq = dados.get("regua"), dados.get("liquidacao")
+    if g:
+        rv = g.get("regra_vencido") or ""
+        t = "Crédito em tela e RPNP: %s. %s." % (g.get("posicao_siafi") or "", rv[:1].upper() + rv[1:])
+        if g.get("regra_estado"):
+            t += " Etiqueta pela Portaria: %s." % g["regra_estado"]
+        linhas.append(t)
+    if lq:
+        linhas.append("Empenho e liquidação: %s; %s." % (lq.get("fonte") or "", lq.get("regra") or ""))
+    commit = m.get("commit")
+    return {"dado_pessoal": cfg.frase_dado_pessoal(c),
+            "fontes": [{k: f.get(k) for k in ("nome", "bloco", "caminho", "data_dado", "sha256")} for f in m.get("fontes") or []],
+            "linhas": linhas,
+            "versao": "Motor v%s · código %s" % (m.get("versao_motor"), commit or "sem commit")}
+
+
 # ------------------------------------------------------------------ montagem e HTML
 def montar(regs, data_execucao, hoje, fontes, base="emissao"):
     idade_b1 = dias_uteis(dt.date.fromisoformat(data_execucao), hoje)
@@ -210,7 +338,7 @@ def render_html(dados):
     cal = cfg.calendario()
     # textos e tabelas da OM injetados no modelo (config/om.json e calendário)
     trocas = {"__NOME_JS__": cfg.js_objeto(cfg.rotulo_por_chave()), "__ORDEM_JS__": cfg.js_lista(cfg.ordem_rotulos()),
-              "__UGNOME_JS__": cfg.js_objeto(cfg.ug_nome()), "__EYEBROW__": html.escape(cfg.texto("eyebrow"), quote=False),
+              "__UGNOME_JS__": cfg.js_objeto(cfg.ug_nome()), "__EYEBROW__": html.escape(cfg.eyebrow(), quote=False),
               "__TITULO_H1__": html.escape(cfg.texto("titulo"), quote=False),
               "__NORMA_CURTA__": html.escape(cal.get("diploma_curto", ""), quote=False),
               "__NORMA_RODAPE__": html.escape(cal.get("diploma_rodape", ""), quote=False),
@@ -253,8 +381,7 @@ def main(argv=None):
     regs = ler_extrato(ext)
     data_exec = ext["data_execucao"]
     fonte_b1, motivo_b1, data_portal, base = "tg", None, None, base_do_extrato(ext)
-    fontes = [{"nome": "execucao_tg", "arquivo": Path(o.extrato).name, "sha256": sha256(o.extrato), "data_dado": data_exec,
-               "nota": "extrato sem pessoa"}]
+    fontes = [fonte("execucao_tg", o.extrato, data_exec, nota="extrato sem pessoa")]
     # o Portal só substitui o TG parado há mais de DIAS_UTEIS_FRESCO dias úteis E mais atual que ele
     if o.extrato_portal and Path(o.extrato_portal).exists():
         ext_p = json.load(open(o.extrato_portal, encoding="utf-8"))
@@ -264,8 +391,8 @@ def main(argv=None):
             regs = ler_extrato(ext_p)
             fonte_b1, data_exec, base = "portal", data_portal, "portal"
             motivo_b1 = "TG parado ha %d dias uteis e Portal mais atual (%s > %s)" % (idade_tg, data_portal, ext["data_execucao"])
-            fontes = [{"nome": "execucao_portal", "arquivo": Path(o.extrato_portal).name, "sha256": sha256(o.extrato_portal),
-                       "data_dado": data_exec, "nota": "RESERVA: Portal da Transparencia, lacunas e atraso de ~7 dias; extrato sem pessoa"}]
+            fontes = [fonte("execucao_portal", o.extrato_portal, data_exec,
+                            nota="RESERVA: Portal da Transparencia, lacunas e atraso de ~7 dias; extrato sem pessoa")]
         else:
             motivo_b1 = "TG fresco (%d dias uteis)" % idade_tg if idade_tg <= DIAS_UTEIS_FRESCO else "TG parado, mas Portal nao e mais atual (%s <= %s)" % (data_portal, data_exec)
     dados = montar(regs, data_exec, hoje, fontes, base=base)
@@ -280,8 +407,11 @@ def main(argv=None):
             gof_estado_tela.aplicar(dados[chave], hoje, MARCOS_ENCERRAMENTO,
                                     cfg.carregar().get("prorrogacoes_tela") or [])
         if dados[chave]:
-            dados["meta"]["fontes"].append({"nome": chave, "arquivo": Path(caminho).name, "sha256": sha256(caminho),
-                                            "data_dado": dados[chave].get("data_dado")})
+            dados["meta"]["fontes"].append(fonte(chave, caminho, dados[chave].get("data_dado")))
+            if chave == "liquidacao":  # nome da assinatura e da ponte do config da OM (P-021)
+                dados[chave]["fonte"] = fonte_liquidacao()
+    enriquecer_por_ne(dados.get("liquidacao"), ext)
+    dados["concentracao"] = concentracao(dados.get("liquidacao"))
     # blocos opcionais: a chave só entra no dados.json com o bloco ligado no config
     for bloco, caminho, data_campo, ressalva in (
             ("rp_por_ano", o.rp_por_ano, "data_dado",
@@ -296,9 +426,10 @@ def main(argv=None):
         except (OSError, ValueError):
             lido = None  # arquivo ilegível: o bloco sai com ressalva e a página publica
         if isinstance(lido, dict):
+            if bloco == "rp_por_ano" and not lido.get("ausente"):  # mesmos anos e as duas UG em toda OMDS (02/12/2026)
+                lido = gof_rp_por_ano.completar_anos(lido, cfg.rp_ano_inicial())
             dados[bloco] = lido
-            dados["meta"]["fontes"].append({"nome": bloco, "arquivo": Path(caminho).name, "sha256": sha256(caminho),
-                                            "data_dado": lido.get(data_campo)})
+            dados["meta"]["fontes"].append(fonte(bloco, caminho, lido.get(data_campo)))
         else:
             dados[bloco] = {"ausente": True, "ressalva": ressalva}
     # avisos do encerramento por OMDS e UG, recalculados a cada montagem (decisão do usuário de 26/11/2026, opção B)
@@ -307,12 +438,13 @@ def main(argv=None):
     if cfg.bloco_ligado("vedados_rpnp") and o.vedados and Path(o.vedados).exists():
         try:
             ved = json.load(open(o.vedados, encoding="utf-8"))
-            dados["meta"]["fontes"].append({"nome": "vedados_rpnp", "arquivo": Path(o.vedados).name,
-                                            "sha256": sha256(o.vedados), "data_dado": ved.get("data_dado")})
+            dados["meta"]["fontes"].append(fonte("vedados_rpnp", o.vedados, ved.get("data_dado")))
         except (OSError, ValueError):
             ved = None  # ilegível: o aviso 8 não sai e a página publica
     dados["avisos"] = gof_avisos.montar(hoje, cfg.exercicio(), dados.get("regua"), dados.get("liquidacao"), rp_ok,
                                         cfg.calendario(), gof_estado_tela.data_recolhimento(MARCOS_ENCERRAMENTO), ved)
+    dados["meta"]["commit"] = versao_codigo()
+    dados["meta"]["rodape"] = rodape(dados)
     s = Path(o.saida)
     s.mkdir(parents=True, exist_ok=True)
     (s / "dados.json").write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf-8")

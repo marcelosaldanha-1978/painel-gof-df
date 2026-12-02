@@ -13,8 +13,26 @@ function vigHTML(k){var V=k.vigencia;if(!V)return '';var como=V.lei_como?'<em>'+
  +'<span class="rl"><i>Vigência</i> · desde '+esc(V.inicio)+' · '+n(V.meses_corridos)+' de '+n(V.meses_total)+' meses</span>'+lim
  +(V.conferir?'<em class="cf">Conferir: '+esc(/^[A-ZÀ-Ú][a-zà-ú]/.test(V.conferir)?V.conferir.charAt(0).toLowerCase()+V.conferir.slice(1):V.conferir)+'</em>':'')+'</span>';}
 function sec(id,tid){var s=document.createElement("section");s.id=id;s.setAttribute("aria-labelledby",tid);mainEl.appendChild(s);return s;}
-// Lista no padrão Apple, agrupada por OMDS e UG: linha com a NE curta e o saldo; abaixo, favorecido e dados.
-function listaNE(L,f){var ON=Object.keys(NOME),G={},ord=[];L.forEach(function(x){var k=x.omds+'|'+x.ug;if(!G[k]){G[k]={o:x.omds,u:x.ug,n:0,s:0,r:[]};ord.push(k);}var y=f(x);G[k].n++;G[k].s+=y.v||0;G[k].r.push(y);});ord.sort(function(a,b){var A=G[a],B=G[b],i=ON.indexOf(A.o),j=ON.indexOf(B.o);return i!==j?i-j:(A.u<B.u?-1:1);});function lin(s){s=(s||[]).filter(function(z){return z;});return s.length?'<small>'+s.join(' · ')+'</small>':'';}return '<div class="avd lne">'+ord.map(function(k){var g=G[k];var cab='<span class="gl">'+esc(NOME[g.o]||g.o)+' · UG '+esc(g.u)+'<small>'+n(g.n)+' NE</small></span><span class="vg">'+rs(g.s)+'</span>';var rows=g.r.map(function(y){return '<div class="avr"><div class="avn"><span class="ne">'+esc(String(y.ne).slice(11))+'</span>'+lin(y.l1)+lin(y.l2)+'</div><span class="vl">'+rs(y.v)+'</span></div>';}).join('');return L.length>60?'<details class="lng"><summary class="avg">'+cab+'</summary>'+rows+'</details>':'<div class="avg">'+cab+'</div>'+rows;}).join('')+'</div>';}
+// Lista de NE recolhida, padrão Apple (02/12/2026): uma linha por NE, do maior saldo a liquidar para o menor; um toque
+// (ou Enter/Espaço) abre o detalhe, uma NE aberta por vez. <button aria-expanded aria-controls>; o detalhe só é montado
+// na 1ª abertura (549 NE não pesam no carregamento). rp = restos a pagar (inscrito, cancelado, bloqueado; sem dia de emissão).
+var LD={},nLD=0;
+function neCurta(ne){ne=String(ne||'');return ne.length>14?ne.slice(0,6)+'\u2026'+ne.slice(-8):ne;}
+function listaDisc(L,rp){var id='ld'+(++nLD),R=L.slice().sort(function(a,b){return (b.a_liquidar||0)-(a.a_liquidar||0)||(a.ne<b.ne?-1:1);});LD[id]={L:R,rp:rp};
+ return '<div class="nel" id="'+id+'">'+R.map(function(x,i){var p=id+'-'+i,cor=rp?'':(x.dias>90?'red':(x.dias>60?'orange':'')),meta=rp?'inscrito em '+esc(x.ano):n(x.dias)+'\u00a0dias';
+  return '<div class="ner"><button type="button" class="neb" id="'+p+'b" aria-expanded="false" aria-controls="'+p+'"><span class="nen">'+esc(neCurta(x.ne))+'</span><span class="neo">'+esc(NOME[x.omds]||x.omds)+'</span><span class="nef">'+esc(x.favorecido||'')+'</span><span class="ned '+cor+'">'+meta+'</span><span class="nev">'+rs(x.a_liquidar)+'</span><svg class="nec" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nep" id="'+p+'" role="region" aria-labelledby="'+p+'b"><div class="nei"></div></div></div>';}).join('')+'</div>';}
+function neDet(x,rp){function li(k,v){return v==null||v===''?'':'<div class="ndr"><dt>'+k+'</dt><dd>'+v+'</dd></div>';}
+ function vv(v){return v==null?null:rs(v);}
+ var din=rp?[li('Inscrito em',esc(x.ano)),li('Inscrito + reinscrito',vv(x.inscrito)),li('Liquidado',vv(x.liquidado)),li('Cancelado',vv(x.cancelado)),li('Bloqueado',vv(x.bloqueado))]
+  :[li('Emissão',esc(x.dia)),li('Dias desde a emissão','<span class="'+(x.dias>90?'red':(x.dias>60?'orange':''))+'">'+n(x.dias)+'</span>'),li('Empenhado',rs((x.a_liquidar||0)+(x.liquidado||0))),li('Liquidado',rs(x.liquidado))];
+ return '<div class="ndb"><p class="nob">'+(x.objeto?esc(x.objeto):'<i>objeto não disponível</i>')+'</p><dl class="ndl">'+li('NE',esc(x.ne))+li('OMDS · UG',esc(NOME[x.omds]||x.omds)+' · '+esc(x.ug))+li('Processo / chave',x.chave?esc(x.chave):null)+li('Modalidade',x.modalidade?esc(x.modalidade):null)+din.join('')+li('A liquidar','<b>'+rs(x.a_liquidar)+'</b>')+li('Favorecido',x.favorecido?esc(x.favorecido):'—')+li('Documento',x.documento?esc(x.documento):null)+'</dl></div>';}
+function neFecha(b,sem){var p=document.getElementById(b.getAttribute('aria-controls'));if(sem&&p){p.style.transition='none';requestAnimationFrame(function(){p.style.transition='';});}b.setAttribute('aria-expanded','false');b.parentNode.classList.remove('open');}
+document.addEventListener('click',function(ev){var b=ev.target&&ev.target.closest?ev.target.closest('.neb'):null;if(!b)return;var l=b.closest('.nel'),reg=l&&LD[l.id];if(!reg)return;
+ if(b.getAttribute('aria-expanded')==='true'){neFecha(b);return;}
+ // fecha a outra aberta sem animação e segura a linha tocada no mesmo lugar da tela
+ var y0=b.getBoundingClientRect().top;l.querySelectorAll('.neb[aria-expanded="true"]').forEach(function(o){neFecha(o,true);});var dy=b.getBoundingClientRect().top-y0;if(Math.abs(dy)>1)window.scrollBy(0,dy);
+ var p=document.getElementById(b.getAttribute('aria-controls')),k=p.id.split('-'),inn=p.firstChild;if(!inn.innerHTML)inn.innerHTML=neDet(reg.L[+k[1]],reg.rp);
+ b.setAttribute('aria-expanded','true');b.parentNode.classList.add('open');});
 var tb='style="width:100%;border-collapse:collapse;font-size:13px;min-width:560px"',th='style="text-align:right;padding:4px 6px;border-bottom:1px solid currentColor;white-space:nowrap"',td='style="text-align:right;padding:4px 6px;white-space:nowrap"',tl='style="text-align:left;padding:4px 6px"';
 var RP=D.rp_por_ano;
 if(RP!==undefined){var el=sec("rpano","trpano");
@@ -63,13 +81,13 @@ if(RP!==undefined){var el=sec("rpano","trpano");
     else if(comT.length===1)h+='<p class="rpn">Todo o saldo da OM está na UG '+esc(comT[0][0])+(PT.length>1?'; a UG '+PT.filter(function(z){return !tem(z[1]);}).map(function(z){return esc(z[0]);}).join(', ')+' não tem restos a pagar':'')+'.</p>';
     h+='</div></details></div>';}
    h+=(L.some(function(x){return x.excetuado>0.005;})?'<p class="note">Inclui saldo excetuado do cancelamento (Lei 14.133/2021, art. 105).</p>':'')+AL.filter(function(a){return a.omds===o;}).map(alertaRP).join("")+'</div>';});
-  if(RP.por_ne&&RP.por_ne.length){h+='<div class="card"><details><summary>Restos a pagar a liquidar por NE e favorecido ('+n(RP.por_ne.length)+' NE)</summary>'+listaNE(RP.por_ne,function(x){return {ne:x.ne,v:x.a_liquidar,l1:[esc(x.favorecido)],l2:['inscrito em '+esc(x.ano)]};})+'</details></div>';}}
+  if(RP.por_ne&&RP.por_ne.length){h+='<div class="card"><details><summary>Restos a pagar a liquidar por NE e favorecido ('+n(RP.por_ne.length)+' NE)</summary>'+listaDisc(RP.por_ne,true)+'</details></div>';}}
  el.innerHTML=h;if(nv)nv.innerHTML+='<a href="#rpano">Restos a pagar</a>';}
 var LQ=D.liquidacao;
 if(LQ&&LQ.por_ne){var el2=sec("aliqne","taliqne");
  var q='<p class="kicker">Execução do exercício · TG, contas 6229201xx</p><h2 id="taliqne">Empenhos a liquidar por favorecido</h2><p class="sub">Dados até '+dbr(LQ.data_dado)+'. CPF de pessoa física mascarado.</p>'+((LQ.ressalva_favorecido||(LQ.fonte_favorecido&&LQ.fonte_favorecido.ressalva))?'<p class="note orange">'+esc(LQ.ressalva_favorecido||LQ.fonte_favorecido.ressalva)+'</p>':'');
  if(!LQ.por_ne.length){q+='<div class="card"><p class="note">Nenhum empenho do exercício a liquidar.</p></div>';}
- else{q+='<div class="card"><details><summary>Ver as '+n(LQ.por_ne.length)+' NE</summary>'+listaNE(LQ.por_ne,function(x){var cor=x.dias>90?"red":(x.dias>60?"orange":"");return {ne:x.ne,v:x.a_liquidar,l1:[esc(x.favorecido||"—"),esc(x.documento||"")],l2:['emitida em '+esc(x.dia),'<span class="'+cor+'">'+n(x.dias)+' dias</span>',x.liquidado>0.005?'liquidado '+rs(x.liquidado):'']};})+'</details></div>';}
+ else{q+='<div class="card"><details><summary>Ver as '+n(LQ.por_ne.length)+' NE</summary>'+listaDisc(LQ.por_ne,false)+'</details></div>';}
  el2.innerHTML=q;if(nv)nv.innerHTML+='<a href="#aliqne">A liquidar por favorecido</a>';}
 var CT=D.contratos;
 if(CT!==undefined){var ec=sec("contratos","tcontratos");
@@ -88,10 +106,7 @@ if(CT!==undefined){var ec=sec("contratos","tcontratos");
    c+='</div>';});}
  ec.innerHTML=c;if(nv)nv.innerHTML+='<a href="#contratos">Contratos</a>';}
 })();
-// rodapé conforme o favorecido (config dados_pessoais.favorecido): a frase «sem dado pessoal» só vale sem ele
-(function(){function tem(L){return (L||[]).some(function(r){return r&&r.favorecido!==undefined;});}
-var lq=(D.liquidacao||{}).por_ne,rp=(D.rp_por_ano||{}).por_ne,rd=document.getElementById("rodape");
-if(rd&&(tem(lq)||tem(rp)))rd.innerHTML=rd.innerHTML.replace("Sem dado pessoal por construção.","Favorecido identificado só nas listas por NE; CPF de pessoa física mascarado.");})();
+// a frase de dado pessoal do rodapé vem do config (meta.rodape.dado_pessoal, gof_config.frase_dado_pessoal)
 
 // celular: tabela larga vira lista empilhada (padrão Apple), rótulos do cabeçalho
 (function(){if(window.innerWidth>700)return;document.querySelectorAll('main table').forEach(function(t){var w=t.parentElement;if(t.scrollWidth<=w.clientWidth+2)return;var H=[].map.call(t.querySelectorAll('thead th'),function(x){return x.textContent;});t.classList.add('pilha');t.querySelectorAll('tbody tr').forEach(function(r){[].forEach.call(r.children,function(c,i){if(i>0)c.setAttribute('data-l',H[i]||'');});});});})();

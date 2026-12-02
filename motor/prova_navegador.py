@@ -59,6 +59,23 @@ def main(argv=None):
                 falhas.append("%dpx: menos de %d UG (%d OMDS x UG 160 e 167) no bloco das OMDS" % (largura, N_UG, N_OMDS))
             if not pg.evaluate("document.getElementById('status').textContent.includes('Fonte:')"):
                 falhas.append("%dpx: cabeçalho sem a fonte dos dados" % largura)
+            # rodapé desenhado de meta.rodape (P-021, 02/12/2026): frase de dado pessoal e versão com o commit
+            if not pg.evaluate("(function(){var r=(JSON.parse(document.getElementById('dados').textContent).meta||{}).rodape;"
+                               "var t=document.getElementById('rodape').textContent;"
+                               "return !!r&&t.includes(r.dado_pessoal)&&t.includes(r.versao);})()"):
+                falhas.append("%dpx: rodapé não traz a frase de dado pessoal e a versão de meta.rodape" % largura)
+            # lista de NE recolhida (02/12/2026): a 1ª linha abre no clique e o detalhe aparece
+            if pg.evaluate("document.querySelectorAll('.neb').length"):
+                pg.evaluate("document.querySelectorAll('.nel').forEach(function(l){var d=l.closest('details');if(d)d.open=true;})")
+                b = pg.locator(".neb").first
+                b.click()
+                aberta = b.get_attribute("aria-expanded") == "true"
+                det = pg.locator("#" + b.get_attribute("aria-controls")).inner_text()
+                if not aberta or "A liquidar" not in det:
+                    falhas.append("%dpx: a linha da NE não abre o detalhe no clique" % largura)
+                sw, cw = pg.evaluate("[document.documentElement.scrollWidth, document.documentElement.clientWidth]")
+                if sw > cw:
+                    falhas.append("%dpx: rolagem lateral com a NE aberta (%d > %d)" % (largura, sw, cw))
             ctx.close()
         nav.close()
     if falhas:

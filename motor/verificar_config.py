@@ -31,7 +31,7 @@ RE_UG = re.compile(r"16[07]\d{3}")
 RE_UASG = re.compile(r"\d{6}")
 RE_SHA = re.compile(r"[0-9a-f]{64}")
 OBRIGATORIOS = ("id", "nome", "sigla", "exercicio", "calendario", "omds", "blocos", "textos")
-TEXTOS = ("titulo_pagina", "eyebrow", "titulo")
+TEXTOS = ("titulo_pagina", "titulo")  # a linha acima do título sai do config (gof_config.eyebrow, 02/12/2026)
 PAPEIS = {"UGE", "UGR", "ambos"}
 # bloco ligado -> arquivos de dados que ele exige (relativos à raiz do repositório)
 DADOS_DO_BLOCO = {
@@ -184,6 +184,13 @@ def verificar(caminho, hoje=None, raiz_dados=None, avisos=None):
             erros.append("dados_pessoais deve ser objeto com «favorecido» booleano")
         elif dp.get("cpf") not in (None, "mascarado"):
             erros.append("dados_pessoais.cpf só aceita «mascarado»: a página é pública e CPF inteiro não sai (%r)" % dp.get("cpf"))
+    # ano inicial da tabela de restos a pagar e limiar da nota de concentração (opcionais, 02/12/2026)
+    ai = om.get("rp_ano_inicial")
+    if ai is not None and (not isinstance(ai, int) or isinstance(ai, bool) or not 2000 <= ai <= exercicio):
+        erros.append("rp_ano_inicial deve ser um ano inteiro entre 2000 e o exercício (%r)" % ai)
+    lim = om.get("concentracao_limiar_pct")
+    if lim is not None and (not isinstance(lim, (int, float)) or isinstance(lim, bool) or not 0 < lim < 100):
+        erros.append("concentracao_limiar_pct deve ser número entre 0 e 100 (%r)" % lim)
     # brasões (opcional)
     if om.get("brasoes") and not cfg._resolver(p.parent, om["brasoes"]).exists():
         erros.append("brasões não encontrados: %s" % om["brasoes"])

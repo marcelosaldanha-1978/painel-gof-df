@@ -140,6 +140,35 @@ def pasta_ponte(caminho=None):
     return (om.get("assinaturas_tg") or {}).get("pasta_drive") or PASTA_PONTE_PADRAO
 
 
+def nome_ponte(cfg=None):
+    """Nome da ponte do TG da OM (Apps Script; `assinaturas_tg.ponte`), citado nas fontes do rodapé. Sem o campo: None."""
+    return ((cfg if isinstance(cfg, dict) else carregar(cfg)).get("assinaturas_tg") or {}).get("ponte")
+
+
+def nome_assinatura(chave, cfg=None):
+    """Nome completo da assinatura do TG (`prefixo_assunto` + `assinaturas_tg.relatorios[chave]`), como está no TG da OM.
+    Sem o relatório no config: None (o rodapé não cita nome que o config não tenha)."""
+    a = (cfg if isinstance(cfg, dict) else carregar(cfg)).get("assinaturas_tg") or {}
+    nome = (a.get("relatorios") or {}).get(chave)
+    return (a.get("prefixo_assunto") or "") + nome if nome else None
+
+
+def nomes_do_config(cfg=None):
+    """Todos os nomes de assinatura e de ponte que o config declara (o portão do rodapé só aceita estes)."""
+    a = (cfg if isinstance(cfg, dict) else carregar(cfg)).get("assinaturas_tg") or {}
+    out = {nome_assinatura(k, cfg) for k in (a.get("relatorios") or {})}
+    if a.get("ponte"):
+        out.add(a["ponte"])
+    return out
+
+
+def frase_dado_pessoal(cfg=None):
+    """Frase do rodapé sobre dado pessoal, gerada do config (`dados_pessoais`; padrão de todos os painéis, 02/12/2026)."""
+    if dados_pessoais(cfg)["favorecido"]:
+        return "Favorecido identificado; CPF de pessoa física mascarado."
+    return "Sem dado pessoal por construção."
+
+
 def omds(cfg=None):
     """Lista de OMDS na ordem de exibição."""
     cfg = cfg or carregar()
@@ -208,6 +237,32 @@ def janela(nome, padrao=None, cfg=None):
 
 def texto(nome, padrao="", cfg=None):
     return ((cfg or carregar()).get("textos") or {}).get(nome, padrao)
+
+
+def eyebrow(cfg=None):
+    """Linha acima do título, igual para toda OM (pedido do usuário, 02/12/2026): «<sigla> · <N> OMDS · <N> UG (160 e 167)».
+    Calculada do config (sigla, OMDS e UG); o antigo `textos.eyebrow` não é mais lido."""
+    c = cfg or carregar()
+    os_ = omds(c)
+    n_ug = len(ug_para_chave_intercalado(c))
+    tipos = "160 e 167" if any(o.get("ug167") for o in os_) else "160"
+    return "%s · %d OMDS · %d UG (%s)" % (c.get("sigla") or c.get("id", "").upper(), len(os_), n_ug, tipos)
+
+
+def rp_ano_inicial(cfg=None):
+    """Primeiro ano de inscrição que a tabela de restos a pagar mostra em toda OMDS, mesmo zerado (`rp_ano_inicial`).
+    Sem o campo: None (só os anos que vierem no dado)."""
+    v = (cfg or carregar()).get("rp_ano_inicial")
+    return int(v) if v is not None else None
+
+
+LIMIAR_CONCENTRACAO_PADRAO = 40.0
+
+
+def limiar_concentracao(cfg=None):
+    """% do total acima do qual uma única NE ganha a nota «sem a NE…» nos cartões do resumo (`concentracao_limiar_pct`)."""
+    v = (cfg or carregar()).get("concentracao_limiar_pct")
+    return float(v) if v is not None else LIMIAR_CONCENTRACAO_PADRAO
 
 
 def referencia_regional(cfg=None):
