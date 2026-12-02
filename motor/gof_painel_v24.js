@@ -84,11 +84,84 @@ if(RP!==undefined){var el=sec("rpano","trpano");
    h+=(L.some(function(x){return x.excetuado>0.005;})?'<p class="note">Inclui saldo excetuado do cancelamento (Lei 14.133/2021, art. 105).</p>':'')+AL.filter(function(a){return a.omds===o;}).map(alertaRP).join("")+'</div>';});
   if(RP.por_ne&&RP.por_ne.length){h+='<div class="card"><details><summary>Restos a pagar a liquidar por NE e favorecido ('+n(RP.por_ne.length)+' NE)</summary>'+listaDisc(RP.por_ne,true)+'</details></div>';}}
  el.innerHTML=h;if(nv)nv.innerHTML+='<a href="#rpano">Restos a pagar</a>';}
+// triagem dos empenhos a liquidar (02/12/2026): onde está o saldo, o que pede ação, as NE que decidem o número, cada OMDS
+function triagemLQ(LQ){
+ var P=LQ.por_ne,TT=LQ.total||{},PO=LQ.por_omds||{},T=0,F={};
+ P.forEach(function(x){T+=x.a_liquidar||0;F[x.documento||x.favorecido||"?"]=1;});
+ if(!(T>0.005))return '<div class="card"><p class="note">'+n(P.length)+' NE na lista, sem saldo a liquidar.</p>'+'<details><summary>Ver as '+n(P.length)+' NE</summary>'+listaDisc(P,false)+'</details></div>';
+ function sm(L){return L.reduce(function(s,x){return s+(x.a_liquidar||0);},0);}
+ function mi(v){return "R$ "+(v/1e6).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+" mi";}
+ function vc(v){return v>=1e5?mi(v):v>=1e3?"R$ "+Math.round(v/1e3).toLocaleString("pt-BR")+" mil":rs(v);}
+ function p0(v){return v>0&&v<0.5?"<1%":Math.round(v).toLocaleString("pt-BR")+"%";}
+ function fx(d){return d<=30?0:d<=60?1:d<=90?2:3;}
+ function cd(d){return d>90?"red":(d>60?"orange":"");}
+ function parada(x){return x.dias>60&&!(x.liquidado>0.005);}
+ function vence(x){return x.dias>=63&&x.dias<=90;}
+ function curto(s,k){s=String(s||"").replace(/\s+(LTDA|S\.?A|EIRELI|ME)\.?$/i,"").trim();return s.length>k?s.slice(0,k-1)+"…":s;}
+ function obj(o){o=String(o||"");var c=o.match(/(?:CTT|CONTRATO)\s*N?\S{0,2}\s*(\d+\/\d{4})/i);
+  var t=o.replace(/^[\s\d.]+-\s*/,"").replace(/\s+/g," ").trim();t=t.length>64?t.slice(0,62).replace(/\s\S*$/,"")+"…":t;
+  return esc(t)+(c&&t.indexOf(c[1])<0?' · Ctt '+esc(c[1]):'');}
+ function bra(o,cls){var b=brasao(o,cls);return b?b.replace(/alt="[^"]*"/,'alt=""'):(cls==="brn"?'<i class="lqsb"></i>':'');}
+ var IL=["até 30 dias","31 a 60","61 a 90","mais de 90"];
+ function idade(L){var b=[0,0,0,0],q=[0,0,0,0];L.forEach(function(x){var i=fx(x.dias);b[i]+=x.a_liquidar||0;q[i]++;});return {v:b,q:q};}
+ function barra(sg,t,alto){return '<div class="lqb'+(alto>=20?' lqbg':'')+'" role="img" aria-label="'+esc(sg.filter(function(s){return s.v>0;}).map(function(s){return s.l+' '+p0(100*s.v/t);}).join(', '))+'">'+sg.map(function(s){return s.v>0?'<span class="'+s.k+'" style="flex:'+(s.v/t).toFixed(5)+' 1 0">'+(alto>=20&&s.v/t>=0.12?p0(100*s.v/t):'')+'</span>':'';}).join('')+'</div>';}
+ function legenda(sg,t){return '<div class="lql">'+sg.map(function(s){return '<div><i class="'+s.k+'"></i><span>'+esc(s.l)+'</span><b>'+vc(s.v)+'</b><small>'+(s.q!=null?n(s.q)+' NE · ':'')+p0(100*s.v/t)+'</small></div>';}).join('')+'</div>';}
+ var G=P.filter(function(x){return x.a_liquidar>=1e6;}).sort(function(a,b){return b.a_liquidar-a.a_liquidar;}),M=G[0],vG=sm(G);
+ var VIR=P.filter(vence),CAU=P.filter(function(x){return x.a_liquidar<1e4;}),PAR=P.filter(parada);
+ var TO={};P.forEach(function(x){TO[x.omds]=(TO[x.omds]||0)+(x.a_liquidar||0);});
+ var OM=Object.keys(TO).filter(function(o){return TO[o]>0;}).sort(function(a,b){return TO[b]-TO[a];});
+ function porOM(L){return '<ul class="lqo">'+OM.map(function(o){var l=L.filter(function(x){return x.omds===o;});
+  return '<li>'+bra(o,"brn")+'<span>'+esc(o)+'</span><b>'+(l.length?vc(sm(l)):'—')+'</b><small>'+n(l.length)+' NE</small></li>';}).join('')+'</ul>';}
+ var h='';
+ // 1. onde está o saldo
+ h+='<div class="card"><p class="lbl">Saldo a liquidar</p><p class="big" style="margin:0">'+mi(T)+'</p><p class="note" style="margin:8px 0 0">'+n(P.length)+' NE · '+n(Object.keys(F).length)+' favorecidos · '+pc(TT.pct_liquidado)+' do empenhado já liquidado</p>';
+ var SZ=[];
+ if(M&&M.a_liquidar/T>=0.25){SZ.push({v:M.a_liquidar,q:1,l:'NE '+neCurta(M.ne).slice(-6).replace(/^0+/,"")+' ('+curto(M.favorecido,18)+')',k:'lqz0'});SZ.push({v:vG-M.a_liquidar,q:G.length-1,l:'outras NE acima de R$ 1 mi',k:'lqz1'});}
+ else SZ.push({v:vG,q:G.length,l:'NE acima de R$ 1 mi',k:'lqz0'});
+ SZ.push({v:T-vG,q:P.length-G.length,l:'demais NE',k:'lqz2'});
+ h+='<p class="lqh">Por tamanho da NE</p>'+barra(SZ,T,24)+legenda(SZ,T);
+ var I=idade(P),SI=I.v.map(function(v,i){return {v:v,q:I.q[i],l:IL[i],k:'lqi'+i};});
+ h+='<p class="lqh">Por idade, em dias desde a emissão</p>'+barra(SI,T,24)+legenda(SI,T)+'</div>';
+ // 2. o que pede ação
+ h+='<div class="card"><h3 class="lq3">O que pede ação</h3><div class="lqa">';
+ h+='<div class="ug"><p class="lbl red">Parado</p><p class="mid red">'+mi(sm(PAR))+'</p><p class="lqx">'+n(PAR.length)+' NE com mais de 60 dias e nada liquidado</p>'+porOM(PAR)+'</div>';
+ var ate=(function(){var d=new Date(String(LQ.data_dado||"").slice(0,10)+"T12:00:00");if(isNaN(d.getTime()))return "";d.setDate(d.getDate()+28);return ("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2);})();
+ h+='<div class="ug"><p class="lbl orange">Vence em 4 semanas</p><p class="mid orange">'+mi(sm(VIR))+'</p><p class="lqx">'+n(VIR.length)+' NE passam de 90 dias '+(ate?'até '+ate:'nas próximas 4 semanas')+'</p>'+porOM(VIR)+'</div>';
+ h+='<div class="ug"><p class="lbl">Resíduo</p><p class="mid">'+n(CAU.length)+' NE</p><p class="lqx">abaixo de R$ 10 mil, somam '+vc(sm(CAU))+': liquidar ou anular antes da virada</p>'+porOM(CAU)+'</div>';
+ h+='</div></div>';
+ // 3. as NE que decidem o número
+ if(G.length){h+='<div class="card"><h3 class="lq3">As '+n(G.length)+' NE que decidem o número</h3><p class="lqx" style="margin:4px 0 10px">Acima de R$ 1 mi: '+pc(100*vG/T)+' do saldo.</p>';
+  var lin=function(x){var tg=[];if(parada(x))tg.push('<span class="tag red">parada</span>');else if(vence(x))tg.push('<span class="tag orange">vence em 4 semanas</span>');
+   if(x.liquidado>0.005)tg.push('<span class="tag gray">liquidada em parte</span>');if(x.dias<=7)tg.push('<span class="tag blue">recente</span>');
+   return '<div class="ngr"><span class="gn">'+bra(x.omds,"brn")+'<span>'+esc(neCurta(x.ne))+'</span></span><span class="gf"><b>'+esc(curto(x.favorecido,40))+'</b>'+tg.join('')+'<small>'+obj(x.objeto)+'</small></span><span class="gv">'+mi(x.a_liquidar)+'</span><span class="gd '+cd(x.dias)+'">'+n(x.dias)+' dias</span></div>';};
+  h+='<div class="ngl">'+G.slice(0,6).map(lin).join('')+'</div>';
+  if(G.length>6)h+='<details><summary>Mais '+n(G.length-6)+' NE acima de R$ 1 mi</summary><div class="ngl">'+G.slice(6).map(lin).join('')+'</div></details>';
+  h+='</div>';}
+ // 4. cada OMDS
+ h+='<div class="ugs lqm3">';
+ OM.forEach(function(o){var L=P.filter(function(x){return x.omds===o;}),t=sm(L);
+  var f={},nm={};L.forEach(function(x){var k=x.documento||x.favorecido;f[k]=(f[k]||0)+x.a_liquidar;nm[k]=x.favorecido;});
+  var top=Object.keys(f).sort(function(a,b){return f[b]-f[a];}).slice(0,3),v3=top.reduce(function(s,k){return s+f[k];},0);
+  var vir=L.filter(vence),ve=L.filter(function(x){return x.dias>90;}),pa=L.filter(parada),ug=L.filter(function(x){return /^\d{6}$/.test(x.documento||"");});
+  var dg=v3/t>=0.9&&top.length>1?['blue','Concentrado: '+n(top.length)+' favorecidos têm '+p0(100*v3/t)]:sm(vir)/t>=0.25?['orange','Vence em 4 semanas: '+p0(100*sm(vir)/t)+' do saldo']:ve.length/L.length>=0.3?['red','Estoque antigo: '+n(ve.length)+' NE com mais de 90 dias']:['gray','Sem traço dominante'];
+  var J=idade(L);
+  h+='<div class="card lqm"><div class="lqmh">'+bra(o,"brm")+'<div><h3>'+esc(o)+'</h3><p>'+n(L.length)+' NE · '+n(Object.keys(f).length)+' favorecidos</p></div><b>'+mi(t)+'</b></div>';
+  h+='<span class="tag '+dg[0]+'">'+esc(dg[1])+'</span>'+barra(J.v.map(function(v,i){return {v:v,l:IL[i],k:'lqi'+i};}),t,20);
+  h+='<p class="lqh">Maiores favorecidos</p>'+top.map(function(k){return '<div class="kv lqf"><span>'+esc(curto(nm[k],30))+'</span><b>'+vc(f[k])+'</b></div>';}).join('');
+  h+='<p class="lqh">Atenção</p>';
+  h+='<div class="kv"><span>Parado</span><b class="'+(pa.length?'red':'zero')+'">'+vc(sm(pa))+'<small>'+n(pa.length)+' NE</small></b></div>';
+  h+='<div class="kv"><span>Vence em 4 semanas</span><b class="'+(vir.length?'orange':'zero')+'">'+vc(sm(vir))+'<small>'+n(vir.length)+' NE</small></b></div>';
+  h+='<div class="kv"><span>Mais de 90 dias</span><b class="'+(ve.length?'red':'zero')+'">'+vc(sm(ve))+'<small>'+n(ve.length)+' NE</small></b></div>';
+  if(ug.length)h+='<p class="note">'+n(ug.length)+' NE ('+vc(sm(ug))+') têm uma UG como favorecida.</p>';
+  h+='</div>';});
+ h+='</div>';
+ h+='<div class="card"><details style="margin:0"><summary>Ver as '+n(P.length)+' NE</summary>'+listaDisc(P,false)+'</details><p class="note">Idade em dias corridos desde a emissão da NE; um reforço conta do zero. «Parada»: mais de 60 dias sem nenhuma liquidação. «Vence em 4 semanas»: entre 63 e 90 dias; a NE sem liquidação nessa faixa conta nos dois quadros.</p></div>';
+ return h;}
 var LQ=D.liquidacao;
 if(LQ&&LQ.por_ne){var el2=sec("aliqne","taliqne");
  var q='<p class="kicker">Execução do exercício · TG, contas 6229201xx</p><h2 id="taliqne">Empenhos a liquidar por favorecido</h2><p class="sub">Dados até '+dbr(LQ.data_dado)+'. CPF de pessoa física mascarado.</p>'+((LQ.ressalva_favorecido||(LQ.fonte_favorecido&&LQ.fonte_favorecido.ressalva))?'<p class="note orange">'+esc(LQ.ressalva_favorecido||LQ.fonte_favorecido.ressalva)+'</p>':'');
  if(!LQ.por_ne.length){q+='<div class="card"><p class="note">Nenhum empenho do exercício a liquidar.</p></div>';}
- else{q+='<div class="card"><details><summary>Ver as '+n(LQ.por_ne.length)+' NE</summary>'+listaDisc(LQ.por_ne,false)+'</details></div>';}
+ else{q+=triagemLQ(LQ);}
  el2.innerHTML=q;if(nv)nv.innerHTML+='<a href="#aliqne">A liquidar por favorecido</a>';}
 var CT=D.contratos;
 if(CT!==undefined){var ec=sec("contratos","tcontratos");
