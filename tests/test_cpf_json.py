@@ -51,3 +51,12 @@ def test_recalcular_so_com_a_variavel(monkeypatch):
     assert not cfg.recalcular()
     monkeypatch.setenv("GOF_RECALCULAR", "1")
     assert cfg.recalcular()
+
+
+def test_portao_da_pagina_conta_so_cpf_com_dv():
+    """Favorecido liberado: código de 11 dígitos do texto da NE (DV inválido) passa; CPF com DV válido reprova."""
+    import verificar_saida as vs
+    assert not vs.cpf_pontuado_com_dv("ITEM 123.456.789-00 DO CATALOGO")
+    assert vs.cpf_pontuado_com_dv("PAGTO A 529.982.247-25")
+    assert vs.cpf_inteiro_em_json({"rp_por_ano": {"por_ne": [{"objeto": "COD 12345678900"}]}}) == []
+    assert vs.cpf_inteiro_em_json({"rp_por_ano": {"por_ne": [{"objeto": "MEI 52998224725"}]}}) == ["/rp_por_ano/por_ne[]/objeto"]
