@@ -32,7 +32,7 @@ function texto(arquivo) {
     return c.toString('utf16le');
   }
   if (b.length >= 3 && b[0] === 0xef && b[1] === 0xbb && b[2] === 0xbf) return b.slice(3).toString('utf8');
-  return b.toString('latin1');
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(b); } catch (e) { return b.toString('latin1'); }  // como ponteTGTexto_ v1.3
 }
 
 function parseCsv(t, sep) {
