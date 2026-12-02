@@ -405,7 +405,8 @@ def main(argv=None):
             print("RP_POR_ANO: nenhum arquivo rpnp_por_ne na pasta; vigente (%s) mantido" % ant.get("data_dado"))
             return 2
         data_dado = pt.dia_util_anterior(dt.date.fromisoformat(entrega)).isoformat()
-        if data_dado <= (ant.get("data_dado") or ""):
+        vig = ant.get("data_dado") or ""
+        if data_dado < vig or (data_dado == vig and not cfg.recalcular()):
             print("RP_POR_ANO: arquivo de %s não é mais novo que o vigente; nada a fazer" % entrega)
             return 0
         nome = next(n for n in arqs if RE_ARQ.match(n) and n.startswith(entrega + "_"))

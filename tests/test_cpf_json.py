@@ -43,3 +43,11 @@ def test_hash_nunca_e_tocado_e_hifen_entre_grupos_conta():
     assert cfg.mascarar_cpf_dv(frase) == "sha256 %s e CPF ***.982.247-**" % h
     assert vs.cpf_inteiro_em_json({"meta": {"sha256": h}}) == []
     assert vs.cpf_inteiro_em_json({"x": "529-982-247-25"}) == ["/x"]
+
+
+def test_recalcular_so_com_a_variavel(monkeypatch):
+    """Disparo manual «recalcular»: só com GOF_RECALCULAR=1."""
+    monkeypatch.delenv("GOF_RECALCULAR", raising=False)
+    assert not cfg.recalcular()
+    monkeypatch.setenv("GOF_RECALCULAR", "1")
+    assert cfg.recalcular()

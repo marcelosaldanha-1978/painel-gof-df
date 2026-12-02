@@ -11,6 +11,10 @@ on:
     - cron: '33 15 * * *'  # 12:33 BRT
   workflow_dispatch:
     inputs:
+      recalcular:
+        description: 'Refazer liquidação e restos a pagar com os dados do mesmo dia (true/false)'
+        required: false
+        default: 'false'
       portal_desde:
         description: 'Carga inicial do Portal desde esta data (AAAA-MM-DD); vazio = janela de 10 dias uteis'
         required: false
@@ -29,6 +33,9 @@ jobs:
   montar:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    env:
+      # disparo manual «recalcular»: refaz liquidação e restos a pagar com dados do mesmo dia (gof_config.recalcular)
+      GOF_RECALCULAR: ${{ inputs.recalcular == 'true' && '1' || '' }}
     permissions:
       contents: write  # grava dados/painel no main (historico das montagens)
     outputs:
