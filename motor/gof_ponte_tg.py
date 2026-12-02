@@ -273,7 +273,7 @@ def main(argv=None):
             print("PONTE: nenhum par completo na pasta %s; extrato vigente %s mantido" % (cfg.pasta_ponte(), data_vigente))
             return 2
         data_exec = dia_util_anterior(dt.date.fromisoformat(entrega)).isoformat()
-        if data_exec <= data_vigente:
+        if data_exec < data_vigente or (data_exec == data_vigente and not cfg.recalcular()):
             print("PONTE: par de %s (dados até %s) não é mais novo que o vigente (%s); nada a fazer" % (entrega, data_exec, data_vigente))
             return 0
         brutos = {k: _get("https://www.googleapis.com/drive/v3/files/%s?alt=media" % arquivos["%s_%s.tsv" % (entrega, k)], tok)

@@ -90,6 +90,13 @@ def mascarar_cpf(texto, modo="mascarado"):
     return _RE_CPF.sub(lambda m: "***.%s.%s-**" % (m.group(2), m.group(3)), str(texto))
 
 
+def recalcular():
+    """Disparo manual «recalcular» (02/12/2026): refaz os blocos com dados do MESMO dia do vigente (ex.: depois de mudar
+    o código ou a ponte regravar o par). Nunca volta para dado mais velho."""
+    import os
+    return os.environ.get("GOF_RECALCULAR", "").strip() == "1"
+
+
 def cpf_valido(digitos):
     """11 dígitos com os dois dígitos verificadores de CPF certos (sequência repetida não conta)."""
     d = [int(c) for c in re.sub(r"\D", "", str(digitos))]
