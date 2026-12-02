@@ -66,10 +66,9 @@ SEP_CPF = r"[\s.\u2013\u2014]?"          # espaço, ponto ou travessão entre os
 SEP_DV = r"[\s.\-\u2013\u2014/]?"        # antes do dígito verificador, também hífen e barra
 _RE_CPF = re.compile(r"(?<![\d*])(\d{3})" + SEP_CPF + r"(\d{3})" + SEP_CPF + r"(\d{3})" + SEP_DV + r"(\d{2})(?![\d*])")
 # texto de fora (TG, PNCP, contratos): só vale com o DV de CPF conferido (mascarar_cpf_dv). Entre os grupos, até 2
-# separadores (espaço, ponto, hífen, travessões, sinal de menos, barra, sublinhado ou vírgula); antes do DV os mesmos,
-# menos a vírgula (valor em reais «123.456.789,01» não é CPF). Ampliado em 02/12/2026 (auditoria do portão, LOG-148).
-SEP_LARGO = r"[\s.\-‐‑‒–—−/_,]{0,2}"
-SEP_LARGO_DV = r"[\s.\-‐‑‒–—−/_]{0,2}"
+# separadores (espaço, ponto, hífen, travessões, sinal de menos, barra ou sublinhado). Vírgula nunca: «123.456.789,01» e
+# «123,456,789.01» são valores, não CPF (auditoria às cegas de 02/12/2026). Ampliado em 02/12/2026 (LOG-148).
+SEP_LARGO = SEP_LARGO_DV = r"[\s.\-‐‑‒–—−/_]{0,2}"
 _RE_CPF_LARGO = re.compile(r"(?<![\d*])(\d{3})" + SEP_LARGO + r"(\d{3})" + SEP_LARGO + r"(\d{3})" + SEP_LARGO_DV
                            + r"(\d{2})(?![\d*])")
 # hash (md5, sha1, sha256…) guardado como texto e imagem embutida (data:…;base64): nunca são CPF e não podem ser

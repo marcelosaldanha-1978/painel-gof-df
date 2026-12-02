@@ -65,7 +65,7 @@ def test_portao_da_pagina_conta_so_cpf_com_dv():
     assert vs.cpf_inteiro_em_json({"rp_por_ano": {"por_ne": [{"objeto": "MEI 52998224725"}]}}) == ["/rp_por_ano/por_ne[]/objeto"]
 
 
-@pytest.mark.parametrize("forma", ["529  982  247 25", "529/982/247/25", "529_982_247_25", "529,982,247-25",
+@pytest.mark.parametrize("forma", ["529  982  247 25", "529/982/247/25", "529_982_247_25",
                                    "529−982−247−25", "529.982.247.-25", "529‑982‑247-25",
                                    "529.982.247 -25"])
 def test_separadores_raros_sao_cpf(forma):
@@ -77,6 +77,7 @@ def test_separadores_raros_sao_cpf(forma):
 def test_valor_em_reais_nao_e_cpf():
     """Vírgula antes dos 2 últimos dígitos é centavo: «R$ 529.982.247,25» fica como está."""
     assert not cfg.tem_cpf_inteiro("R$ 529.982.247,25")
+    assert not cfg.tem_cpf_inteiro("US$ 529,982,247.25") and not cfg.tem_cpf_inteiro("529,982,247-25")
     assert cfg.mascarar_cpf_dv("R$ 529.982.247,25") == "R$ 529.982.247,25"
 
 
