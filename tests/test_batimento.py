@@ -11,11 +11,14 @@ AGORA = dt.datetime(2026, 12, 3, 7, 10, tzinfo=gp.BRT)
 
 
 def test_valida_e_corta_campos():
-    d = gb.validar(json.dumps({"om": "DF", "hora": "2026-12-03 06:41", "estado": "OK", "nivel": "OK", "extra": "x"}).encode())
-    assert d == {"om": "DF", "versao": "", "hora": "2026-12-03 06:41", "estado": "OK", "nivel": "OK", "detalhe": ""}
+    d = gb.validar(json.dumps({"om": "DF", "hora": "2026-12-03 06:41", "estado": "OK", "nivel": "OK", "extra": "x",
+                               "detalhe": "2026-12-03_regua_por_ug.csv"}).encode())
+    assert d == {"om": "DF", "versao": "", "hora": "2026-12-03 06:41", "estado": "OK", "nivel": "OK"}  # detalhe não vai ao público
 
 
-@pytest.mark.parametrize("bruto", [b"{}", b'{"hora": "03/12 06:41", "estado": "OK"}', b'{"hora": "2026-12-03 06:41"}', b"[1]"])
+@pytest.mark.parametrize("bruto", [b"{}", b'{"hora": "03/12 06:41", "estado": "OK"}', b'{"hora": "2026-12-03 06:41"}', b"[1]",
+                                   b'{"hora": "2026-12-03 06:41", "estado": "<script>"}',
+                                   b'{"hora": "2026-12-03 06:41", "estado": "OK", "nivel": "x"}'])
 def test_batimento_invalido_recusado(bruto):
     with pytest.raises(ValueError):
         gb.validar(bruto)
@@ -25,7 +28,7 @@ def test_meta_e_frase_em_dia(tmp_path):
     p = tmp_path / "estado.json"
     p.write_text(json.dumps({"hora": "2026-12-03 06:41", "estado": "OK", "nivel": "OK"}), encoding="utf-8")
     vg = gp.vigia_meta(p, AGORA)
-    assert vg["atrasado"] is False and vg["idade_horas"] == 0.5
+    assert vg == {"hora": "2026-12-03 06:41", "estado": "OK", "nivel": "OK", "atrasado": False}
     assert gp.texto_vigia(vg) == "Vigia da ponte: última conferência em 03/12/2026 às 06h41 (OK)."
 
 
@@ -49,3 +52,10 @@ def test_rodape_leva_a_frase_e_a_pagina_a_desenha():
     assert rd["vigia"] in vr.textos(rd)
     modelo = (gp.Path(gp.__file__).parent / "gof_painel_modelo.html").read_text(encoding="utf-8")
     assert "RD.vigia" in modelo and "vigia-atraso" in modelo
+
+
+def test_estados_iguais_aos_da_ponte():
+    import re
+    gs = (gp.Path(gp.__file__).parents[1] / "ponte" / "PonteTG.gs").read_text(encoding="utf-8")
+    bloco = gs.split("var PONTE_TG_ESTADOS = {", 1)[1].split("};", 1)[0]
+    assert sorted(re.findall(r"^  ([A-Z_]+):", bloco, re.M)) == sorted(gb.ESTADOS)

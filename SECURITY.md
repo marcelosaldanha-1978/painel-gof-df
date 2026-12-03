@@ -87,7 +87,7 @@ O código é o mesmo nos dois painéis (este repositório é o padrão; o [paine
 | **Repúdio** | não saber quem publicou o quê | cada montagem que muda dados grava um commit do bot com o id da execução; `SHA256SUMS` por dia em `dados/painel/<data>/`; resumo da execução no Actions | os commits não são assinados; o `SHA256SUMS` prova integridade, não autoria, porque fica no mesmo repositório; o resumo some com a retenção dos logs |
 | **Vazamento** | CPF inteiro na página; segredo no código; chave lida por código malicioso | máscara na ponte e no motor; `verificar_saida.py` (portão 5); varredura de segredos do GitHub com bloqueio no push | o favorecido autorizado fica no histórico público, por decisão do responsável; dependência comprometida no job da montagem (ver «Riscos aceitos») |
 | **Indisponibilidade** | TG, Drive, Contratos.gov.br ou GitHub fora do ar | fonte que falha mantém o arquivo anterior; portão reprovado mantém a página anterior; agenda de reserva; vigia dentro da ponte do Apps Script (de hora em hora, 05h às 13h), fora do GitHub, avisa por e-mail na mudança de estado, e a página mostra no rodapé a hora da última conferência do vigia | a agenda do GitHub atrasa horas (o vigia de segunda, 30/11/2026, marcado para 08:41, rodou às 21h19; o caminho do alerta foi provado à mão nesse dia); a página pode ficar com dado de dias atrás, sempre com a data à vista |
-| **Elevação de privilégio** | workflow ganhando escrita que não precisa | `contents: read` no topo dos 4 workflows; escrita só nos jobs que gravam; `persist-credentials: false`; a CI não recebe os segredos do repositório | o job que grava também instala as dependências e roda os portões (ver «Pontos em aberto») |
+| **Elevação de privilégio** | workflow ganhando escrita que não precisa | `contents: read` no topo dos 3 workflows; escrita só nos jobs que gravam; `persist-credentials: false`; a CI não recebe os segredos do repositório | o job que grava também instala as dependências e roda os portões (ver «Pontos em aberto») |
 
 ---
 
@@ -169,7 +169,7 @@ O código é o mesmo nos dois painéis (este repositório é o padrão; o [paine
 |---|---|
 | **26/11/2026** | repositório, conta de serviço `painel-df-leitura` e pasta privada da ponte; token de disparo próprio da DF no Apps Script (sem validade); `main` protegida por ruleset |
 | **30/11/2026** | TLS da coleta de contratos ajustado, sem credencial nova; o token Google deixou de pedir o escopo de planilhas (fica só `drive.readonly`); Dependabot mensal das actions, alertas do Dependabot e relato privado de vulnerabilidade ligados |
-| **Todo ano, em outubro** | o vigia da ponte (no «OK» diário de cada dia útil do mês) alerta para recadastrar as assinaturas `PAINEL-DF-CONF-` no TG, que a STN cancela em 31/10 |
+| **Todo ano, em outubro** | o vigia da ponte (num e-mail de lembrete, uma vez por dia útil do mês) alerta para recadastrar as assinaturas `PAINEL-DF-CONF-` no TG, que a STN cancela em 31/10 |
 | **Ao deixar a função** | revogar o token de disparo, a chave da conta de serviço e a chave do Portal da Transparência; cancelar as assinaturas `PAINEL-DF-CONF-` no TG; desligar o GitHub Pages, porque arquivar o repositório não tira a página do ar; arquivar o repositório. A cadeia da BaApLog não é tocada |
 
 ---
@@ -180,9 +180,9 @@ O código é o mesmo nos dois painéis (este repositório é o padrão; o [paine
 |---|---|
 | Actions fixadas por SHA de 40 caracteres | **10 usos de 6 actions**, todos fixados (ci 3, diag 2, montagem 5) |
 | Atualização das actions | mensal, pelo Dependabot (`.github/dependabot.yml`): um pedido só, agrupado, com versões publicadas há pelo menos 7 dias; a CI e o zizmor rodam no pedido antes do merge. O primeiro (setup-python 7.0.0 → 7.1.0) entrou em 30/11/2026 |
-| `permissions: contents: read` no topo | **4 de 4** workflows |
+| `permissions: contents: read` no topo | **3 de 3** workflows |
 | Permissões além da leitura | `contents: write` no job da montagem, que grava o histórico; `pages: write` e `id-token: write` (OIDC do deploy) só na publicação. O job da montagem com `contents: write` também instala as dependências, roda os portões e chama as APIs externas |
-| `persist-credentials: false` no checkout | **4 de 4** checkouts |
+| `persist-credentials: false` no checkout | **3 de 3** checkouts |
 | `zizmor` na CI (push na `main` e pull request) e de novo na montagem, com severidade e confiança mínimas «low» | portão 7: zizmor reprovado **impede a publicação**. Em 30/11 reprovou o novo `diag-contratos.yml`, que foi corrigido no mesmo dia (`persist-credentials: false`) |
 | Regra da `main` (ruleset 28172897) | **bloqueia force push e exclusão** da branch, sem exceção; não exige pull request nem status check, para não travar os commits do bot da montagem. As tags não têm regra |
 | Varredura de segredos do GitHub | **ligada**, com bloqueio no push (*push protection*) |

@@ -300,16 +300,15 @@ BRT = dt.timezone(dt.timedelta(hours=-3))  # Brasília, sem horário de verão d
 
 
 def vigia_meta(caminho, agora):
-    """dados/vigia/estado.json (gof_batimento.py) -> meta.vigia: {hora, estado, nivel, idade_horas, atrasado} ou
-    {ausente: True}. `agora`: datetime de Brasília da montagem."""
+    """dados/vigia/estado.json (gof_batimento.py) -> meta.vigia: {hora, estado, nivel, atrasado} ou {ausente: True}.
+    `agora`: datetime de Brasília da montagem. Sem a idade em horas: ela mudaria a cada montagem sem mudar o dado."""
     try:
         v = json.load(open(caminho, encoding="utf-8"))
         hora = dt.datetime.strptime(v["hora"], "%Y-%m-%d %H:%M").replace(tzinfo=BRT)
     except (OSError, ValueError, KeyError, TypeError):
         return {"ausente": True}
     idade = round((agora - hora).total_seconds() / 3600, 1)
-    return {"hora": v["hora"], "estado": v.get("estado") or "", "nivel": v.get("nivel") or "", "idade_horas": idade,
-            "atrasado": idade > VIGIA_HORAS_MAX}
+    return {"hora": v["hora"], "estado": v.get("estado") or "", "nivel": v.get("nivel") or "", "atrasado": idade > VIGIA_HORAS_MAX}
 
 
 def texto_vigia(vg):

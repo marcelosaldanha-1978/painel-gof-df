@@ -69,7 +69,9 @@ def test_feriados_iguais_aos_do_motor():
     assert js == []
     r = subprocess.run(["node", "-e", "const {carregar}=require(%s);process.stdout.write(JSON.stringify(carregar(null).PONTE_TG_FERIADOS))"
                         % json.dumps(str(RODAR))], capture_output=True, text=True, encoding="utf-8")
-    assert sorted(json.loads(r.stdout)) == sorted(d.isoformat() for d in cfg.feriados_ano())
+    js = json.loads(r.stdout)
+    assert sorted(x for x in js if x.startswith("2026-")) == sorted(d.isoformat() for d in cfg.feriados_ano())
+    assert len([x for x in js if x.startswith("2027-")]) == 13 and "2027-03-26" in js  # Sexta-feira Santa de 2027
 
 
 @pytest.mark.parametrize("entrega", ["2026-11-28", "2026-11-29", "2026-11-30", "2026-12-01", "2026-12-03", "2026-11-21",
@@ -105,9 +107,16 @@ def test_pagina_inacessivel_vem_primeiro():
 
 
 def test_disparo_recusado():
-    d = {"entrega": "2026-12-03", "estado": "recusado", "tentativas": 1, "ultimo": "montagem: falha HTTP 401 (fica a agenda)"}
+    d = {"entrega": "2026-12-03", "estado": "recusado", "tentativas": 3, "ultimo": "montagem: falha HTTP 401 (fica a agenda)"}
     r = classificar(entrada(disparo=d))
     assert r["estado"] == "DISPARO_RECUSADO" and "401" in r["detalhe"]
+
+
+def test_disparo_recusado_uma_vez_ainda_espera():
+    d = {"entrega": "2026-12-03", "estado": "recusado", "tentativas": 1, "ultimo": "montagem: falha HTTP 502"}
+    velhas = dict.fromkeys(FONTES_EM_DIA, "2026-12-01")
+    assert classificar(entrada(disparo=d, fontes=velhas))["estado"] == "AGUARDANDO_MONTAGEM"
+    assert classificar(entrada(disparo=d))["estado"] == "OK"  # página já em dia (montagem da agenda): nada a esperar
 
 
 def test_montagem_atrasada_depois_do_prazo():
@@ -119,7 +128,7 @@ def test_montagem_atrasada_depois_do_prazo():
 def test_montagem_no_prazo_nao_alarma():
     velhas = dict.fromkeys(FONTES_EM_DIA, "2026-12-01")
     assert classificar(entrada(agora="2026-12-03 07:00", fontes=velhas,
-                               disparo={"entrega": "2026-12-03", "estado": "feito", "hora": "2026-12-03 06:50"}))["estado"] == "OK"
+                               disparo={"entrega": "2026-12-03", "estado": "feito", "hora": "2026-12-03 06:50"}))["estado"] == "AGUARDANDO_MONTAGEM"
 
 
 def test_bloco_parado_nomeia_o_bloco():
@@ -164,7 +173,8 @@ def test_tg_incompleto_nomeia_a_assinatura():
     nomes = [n for n in nomes_do_dia("2026-12-03") if "credito_por_nc" not in n] + nomes_do_dia("2026-12-02")
     r = classificar(entrada(nomes=nomes))
     assert r["estado"] == "TG_INCOMPLETO" and "credito_por_nc" in r["detalhe"]
-    assert classificar(entrada(agora="2026-12-03 06:30", nomes=nomes))["estado"] == "OK"  # antes do limite das 07h
+    r = classificar(entrada(agora="2026-12-03 06:30", nomes=nomes))  # antes do limite das 07h: espera, sem e-mail
+    assert r["estado"] == "AGUARDANDO_TG" and "credito_por_nc" in r["detalhe"]
 
 
 def test_sem_token_e_fonte_parada():
@@ -277,3 +287,72 @@ def test_trava_dos_campos_do_vigia(tmp_path, js, motivo):
     p.write_text(CONFIG_DF.read_text(encoding="utf-8") + "\n" + js, encoding="utf-8")
     r = subprocess.run(["node", str(RODAR), "config", str(p)], capture_output=True, text=True, encoding="utf-8")
     assert any(motivo in x for x in json.loads(r.stdout)["problemas"])
+
+
+def test_atraso_diz_o_que_faltou_do_tg():
+    nomes = [n for n in nomes_do_dia("2026-12-03") if "regua" not in n] + nomes_do_dia("2026-12-02")
+    # régua de 02/12 (dado de 01/12) não chegou à página; a de hoje não veio do TG: o detalhe diz as duas coisas
+    r = classificar(entrada(nomes=nomes, fontes=dict(FONTES_EM_DIA, regua="2026-11-30"),
+                            disparo={"entrega": "2026-12-02", "estado": "feito", "hora": "2026-12-02 06:41"}))
+    # só a régua está madura para julgar (o resto do lote de hoje ainda está no prazo): todos os julgados atrasados
+    assert r["estado"] == "MONTAGEM_ATRASADA" and "faltam do TG hoje: regua_por_ug" in r["detalhe"]
+
+
+def test_par_sem_parceiro_e_tg_incompleto_nao_ponte():
+    nomes = [n for n in nomes_do_dia("2026-12-03") if "emissao" not in n and "info_" not in n] + nomes_do_dia("2026-12-02")
+    assunto = [a for a in _assuntos() if a["chave"] == "emissao"][0]["assunto"]
+    g = [{"assunto": assunto, "minutos": 90}]
+    r = classificar(entrada(nomes=nomes, gmail=g))
+    assert r["estado"] == "TG_INCOMPLETO" and "info" in r["detalhe"]
+
+
+def _assuntos():
+    r = subprocess.run(["node", "-e", "const {carregar}=require(%s);process.stdout.write(JSON.stringify(carregar(%s).PONTE_TG_CONFIG.ASSINATURAS))"
+                        % (json.dumps(str(RODAR)), json.dumps(str(CONFIG_DF)))], capture_output=True, text=True, encoding="utf-8")
+    return json.loads(r.stdout)
+
+
+def test_novas_e_vistos_por_id():
+    msgs = [{"id": "b"}, {"id": "a"}, {"id": "c"}]
+    assert chamar("ponteTGNovas_", msgs, ["a", "b"]) == [{"id": "c"}]
+    assert chamar("ponteTGNovas_", msgs, []) == msgs
+    assert chamar("ponteTGVistosApos_", msgs) == ["a", "b", "c"]
+
+
+def test_erro_do_texto_da_passada():
+    assert chamar("ponteTGErroDoTexto_", "par: erro Error: y | regua_por_ug: gravado 2026-12-03") == "par: erro Error: y"
+    assert "pequenos demais" in chamar("ponteTGErroDoTexto_", "anexos de 2026-12-03 pequenos demais (NE 3); nada gravado | z")
+    assert chamar("ponteTGErroDoTexto_", "par de 2026-12-03 já gravado | regua_por_ug: 2026-12-03 já gravado") is None
+
+
+def test_datas_com_hora_e_lixo():
+    assert chamar("ponteTGDiasUteis_", "2026-12-01T06:00:00", "2026-12-03 08:00", "$FERIADOS") == 2
+    assert chamar("ponteTGDiasUteis_", "lixo", "2026-12-03", "$FERIADOS") == 0
+
+
+def test_sequencia_de_um_dia_sem_falso_normal():
+    """Passada a passada (Classificar + Avisar), alarme persistente não pode gerar «voltou ao normal» pelas esperas."""
+    falta = [n for n in nomes_do_dia("2026-12-03") if "credito_por_nc" not in n] + nomes_do_dia("2026-12-02")
+    ontem = {"entrega": "2026-12-02", "estado": "feito", "hora": "2026-12-02 06:41"}
+    velhas = dict.fromkeys(FONTES_EM_DIA, "2026-12-01")
+    passos = [
+        ("2026-12-03 05:00", {"nomes": nomes_do_dia("2026-12-02"), "disparo": ontem, "fontes": velhas}),
+        ("2026-12-03 06:00", {"nomes": falta, "disparo": ontem, "fontes": velhas}),
+        ("2026-12-03 07:00", {"nomes": falta, "disparo": {"entrega": "2026-12-03", "estado": "feito", "hora": "2026-12-03 07:00"},
+                                  "fontes": velhas}),
+        ("2026-12-03 08:00", {"nomes": falta, "disparo": {"entrega": "2026-12-03", "estado": "feito", "hora": "2026-12-03 07:00"}}),
+        ("2026-12-03 09:00", {"nomes": nomes_do_dia("2026-12-03") + nomes_do_dia("2026-12-02"),
+                                  "disparo": {"entrega": "2026-12-03", "estado": "feito", "hora": "2026-12-03 08:30"}}),
+    ]
+    anterior, ok_dia, tipos, estados = "OK", "2026-12-02", [], []
+    for agora, kw in passos:
+        r = classificar(entrada(agora=agora, **kw))
+        a = chamar("ponteTGVigiaAvisar_", anterior, r, ok_dia, agora, "$FERIADOS", "$CONFIG")
+        estados.append(r["estado"])
+        tipos.append(a["tipo"])
+        if a["gravarEstado"]:
+            anterior = r["estado"]
+        if a["tipo"] == "ok_diario":
+            ok_dia = agora[:10]
+    assert estados == ["AGUARDANDO_TG", "AGUARDANDO_TG", "TG_INCOMPLETO", "TG_INCOMPLETO", "OK"]
+    assert tipos == ["", "", "mudanca", "", "normal"]

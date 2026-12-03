@@ -4,7 +4,8 @@ gof_batimento.py (v1, 03dez2026) — batimento do vigia da ponte, para o rodapé
 LOG-191).
 
 O vigia mora na ponte do TG (Apps Script, PonteTG.gs v1.5) e, a cada passada (de hora em hora, 05h às 13h), grava
-`vigia_estado.json` na pasta da ponte: {om, versao, hora 'AAAA-MM-DD HH:mm', estado, nivel, detalhe}. Este passo da
+`vigia_estado.json` na pasta da ponte: {om, versao, hora 'AAAA-MM-DD HH:mm', estado, nivel, detalhe}. Só om, versao,
+hora, estado e nivel passam para o repositório público: o detalhe (nomes de arquivo, erros) fica no e-mail ao dono. Este passo da
 montagem o lê pela conta de serviço (só leitura) e o guarda em dados/vigia/estado.json; o motor mostra a hora no rodapé
 e marca o batimento velho. Assim a página acusa o vigia parado, e o vigia acusa a página parada.
 Falha (rede, Drive, arquivo ausente ou ilegível) nunca derruba a montagem: mantém o arquivo anterior e sai 0.
@@ -20,15 +21,21 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 NOME = "vigia_estado.json"
 RE_HORA = re.compile(r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$")
-CAMPOS = ("om", "versao", "hora", "estado", "nivel", "detalhe")
+CAMPOS = ("om", "versao", "hora", "estado", "nivel")
+# iguais às chaves de PONTE_TG_ESTADOS da ponte (conferido em tests/test_batimento.py)
+ESTADOS = ("PAGINA_INACESSIVEL", "DISPARO_RECUSADO", "MONTAGEM_ATRASADA", "BLOCO_PARADO", "PONTE_NAO_GRAVOU",
+           "TG_NAO_ENTREGOU", "AGUARDANDO_TG", "AGUARDANDO_MONTAGEM", "TG_INCOMPLETO", "DISPARO_SEM_TOKEN", "FONTE_PARADA", "OK")
+NIVEIS = ("OK", "AVISO", "FALHA")
 
 
 def validar(bruto):
     """bytes do arquivo da pasta -> dict só com os campos conhecidos; ValueError se não for o batimento do vigia."""
     d = json.loads(bruto.decode("utf-8"))
-    if not isinstance(d, dict) or not RE_HORA.match(str(d.get("hora") or "")) or not str(d.get("estado") or "").strip():
-        raise ValueError("batimento sem hora 'AAAA-MM-DD HH:mm' ou sem estado")
-    return {k: str(d.get(k) or "")[:300] for k in CAMPOS}
+    if not isinstance(d, dict) or not RE_HORA.match(str(d.get("hora") or "")):
+        raise ValueError("batimento sem hora 'AAAA-MM-DD HH:mm'")
+    if d.get("estado") not in ESTADOS or (d.get("nivel") or "OK") not in NIVEIS:
+        raise ValueError("batimento com estado ou nível desconhecido")
+    return {k: str(d.get(k) or "")[:80] for k in CAMPOS}
 
 
 def main(argv=None):
