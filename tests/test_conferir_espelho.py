@@ -29,10 +29,10 @@ def test_versao_do_motor_diferente_acusa():
 def test_arquivo_diferente_ou_ausente_acusa():
     a, b = _base(), _base()
     b["motor/verificar_saida.py"] = "x = 2\n"
-    del b["motor/gof_vigia.py"]
+    del b["motor/gof_vigencia.py"]
     div = ce.comparar(_leitor(a), _leitor(b))
     assert "motor/verificar_saida.py: conteúdo diferente" in div
-    assert "motor/gof_vigia.py: falta no outro repositório" in div
+    assert "motor/gof_vigencia.py: falta no outro repositório" in div
 
 
 def test_lista_inclui_o_proprio_conferidor_e_existe_aqui():

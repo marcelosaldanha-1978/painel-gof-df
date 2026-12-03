@@ -1,0 +1,279 @@
+"""Vigia único dentro da ponte padrão (PonteTG.gs v1.5; PAINEL GOF DF, LOG-186 e 189 a 191): funções puras no Node.
+
+Cobre cada estado da máquina, a ordem de prioridade, o aviso só na mudança, o «OK» diário, o disparo com lote completo
+e até 3 tentativas, a marca da busca curta, o calendário igual ao do motor e a regra de data do dado igual à do motor.
+"""
+import datetime as dt
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+RAIZ = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RAIZ / "motor"))
+import gof_config as cfg  # noqa: E402
+import gof_ponte_tg as pt  # noqa: E402
+
+RODAR = RAIZ / "ponte" / "testes" / "rodar.js"
+CONFIGS = {"df": RAIZ / "ponte" / "config" / "df.gs", "baaplog": RAIZ / "ponte" / "config" / "baaplog.gs"}
+CONFIG_DF = CONFIGS["df"]
+
+
+def chamar(fn, *args, config=CONFIG_DF):
+    r = subprocess.run(["node", str(RODAR), "chamar", str(config), fn, json.dumps(list(args))],
+                       capture_output=True, text=True, encoding="utf-8")
+    assert r.returncode == 0, r.stderr
+    return json.loads(r.stdout)
+
+
+def nomes_do_dia(dia, chaves=None):
+    todas = {"emissao": "emissao_sem_pessoa.tsv", "info": "info_complementar.tsv", "regua_por_ug": "regua_por_ug.csv",
+             "credito_por_nc": "credito_por_nc.csv", "credito_movimento": "credito_movimento.csv",
+             "rpnp_por_ne": "rpnp_por_ne.csv", "a_liquidar_natureza": "a_liquidar_natureza.csv", "rpnp_info": "rpnp_info.tsv"}
+    return ["%s_%s" % (dia, n) for k, n in todas.items() if chaves is None or k in chaves]
+
+
+FONTES_EM_DIA = {"execucao_tg": "2026-12-02", "liquidacao": "2026-12-02", "regua": "2026-12-02", "rp_por_ano": "2026-12-02",
+                 "vedados_rpnp": "2026-12-02"}
+
+
+def entrada(agora="2026-12-03 08:00", nomes=None, fontes=None, disparo="feito", pagina_ok=True, gmail=None, erro=None,
+            portal="2026-11-27", contratos="2026-12-03"):
+    if disparo == "feito":
+        disparo = {"entrega": "2026-12-03", "estado": "feito", "tentativas": 0, "hora": "2026-12-03 06:41"}
+    pg = {"ok": True, "fontes": dict(FONTES_EM_DIA if fontes is None else fontes), "data_portal": portal,
+          "contratos_coleta": contratos} if pagina_ok else {"ok": False, "erro": "HTTP 404"}
+    return {"agora": agora, "config": "$CONFIG", "feriados": "$FERIADOS",
+            "nomes": nomes_do_dia("2026-12-03") + nomes_do_dia("2026-12-02") if nomes is None else nomes,
+            "pagina": pg, "gmailHoje": gmail or [], "ponteErro": erro, "disparo": disparo}
+
+
+def classificar(e, config=CONFIG_DF):
+    # "$CONFIG" dentro de um objeto não é trocado pelo rodar.js: troca aqui pela leitura da config
+    cfg_js = chamar("ponteTGVigiaCfg_", "$CONFIG", config=config)  # sanidade: a config carrega
+    assert cfg_js["JANELA"] == [5, 13]
+    r = subprocess.run(["node", "-e", """
+const {carregar} = require(%s); const ctx = carregar(%s); const e = %s;
+e.config = ctx.PONTE_TG_CONFIG; e.feriados = ctx.PONTE_TG_FERIADOS;
+process.stdout.write(JSON.stringify(ctx.ponteTGVigiaClassificar_(e)));""" % (json.dumps(str(RODAR)), json.dumps(str(config)), json.dumps(e))],
+                       capture_output=True, text=True, encoding="utf-8")
+    assert r.returncode == 0, r.stderr
+    return json.loads(r.stdout)
+
+
+# ---------------------------------------------------------------- calendário e datas iguais às do motor
+def test_feriados_iguais_aos_do_motor():
+    js = chamar("ponteTGFaltam_", [], {"ASSINATURAS": []}, "2026-01-01")  # carrega o arquivo
+    assert js == []
+    r = subprocess.run(["node", "-e", "const {carregar}=require(%s);process.stdout.write(JSON.stringify(carregar(null).PONTE_TG_FERIADOS))"
+                        % json.dumps(str(RODAR))], capture_output=True, text=True, encoding="utf-8")
+    assert sorted(json.loads(r.stdout)) == sorted(d.isoformat() for d in cfg.feriados_ano())
+
+
+@pytest.mark.parametrize("entrega", ["2026-11-28", "2026-11-29", "2026-11-30", "2026-12-01", "2026-12-03", "2026-11-21",
+                                     "2026-11-23", "2026-12-07"])
+def test_data_do_dado_igual_a_do_motor(entrega):
+    assert chamar("ponteTGDataDoDado_", entrega) == pt.dia_util_anterior(dt.date.fromisoformat(entrega)).isoformat()
+
+
+@pytest.mark.parametrize("hoje,esperado", [
+    ("2026-12-03", True), ("2026-11-28", True),   # quinta; sábado (sexta foi útil)
+    ("2026-11-30", False), ("2026-11-29", False),  # segunda (domingo); domingo (sábado)
+    ("2026-11-21", False), ("2026-11-20", True),   # sábado depois do feriado de 20/11; o próprio feriado (19/11 útil)
+])
+def test_lote_esperado_pela_regra_medida(hoje, esperado):
+    assert chamar("ponteTGLoteEsperado_", hoje, "$FERIADOS") is esperado
+
+
+def test_dias_uteis_pulam_feriado_e_fim_de_semana():
+    assert chamar("ponteTGDiasUteis_", "2026-11-19", "2026-11-23", "$FERIADOS") == 1  # 20 feriado, 21-22 fim de semana, 23
+    assert chamar("ponteTGDiasUteis_", "2026-12-03", "2026-12-03", "$FERIADOS") == 0
+
+
+# ---------------------------------------------------------------- estados, um por um
+@pytest.mark.parametrize("om", ["df", "baaplog"])
+def test_ok_dia_normal(om):
+    r = classificar(entrada(), CONFIGS[om])
+    assert r["estado"] == "OK" and r["nivel"] == "OK"
+
+
+def test_pagina_inacessivel_vem_primeiro():
+    r = classificar(entrada(pagina_ok=False, erro="trava"))
+    assert r["estado"] == "PAGINA_INACESSIVEL" and r["nivel"] == "FALHA" and "404" in r["detalhe"]
+
+
+def test_disparo_recusado():
+    d = {"entrega": "2026-12-03", "estado": "recusado", "tentativas": 1, "ultimo": "montagem: falha HTTP 401 (fica a agenda)"}
+    r = classificar(entrada(disparo=d))
+    assert r["estado"] == "DISPARO_RECUSADO" and "401" in r["detalhe"]
+
+
+def test_montagem_atrasada_depois_do_prazo():
+    velhas = dict.fromkeys(FONTES_EM_DIA, "2026-12-01")
+    assert classificar(entrada(agora="2026-12-03 07:06", fontes=velhas))["estado"] != "MONTAGEM_ATRASADA"  # 06h41 + 25 min
+    assert classificar(entrada(agora="2026-12-03 07:07", fontes=velhas))["estado"] == "MONTAGEM_ATRASADA"
+
+
+def test_montagem_no_prazo_nao_alarma():
+    velhas = dict.fromkeys(FONTES_EM_DIA, "2026-12-01")
+    assert classificar(entrada(agora="2026-12-03 07:00", fontes=velhas,
+                               disparo={"entrega": "2026-12-03", "estado": "feito", "hora": "2026-12-03 06:50"}))["estado"] == "OK"
+
+
+def test_bloco_parado_nomeia_o_bloco():
+    f = dict(FONTES_EM_DIA, regua="2026-12-01")
+    r = classificar(entrada(fontes=f))
+    assert r["estado"] == "BLOCO_PARADO" and "regua" in r["detalhe"] and "esperado 2026-12-02" in r["detalhe"]
+
+
+def test_ponte_com_erro():
+    r = classificar(entrada(erro="TRAVA DE ISOLAMENTO: x"))
+    assert r["estado"] == "PONTE_NAO_GRAVOU" and "TRAVA" in r["detalhe"]
+
+
+def test_email_do_dia_sem_arquivo_depois_de_uma_hora():
+    nomes = [n for n in nomes_do_dia("2026-12-03") if "regua" not in n] + nomes_do_dia("2026-12-02")
+    g = [{"assunto": "PAINEL-DF-CONF-Execucao Credito e RPNP por UG (v1.0", "minutos": 61}]
+    r = classificar(entrada(nomes=nomes, gmail=g))
+    assert r["estado"] == "PONTE_NAO_GRAVOU" and "regua_por_ug" in r["detalhe"]
+    g[0]["minutos"] = 30
+    assert classificar(entrada(nomes=nomes, gmail=g))["estado"] == "TG_INCOMPLETO"  # dentro da hora: ainda não é falha da ponte
+
+
+def test_aguardando_e_tg_nao_entregou():
+    nomes = nomes_do_dia("2026-12-02")
+    ontem = {"entrega": "2026-12-02", "estado": "feito", "hora": "2026-12-02 06:41"}
+    f = FONTES_EM_DIA.copy()
+    f.update(dict.fromkeys(f, "2026-12-01"))
+    r = classificar(entrada(agora="2026-12-03 06:00", nomes=nomes, disparo=ontem, fontes=f))
+    assert r["estado"] == "AGUARDANDO_TG" and r["nivel"] == "AVISO"
+    r = classificar(entrada(agora="2026-12-03 07:00", nomes=nomes, disparo=ontem, fontes=f))
+    assert r["estado"] == "TG_NAO_ENTREGOU" and r["nivel"] == "FALHA"
+
+
+def test_sem_lote_esperado_na_segunda_nao_alarma():
+    nomes = nomes_do_dia("2026-11-28")
+    sab = {"entrega": "2026-11-28", "estado": "feito", "hora": "2026-11-28 06:41"}
+    f = dict.fromkeys(FONTES_EM_DIA, "2026-11-27")
+    assert classificar(entrada(agora="2026-11-30 09:00", nomes=nomes, disparo=sab, fontes=f, contratos="2026-11-30"))["estado"] == "OK"
+
+
+def test_tg_incompleto_nomeia_a_assinatura():
+    nomes = [n for n in nomes_do_dia("2026-12-03") if "credito_por_nc" not in n] + nomes_do_dia("2026-12-02")
+    r = classificar(entrada(nomes=nomes))
+    assert r["estado"] == "TG_INCOMPLETO" and "credito_por_nc" in r["detalhe"]
+    assert classificar(entrada(agora="2026-12-03 06:30", nomes=nomes))["estado"] == "OK"  # antes do limite das 07h
+
+
+def test_sem_token_e_fonte_parada():
+    d = {"entrega": "2026-12-03", "estado": "sem_token", "tentativas": 0}
+    assert classificar(entrada(agora="2026-12-03 06:50", disparo=d))["estado"] == "DISPARO_SEM_TOKEN"
+    r = classificar(entrada(contratos="2026-11-27"))
+    assert r["estado"] == "FONTE_PARADA" and "contratos" in r["detalhe"]
+    r = classificar(entrada(portal="2026-11-10"))
+    assert r["estado"] == "FONTE_PARADA" and "Portal" in r["detalhe"]
+
+
+# ---------------------------------------------------------------- aviso só na mudança e «OK» diário
+OK = {"estado": "OK", "nivel": "OK"}
+FALHA = {"estado": "TG_NAO_ENTREGOU", "nivel": "FALHA"}
+AGUARDA = {"estado": "AGUARDANDO_TG", "nivel": "AVISO"}
+
+
+@pytest.mark.parametrize("anterior,atual,ok_dia,agora,tipo", [
+    ("OK", FALHA, "2026-12-02", "2026-12-03 07:10", "mudanca"),
+    ("TG_NAO_ENTREGOU", FALHA, "2026-12-02", "2026-12-03 08:10", ""),           # mesma falha: silêncio
+    ("TG_NAO_ENTREGOU", OK, "2026-12-02", "2026-12-03 09:10", "normal"),         # voltou ao normal
+    ("OK", AGUARDA, "2026-12-02", "2026-12-03 05:10", ""),                       # espera: sem e-mail
+    ("OK", OK, "2026-12-02", "2026-12-03 07:10", "ok_diario"),
+    ("OK", OK, "2026-12-03", "2026-12-03 08:10", ""),                            # «OK» já mandado hoje
+    ("OK", OK, "2026-12-02", "2026-12-03 06:10", ""),                            # antes do limite
+    ("OK", OK, "2026-11-27", "2026-11-28 08:10", ""),                            # sábado: sem «OK»
+    (None, OK, None, "2026-12-03 05:10", ""),                                    # primeira passada, cedo
+])
+def test_avisar(anterior, atual, ok_dia, agora, tipo):
+    r = chamar("ponteTGVigiaAvisar_", anterior, atual, ok_dia, agora, "$FERIADOS", "$CONFIG")
+    assert r["tipo"] == tipo
+
+
+def test_espera_nao_grava_estado():
+    assert chamar("ponteTGVigiaAvisar_", "OK", AGUARDA, None, "2026-12-03 05:10", "$FERIADOS", "$CONFIG")["gravarEstado"] is False
+
+
+def test_mensagem_tem_hora_no_assunto_e_no_corpo():
+    r = {"estado": "TG_INCOMPLETO", "nivel": "AVISO", "detalhe": "faltam 1 de 8: credito_por_nc", "acao": "conferir"}
+    m = chamar("ponteTGVigiaMensagem_", "$CONFIG", r, "mudanca", "2026-12-03 07:12", ["x"])
+    assert m["assunto"] == "[Painel GOF DF] AVISO – vigia das 07h12"
+    assert "Vigia das 07h12 de 03/12/2026" in m["texto"] and "credito_por_nc" in m["texto"] and "Lembrete: x" in m["texto"]
+    assert "github.io/painel-gof-df/" in m["texto"]
+
+
+def test_lembretes_de_outubro_e_janeiro():
+    assert chamar("ponteTGLembretes_", "2026-10-05") and chamar("ponteTGLembretes_", "2027-01-04")
+    assert chamar("ponteTGLembretes_", "2026-12-03") == []
+
+
+# ---------------------------------------------------------------- disparo: lote completo, hora, tentativas
+def test_dispara_so_com_lote_completo_antes_das_7h():
+    pend = {"entrega": "2026-12-03", "estado": "pendente", "tentativas": 0}
+    meio = nomes_do_dia("2026-12-03", {"emissao", "info", "regua_por_ug"})
+    assert chamar("ponteTGDeveDisparar_", pend, meio, "$CONFIG", "2026-12-03", 5) is False
+    assert chamar("ponteTGDeveDisparar_", pend, nomes_do_dia("2026-12-03"), "$CONFIG", "2026-12-03", 5) is True
+    assert chamar("ponteTGDeveDisparar_", pend, meio, "$CONFIG", "2026-12-03", 7) is True       # 07h: com o que houver
+    assert chamar("ponteTGDeveDisparar_", dict(pend, entrega="2026-12-02"), meio, "$CONFIG", "2026-12-03", 5) is True
+
+
+def test_tres_tentativas_e_depois_para():
+    pend = {"entrega": "2026-12-03", "estado": "pendente", "tentativas": 0}
+    for i in range(1, 4):
+        pend = chamar("ponteTGAposDisparo_", pend, "montagem: falha HTTP 401 (fica a agenda)", "2026-12-03 07:0%d" % i)
+        assert pend["estado"] == "recusado" and pend["tentativas"] == i
+    assert chamar("ponteTGDeveDisparar_", pend, nomes_do_dia("2026-12-03"), "$CONFIG", "2026-12-03", 9) is False
+    ok = chamar("ponteTGAposDisparo_", dict(pend, tentativas=1), "montagem: acionada", "2026-12-03 08:00")
+    assert ok["estado"] == "feito" and ok["hora"] == "2026-12-03 08:00"
+    assert chamar("ponteTGDeveDisparar_", ok, nomes_do_dia("2026-12-03"), "$CONFIG", "2026-12-03", 9) is False
+    assert chamar("ponteTGAposDisparo_", pend, "montagem: sem token, fica a agenda", "x")["estado"] == "sem_token"
+
+
+@pytest.mark.parametrize("texto,limpo", [
+    ("gravado o par de 2026-12-03 (1765 linhas) | regua_por_ug: gravado 2026-12-03 (CPF mascarado)", True),
+    ("par de 2026-12-03 já gravado | regua_por_ug: 2026-12-03 já gravado; rpnp_info: sem e-mail", True),
+    ("entregas de dias diferentes (emissão 2026-12-03, informação 2026-12-02); aguarda o par | x", False),
+    ("par: erro Error: y | z", False),
+    ("anexos de 2026-12-03 pequenos demais (NE 3, linhas 4); nada gravado | z", False),
+])
+def test_marca_so_avanca_com_passada_limpa(texto, limpo):
+    assert chamar("ponteTGResultadoLimpo_", texto) is limpo
+
+
+def test_dias_gravados_ignoram_arquivos_de_controle():
+    assert chamar("ponteTGDiasGravados_", ["2026-12-03_info_complementar.tsv", "vigia_estado.json", "chegadas.csv",
+                                           "2026-12-02_regua_por_ug.csv"]) == ["2026-12-02", "2026-12-03"]
+
+
+def test_leitura_da_pagina_publicada(tmp_path):
+    texto = (RAIZ / "dados" / "painel" / "ultimo" / "dados.json").read_text(encoding="utf-8")
+    d = json.loads(texto)
+    a = tmp_path / "args.json"
+    a.write_text(json.dumps([texto]), encoding="utf-8")
+    r = subprocess.run(["node", str(RODAR), "chamar", str(CONFIG_DF), "ponteTGLerDadosPagina_", "@" + str(a)],
+                       capture_output=True, text=True, encoding="utf-8")
+    assert r.returncode == 0, r.stderr
+    r = json.loads(r.stdout)
+    assert r["ok"] and r["fontes"]["execucao_tg"] == d["meta"]["fontes"][0]["data_dado"]
+    assert r["contratos_coleta"] == d["contratos"]["data_coleta"]
+
+
+@pytest.mark.parametrize("js,motivo", [
+    ("PONTE_TG_CONFIG.SITE_DADOS = 'http://x/dados.json';", "SITE_DADOS"),
+    ("PONTE_TG_CONFIG.SITE_DADOS = 'https://marcelosaldanha-1978.github.io/painel-gof-baaplog/dados.json';", "repositório da OM"),
+    ("PONTE_TG_CONFIG.VIGIA.BLOCOS.xyz = ['regua'];", "fora das ASSINATURAS"),
+    ("PONTE_TG_CONFIG.VIGIA.JANELA = [13, 5];", "JANELA"),
+])
+def test_trava_dos_campos_do_vigia(tmp_path, js, motivo):
+    p = tmp_path / "c.gs"
+    p.write_text(CONFIG_DF.read_text(encoding="utf-8") + "\n" + js, encoding="utf-8")
+    r = subprocess.run(["node", str(RODAR), "config", str(p)], capture_output=True, text=True, encoding="utf-8")
+    assert any(motivo in x for x in json.loads(r.stdout)["problemas"])

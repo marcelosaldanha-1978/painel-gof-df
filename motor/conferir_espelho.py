@@ -41,16 +41,15 @@ IDENTICOS = (
     "motor/gof_rp_por_ano.py",
     "motor/gof_vedados_rpnp.py",
     "motor/gof_vigencia.py",
-    "motor/gof_vigia.py",
+    "motor/gof_batimento.py",
     "motor/prova_navegador.py",
     "motor/resumo_execucao.py",
     "motor/verificar_rodape.py",
     "motor/verificar_saida.py",
-    ".github/workflows/vigia.yml",
     "tests/test_conferir_espelho.py",
     "tests/test_contratos_responsaveis.py",
     "tests/test_estado_tela.py",
-    "tests/test_vigia_resumo.py",
+    "tests/test_resumo_execucao.py",
 )
 RE_VERSAO = re.compile(r'^VERSAO_MOTOR\s*=\s*"([^"]+)"', re.M)
 

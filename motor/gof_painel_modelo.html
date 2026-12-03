@@ -110,6 +110,7 @@ footer{color:var(--sec);font-size:12px;padding:52px 0 40px;overflow-wrap:anywher
 footer code{word-break:break-all}
 footer details summary{font-size:13px}
 footer ul.rdf{margin:8px 0 0;padding:0 0 0 18px}footer ul.rdf li{margin:2px 0}
+footer p.vigia-atraso{background:#fff3cd;color:#664d03;padding:6px 10px;border-radius:8px}
 .tile .mid,.big{white-space:nowrap}
 @media (max-width:860px){.tiles{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){ table.pilha thead{display:none}table.pilha,table.pilha tbody{display:block;width:100%!important;min-width:0!important}table.pilha tr{display:block;padding:10px 0;border-bottom:1px solid var(--sep)}table.pilha td{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0!important;text-align:right!important;border:0!important;position:static!important;background:none!important;white-space:normal!important}table.pilha td:first-child{font-weight:600;font-size:15px;padding:0 0 4px!important;text-align:left!important}table.pilha td[data-l]::before{content:attr(data-l);color:var(--sec);font-weight:400;text-align:left}table.pilha td:empty{display:none} .ugtop{flex-direction:column;align-items:flex-start;gap:6px}.ugtop .cap{text-align:left}.avh{flex-direction:column;gap:2px}.avh span{font-size:14px}
@@ -297,9 +298,10 @@ h+='</div>';
 el.innerHTML=h;})();
 
 // ---------- rodapé
-// rodapé (P-021, 02/12/2026): texto gerado pelo motor em meta.rodape e conferido pelo portão verificar_rodape.py
+// rodapé (P-021, 02/12/2026): texto gerado pelo motor em meta.rodape e conferido pelo portão verificar_rodape.py;
+// batimento do vigia da ponte visível fora de «Fontes e método», em amarelo se velho (D-4, 03/12/2026)
 var RD=D.meta.rodape||{};
-var f='<p>Norma balizadora: __NORMA_RODAPE__. '+esc(RD.dado_pessoal||'')+' Gerado em '+dbr(D.meta.hoje)+'.</p><details><summary>Fontes e método</summary><ul class="rdf">';
+var f='<p>Norma balizadora: __NORMA_RODAPE__. '+esc(RD.dado_pessoal||'')+' Gerado em '+dbr(D.meta.hoje)+'.</p>'+(RD.vigia?'<p class="vigia'+(RD.vigia_atrasado?' vigia-atraso':'')+'">'+esc(RD.vigia)+'</p>':'')+'<details><summary>Fontes e método</summary><ul class="rdf">';
 (RD.fontes||[]).forEach(function(x){f+='<li><b>'+esc(x.bloco)+'</b>: '+esc(x.caminho)+' ('+dbr(x.data_dado)+', sha256 <code>'+esc(String(x.sha256).slice(0,12))+'</code>)</li>';});
 f+='</ul>'+(RD.linhas||[]).map(function(t){return '<p>'+esc(t)+'</p>';}).join('')+'<p>'+esc(RD.versao||'')+' · hash dos dados <code>__HASH__</code>.</p></details>';
 document.getElementById("rodape").innerHTML=f;

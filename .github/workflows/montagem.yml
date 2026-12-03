@@ -93,6 +93,15 @@ jobs:
           if [ "$ligado" != "1" ]; then echo "bloco vedados_rpnp desligado"; exit 0; fi
           set -o pipefail
           python gof_vedados_rpnp.py --regua ../dados/encerramento/regua.json --saida ../dados/encerramento/vedados_rpnp.json 2>&1 | tee -a ../resumo_etapas.log || echo "::warning::vedados sem arquivo novo ou reprovado no portao; segue com o anterior"
+      - name: Batimento do vigia da ponte (vigia_estado.json da pasta; hora no rodape); falha mantem o anterior
+        timeout-minutes: 5
+        continue-on-error: true  # o batimento nunca impede a publicacao
+        env:
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+        run: |
+          cd motor
+          set -o pipefail
+          python gof_batimento.py --saida ../dados/vigia/estado.json 2>&1 | tee -a ../resumo_etapas.log
       - name: Contratos vigentes (bloco contratos; API publica do Contratos.gov.br); falha mantem o anterior
         timeout-minutes: 15
         continue-on-error: true  # falha do bloco nunca impede a publicacao (segue o arquivo anterior)
@@ -136,7 +145,7 @@ jobs:
           (cd "dados/painel/$hoje" && sha256sum ./* > SHA256SUMS)
           # so o que existe
           git add dados/painel
-          for p in dados/execucao dados/liquidacao dados/encerramento/regua.json dados/encerramento/rp_por_ano.json dados/encerramento/vedados_rpnp.json dados/contratos dados/portal; do
+          for p in dados/execucao dados/liquidacao dados/encerramento/regua.json dados/encerramento/rp_por_ano.json dados/encerramento/vedados_rpnp.json dados/contratos dados/portal dados/vigia; do
             if [ -e "$p" ]; then git add "$p"; fi
           done
           # portão: nenhum CPF inteiro (DV válido) em JSON que vai ao repositório público (P-096 do GCALC, 02/12/2026)

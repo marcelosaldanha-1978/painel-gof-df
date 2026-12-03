@@ -8,7 +8,6 @@
 <p align="center">
   <a href="https://github.com/marcelosaldanha-1978/painel-gof-df/actions/workflows/montagem.yml"><img alt="Montagem e publicação" src="https://github.com/marcelosaldanha-1978/painel-gof-df/actions/workflows/montagem.yml/badge.svg"></a>
   <a href="https://github.com/marcelosaldanha-1978/painel-gof-df/actions/workflows/ci.yml"><img alt="CI (portões)" src="https://github.com/marcelosaldanha-1978/painel-gof-df/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://github.com/marcelosaldanha-1978/painel-gof-df/actions/workflows/vigia.yml"><img alt="Vigia" src="https://github.com/marcelosaldanha-1978/painel-gof-df/actions/workflows/vigia.yml/badge.svg"></a>
   <img alt="CPF: sempre mascarado" src="https://img.shields.io/badge/CPF-sempre%20mascarado-30d158">
   <img alt="3 OMDS, 6 UG" src="https://img.shields.io/badge/3%20OMDS-6%20UG-6e6e73">
 </p>
@@ -239,7 +238,7 @@ Medido em 27, 28 e 29/11/2026, em horário de Brasília:
 | Agenda das 12:33 | 19h17 a 20h45 |
 
 > [!WARNING]
-> **A agenda do GitHub não é garantida.** Nos dias medidos (27 a 29/11) ela começou de 6h40 a 9h depois da hora marcada, e em 30/11 só rodou à noite: a montagem às 20h35 e o vigia às 21h19, 12h38 depois das 08:41 marcadas. Por isso o evento da ponte é o caminho principal, e a agenda (07:33 e 12:33, todos os dias) é só reserva. A segunda rodada da ponte, às 11h, pega a carga que chegar atrasada; ela só dispara a montagem se gravar arquivo novo. Quem detecta a parada é o vigia, abaixo.
+> **A agenda do GitHub não é garantida.** Nos dias medidos (27 a 29/11) ela começou de 6h40 a 9h depois da hora marcada, e em 30/11 só rodou à noite: a montagem às 20h35 e o vigia às 21h19, 12h38 depois das 08:41 marcadas. Por isso o evento da ponte é o caminho principal, e a agenda (07:33 e 12:33, todos os dias) é só reserva. Desde a v1.5 a ponte passa de hora em hora, das 05h às 13h, e pega a carga que chegar atrasada; ela só dispara a montagem quando grava arquivo novo, com o lote do dia completo ou às 07h com o que houver. Quem detecta a parada é o vigia que mora na própria ponte, abaixo. (A figura acima ainda mostra o arranjo anterior.)
 
 ---
 
@@ -449,12 +448,11 @@ O calendário fica em `config/calendario/encerramento_2026.json`. As datas dos a
 
 | | Onde | Quando (Brasília) | O que faz |
 |---|---|---|---|
-| 🟢 | `montagem.yml` | por evento da ponte, quando grava arquivo novo (rodadas das 06h e das 11h); agenda 07:33 e 12:33, todos os dias, só de reserva; manual | ponte do TG, régua, RPNP, aviso 8, contratos, Portal, portões e publicação; resumo da execução |
+| 🟢 | `montagem.yml` | por evento da ponte, quando o lote do dia está completo (ou às 07h com o que houver; passadas de hora em hora das 05h às 13h); agenda 07:33 e 12:33, todos os dias, só de reserva; manual | ponte do TG, régua, RPNP, aviso 8, contratos, Portal, portões e publicação; resumo da execução |
 | 🔵 | `ci.yml` | push na `main`, pull request e manual | portões 7, 2 e 1; montagem de prova com os portões 0, 3, 4 e 5; portão 6 |
-| 🟡 | `vigia.yml` | segunda e quinta 08:41; 1º de outubro | abre issue se a cadeia parar ou se a ponte não acionar a montagem; lembra das assinaturas do TG |
+| 🟡 | vigia dentro da ponte (Apps Script, `ponte/PonteTG.gs` v1.5) | de hora em hora, 05h às 13h, todos os dias | confere Gmail, pasta e esta página; e-mail ao responsável só na mudança de estado e um «OK» por dia útil; grava o batimento que o rodapé mostra; lembra das assinaturas do TG em outubro |
 | 🟣 | `dependabot.yml` | uma vez por mês | um pedido só para atualizar as actions, com versões publicadas há pelo menos 7 dias; a CI roda nele antes do merge |
 | ⚪ | `diag-contratos.yml` | só manual | diagnóstico, só de leitura, da conexão com o Contratos.gov.br a partir do GitHub |
-| 🟠 | tarefa agendada fora do GitHub | segunda e quinta 09:27 | segundo relógio do vigia: dispara o `vigia.yml` à mão (`workflow_dispatch`), mesmo que a agenda do GitHub já tenha rodado, porque ela atrasa horas ou pode pular a rodada; só avisa o responsável se houver alerta ou falha |
 | 🟤 | rotina fora do GitHub | segunda-feira | roda `motor/contratos_a_classificar.py`, que lê `dados/contratos/contratos.json`, e propõe a natureza dos contratos novos num pull request em rascunho; nunca faz o merge |
 
 <details>
