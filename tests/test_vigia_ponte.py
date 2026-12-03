@@ -364,3 +364,10 @@ def test_recusado_de_vez_mas_ja_montado_pela_agenda_nao_alarma():
     assert classificar(entrada(disparo=d))["estado"] == "OK"  # página já tem o dado de 02/12 (agenda das 07:33)
     velhas = dict.fromkeys(FONTES_EM_DIA, "2026-12-01")
     assert classificar(entrada(disparo=d, fontes=velhas))["estado"] == "DISPARO_RECUSADO"
+
+
+def test_destinatario_vem_do_email_do_tg():
+    msgs = [{"para": "Fulano <A.B@x.com>"}, {"para": "c@y.org"}, {"para": ""}, {"para": "a.b@x.com, c@y.org"},
+            {"para": '"x@y.z" <a.b@x.com>'}]
+    assert chamar("ponteTGDestinatario_", msgs) == "a.b@x.com"  # o mais frequente; o de dentro de <...>
+    assert chamar("ponteTGDestinatario_", []) == ""
