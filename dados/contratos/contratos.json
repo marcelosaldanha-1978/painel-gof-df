@@ -7168,6 +7168,65 @@
      }
     },
     {
+     "numero": "00021/2026",
+     "tipo": "Contrato",
+     "objeto": "O OBJETO DO PRESENTE INSTRUMENTO É A CONTRATAÇÃO DE SERVIÇO COMUM DE ENGENHARIA PARA A ADEQUAÇÃO DOS TELHADOS DO ARSENAL DE GUERRA DE SÃO PAULO, QUE SERÁ PRESTADO NAS CONDIÇÕES ESTABELECIDAS NO TERMO ",
+     "vigencia_inicio": "2026-11-24",
+     "vigencia_fim": "2027-11-24",
+     "dias_para_vencer": 356,
+     "faixa": "181 a 365 dias",
+     "valor_global_teto": 2335327.8,
+     "situacao_api": "Ativo",
+     "id_api": 1085594,
+     "fornecedor": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
+     "documento": "18.387.435/0001-04",
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "24/11/2026",
+      "meses_total": 12,
+      "meses_corridos": 0,
+      "termo": "contrato original",
+      "natureza": "escopo (presumida)",
+      "presumida": true,
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": "",
+      "conferir": "natureza presumida pelo objeto, ainda fora da tabela; a rotina semanal propõe a confirmação"
+     }
+    },
+    {
      "numero": "00004/2024",
      "tipo": "Contrato",
      "objeto": "CONTRATO DE PRESTAÇÃO DE SERVIÇOS MÉDICO-HOSPITALARES POR ORGANIZAÇÃO CIVIL DE SAÚDE (OCS) CREDENCIADA NO EDITAL DE CREDENCIAMENTO N. 1/2020 AGSP.",
@@ -7399,11 +7458,11 @@
      }
     }
    ],
-   "quantidade": 52,
-   "teto_total": 50106160.93,
+   "quantidade": 53,
+   "teto_total": 52441488.73,
    "vencem_90": 22,
    "vencem_180": 35,
-   "vencem_365": 48,
+   "vencem_365": 49,
    "no_limite": 17
   }
  ],
