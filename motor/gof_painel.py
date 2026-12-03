@@ -295,6 +295,33 @@ def fonte_liquidacao(c=None):
         "«%s»" % nome if nome else "de emissão × execução por NE", "«%s»" % ponte if ponte else "ponte do TG")
 
 
+VIGIA_HORAS_MAX = 24  # batimento do vigia mais velho que isto: o vigia parou (D-4 do vigia único, LOG-191)
+BRT = dt.timezone(dt.timedelta(hours=-3))  # Brasília, sem horário de verão desde 2019
+
+
+def vigia_meta(caminho, agora):
+    """dados/vigia/estado.json (gof_batimento.py) -> meta.vigia: {hora, estado, nivel, atrasado} ou {ausente: True}.
+    `agora`: datetime de Brasília da montagem. Sem a idade em horas: ela mudaria a cada montagem sem mudar o dado."""
+    try:
+        v = json.load(open(caminho, encoding="utf-8"))
+        hora = dt.datetime.strptime(v["hora"], "%Y-%m-%d %H:%M").replace(tzinfo=BRT)
+    except (OSError, ValueError, KeyError, TypeError):
+        return {"ausente": True}
+    idade = round((agora - hora).total_seconds() / 3600, 1)
+    return {"hora": v["hora"], "estado": v.get("estado") or "", "nivel": v.get("nivel") or "", "atrasado": idade > VIGIA_HORAS_MAX}
+
+
+def texto_vigia(vg):
+    """Frase do batimento no rodapé (visível, fora de «Fontes e método»)."""
+    if not vg or vg.get("ausente"):
+        return "Vigia da ponte: batimento não lido nesta montagem."
+    d, h = vg["hora"][:10], vg["hora"][11:16]
+    t = "Vigia da ponte: última conferência em %s/%s/%s às %s (%s)." % (d[8:10], d[5:7], d[:4], h.replace(":", "h"), vg["estado"])
+    if vg.get("atrasado"):
+        t += " Atenção: o vigia não confere há mais de %d horas." % VIGIA_HORAS_MAX
+    return t
+
+
 def rodape(dados, c=None):
     """Texto do rodapé, gerado dos dados e do config; o navegador só desenha. Conferido por verificar_rodape.py."""
     m = dados["meta"]
@@ -312,6 +339,7 @@ def rodape(dados, c=None):
     return {"dado_pessoal": cfg.frase_dado_pessoal(c),
             "fontes": [{k: f.get(k) for k in ("nome", "bloco", "caminho", "data_dado", "sha256")} for f in m.get("fontes") or []],
             "linhas": linhas,
+            "vigia": texto_vigia(m.get("vigia")), "vigia_atrasado": bool((m.get("vigia") or {}).get("atrasado")),
             "versao": "Motor v%s · código %s" % (m.get("versao_motor"), commit or "sem commit")}
 
 
@@ -377,6 +405,7 @@ def main(argv=None):
                     help="contratos vigentes (gof_contratos.py); só com o bloco contratos ligado")
     ap.add_argument("--saida", required=True)
     ap.add_argument("--hoje", default=dt.date.today().isoformat())
+    ap.add_argument("--vigia", default="dados/vigia/estado.json", help="batimento do vigia da ponte (gof_batimento.py)")
     o = ap.parse_args(argv)
     hoje = dt.date.fromisoformat(o.hoje)
     ext = json.load(open(o.extrato, encoding="utf-8"))
@@ -445,6 +474,7 @@ def main(argv=None):
             ved = None  # ilegível: o aviso 8 não sai e a página publica
     dados["avisos"] = gof_avisos.montar(hoje, cfg.exercicio(), dados.get("regua"), dados.get("liquidacao"), rp_ok,
                                         cfg.calendario(), gof_estado_tela.data_recolhimento(MARCOS_ENCERRAMENTO), ved)
+    dados["meta"]["vigia"] = vigia_meta(o.vigia, dt.datetime.now(BRT))
     dados["meta"]["commit"] = versao_codigo()
     dados["meta"]["rodape"] = rodape(dados)
     s = Path(o.saida)

@@ -31,7 +31,7 @@ RE_PENDENCIA = re.compile(r"\bP-\d{3}\b")
 
 
 def textos(rd):
-    out = [rd.get("dado_pessoal") or "", rd.get("versao") or ""] + list(rd.get("linhas") or [])
+    out = [rd.get("dado_pessoal") or "", rd.get("versao") or "", rd.get("vigia") or ""] + list(rd.get("linhas") or [])
     for f in rd.get("fontes") or []:
         out.append("%s: %s" % (f.get("bloco") or "", f.get("caminho") or ""))
     return out

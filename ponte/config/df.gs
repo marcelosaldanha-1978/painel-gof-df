@@ -19,6 +19,15 @@ var PONTE_TG_CONFIG = {
   EXIGE_SA: '@painel-df[a-z0-9-]*\\.iam\\.gserviceaccount\\.com$', // conta de serviço de um projeto «painel-df…»
   MIN_NE: 100,
   MANTER_DIAS: 15,
+  // Vigia (v1.5; PAINEL GOF DF, LOG-186 e 189 a 191): página vigiada, blocos que cada assinatura alimenta e janela
+  // das passadas (de hora em hora, 05h às 13h, todos os dias; D-2 = C). Horários do estudo de horários v0.3.
+  SITE_DADOS: 'https://marcelosaldanha-1978.github.io/painel-gof-df/dados.json',
+  VIGIA: {
+    JANELA: [5, 13], HORA_COMPLETA: 7, HORA_LIMITE: 7, PRAZO_MONTAGEM_MIN: 25,
+    BLOCOS: { emissao: ['execucao_tg', 'liquidacao'], regua_por_ug: ['regua'], rpnp_por_ne: ['rp_por_ano'],
+              a_liquidar_natureza: ['vedados_rpnp'] },
+    FONTES: { contratos: 2, portal: 10 }
+  },
   ASSINATURAS: [
     { chave: 'emissao', assunto: 'PAINEL-DF-CONF-Emissao 5229 x execucao 6229 por NE (v1.0' },              // LOG-055
     { chave: 'info', assunto: 'PAINEL-DF-CONF-NE Informacao Complementar (v1.0' },                           // N8, LOG-062

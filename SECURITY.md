@@ -86,8 +86,8 @@ O código é o mesmo nos dois painéis (este repositório é o padrão; o [paine
 | **Adulteração** | action trocada num workflow; force push na `main`; número alterado | actions por SHA de 40 caracteres e zizmor (portão 7); ruleset 28172897; recálculo independente (portão 3) | quem tiver o token de disparo pode alterar o código e, com ele, a montagem (ver «Token de disparo») |
 | **Repúdio** | não saber quem publicou o quê | cada montagem que muda dados grava um commit do bot com o id da execução; `SHA256SUMS` por dia em `dados/painel/<data>/`; resumo da execução no Actions | os commits não são assinados; o `SHA256SUMS` prova integridade, não autoria, porque fica no mesmo repositório; o resumo some com a retenção dos logs |
 | **Vazamento** | CPF inteiro na página; segredo no código; chave lida por código malicioso | máscara na ponte e no motor; `verificar_saida.py` (portão 5); varredura de segredos do GitHub com bloqueio no push | o favorecido autorizado fica no histórico público, por decisão do responsável; dependência comprometida no job da montagem (ver «Riscos aceitos») |
-| **Indisponibilidade** | TG, Drive, Contratos.gov.br ou GitHub fora do ar | fonte que falha mantém o arquivo anterior; portão reprovado mantém a página anterior; agenda de reserva; vigia abre issue, disparado também por um segundo relógio fora do GitHub (segunda e quinta 09:27) | a agenda do GitHub atrasa horas (o vigia de segunda, 30/11/2026, marcado para 08:41, rodou às 21h19; o caminho do alerta foi provado à mão nesse dia); a página pode ficar com dado de dias atrás, sempre com a data à vista |
-| **Elevação de privilégio** | workflow ganhando escrita que não precisa | `contents: read` no topo dos 4 workflows; escrita só nos jobs que gravam; `persist-credentials: false`; a CI não recebe os segredos do repositório | o job que grava também instala as dependências e roda os portões (ver «Pontos em aberto») |
+| **Indisponibilidade** | TG, Drive, Contratos.gov.br ou GitHub fora do ar | fonte que falha mantém o arquivo anterior; portão reprovado mantém a página anterior; agenda de reserva; vigia dentro da ponte do Apps Script (de hora em hora, 05h às 13h), fora do GitHub, avisa por e-mail na mudança de estado, e a página mostra no rodapé a hora da última conferência do vigia | a agenda do GitHub atrasa horas (o vigia de segunda, 30/11/2026, marcado para 08:41, rodou às 21h19; o caminho do alerta foi provado à mão nesse dia); a página pode ficar com dado de dias atrás, sempre com a data à vista |
+| **Elevação de privilégio** | workflow ganhando escrita que não precisa | `contents: read` no topo dos 3 workflows; escrita só nos jobs que gravam; `persist-credentials: false`; a CI não recebe os segredos do repositório | o job que grava também instala as dependências e roda os portões (ver «Pontos em aberto») |
 
 ---
 
@@ -149,7 +149,7 @@ O código é o mesmo nos dois painéis (este repositório é o padrão; o [paine
 | `GOOGLE_SA_JSON` | chave da conta de serviço `painel-df-leitura` (projeto Google Cloud `painel-df`) | **Leitor** da pasta `PONTE_TG_SEM_PESSOA_DF`; sem papel no projeto; o token pede só o escopo `drive.readonly` | `montagem.yml` (4 passos) |
 | `PORTAL_TRANSPARENCIA_API_KEY` | chave da API do Portal da Transparência | consulta pública (reserva do B1) | `montagem.yml` (1 passo) |
 
-**Nunca aqui:** token pessoal do GitHub, conta de serviço com escrita ou a chave de qualquer recurso da BaApLog. A API do Contratos.gov.br é pública e não usa credencial. A CI (`ci.yml`), o vigia e o diagnóstico não recebem os segredos do repositório; usam só o `GITHUB_TOKEN` do próprio workflow.
+**Nunca aqui:** token pessoal do GitHub, conta de serviço com escrita ou a chave de qualquer recurso da BaApLog. A API do Contratos.gov.br é pública e não usa credencial. A CI (`ci.yml`) e o diagnóstico não recebem os segredos do repositório; usam só o `GITHUB_TOKEN` do próprio workflow.
 
 ### ⚠️ Token de disparo (26/11/2026, decisão do responsável)
 
@@ -169,7 +169,7 @@ O código é o mesmo nos dois painéis (este repositório é o padrão; o [paine
 |---|---|
 | **26/11/2026** | repositório, conta de serviço `painel-df-leitura` e pasta privada da ponte; token de disparo próprio da DF no Apps Script (sem validade); `main` protegida por ruleset |
 | **30/11/2026** | TLS da coleta de contratos ajustado, sem credencial nova; o token Google deixou de pedir o escopo de planilhas (fica só `drive.readonly`); Dependabot mensal das actions, alertas do Dependabot e relato privado de vulnerabilidade ligados |
-| **Todo ano, em outubro** | o vigia (1º/10 e a cada segunda e quinta do mês) alerta para recadastrar as assinaturas `PAINEL-DF-CONF-` no TG, que a STN cancela em 31/10 |
+| **Todo ano, em outubro** | o vigia da ponte (num e-mail de lembrete, uma vez por dia útil do mês) alerta para recadastrar as assinaturas `PAINEL-DF-CONF-` no TG, que a STN cancela em 31/10 |
 | **Ao deixar a função** | revogar o token de disparo, a chave da conta de serviço e a chave do Portal da Transparência; cancelar as assinaturas `PAINEL-DF-CONF-` no TG; desligar o GitHub Pages, porque arquivar o repositório não tira a página do ar; arquivar o repositório. A cadeia da BaApLog não é tocada |
 
 ---
@@ -178,16 +178,16 @@ O código é o mesmo nos dois painéis (este repositório é o padrão; o [paine
 
 | Regra | Estado conferido em 30/11/2026 |
 |---|---|
-| Actions fixadas por SHA de 40 caracteres | **12 usos de 6 actions**, todos fixados (ci 3, diag 2, montagem 5, vigia 2) |
+| Actions fixadas por SHA de 40 caracteres | **10 usos de 6 actions**, todos fixados (ci 3, diag 2, montagem 5) |
 | Atualização das actions | mensal, pelo Dependabot (`.github/dependabot.yml`): um pedido só, agrupado, com versões publicadas há pelo menos 7 dias; a CI e o zizmor rodam no pedido antes do merge. O primeiro (setup-python 7.0.0 → 7.1.0) entrou em 30/11/2026 |
-| `permissions: contents: read` no topo | **4 de 4** workflows |
-| Permissões além da leitura | `contents: write` no job da montagem, que grava o histórico; `pages: write` e `id-token: write` (OIDC do deploy) só na publicação; no vigia, `actions: read` (lê as execuções da montagem) e `issues: write`. O job da montagem com `contents: write` também instala as dependências, roda os portões e chama as APIs externas |
-| `persist-credentials: false` no checkout | **4 de 4** checkouts |
+| `permissions: contents: read` no topo | **3 de 3** workflows |
+| Permissões além da leitura | `contents: write` no job da montagem, que grava o histórico; `pages: write` e `id-token: write` (OIDC do deploy) só na publicação. O job da montagem com `contents: write` também instala as dependências, roda os portões e chama as APIs externas |
+| `persist-credentials: false` no checkout | **3 de 3** checkouts |
 | `zizmor` na CI (push na `main` e pull request) e de novo na montagem, com severidade e confiança mínimas «low» | portão 7: zizmor reprovado **impede a publicação**. Em 30/11 reprovou o novo `diag-contratos.yml`, que foi corrigido no mesmo dia (`persist-credentials: false`) |
 | Regra da `main` (ruleset 28172897) | **bloqueia force push e exclusão** da branch, sem exceção; não exige pull request nem status check, para não travar os commits do bot da montagem. As tags não têm regra |
 | Varredura de segredos do GitHub | **ligada**, com bloqueio no push (*push protection*) |
 | Publicação | GitHub Pages por workflow, só HTTPS, pelo ambiente `github-pages` |
-| Tempo e concorrência | todo job tem `timeout-minutes`; montagem e vigia não rodam em paralelo (`concurrency`): a nova espera a anterior e, se já houver outra na fila, a mais nova a substitui; na CI, um push novo no mesmo ramo cancela a execução anterior |
+| Tempo e concorrência | todo job tem `timeout-minutes`; a montagem não roda em paralelo consigo mesma (`concurrency`): a nova espera a anterior e, se já houver outra na fila, a mais nova a substitui; na CI, um push novo no mesmo ramo cancela a execução anterior |
 
 A CI roda, em ordem, zizmor, ruff, pytest e a montagem de prova (portões 0, 3, 4 e 5, e o navegador). Um achado deixa a CI vermelha. A montagem não depende da CI: ela roda os portões de novo antes de publicar.
 
@@ -203,7 +203,7 @@ A CI roda, em ordem, zizmor, ruff, pytest e a montagem de prova (portões 0, 3, 
 | `oauth2.googleapis.com` e `www.googleapis.com/drive/v3` | trocar a chave da conta de serviço por um token de 1 hora e ler a pasta privada da ponte | só leitura |
 | `contratos.comprasnet.gov.br` | contratos vigentes, histórico de termos e responsáveis | API pública; sem a troca de chaves pós-quântica, que o servidor derruba (`contexto_tls()` em `motor/gof_http.py`): no runner, que não tem `set_groups`, só P-256; a verificação do certificado continua ligada |
 | `api.portaldatransparencia.gov.br` | reserva do B1 | chave de API de consulta |
-| `github.com` e `api.github.com` | checkout, `git pull` e `git push` do commit da montagem; zizmor e vigia; envio do artefato da página e da prova ao armazenamento do Actions; o disparo da montagem | no runner, com o `GITHUB_TOKEN` do próprio workflow; o disparo sai do Apps Script, com o token de disparo |
+| `github.com` e `api.github.com` | checkout, `git pull` e `git push` do commit da montagem; zizmor; envio do artefato da página e da prova ao armazenamento do Actions; o disparo da montagem | no runner, com o `GITHUB_TOKEN` do próprio workflow; o disparo sai do Apps Script, com o token de disparo |
 | PyPI, download do Python, do Playwright e repositórios `apt` do Ubuntu | instalar as dependências e o navegador dos portões (`playwright install --with-deps`) | nos jobs que rodam os portões: a CI e o job de montagem |
 
 A página publicada **não faz nenhum pedido externo**: o portão 6 reprova se o navegador registrar qualquer um.
@@ -247,7 +247,7 @@ Lacunas conhecidas, levantadas na auditoria independente de 30/11/2026 (a prova 
   <img src="docs/img/incidente.svg" alt="Figura animada: cinco passos de resposta a incidente, detectar, conter, corrigir, decidir e registrar, contados com o caso real de 30/11 em que o zizmor reprovou um workflow novo, com a volta da trava nova para o começo" width="100%">
 </picture></p>
 
-1. **Detectar.** Um portão reprova na CI ou na montagem, o vigia abre a issue VIGIA, ou alguém avisa pelo relato privado ou por issue.
+1. **Detectar.** Um portão reprova na CI ou na montagem, o vigia da ponte manda e-mail ou o rodapé mostra a conferência atrasada, ou alguém avisa pelo relato privado ou por issue.
 2. **Conter.** A página anterior continua no ar enquanto a montagem não passa. Se uma credencial vazou, revogar na hora: o token de disparo no GitHub, a chave da conta de serviço no Google Cloud e a chave do Portal da Transparência.
 3. **Corrigir.** Tirar o problema da saída e montar de novo, com todos os portões verdes.
 4. **Decidir.** Se dado pessoal chegou a ser publicado, avaliar com o responsável a reescrita do histórico, porque o histórico é público.

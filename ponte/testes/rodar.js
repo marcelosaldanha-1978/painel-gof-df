@@ -5,6 +5,7 @@
  *   node rodar.js config  <config.gs>                          -> JSON {problemas, config}
  *   node rodar.js emissao <csv> <cortar|mascarar> <pasta_saida> -> grava emissao_sem_pessoa.tsv (+ favorecido_por_ne.tsv)
  *   node rodar.js pessoa  <csv> <chave> <cortar|mascarar> <arquivo_saida> [dispensa]
+ *   node rodar.js chamar  <config.gs> <função pura> '<args JSON>'  -> JSON ("$CONFIG" e "$FERIADOS" viram os da ponte)
  * O CSV pode vir em UTF-16 (assinatura do TG) ou Latin-1 (exportação manual), como em ponteTGTexto_.
  * `parseCsv` imita Utilities.parseCsv: aspas duplas, aspas dobradas, quebra de linha dentro de aspas, LF ou CRLF.
  */
@@ -64,6 +65,16 @@ function main(argv) {
     const c = vm.runInContext('PONTE_TG_CONFIG', ctx);
     const problemas = vm.runInContext('ponteTGConferirConfig_(PONTE_TG_CONFIG)', ctx);
     process.stdout.write(JSON.stringify({ problemas: Array.from(problemas), config: JSON.parse(JSON.stringify(c)) }));
+    return;
+  }
+  if (op === 'chamar') {  // node rodar.js chamar <config.gs> <função PURA> '<args em JSON>' -> JSON do resultado (v1.5, vigia)
+    const ctx = carregar(argv[1]);
+    const a = argv[3] || '[]';
+    ctx.__args = JSON.parse(a.charAt(0) === '@' ? fs.readFileSync(a.slice(1), 'utf8') : a);  // @arquivo: argumentos longos
+    ctx.__fn = argv[2];
+    if (!/^ponteTG[A-Za-z]+_$/.test(ctx.__fn)) throw new Error('só função pura ponteTG…_');
+    const r = vm.runInContext('this[__fn].apply(null, __args.map(function (a) { return a === "$CONFIG" ? PONTE_TG_CONFIG : a === "$FERIADOS" ? PONTE_TG_FERIADOS : a; }))', ctx);
+    process.stdout.write(JSON.stringify(r === undefined ? null : r));
     return;
   }
   const ctx = carregar(null);
