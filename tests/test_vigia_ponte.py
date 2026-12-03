@@ -1,4 +1,4 @@
-"""Vigia único dentro da ponte padrão (PonteTG.gs v1.5; PAINEL GOF DF, LOG-186 e 189 a 191): funções puras no Node.
+"""Vigia único dentro da ponte padrão (PonteTG.gs v1.5 e v1.6; PAINEL GOF DF, LOG-186 e 189 a 191): funções puras no Node.
 
 Cobre cada estado da máquina, a ordem de prioridade, o aviso só na mudança, o «OK» diário, o disparo com lote completo
 e até 3 tentativas, a marca da busca curta, o calendário igual ao do motor e a regra de data do dado igual à do motor.
@@ -423,3 +423,19 @@ def test_lote_anterior_completo_segue_ok_na_segunda():
     e["disparo"] = {"entrega": "2026-12-05", "estado": "feito", "hora": "2026-12-05 06:41"}
     e["pagina"]["fontes"] = dict.fromkeys(FONTES_EM_DIA, "2026-12-04")
     assert classificar(e)["estado"] == "OK"
+
+
+def test_assinatura_nova_sem_historico_nao_acusa_lote_antigo():
+    e = _sem_sabado(agora="2026-12-07 08:00")
+    e["nomes"] = nomes_do_dia("2026-12-05", chaves=("emissao", "info", "regua_por_ug", "credito_por_nc",
+                 "credito_movimento", "rpnp_por_ne", "a_liquidar_natureza")) + [n for n in e["nomes"] if "rpnp_info" not in n]
+    e["disparo"] = {"entrega": "2026-12-05", "estado": "feito", "hora": "2026-12-05 06:41"}
+    e["pagina"]["fontes"] = dict.fromkeys(FONTES_EM_DIA, "2026-12-04")
+    assert classificar(e)["estado"] == "OK"  # rpnp_info nunca entregou: é chave nova, não lote faltante
+
+
+def test_lote_anterior_e_o_de_hoje_faltam():
+    e = _sem_sabado(agora="2026-12-08 08:00")  # terça: falta o de hoje e o de sábado
+    r = classificar(e)
+    assert r["estado"] == "TG_NAO_ENTREGOU" and "chegou até 08:00" in r["detalhe"]  # o de hoje vem primeiro
+    assert "ponte não gravou" in classificar(_sem_sabado(agora="2026-12-07 08:00"))["detalhe"]

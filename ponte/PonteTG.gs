@@ -897,9 +897,10 @@ function ponteTGVigiaClassificar_(e) {
   if (antes) {
     var total2 = (c.ASSINATURAS || []).length;
     var naoCobertas = (c.ASSINATURAS || []).map(function (s) { return s.chave; })
-      .filter(function (k) { return ponteTGUltimaEntrega_(nomes, k) < antes; });
+      // chave sem nenhuma entrega na pasta (assinatura recém-acrescentada à configuração) não acusa lote antigo
+      .filter(function (k) { var u = ponteTGUltimaEntrega_(nomes, k); return u !== '' && u < antes; });
     if (total2 && naoCobertas.length === total2) {
-      return r('TG_NAO_ENTREGOU', 'lote de ' + antes + ' não chegou (nenhuma das ' + total2 + ' assinaturas) e nenhum lote mais novo o cobriu');
+      return r('TG_NAO_ENTREGOU', 'lote de ' + antes + ' não está na pasta (nenhuma das ' + total2 + ' assinaturas) e nenhum lote mais novo o cobriu; se o e-mail do TG chegou naquele dia, a ponte não gravou: ver Execuções do Apps Script');
     }
     if (naoCobertas.length) return r('TG_INCOMPLETO', 'lote de ' + antes + ': faltam ' + naoCobertas.length + ' de ' + total2 + ': ' + naoCobertas.join(', '));
   }
