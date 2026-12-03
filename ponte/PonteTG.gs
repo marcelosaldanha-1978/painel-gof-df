@@ -833,17 +833,20 @@ function ponteTGVigiaClassificar_(e) {
   var c = e.config, v = ponteTGVigiaCfg_(c), fer = e.feriados || [], nomes = e.nomes || [];
   var hoje = e.agora.slice(0, 10), hora = Number(e.agora.slice(11, 13));
   var pg = e.pagina || {}, d = e.disparo || null;
-  function r(estado, detalhe) {
-    return { estado: estado, nivel: PONTE_TG_ESTADOS[estado][0], detalhe: detalhe || '', acao: PONTE_TG_ESTADOS[estado][1] };
+  // ref = dia do lote (ou da entrega) a que o alarme se refere: falha nova em outro lote é mudança e gera e-mail
+  function r(estado, detalhe, ref) {
+    var o = { estado: estado, nivel: PONTE_TG_ESTADOS[estado][0], detalhe: detalhe || '', acao: PONTE_TG_ESTADOS[estado][1] };
+    if (ref) o.ref = ref;
+    return o;
   }
   if (!pg.ok) return r('PAGINA_INACESSIVEL', 'dados.json: ' + (pg.erro || 'sem resposta'));
   // recusado de vez, salvo se a agenda do GitHub já montou o dado dessa entrega
   var montadoPelaAgenda = d && ((pg.fontes || {}).execucao_tg || '') >= ponteTGDataDoDado_(d.entrega || '0000-00-00');
   if (d && d.estado === 'recusado' && (d.tentativas || 0) >= v.TENTATIVAS && !montadoPelaAgenda) {
-    return r('DISPARO_RECUSADO', 'entrega ' + d.entrega + ': ' + (d.tentativas || 0) + ' tentativa(s) recusada(s); última: ' + (d.ultimo || ''));
+    return r('DISPARO_RECUSADO', 'entrega ' + d.entrega + ': ' + (d.tentativas || 0) + ' tentativa(s) recusada(s); última: ' + (d.ultimo || ''), d.entrega);
   }
   // montagem e blocos: cada bloco contra a entrega mais nova da assinatura que o alimenta
-  var julgados = [], atrasados = [], emEspera = [];
+  var julgados = [], atrasados = [], emEspera = [], refMontagem = '';
   Object.keys(v.BLOCOS).forEach(function (chave) {
     var entrega = ponteTGUltimaEntrega_(nomes, chave);
     if (!entrega) return;
@@ -857,6 +860,7 @@ function ponteTGVigiaClassificar_(e) {
       if (!emDia) emEspera.push(chave);
       return;
     }
+    if (entrega > refMontagem) refMontagem = entrega;
     v.BLOCOS[chave].forEach(function (b) {
       julgados.push(b);
       var dd = (pg.fontes || {})[b];
@@ -867,10 +871,10 @@ function ponteTGVigiaClassificar_(e) {
   var esperadoHoje = ponteTGLoteEsperado_(hoje, fer), faltamHoje = esperadoHoje ? ponteTGFaltam_(nomes, c, hoje) : [];
   var causaTG = faltamHoje.length && faltamHoje.length < (c.ASSINATURAS || []).length && hora >= v.HORA_LIMITE
     ? '; faltam do TG hoje: ' + faltamHoje.join(', ') : '';
-  if (julgados.length && atrasados.length === julgados.length) return r('MONTAGEM_ATRASADA', atrasados.join('; ') + causaTG);
-  if (atrasados.length) return r('BLOCO_PARADO', atrasados.join('; ') + causaTG);
+  if (julgados.length && atrasados.length === julgados.length) return r('MONTAGEM_ATRASADA', atrasados.join('; ') + causaTG, refMontagem);
+  if (atrasados.length) return r('BLOCO_PARADO', atrasados.join('; ') + causaTG, refMontagem);
   // ponte: erro da passada, ou e-mail do dia com assunto da configuração e sem arquivo do dia depois do prazo
-  if (e.ponteErro) return r('PONTE_NAO_GRAVOU', 'erro da ponte: ' + e.ponteErro);
+  if (e.ponteErro) return r('PONTE_NAO_GRAVOU', 'erro da ponte: ' + e.ponteErro, hoje);
   function chegouHa(chave, minutos) {
     var s = (c.ASSINATURAS || []).filter(function (x) { return x.chave === chave; })[0];
     return !!s && (e.gmailHoje || []).some(function (m) { return m.assunto.indexOf(s.assunto) === 0 && m.minutos > minutos; });
@@ -881,15 +885,15 @@ function ponteTGVigiaClassificar_(e) {
     if (parceiro && !chegouHa(parceiro, -1)) return false;
     return chegouHa(s.chave, v.MIN_SEM_ARQUIVO) && !ponteTGChaveGravada_(nomes, s.chave, hoje);
   }).map(function (s) { return s.chave; });
-  if (semArquivo.length) return r('PONTE_NAO_GRAVOU', 'e-mail de hoje sem arquivo na pasta: ' + semArquivo.join(', '));
+  if (semArquivo.length) return r('PONTE_NAO_GRAVOU', 'e-mail de hoje sem arquivo na pasta: ' + semArquivo.join(', '), hoje);
   // TG: só cobra quando o lote é esperado hoje
   if (esperadoHoje) {
     var faltam = faltamHoje, total = (c.ASSINATURAS || []).length;
     if (faltam.length && hora < v.HORA_LIMITE) {
       return r('AGUARDANDO_TG', faltam.length === total ? 'lote de ' + hoje + ' ainda não chegou' : 'lote de ' + hoje + ' chegando: faltam ' + faltam.join(', '));
     }
-    if (faltam.length === total) return r('TG_NAO_ENTREGOU', 'nenhuma das ' + total + ' assinaturas chegou até ' + e.agora.slice(11));
-    if (faltam.length) return r('TG_INCOMPLETO', 'faltam ' + faltam.length + ' de ' + total + ': ' + faltam.join(', '));
+    if (faltam.length === total) return r('TG_NAO_ENTREGOU', 'nenhuma das ' + total + ' assinaturas chegou até ' + e.agora.slice(11), hoje);
+    if (faltam.length) return r('TG_INCOMPLETO', 'faltam ' + faltam.length + ' de ' + total + ': ' + faltam.join(', '), hoje);
   }
   // lote anterior que faltou e não foi coberto por entrega mais nova: segue em alarme (sem falso «voltou ao normal»
   // na segunda depois de um sábado sem lote; LOG-194)
@@ -900,11 +904,11 @@ function ponteTGVigiaClassificar_(e) {
       // chave sem nenhuma entrega na pasta (assinatura recém-acrescentada à configuração) não acusa lote antigo
       .filter(function (k) { var u = ponteTGUltimaEntrega_(nomes, k); return u !== '' && u < antes; });
     if (total2 && naoCobertas.length === total2) {
-      return r('TG_NAO_ENTREGOU', 'lote de ' + antes + ' não está na pasta (nenhuma das ' + total2 + ' assinaturas) e nenhum lote mais novo o cobriu; se o e-mail do TG chegou naquele dia, a ponte não gravou: ver Execuções do Apps Script');
+      return r('TG_NAO_ENTREGOU', 'lote de ' + antes + ' não está na pasta (nenhuma das ' + total2 + ' assinaturas) e nenhum lote mais novo o cobriu; se o e-mail do TG chegou naquele dia, a ponte não gravou: ver Execuções do Apps Script', antes);
     }
-    if (naoCobertas.length) return r('TG_INCOMPLETO', 'lote de ' + antes + ': faltam ' + naoCobertas.length + ' de ' + total2 + ': ' + naoCobertas.join(', '));
+    if (naoCobertas.length) return r('TG_INCOMPLETO', 'lote de ' + antes + ': faltam ' + naoCobertas.length + ' de ' + total2 + ': ' + naoCobertas.join(', '), antes);
   }
-  if (d && d.estado === 'sem_token') return r('DISPARO_SEM_TOKEN', 'entrega ' + d.entrega + ' gravada; montagem fica para a agenda');
+  if (d && d.estado === 'sem_token') return r('DISPARO_SEM_TOKEN', 'entrega ' + d.entrega + ' gravada; montagem fica para a agenda', d.entrega);
   // montagem ainda no prazo, ou disparo ainda a tentar: silêncio (nem «OK» provisório, que viraria «voltou ao normal»)
   if (emEspera.length) return r('AGUARDANDO_MONTAGEM', 'aguardando a montagem de: ' + emEspera.join(', '));
   var paradas = [];
@@ -923,9 +927,11 @@ function ponteTGVigiaClassificar_(e) {
 function ponteTGVigiaAvisar_(anterior, atual, okDia, agora, feriados, c) {
   var v = ponteTGVigiaCfg_(c), hoje = agora.slice(0, 10), hora = Number(agora.slice(11, 13));
   var silencioso = PONTE_TG_SILENCIOSOS.indexOf(atual.estado) >= 0;
-  if (atual.estado !== anterior && !silencioso) {
+  // anterior gravado como «ESTADO@dia» (v1.6) ou só «ESTADO» (até a v1.5): o mesmo alarme em outro lote também é mudança
+  var antEstado = String(anterior || '').split('@')[0];
+  if (ponteTGVigiaChave_(atual) !== String(anterior || '') && !silencioso) {
     if (atual.estado !== 'OK') return { tipo: 'mudanca', gravarEstado: true };
-    var vinhaDeAlarme = anterior && anterior !== 'OK' && PONTE_TG_SILENCIOSOS.indexOf(anterior) < 0;
+    var vinhaDeAlarme = antEstado && antEstado !== 'OK' && PONTE_TG_SILENCIOSOS.indexOf(antEstado) < 0;
     if (vinhaDeAlarme) return { tipo: 'normal', gravarEstado: true };
   }
   if (atual.estado === 'OK' && okDia !== hoje && ponteTGDiaUtil_(hoje, feriados) && hora >= v.HORA_LIMITE) {
@@ -934,10 +940,18 @@ function ponteTGVigiaAvisar_(anterior, atual, okDia, agora, feriados, c) {
   return { tipo: '', gravarEstado: !silencioso };
 }
 
+/** PURA: chave do estado gravada em VIGIA_ESTADO: «ESTADO» ou «ESTADO@dia do lote» (v1.6). */
+function ponteTGVigiaChave_(r) {
+  return r.estado + (r.ref ? '@' + r.ref : '');
+}
+
 /** PURA: lembretes de calendário que vão no «OK» diário. */
 function ponteTGLembretes_(hoje) {
   var mes = hoje.slice(5, 7), dia = Number(hoje.slice(8, 10)), out = [];
   if (mes === '10') out.push('Outubro: recadastrar as assinaturas do TG antes do cancelamento anual da STN em 31/10.');
+  if (mes === '12' && (dia === 23 || dia === 30)) {
+    out.push('Fim de ano: o vigia espera lote do TG em ' + (dia === 23 ? '25/12' : '01/01') + ' (dia seguinte a dia útil; em 20/11/2026, feriado, o TG entregou às 03h). Se não vier, conferir as assinaturas e usar «Enviar agora» no TG no dia útil seguinte; o alarme fica aberto até um lote mais novo cobrir o que faltou.');
+  }
   if (mes === '01' && dia <= 9) {
     out.push('Virada do ano: trocar o ano nos assuntos «RPNP por NE» e «A liquidar» (P-017), conferir a Emissão pelas contas 105 e 107 (P-019) e os feriados do vigia (PONTE_TG_FERIADOS).');
   }
@@ -1148,7 +1162,7 @@ function ponteTGVigiar_(data, ponte, simulado, agoraFixo) {
       if (tipo === 'mudanca' || tipo === 'normal') a.gravarEstado = false;
     }
   }
-  if (a.gravarEstado) props.setProperty('VIGIA_ESTADO', r.estado);
+  if (a.gravarEstado) props.setProperty('VIGIA_ESTADO', ponteTGVigiaChave_(r));
   return ponteTGLog_('vigia ' + agora + ': ' + r.estado + (r.detalhe ? ' (' + r.detalhe + ')' : '') + enviado + semPasta);
 }
 
