@@ -46,6 +46,7 @@ IDENTICOS = (
     "motor/resumo_execucao.py",
     "motor/verificar_rodape.py",
     "motor/verificar_saida.py",
+    "tests/test_batimento.py",
     "tests/test_conferir_espelho.py",
     "tests/test_contratos_responsaveis.py",
     "tests/test_estado_tela.py",

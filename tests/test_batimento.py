@@ -56,6 +56,9 @@ def test_rodape_leva_a_frase_e_a_pagina_a_desenha():
 
 def test_estados_iguais_aos_da_ponte():
     import re
-    gs = (gp.Path(gp.__file__).parents[1] / "ponte" / "PonteTG.gs").read_text(encoding="utf-8")
+    p = gp.Path(gp.__file__).parents[1] / "ponte" / "PonteTG.gs"
+    if not p.exists():
+        pytest.skip("a ponte só existe no repositório padrão (no espelho este arquivo é cópia idêntica)")
+    gs = p.read_text(encoding="utf-8")
     bloco = gs.split("var PONTE_TG_ESTADOS = {", 1)[1].split("};", 1)[0]
     assert sorted(re.findall(r"^  ([A-Z_]+):", bloco, re.M)) == sorted(gb.ESTADOS)
