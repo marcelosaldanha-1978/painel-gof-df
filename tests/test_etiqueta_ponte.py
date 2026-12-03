@@ -249,3 +249,93 @@ def test_config_etiqueta_invalida_e_acusada(tmp_path):
         r = json.loads(subprocess.run(["node", str(RODAR), "config", str(f)], capture_output=True, text=True,
                                       encoding="utf-8").stdout)
         assert any(erro in p for p in r["problemas"]), r["problemas"]
+
+
+# ---------- passada inteira com Gmail, Drive e propriedades simulados (rodadas 1 e 2 da auditoria) ----------
+_SIM = r"""
+const {carregar, parseCsv} = require(process.argv[1]); const ctx = carregar(process.argv[2]);
+let t = ''; process.stdin.on('data', d => t += d).on('end', () => {
+  const e = JSON.parse(t), props = Object.assign({}, e.props), enviados = [];
+  ctx.PropertiesService = { getScriptProperties: () => ({ getProperty: k => (k in props ? props[k] : null),
+                                                           setProperty: (k, v) => { props[k] = v; } }) };
+  let falhar = e.falharEnvio || 0;
+  ctx.GmailApp = { sendEmail: (para, assunto, texto) => {
+    if (falhar > 0 && enviados.length + 1 === falhar) { falhar = 0; throw new Error('Gmail fora'); }
+    enviados.push({ para, assunto, texto }); } };
+  ctx.Utilities = { parseCsv: (s, sep) => parseCsv(s, sep) };
+  const pasta = { getFilesByName: n => { let dado = e.arquivos[n]; return { next: () => {
+    if (dado === undefined) throw new Error('arquivo ausente: ' + n);
+    return { getBlob: () => ({ getDataAsString: () => dado }) }; } }; } };
+  ctx.ponteTGPasta_ = () => pasta;
+  ctx.ponteTGNomesPasta_ = () => Object.keys(e.arquivos).concat(e.extras || []);
+  ctx.ponteTGDestinatario_ = () => 'dono';
+  const out = [];
+  for (let i = 0; i < (e.vezes || 1); i++) out.push(ctx.ponteTGEtiquetaPassada_([], e.agora || '2026-12-03 08:00'));
+  process.stdout.write(JSON.stringify({ log: out, props, enviados: enviados.map(x => ({ assunto: x.assunto, texto: x.texto })) }));
+});"""
+
+
+def passada(arquivos, props=None, extras=None, vezes=1, falhar_envio=0):
+    r = subprocess.run(["node", "-e", _SIM, str(RODAR), str(CONFIG_DF)],
+                       input=json.dumps({"arquivos": {f"{d}_credito_por_nc.csv": t for d, t in arquivos.items()},
+                                         "props": props or {}, "extras": extras or [], "vezes": vezes,
+                                         "falharEnvio": falhar_envio}),
+                       capture_output=True, text=True, encoding="utf-8")
+    assert r.returncode == 0, r.stderr
+    return json.loads(r.stdout)
+
+
+A1 = amostra([("160285", "339000", "XXFICTADOM", "160073", "1.000,00", "400,00", "600,00")])
+A2 = amostra([("160285", "339000", "XXFICTADOM", "160073", "900,00", "400,00", "600,00")])   # muda: desvio −100
+A3 = amostra([("160285", "339000", "XXFICTADOM", "160073", "900,00", "300,00", "600,00")])   # muda: desvio 0
+RUIM = "titulo\r\nsem cabecalho\r\n"
+
+
+def test_passada_base_alerta_e_ja_conferida():
+    r = passada({"2026-12-01": A1})
+    assert r["props"]["ETIQUETA_DIA"] == "2026-12-01" and r["enviados"] == [] and "é a base" in r["log"][0]
+    r = passada({"2026-12-01": A1, "2026-12-02": A2}, props={"ETIQUETA_DIA": "2026-12-01"}, vezes=2)
+    assert len(r["enviados"]) == 1 and "ALERTA" in r["enviados"][0]["assunto"]  # a 2ª passada não repete
+    assert "já conferida" in r["log"][1] and r["props"]["ETIQUETA_DIA"] == "2026-12-02"
+
+
+def test_passada_duas_entregas_entre_passadas_nao_perde_a_do_meio():
+    r = passada({"2026-12-01": A1, "2026-12-02": A2, "2026-12-03": A3}, props={"ETIQUETA_DIA": "2026-12-01"})
+    assert len(r["enviados"]) == 2 and r["props"]["ETIQUETA_DIA"] == "2026-12-03"
+
+
+def test_passada_gmail_falha_no_segundo_par_refaz_so_ele():
+    arq = {"2026-12-01": A1, "2026-12-02": A2, "2026-12-03": A3}
+    r = passada(arq, props={"ETIQUETA_DIA": "2026-12-01"}, falhar_envio=2)
+    assert r["props"]["ETIQUETA_DIA"] == "2026-12-02" and "ERRO" in r["log"][0]
+    assert sum("ALERTA" in m["assunto"] for m in r["enviados"]) == 1  # e o e-mail de falha
+    r2 = passada(arq, props=r["props"])
+    assert [m["assunto"].count("ALERTA") for m in r2["enviados"]] == [1] and r2["props"]["ETIQUETA_DIA"] == "2026-12-03"
+
+
+def test_passada_dia_ilegivel_ou_sem_csv_nao_trava_as_seguintes():
+    """Achado 1 da rodada 2: um dia ruim no meio é pulado (com aviso); o seguinte é comparado com o último bom."""
+    r = passada({"2026-12-01": A1, "2026-12-02": RUIM, "2026-12-03": A2}, props={"ETIQUETA_DIA": "2026-12-01"})
+    assert r["props"]["ETIQUETA_DIA"] == "2026-12-03" and len(r["enviados"]) == 1
+    assert "ATENÇÃO: entrega ilegível pulada (2026-12-02" in r["enviados"][0]["texto"]
+    r = passada({"2026-12-01": A1, "2026-12-03": A1}, props={"ETIQUETA_DIA": "2026-12-01"},
+                extras=["2026-12-02_credito_por_nc.zip"], vezes=2)
+    assert r["props"]["ETIQUETA_DIA"] == "2026-12-03"
+    assert [m["assunto"] for m in r["enviados"]] == ["[Painel GOF DF] AVISO – alerta da troca de etiqueta"]  # uma vez só
+    # o último dia ilegível segura a conferência (tenta de novo) e avisa a falha
+    r = passada({"2026-12-01": A1, "2026-12-02": RUIM}, props={"ETIQUETA_DIA": "2026-12-01"})
+    assert r["props"]["ETIQUETA_DIA"] == "2026-12-01" and "FALHA" in r["enviados"][0]["assunto"]
+
+
+def test_passada_base_perdida_avisa_por_email():
+    """Achado 2 da rodada 2: a conferida por último saiu da pasta e só há uma entrega nova: aviso também por e-mail."""
+    r = passada({"2026-12-03": A1}, props={"ETIQUETA_DIA": "2026-11-15"})
+    assert r["props"]["ETIQUETA_DIA"] == "2026-12-03"
+    assert len(r["enviados"]) == 1 and "saiu da pasta" in r["enviados"][0]["texto"]
+
+
+def test_passada_sem_opcao_nao_faz_nada():
+    r = subprocess.run(["node", "-e", "const {carregar}=require(process.argv[1]);const c=carregar(process.argv[2]);"
+                        "process.stdout.write(JSON.stringify(c.ponteTGEtiquetaPassada_([], '2026-12-03 08:00')))",
+                        str(RODAR), str(CONFIG_BAAPLOG)], capture_output=True, text=True, encoding="utf-8")
+    assert r.returncode == 0 and json.loads(r.stdout) == ""

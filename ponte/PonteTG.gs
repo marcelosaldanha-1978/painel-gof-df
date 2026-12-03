@@ -1239,11 +1239,12 @@ function ponteTGEtiquetaCelulas_(linhas, ugs) {
   var falta = ['ug', 'nd', 'pi', 'ugr'].filter(function (k) { return col[k] === undefined; })
     .concat(['15', '19', '23'].filter(function (k) { return it[k] === undefined; }).map(function (k) { return 'item ' + k; }));
   if (falta.length) return { celulas: {}, n: 0, erro: 'cabeçalho fora do esperado (falta ' + falta.join(', ') + ')' };
-  var quer = {}, cel = {}, n = 0, semNd = 0, valor = {};
+  var quer = {}, cel = {}, n = 0, semNd = 0, semUg = 0, valor = {};
   valor[it['15']] = valor[it['19']] = valor[it['23']] = true;
   (ugs || []).forEach(function (u) { quer[String(u)] = true; });
   linhas.slice(ini + 1).forEach(function (r) {  // linha de cabeçalho não tem UG da lista: cai no filtro abaixo
     var ug = String(r[col.ug] || '').replace(/"/g, '').trim();
+    if (!ug && [it['15'], it['19'], it['23']].some(function (j) { return /^[-(]?[\d.]+,\d+\)?$/.test(String(r[j] || '').trim()); })) semUg++;  // só linha com valor (não os rótulos do cabeçalho)
     if (!quer[ug]) return;
     // «Total» em qualquer coluna que não seja de valor (rótulo do TG pode cair no nome da UG, do PI ou da UGR)
     if (r.some(function (c, j) { return !valor[j] && /^total/i.test(String(c).trim()); })) return;
@@ -1256,7 +1257,7 @@ function ponteTGEtiquetaCelulas_(linhas, ugs) {
     cel[k][2] += ponteTGCentavos_(r[it['23']]);
   });
   if (!n) return { celulas: {}, n: 0, erro: 'nenhuma linha das UG configuradas' };
-  return { celulas: cel, n: n, erro: null, semNd: semNd };
+  return { celulas: cel, n: n, erro: null, semNd: semNd, semUg: semUg };
 }
 
 /** PURA: células cujo desvio (15 − 19 − 23) mudou entre duas entregas, em ordem de chave. Célula ausente vale zero. */
@@ -1344,34 +1345,58 @@ function ponteTGEtiquetaPassada_(msgs, agora) {
   try {
     var pasta = ponteTGPasta_(), a = ponteTGEtiquetaArquivos_(ponteTGNomesPasta_(pasta), e.CHAVE);
     var feito = props.getProperty('ETIQUETA_DIA');
+    var avisos = [], log = [];
     var semCsv = a.semCsv.filter(function (d) { return !feito || d > feito; });
-    if (semCsv.length) throw new Error('entrega de ' + semCsv.join(', ') + ' sem CSV (veio em outro formato): conferir à mão');
-    if (!a.dias.length) return ' | etiqueta: sem entrega na pasta';
-    var p = ponteTGEtiquetaPares_(a.dias, feito), log = [];
-    if (p.aviso) log.push('AVISO ' + p.aviso);
+    // dia que veio em outro formato não trava as seguintes: a próxima entrega em CSV é comparada com a anterior em CSV
+    if (semCsv.length) avisos.push('entrega de ' + semCsv.join(', ') + ' sem CSV (outro formato): pulada; conferir à mão');
+    if (!a.dias.length) return ' | etiqueta: sem entrega na pasta' + (avisos.length ? ' (AVISO ' + avisos.join('; ') + ')' : '');
+    var p = ponteTGEtiquetaPares_(a.dias, feito);
+    if (p.aviso) avisos.push(p.aviso);
     if (p.base) { props.setProperty('ETIQUETA_DIA', p.base); log.push(p.base + ' é a base'); }
-    if (!p.pares.length && !p.base) return ' | etiqueta: ' + a.dias[a.dias.length - 1] + ' já conferida';
     var ler = function (dia) {
       var t = pasta.getFilesByName(dia + '_' + e.CHAVE + '.csv').next().getBlob().getDataAsString('UTF-8');
       var r = ponteTGEtiquetaCelulas_(Utilities.parseCsv(t, ponteTGSeparador_(t)), e.UGS);
       if (r.erro) throw new Error(dia + ': ' + r.erro);
       return r;
     };
-    p.pares.forEach(function (par) {
-      var x = ler(par[0]), y = ler(par[1]), mud = ponteTGEtiquetaComparar_(x.celulas, y.celulas);
-      if (mud.length || p.aviso) {
-        var para = props.getProperty('VIGIA_PARA') || ponteTGDestinatario_(msgs) || '';
-        if (!para) throw new Error('endereço do dono desconhecido');
-        var msg = ponteTGEtiquetaMensagem_(PONTE_TG_CONFIG, par[0], par[1], mud);
-        if (p.aviso) msg.texto = 'ATENÇÃO: ' + p.aviso + '.\n\n' + msg.texto;
-        if (mud.length) GmailApp.sendEmail(para, msg.assunto, msg.texto);
-        else GmailApp.sendEmail(para, '[Painel GOF ' + PONTE_TG_CONFIG.OM + '] AVISO – alerta da troca de etiqueta', msg.texto);
-        p.aviso = null;  // o aviso vai uma vez, no primeiro par
+    var para = function () {
+      var x = props.getProperty('VIGIA_PARA') || ponteTGDestinatario_(msgs) || '';
+      if (!x) throw new Error('endereço do dono desconhecido');
+      return x;
+    };
+    var seq = p.pares.length ? [p.pares[0][0]].concat(p.pares.map(function (q) { return q[1]; })) : [];
+    var ant = seq.length ? { dia: seq[0], r: ler(seq[0]) } : null, enviados = 0;
+    seq.slice(1).forEach(function (dia, k, resto) {
+      var y;
+      try { y = ler(dia); } catch (errDia) {
+        // entrega ilegível: a última segura a conferência (tenta de novo, e-mail de falha por dia); as do meio são puladas
+        if (k === resto.length - 1) throw errDia;
+        avisos.push('entrega ilegível pulada (' + errDia.message + '); a seguinte foi comparada com ' + ant.dia);
+        return;
       }
-      props.setProperty('ETIQUETA_DIA', par[1]);  // só depois do e-mail do par: falha no envio refaz deste par em diante
-      var aviso = (y.semNd ? ' (' + y.semNd + ' linha(s) sem ND)' : '');
-      log.push(par[1] + ' × ' + par[0] + ': ' + (mud.length ? 'ALERTA, ' + mud.length + ' célula(s), e-mail enviado' : 'sem mudança (' + y.n + ' células)') + aviso);
+      var mud = ponteTGEtiquetaComparar_(ant.r.celulas, y.celulas);
+      if (mud.length) {
+        var msg = ponteTGEtiquetaMensagem_(PONTE_TG_CONFIG, ant.dia, dia, mud);
+        if (avisos.length && !enviados) msg.texto = 'ATENÇÃO: ' + avisos.join('; ') + '.\n\n' + msg.texto;
+        GmailApp.sendEmail(para(), msg.assunto, msg.texto);
+        enviados++;
+      }
+      props.setProperty('ETIQUETA_DIA', dia);  // só depois do e-mail do par: falha no envio refaz deste par em diante
+      var extra = (y.semNd ? '; ' + y.semNd + ' linha(s) sem ND' : '') + (y.semUg ? '; ' + y.semUg + ' linha(s) sem UG' : '');
+      log.push(dia + ' × ' + ant.dia + ': ' + (mud.length ? 'ALERTA, ' + mud.length + ' célula(s), e-mail enviado' : 'sem mudança (' + y.n + ' células)') + extra);
+      ant = { dia: dia, r: y };
     });
+    if (avisos.length) {
+      log.unshift('AVISO ' + avisos.join('; '));
+      // aviso que não saiu junto de um alerta vai num e-mail próprio, uma vez por texto (não repete a cada passada)
+      var txt = avisos.join('; ');
+      if (!enviados && props.getProperty('ETIQUETA_AVISADO') !== txt) {
+        GmailApp.sendEmail(para(), '[Painel GOF ' + PONTE_TG_CONFIG.OM + '] AVISO – alerta da troca de etiqueta',
+                           'Alerta da troca de etiqueta (' + PONTE_TG_VERSAO + '): ' + txt + '.\nA conferência segue nas próximas entregas.');
+      }
+      props.setProperty('ETIQUETA_AVISADO', txt);
+    }
+    if (!log.length) return ' | etiqueta: ' + a.dias[a.dias.length - 1] + ' já conferida';
     return ' | etiqueta: ' + log.join('; ');
   } catch (err) {
     var hoje = String(agora).slice(0, 10), aviso = '';
