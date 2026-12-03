@@ -1,6 +1,6 @@
 /**
  * PonteTG.gs (v1.5, 03dez2026: VIGIA ÚNICO dentro da ponte — acionador de hora em hora com janela 05h–13h no código,
- *   busca curta no Gmail com marca por data, disparo só com o lote completo (ou na hora da passada completa) e até 3
+ *   busca curta no Gmail com marca pelos IDs das mensagens, disparo só com o lote completo (ou na hora da passada completa) e até 3
  *   tentativas, estados da cadeia com e-mail só na mudança e «OK» diário, batimento vigia_estado.json lido pela página,
  *   registro de chegadas; decisões D-1 a D-4 do PAINEL GOF DF, LOG-186 e 189 a 191; v1.4, 02dez2026: a máscara só troca CPF com DV válido (o resto do texto vem igual ao TG); objeto das NE de
  *   RPNP (assinatura «rpnp_info» -> <dia>_rpnp_info.tsv); v1.3, 02dez2026: auditoria às cegas do LOG-142 — a máscara não usa tabulação nem quebra de linha como
@@ -777,6 +777,16 @@ function ponteTGVistosApos_(msgs) {
   return (msgs || []).map(function (m) { return m.id; }).sort();
 }
 
+/** PURA: endereço do dono, tirado do destinatário dos e-mails do TG (quem assinou os relatórios). Sem o escopo
+ *  userinfo.email, que o editor não pediu na v1.5 (03/12/2026). -> 'a@b.c' ou ''. */
+function ponteTGDestinatario_(msgs) {
+  for (var i = (msgs || []).length - 1; i >= 0; i--) {
+    var m = String(msgs[i].para || '').match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
+    if (m) return m[0];
+  }
+  return '';
+}
+
 /** PURA: decide se a passada tenta o disparo. Pendente da entrega de HOJE só dispara com o lote completo ou a partir
  *  da hora da passada completa (07h, com o que houver); entrega de outro dia (envio manual tardio) dispara já. */
 function ponteTGDeveDisparar_(pend, nomes, c, hoje, hora) {
@@ -945,7 +955,7 @@ function ponteTGMensagens_() {
     // a conversa pode juntar semanas de relatórios de assunto igual: só as mensagens das últimas 48 h (a lista de IDs
     // vistos cabe na propriedade do script)
     t.getMessages().forEach(function (m) {
-      if (m.getDate().getTime() >= corte && m.getSubject().indexOf(PONTE_TG_CONFIG.PREFIXO) === 0) out.push({ id: m.getId(), assunto: m.getSubject(), data: m.getDate() });
+      if (m.getDate().getTime() >= corte && m.getSubject().indexOf(PONTE_TG_CONFIG.PREFIXO) === 0) out.push({ id: m.getId(), assunto: m.getSubject(), data: m.getDate(), para: m.getTo() });
     });
   });
   return out;
@@ -1093,8 +1103,11 @@ function ponteTGVigiar_(data, ponte, simulado, agoraFixo) {
   if (tipo) {
     try {
       var msg = ponteTGVigiaMensagem_(PONTE_TG_CONFIG, r, tipo, agora, lembrar ? lembretes : []);
-      var para = Session.getEffectiveUser().getEmail();
-      if (!para) throw new Error('endereço do dono vazio');
+      // destinatário dos e-mails do TG (guardado para os dias sem e-mail); a conta do script só como reserva
+      var para = ponteTGDestinatario_(ponte.msgs) || props.getProperty('VIGIA_PARA') || '';
+      if (!para) { try { para = Session.getEffectiveUser().getEmail(); } catch (x) { para = ''; } }
+      if (!para) throw new Error('endereço do dono desconhecido (nenhum e-mail do TG nos últimos 2 dias)');
+      if (props.getProperty('VIGIA_PARA') !== para) props.setProperty('VIGIA_PARA', para);
       GmailApp.sendEmail(para, msg.assunto, msg.texto);
       if (tipo === 'ok_diario') props.setProperty('VIGIA_OK_DIA', hoje);
       if (lembrar) props.setProperty('VIGIA_LEMBRETE_DIA', hoje);
