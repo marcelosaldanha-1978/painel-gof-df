@@ -108,7 +108,7 @@ def test_pagina_inacessivel_vem_primeiro():
 
 def test_disparo_recusado():
     d = {"entrega": "2026-12-03", "estado": "recusado", "tentativas": 3, "ultimo": "montagem: falha HTTP 401 (fica a agenda)"}
-    r = classificar(entrada(disparo=d))
+    r = classificar(entrada(disparo=d, fontes=dict.fromkeys(FONTES_EM_DIA, "2026-12-01")))
     assert r["estado"] == "DISPARO_RECUSADO" and "401" in r["detalhe"]
 
 
@@ -321,7 +321,8 @@ def test_novas_e_vistos_por_id():
 
 def test_erro_do_texto_da_passada():
     assert chamar("ponteTGErroDoTexto_", "par: erro Error: y | regua_por_ug: gravado 2026-12-03") == "par: erro Error: y"
-    assert "pequenos demais" in chamar("ponteTGErroDoTexto_", "anexos de 2026-12-03 pequenos demais (NE 3); nada gravado | z")
+    # recusa de propósito (MIN_NE, janeiro): segura a marca, mas não é falha da ponte
+    assert chamar("ponteTGErroDoTexto_", "anexos de 2026-12-03 pequenos demais (NE 3); nada gravado | z") is None
     assert chamar("ponteTGErroDoTexto_", "par de 2026-12-03 já gravado | regua_por_ug: 2026-12-03 já gravado") is None
 
 
@@ -356,3 +357,10 @@ def test_sequencia_de_um_dia_sem_falso_normal():
             ok_dia = agora[:10]
     assert estados == ["AGUARDANDO_TG", "AGUARDANDO_TG", "TG_INCOMPLETO", "TG_INCOMPLETO", "OK"]
     assert tipos == ["", "", "mudanca", "", "normal"]
+
+
+def test_recusado_de_vez_mas_ja_montado_pela_agenda_nao_alarma():
+    d = {"entrega": "2026-12-03", "estado": "recusado", "tentativas": 3, "ultimo": "montagem: falha HTTP 401"}
+    assert classificar(entrada(disparo=d))["estado"] == "OK"  # página já tem o dado de 02/12 (agenda das 07:33)
+    velhas = dict.fromkeys(FONTES_EM_DIA, "2026-12-01")
+    assert classificar(entrada(disparo=d, fontes=velhas))["estado"] == "DISPARO_RECUSADO"

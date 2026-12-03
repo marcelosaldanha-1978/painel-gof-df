@@ -550,6 +550,9 @@ function ponteTGInstalar() {
     if (nomes.indexOf(t.getHandlerFunction()) >= 0) ScriptApp.deleteTrigger(t);
   });
   ScriptApp.newTrigger('ponteTGPassada').timeBased().everyHours(1).inTimezone(PONTE_TG_FUSO).create();
+  // vigia recomeça limpo: estado antigo geraria «voltou ao normal» falso; a marca da versão de teste não serve mais
+  var props = PropertiesService.getScriptProperties();
+  ['VIGIA_ESTADO', 'VIGIA_OK_DIA', 'VIGIA_LEMBRETE_DIA', 'PONTE_TG_MARCA'].forEach(function (k) { props.deleteProperty(k); });
   return ponteTGPassada(true);
 }
 
@@ -561,8 +564,8 @@ function ponteTGTestarTrava() {
 /** Teste manual do disparo (executar no editor depois de colar o token). */
 function ponteTGTestarDisparo() {
   ponteTGTravar_();
-  var pend = ponteTGPendente_();  // v1.5: com pendência, o teste conta como tentativa (204 limpa o DISPARO_RECUSADO)
-  return ponteTGLog_(pend ? ponteTGTentarDisparo_(pend, new Date()) : ponteTGDisparar_());
+  var pend = ponteTGPendente_();  // v1.5: pendência em aberto: o teste conta como tentativa (204 limpa o DISPARO_RECUSADO)
+  return ponteTGLog_(pend && pend.estado !== 'feito' ? ponteTGTentarDisparo_(pend, new Date()) : ponteTGDisparar_());
 }
 
 /** PURA: nome de arquivo da pasta que a v1.2 mascara (texto livre com CPF) -> 'utf8' (TSV gravado pela ponte), 'tg' (cópia
@@ -751,7 +754,8 @@ function ponteTGDiasGravados_(nomes) {
 
 /** PURA: trecho de erro de assinatura no texto da passada completa (vira erro da ponte para o vigia), ou null. */
 function ponteTGErroDoTexto_(texto) {
-  var partes = String(texto).split(/ \| |; /).filter(function (s) { return /: erro |pequenos demais/i.test(s); });
+  // «pequenos demais» é recusa de propósito (MIN_NE; janeiro pode ter Emissão pequena): segura a marca, não é falha
+  var partes = String(texto).split(/ \| |; /).filter(function (s) { return /: erro /i.test(s); });
   return partes.length ? partes.join('; ').slice(0, 300) : null;
 }
 
@@ -807,7 +811,9 @@ function ponteTGVigiaClassificar_(e) {
     return { estado: estado, nivel: PONTE_TG_ESTADOS[estado][0], detalhe: detalhe || '', acao: PONTE_TG_ESTADOS[estado][1] };
   }
   if (!pg.ok) return r('PAGINA_INACESSIVEL', 'dados.json: ' + (pg.erro || 'sem resposta'));
-  if (d && d.estado === 'recusado' && (d.tentativas || 0) >= v.TENTATIVAS) {
+  // recusado de vez, salvo se a agenda do GitHub já montou o dado dessa entrega
+  var montadoPelaAgenda = d && ((pg.fontes || {}).execucao_tg || '') >= ponteTGDataDoDado_(d.entrega || '0000-00-00');
+  if (d && d.estado === 'recusado' && (d.tentativas || 0) >= v.TENTATIVAS && !montadoPelaAgenda) {
     return r('DISPARO_RECUSADO', 'entrega ' + d.entrega + ': ' + (d.tentativas || 0) + ' tentativa(s) recusada(s); última: ' + (d.ultimo || ''));
   }
   // montagem e blocos: cada bloco contra a entrega mais nova da assinatura que o alimenta
@@ -934,10 +940,12 @@ function ponteTGAgora_(data) {
 
 /** E-mails do SERPRO com o prefixo da OM nos últimos 2 dias: [{assunto, data}]. Uma busca só (busca curta). */
 function ponteTGMensagens_() {
-  var out = [];
+  var out = [], corte = Date.now() - 48 * 3600 * 1000;
   GmailApp.search('from:' + PONTE_TG_REMETENTE + ' subject:"' + PONTE_TG_CONFIG.PREFIXO + '" newer_than:2d', 0, 60).forEach(function (t) {
+    // a conversa pode juntar semanas de relatórios de assunto igual: só as mensagens das últimas 48 h (a lista de IDs
+    // vistos cabe na propriedade do script)
     t.getMessages().forEach(function (m) {
-      if (m.getSubject().indexOf(PONTE_TG_CONFIG.PREFIXO) === 0) out.push({ id: m.getId(), assunto: m.getSubject(), data: m.getDate() });
+      if (m.getDate().getTime() >= corte && m.getSubject().indexOf(PONTE_TG_CONFIG.PREFIXO) === 0) out.push({ id: m.getId(), assunto: m.getSubject(), data: m.getDate() });
     });
   });
   return out;
@@ -1072,7 +1080,12 @@ function ponteTGVigiar_(data, ponte, simulado, agoraFixo) {
   var props = PropertiesService.getScriptProperties();
   var a = ponteTGVigiaAvisar_(props.getProperty('VIGIA_ESTADO'), r, props.getProperty('VIGIA_OK_DIA'), agora, PONTE_TG_FERIADOS, PONTE_TG_CONFIG);
   // batimento primeiro: falha no envio do e-mail não pode deixar a página sem a hora do vigia
-  if (pasta) ponteTGControle_(pasta, 'vigia_estado.json', ponteTGBatimento_(PONTE_TG_CONFIG, r, agora), false);
+  var semPasta = '';
+  try {  // falha do Drive não pode calar o e-mail
+    if (pasta) ponteTGControle_(pasta, 'vigia_estado.json', ponteTGBatimento_(PONTE_TG_CONFIG, r, agora), false);
+  } catch (err) {
+    semPasta = '; batimento NÃO gravado (' + err + ')';
+  }
   var lembretes = ponteTGLembretes_(hoje), hora = Number(agora.slice(11, 13)), v = ponteTGVigiaCfg_(PONTE_TG_CONFIG);
   var lembrar = lembretes.length && props.getProperty('VIGIA_LEMBRETE_DIA') !== hoje &&
                 ponteTGDiaUtil_(hoje, PONTE_TG_FERIADOS) && hora >= v.HORA_LIMITE;
@@ -1088,10 +1101,12 @@ function ponteTGVigiar_(data, ponte, simulado, agoraFixo) {
       enviado = '; e-mail ' + tipo;
     } catch (err) {
       enviado = '; e-mail ' + tipo + ' NÃO enviado (' + err + ')';
+      // aviso de mudança perdido: não grava o estado, para a próxima passada tentar de novo
+      if (tipo === 'mudanca' || tipo === 'normal') a.gravarEstado = false;
     }
   }
   if (a.gravarEstado) props.setProperty('VIGIA_ESTADO', r.estado);
-  return ponteTGLog_('vigia ' + agora + ': ' + r.estado + (r.detalhe ? ' (' + r.detalhe + ')' : '') + enviado);
+  return ponteTGLog_('vigia ' + agora + ': ' + r.estado + (r.detalhe ? ' (' + r.detalhe + ')' : '') + enviado + semPasta);
 }
 
 /** Conferência sem efeito (editor): classifica a cadeia real como se fosse a hora dada. Sem e-mail, sem gravar estado,
