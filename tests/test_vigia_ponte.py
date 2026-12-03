@@ -1,4 +1,4 @@
-"""Vigia único dentro da ponte padrão (PonteTG.gs v1.5; PAINEL GOF DF, LOG-186 e 189 a 191): funções puras no Node.
+"""Vigia único dentro da ponte padrão (PonteTG.gs v1.5 e v1.6; PAINEL GOF DF, LOG-186 e 189 a 191): funções puras no Node.
 
 Cobre cada estado da máquina, a ordem de prioridade, o aviso só na mudança, o «OK» diário, o disparo com lote completo
 e até 3 tentativas, a marca da busca curta, o calendário igual ao do motor e a regra de data do dado igual à do motor.
@@ -352,7 +352,7 @@ def test_sequencia_de_um_dia_sem_falso_normal():
         estados.append(r["estado"])
         tipos.append(a["tipo"])
         if a["gravarEstado"]:
-            anterior = r["estado"]
+            anterior = chamar("ponteTGVigiaChave_", r)  # como o vigia real grava (v1.6)
         if a["tipo"] == "ok_diario":
             ok_dia = agora[:10]
     assert estados == ["AGUARDANDO_TG", "AGUARDANDO_TG", "TG_INCOMPLETO", "TG_INCOMPLETO", "OK"]
@@ -371,3 +371,158 @@ def test_destinatario_vem_do_email_do_tg():
             {"para": '"x@y.z" <a.b@x.com>'}]
     assert chamar("ponteTGDestinatario_", msgs) == "a.b@x.com"  # o mais frequente; o de dentro de <...>
     assert chamar("ponteTGDestinatario_", []) == ""
+
+
+# ---------------------------------------------------------------- lote anterior que faltou (v1.6, LOG-194)
+@pytest.mark.parametrize("hoje,anterior", [
+    ("2026-12-07", "2026-12-05"),  # segunda: o último lote esperado foi o de sábado
+    ("2026-12-06", "2026-12-05"),  # domingo
+    ("2026-12-05", "2026-12-04"),  # sábado
+    ("2026-12-28", "2026-12-25"),  # segunda depois do Natal: 25/12 tem lote (24/12 é útil); 26 a 28 não
+])
+def test_lote_anterior(hoje, anterior):
+    assert chamar("ponteTGLoteAnterior_", hoje, "$FERIADOS") == anterior
+
+
+def _sem_sabado(**kw):
+    # pasta com o lote de sexta e sem o de sábado; página com o dado de quinta (o lote de sexta traz o de quinta)
+    nomes = nomes_do_dia("2026-12-04") + nomes_do_dia("2026-12-03")
+    sexta = {"entrega": "2026-12-04", "estado": "feito", "hora": "2026-12-04 06:41"}
+    f = dict.fromkeys(FONTES_EM_DIA, "2026-12-03")
+    return entrada(nomes=nomes, disparo=sexta, fontes=f, contratos="2026-12-07", **kw)
+
+
+def test_sabado_sem_lote_segue_em_alarme_na_segunda():
+    r = classificar(_sem_sabado(agora="2026-12-07 08:00"))
+    assert r["estado"] == "TG_NAO_ENTREGOU" and "2026-12-05" in r["detalhe"]
+    # domingo também (antes, voltava a OK e mandava «voltou ao normal»)
+    assert classificar(_sem_sabado(agora="2026-12-06 10:00"))["estado"] == "TG_NAO_ENTREGOU"
+
+
+def test_lote_de_terca_cobre_o_sabado_que_faltou():
+    e = _sem_sabado(agora="2026-12-08 08:00")
+    e["nomes"] = nomes_do_dia("2026-12-08") + e["nomes"]
+    e["disparo"] = {"entrega": "2026-12-08", "estado": "feito", "hora": "2026-12-08 06:41"}
+    e["pagina"]["fontes"] = dict.fromkeys(FONTES_EM_DIA, "2026-12-07")
+    e["pagina"]["contratos_coleta"] = "2026-12-08"
+    assert classificar(e)["estado"] == "OK"
+
+
+def test_lote_anterior_incompleto_nomeia_a_assinatura():
+    e = _sem_sabado(agora="2026-12-07 08:00")
+    e["nomes"] = [n for n in nomes_do_dia("2026-12-05") if "regua_por_ug" not in n] + e["nomes"]
+    e["disparo"] = {"entrega": "2026-12-05", "estado": "feito", "hora": "2026-12-05 06:41"}
+    e["pagina"]["fontes"] = dict.fromkeys(FONTES_EM_DIA, "2026-12-04")
+    r = classificar(e)
+    assert r["estado"] == "TG_INCOMPLETO" and "regua_por_ug" in r["detalhe"] and "2026-12-05" in r["detalhe"]
+
+
+def test_lote_anterior_completo_segue_ok_na_segunda():
+    e = _sem_sabado(agora="2026-12-07 08:00")
+    e["nomes"] = nomes_do_dia("2026-12-05") + e["nomes"]
+    e["disparo"] = {"entrega": "2026-12-05", "estado": "feito", "hora": "2026-12-05 06:41"}
+    e["pagina"]["fontes"] = dict.fromkeys(FONTES_EM_DIA, "2026-12-04")
+    assert classificar(e)["estado"] == "OK"
+
+
+def test_assinatura_nova_sem_historico_nao_acusa_lote_antigo():
+    e = _sem_sabado(agora="2026-12-07 08:00")
+    e["nomes"] = nomes_do_dia("2026-12-05", chaves=("emissao", "info", "regua_por_ug", "credito_por_nc",
+                 "credito_movimento", "rpnp_por_ne", "a_liquidar_natureza")) + [n for n in e["nomes"] if "rpnp_info" not in n]
+    e["disparo"] = {"entrega": "2026-12-05", "estado": "feito", "hora": "2026-12-05 06:41"}
+    e["pagina"]["fontes"] = dict.fromkeys(FONTES_EM_DIA, "2026-12-04")
+    assert classificar(e)["estado"] == "OK"  # rpnp_info nunca entregou: é chave nova, não lote faltante
+
+
+def test_lote_anterior_e_o_de_hoje_faltam():
+    e = _sem_sabado(agora="2026-12-08 08:00")  # terça: falta o de hoje e o de sábado
+    r = classificar(e)
+    assert r["estado"] == "TG_NAO_ENTREGOU" and "chegou até 08:00" in r["detalhe"]  # o de hoje vem primeiro
+    assert "ponte não gravou" in classificar(_sem_sabado(agora="2026-12-07 08:00"))["detalhe"]
+
+
+# ---------------------------------------------------------------- segunda falha seguida avisa de novo (v1.6, LOG-196)
+def _passadas(seq):
+    """Roda a sequência (agora, entrada) como o vigia real: grava a chave quando o aviso manda. -> tipos de e-mail."""
+    anterior, ok_dia, tipos = None, "2026-12-03", []
+    for agora, e in seq:
+        r = classificar(e)
+        a = chamar("ponteTGVigiaAvisar_", anterior, r, ok_dia, agora, "$FERIADOS", "$CONFIG")
+        tipos.append((agora, r["estado"], a["tipo"]))
+        if a["tipo"] == "ok_diario":
+            ok_dia = agora[:10]
+        if a["gravarEstado"]:
+            anterior = chamar("ponteTGVigiaChave_", r)
+    return tipos
+
+
+def test_falha_de_sabado_arrastada_nao_repete_mas_nova_falha_na_terca_avisa():
+    sab = _sem_sabado(agora="2026-12-05 08:00")
+    sab["pagina"]["contratos_coleta"] = "2026-12-05"
+    seq = [("2026-12-05 08:00", sab), ("2026-12-06 08:00", _sem_sabado(agora="2026-12-06 08:00")),
+           ("2026-12-07 08:00", _sem_sabado(agora="2026-12-07 08:00")), ("2026-12-08 08:00", _sem_sabado(agora="2026-12-08 08:00"))]
+    tipos = [t for _, _, t in _passadas(seq)]
+    # sábado avisa; domingo e segunda são o mesmo lote (silêncio); terça falta um lote NOVO: avisa de novo
+    assert tipos == ["mudanca", "", "", "mudanca"]
+
+
+def test_falha_de_hoje_vira_a_do_lote_anterior_sem_repetir():
+    # 05/12 sem lote: às 08h do sábado é «o de hoje»; no domingo é «o lote anterior»: mesmo lote, sem segundo e-mail
+    sab = _sem_sabado(agora="2026-12-05 08:00")
+    assert chamar("ponteTGVigiaChave_", classificar(sab)) == chamar("ponteTGVigiaChave_", classificar(_sem_sabado(agora="2026-12-06 08:00")))
+
+
+def test_chave_antiga_sem_dia_vale_como_mudanca_uma_vez():
+    atual = {"estado": "TG_NAO_ENTREGOU", "nivel": "FALHA", "ref": "2026-12-05"}
+    assert chamar("ponteTGVigiaAvisar_", "TG_NAO_ENTREGOU", atual, None, "2026-12-06 08:00", "$FERIADOS", "$CONFIG")["tipo"] == "mudanca"
+    assert chamar("ponteTGVigiaAvisar_", "TG_NAO_ENTREGOU@2026-12-05", atual, None, "2026-12-06 09:00", "$FERIADOS", "$CONFIG")["tipo"] == ""
+    ok = {"estado": "OK", "nivel": "OK"}
+    assert chamar("ponteTGVigiaAvisar_", "TG_NAO_ENTREGOU@2026-12-05", ok, None, "2026-12-08 08:00", "$FERIADOS", "$CONFIG")["tipo"] == "normal"
+
+
+# ---------------------------------------------------------------- feriados de fim de ano (medido: 20/11/2026, feriado, entregou)
+@pytest.mark.parametrize("hoje,esperado", [
+    ("2026-11-20", True),   # feriado depois de dia útil: o TG entregou às 03h (Gmail e estudo v0.3)
+    ("2026-11-21", False),  # sábado depois do feriado: sem lote (medido)
+    ("2026-12-25", True), ("2026-12-26", False), ("2027-01-01", True), ("2027-01-02", False),
+])
+def test_lote_em_feriado_segue_o_medido_em_20_11(hoje, esperado):
+    assert chamar("ponteTGLoteEsperado_", hoje, "$FERIADOS") is esperado
+
+
+def test_natal_sem_lote_um_aviso_so_ate_o_lote_de_29_12():
+    def e(agora, nomes, entrega, dado):
+        x = entrada(agora=agora, nomes=nomes, fontes=dict.fromkeys(FONTES_EM_DIA, dado), contratos=agora[:10], portal="2026-12-22",
+                    disparo={"entrega": entrega, "estado": "feito", "hora": entrega + " 06:41"})
+        return x
+    base = nomes_do_dia("2026-12-24") + nomes_do_dia("2026-12-23")
+    seq = [("2026-12-25 08:00", e("2026-12-25 08:00", base, "2026-12-24", "2026-12-23")),
+           ("2026-12-26 08:00", e("2026-12-26 08:00", base, "2026-12-24", "2026-12-23")),
+           ("2026-12-28 08:00", e("2026-12-28 08:00", base, "2026-12-24", "2026-12-23")),
+           ("2026-12-29 08:00", e("2026-12-29 08:00", nomes_do_dia("2026-12-29") + base, "2026-12-29", "2026-12-28"))]
+    r = _passadas(seq)
+    assert [t for _, _, t in r] == ["mudanca", "", "", "normal"]
+    assert r[0][1] == "TG_NAO_ENTREGOU" and r[2][1] == "TG_NAO_ENTREGOU" and r[3][1] == "OK"
+
+
+def test_lembrete_nas_vesperas_de_25_12_e_01_01():
+    assert "25/12" in chamar("ponteTGLembretes_", "2026-12-23")[0]
+    assert "01/01" in chamar("ponteTGLembretes_", "2026-12-30")[0]
+    assert chamar("ponteTGLembretes_", "2026-12-24") == []
+
+
+def test_ref_de_cada_alarme():
+    # erro persistente da ponte: sem dia (um aviso só, mesmo que dure dias)
+    assert "ref" not in classificar(entrada(erro="trava de isolamento recusou"))
+    # e-mail do dia sem arquivo: dia de hoje (é um e-mail novo a cada dia)
+    g = [{"assunto": "PAINEL-DF-CONF-Execucao Credito e RPNP por UG (v1.0, x)", "minutos": 90}]
+    nomes = [n for n in nomes_do_dia("2026-12-03") if "regua_por_ug" not in n] + nomes_do_dia("2026-12-02")
+    r = classificar(entrada(nomes=nomes, gmail=g))
+    assert r["estado"] == "PONTE_NAO_GRAVOU" and r["ref"] == "2026-12-03"
+    # montagem atrasada: dia da entrega julgada (avisa uma vez por lote)
+    f = dict.fromkeys(FONTES_EM_DIA, "2026-12-01")
+    r = classificar(entrada(agora="2026-12-03 08:00", fontes=f))
+    assert r["estado"] == "MONTAGEM_ATRASADA" and r["ref"] == "2026-12-03"
+    # sem token: dia da entrega gravada
+    d = {"entrega": "2026-12-03", "estado": "sem_token", "tentativas": 0}
+    assert classificar(entrada(agora="2026-12-03 06:50", disparo=d))["ref"] == "2026-12-03"
