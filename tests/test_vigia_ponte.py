@@ -371,3 +371,55 @@ def test_destinatario_vem_do_email_do_tg():
             {"para": '"x@y.z" <a.b@x.com>'}]
     assert chamar("ponteTGDestinatario_", msgs) == "a.b@x.com"  # o mais frequente; o de dentro de <...>
     assert chamar("ponteTGDestinatario_", []) == ""
+
+
+# ---------------------------------------------------------------- lote anterior que faltou (v1.6, LOG-194)
+@pytest.mark.parametrize("hoje,anterior", [
+    ("2026-12-07", "2026-12-05"),  # segunda: o último lote esperado foi o de sábado
+    ("2026-12-06", "2026-12-05"),  # domingo
+    ("2026-12-05", "2026-12-04"),  # sábado
+    ("2026-12-28", "2026-12-25"),  # segunda depois do Natal: 25/12 tem lote (24/12 é útil); 26 a 28 não
+])
+def test_lote_anterior(hoje, anterior):
+    assert chamar("ponteTGLoteAnterior_", hoje, "$FERIADOS") == anterior
+
+
+def _sem_sabado(**kw):
+    # pasta com o lote de sexta e sem o de sábado; página com o dado de quinta (o lote de sexta traz o de quinta)
+    nomes = nomes_do_dia("2026-12-04") + nomes_do_dia("2026-12-03")
+    sexta = {"entrega": "2026-12-04", "estado": "feito", "hora": "2026-12-04 06:41"}
+    f = dict.fromkeys(FONTES_EM_DIA, "2026-12-03")
+    return entrada(nomes=nomes, disparo=sexta, fontes=f, contratos="2026-12-07", **kw)
+
+
+def test_sabado_sem_lote_segue_em_alarme_na_segunda():
+    r = classificar(_sem_sabado(agora="2026-12-07 08:00"))
+    assert r["estado"] == "TG_NAO_ENTREGOU" and "2026-12-05" in r["detalhe"]
+    # domingo também (antes, voltava a OK e mandava «voltou ao normal»)
+    assert classificar(_sem_sabado(agora="2026-12-06 10:00"))["estado"] == "TG_NAO_ENTREGOU"
+
+
+def test_lote_de_terca_cobre_o_sabado_que_faltou():
+    e = _sem_sabado(agora="2026-12-08 08:00")
+    e["nomes"] = nomes_do_dia("2026-12-08") + e["nomes"]
+    e["disparo"] = {"entrega": "2026-12-08", "estado": "feito", "hora": "2026-12-08 06:41"}
+    e["pagina"]["fontes"] = dict.fromkeys(FONTES_EM_DIA, "2026-12-07")
+    e["pagina"]["contratos_coleta"] = "2026-12-08"
+    assert classificar(e)["estado"] == "OK"
+
+
+def test_lote_anterior_incompleto_nomeia_a_assinatura():
+    e = _sem_sabado(agora="2026-12-07 08:00")
+    e["nomes"] = [n for n in nomes_do_dia("2026-12-05") if "regua_por_ug" not in n] + e["nomes"]
+    e["disparo"] = {"entrega": "2026-12-05", "estado": "feito", "hora": "2026-12-05 06:41"}
+    e["pagina"]["fontes"] = dict.fromkeys(FONTES_EM_DIA, "2026-12-04")
+    r = classificar(e)
+    assert r["estado"] == "TG_INCOMPLETO" and "regua_por_ug" in r["detalhe"] and "2026-12-05" in r["detalhe"]
+
+
+def test_lote_anterior_completo_segue_ok_na_segunda():
+    e = _sem_sabado(agora="2026-12-07 08:00")
+    e["nomes"] = nomes_do_dia("2026-12-05") + e["nomes"]
+    e["disparo"] = {"entrega": "2026-12-05", "estado": "feito", "hora": "2026-12-05 06:41"}
+    e["pagina"]["fontes"] = dict.fromkeys(FONTES_EM_DIA, "2026-12-04")
+    assert classificar(e)["estado"] == "OK"

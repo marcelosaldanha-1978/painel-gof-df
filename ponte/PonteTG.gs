@@ -1,5 +1,6 @@
 /**
- * PonteTG.gs (v1.5, 03dez2026: VIGIA ÚNICO dentro da ponte — acionador de hora em hora com janela 05h–13h no código,
+ * PonteTG.gs (v1.6, 03dez2026: o lote anterior que faltou e não foi coberto segue em alarme no dia seguinte — sem falso
+ *   «voltou ao normal» na segunda depois de um sábado sem lote; PAINEL GOF DF, LOG-194; v1.5, 03dez2026: VIGIA ÚNICO dentro da ponte — acionador de hora em hora com janela 05h–13h no código,
  *   busca curta no Gmail com marca pelos IDs das mensagens, disparo só com o lote completo (ou na hora da passada completa) e até 3
  *   tentativas, estados da cadeia com e-mail só na mudança e «OK» diário, batimento vigia_estado.json lido pela página,
  *   registro de chegadas; decisões D-1 a D-4 do PAINEL GOF DF, LOG-186 e 189 a 191; v1.4, 02dez2026: a máscara só troca CPF com DV válido (o resto do texto vem igual ao TG); objeto das NE de
@@ -46,7 +47,7 @@
  * tests/test_vigia_ponte.py).
  */
 
-var PONTE_TG_VERSAO = 'PonteTG v1.5 (03dez2026)';
+var PONTE_TG_VERSAO = 'PonteTG v1.6 (03dez2026)';
 var PONTE_TG_REMETENTE = 'naoresponda@serpro.gov.br';
 var PONTE_TG_FUSO = 'America/Sao_Paulo';
 /** Rótulos de pessoa no cabeçalho do TG. Igual ao RE_PESSOA do motor (gof_rp_por_ano.py). */
@@ -704,6 +705,15 @@ function ponteTGLoteEsperado_(hoje, feriados) {
   return ponteTGDiaUtil_(ponteTGSomarDias_(hoje, -1), feriados);
 }
 
+/** PURA: último dia ANTES de hoje em que o TG devia mandar lote (até 10 dias atrás; '' se nenhum). */
+function ponteTGLoteAnterior_(hoje, feriados) {
+  for (var i = 1; i <= 10; i++) {
+    var d = ponteTGSomarDias_(hoje, -i);
+    if (ponteTGLoteEsperado_(d, feriados)) return d;
+  }
+  return '';
+}
+
 /** PURA: minutos entre dois instantes 'AAAA-MM-DD HH:mm' (b - a). */
 function ponteTGMinutos_(a, b) {
   function ms(s) {
@@ -880,6 +890,18 @@ function ponteTGVigiaClassificar_(e) {
     }
     if (faltam.length === total) return r('TG_NAO_ENTREGOU', 'nenhuma das ' + total + ' assinaturas chegou até ' + e.agora.slice(11));
     if (faltam.length) return r('TG_INCOMPLETO', 'faltam ' + faltam.length + ' de ' + total + ': ' + faltam.join(', '));
+  }
+  // lote anterior que faltou e não foi coberto por entrega mais nova: segue em alarme (sem falso «voltou ao normal»
+  // na segunda depois de um sábado sem lote; LOG-194)
+  var antes = ponteTGLoteAnterior_(hoje, fer);
+  if (antes) {
+    var total2 = (c.ASSINATURAS || []).length;
+    var naoCobertas = (c.ASSINATURAS || []).map(function (s) { return s.chave; })
+      .filter(function (k) { return ponteTGUltimaEntrega_(nomes, k) < antes; });
+    if (total2 && naoCobertas.length === total2) {
+      return r('TG_NAO_ENTREGOU', 'lote de ' + antes + ' não chegou (nenhuma das ' + total2 + ' assinaturas) e nenhum lote mais novo o cobriu');
+    }
+    if (naoCobertas.length) return r('TG_INCOMPLETO', 'lote de ' + antes + ': faltam ' + naoCobertas.length + ' de ' + total2 + ': ' + naoCobertas.join(', '));
   }
   if (d && d.estado === 'sem_token') return r('DISPARO_SEM_TOKEN', 'entrega ' + d.entrega + ' gravada; montagem fica para a agenda');
   // montagem ainda no prazo, ou disparo ainda a tentar: silêncio (nem «OK» provisório, que viraria «voltou ao normal»)
