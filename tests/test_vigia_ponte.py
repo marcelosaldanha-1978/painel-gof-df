@@ -509,3 +509,20 @@ def test_lembrete_nas_vesperas_de_25_12_e_01_01():
     assert "25/12" in chamar("ponteTGLembretes_", "2026-12-23")[0]
     assert "01/01" in chamar("ponteTGLembretes_", "2026-12-30")[0]
     assert chamar("ponteTGLembretes_", "2026-12-24") == []
+
+
+def test_ref_de_cada_alarme():
+    # erro persistente da ponte: sem dia (um aviso só, mesmo que dure dias)
+    assert "ref" not in classificar(entrada(erro="trava de isolamento recusou"))
+    # e-mail do dia sem arquivo: dia de hoje (é um e-mail novo a cada dia)
+    g = [{"assunto": "PAINEL-DF-CONF-Execucao Credito e RPNP por UG (v1.0, x)", "minutos": 90}]
+    nomes = [n for n in nomes_do_dia("2026-12-03") if "regua_por_ug" not in n] + nomes_do_dia("2026-12-02")
+    r = classificar(entrada(nomes=nomes, gmail=g))
+    assert r["estado"] == "PONTE_NAO_GRAVOU" and r["ref"] == "2026-12-03"
+    # montagem atrasada: dia da entrega julgada (avisa uma vez por lote)
+    f = dict.fromkeys(FONTES_EM_DIA, "2026-12-01")
+    r = classificar(entrada(agora="2026-12-03 08:00", fontes=f))
+    assert r["estado"] == "MONTAGEM_ATRASADA" and r["ref"] == "2026-12-03"
+    # sem token: dia da entrega gravada
+    d = {"entrega": "2026-12-03", "estado": "sem_token", "tentativas": 0}
+    assert classificar(entrada(agora="2026-12-03 06:50", disparo=d))["ref"] == "2026-12-03"

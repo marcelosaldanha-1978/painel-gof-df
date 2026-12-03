@@ -874,7 +874,7 @@ function ponteTGVigiaClassificar_(e) {
   if (julgados.length && atrasados.length === julgados.length) return r('MONTAGEM_ATRASADA', atrasados.join('; ') + causaTG, refMontagem);
   if (atrasados.length) return r('BLOCO_PARADO', atrasados.join('; ') + causaTG, refMontagem);
   // ponte: erro da passada, ou e-mail do dia com assunto da configuração e sem arquivo do dia depois do prazo
-  if (e.ponteErro) return r('PONTE_NAO_GRAVOU', 'erro da ponte: ' + e.ponteErro, hoje);
+  if (e.ponteErro) return r('PONTE_NAO_GRAVOU', 'erro da ponte: ' + e.ponteErro);  // erro persistente é a mesma falha: um aviso só
   function chegouHa(chave, minutos) {
     var s = (c.ASSINATURAS || []).filter(function (x) { return x.chave === chave; })[0];
     return !!s && (e.gmailHoje || []).some(function (m) { return m.assunto.indexOf(s.assunto) === 0 && m.minutos > minutos; });
