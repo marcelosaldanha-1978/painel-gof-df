@@ -777,14 +777,20 @@ function ponteTGVistosApos_(msgs) {
   return (msgs || []).map(function (m) { return m.id; }).sort();
 }
 
-/** PURA: endereço do dono, tirado do destinatário dos e-mails do TG (quem assinou os relatórios). Sem o escopo
- *  userinfo.email, que o editor não pediu na v1.5 (03/12/2026). -> 'a@b.c' ou ''. */
+/** PURA: endereço do dono, tirado do destinatário dos e-mails do TG (quem assinou os relatórios): o mais frequente
+ *  entre as mensagens (o primeiro de cada campo «Para»; o de dentro de <...> quando houver). Sem o escopo
+ *  userinfo.email (03/12/2026). -> 'a@b.c' ou ''. Só preenche VIGIA_PARA quando ela está vazia. */
 function ponteTGDestinatario_(msgs) {
-  for (var i = (msgs || []).length - 1; i >= 0; i--) {
-    var m = String(msgs[i].para || '').match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
-    if (m) return m[0];
-  }
-  return '';
+  var conta = {}, melhor = '', n = 0;
+  (msgs || []).forEach(function (m) {
+    var s = String(m.para || ''), dentro = s.match(/<([^<>@\s]+@[^<>\s]+\.[A-Za-z]{2,})>/);
+    var e = dentro ? dentro[1] : (s.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/) || [''])[0];
+    if (!e) return;
+    e = e.toLowerCase();
+    conta[e] = (conta[e] || 0) + 1;
+    if (conta[e] > n) { n = conta[e]; melhor = e; }
+  });
+  return melhor;
 }
 
 /** PURA: decide se a passada tenta o disparo. Pendente da entrega de HOJE só dispara com o lote completo ou a partir
@@ -958,7 +964,7 @@ function ponteTGMensagens_() {
       if (m.getDate().getTime() >= corte && m.getSubject().indexOf(PONTE_TG_CONFIG.PREFIXO) === 0) out.push({ id: m.getId(), assunto: m.getSubject(), data: m.getDate(), para: m.getTo() });
     });
   });
-  return out;
+  return out;  // [{id, assunto, data, para}]
 }
 
 function ponteTGPendente_() {
@@ -1105,7 +1111,8 @@ function ponteTGVigiar_(data, ponte, simulado, agoraFixo) {
       var msg = ponteTGVigiaMensagem_(PONTE_TG_CONFIG, r, tipo, agora, lembrar ? lembretes : []);
       // destinatário dos e-mails do TG (guardado para os dias sem e-mail). Sem a conta do script: ler o endereço dela exige o
       // escopo userinfo.email, que obrigaria nova autorização no editor
-      var para = ponteTGDestinatario_(ponte.msgs) || props.getProperty('VIGIA_PARA') || '';
+      // o guardado vale primeiro; o lido do TG só preenche a propriedade vazia (um e-mail com cópia não desvia o aviso)
+      var para = props.getProperty('VIGIA_PARA') || ponteTGDestinatario_(ponte.msgs) || '';
       if (!para) throw new Error('endereço do dono desconhecido (nenhum e-mail do TG nos últimos 2 dias)');
       if (props.getProperty('VIGIA_PARA') !== para) props.setProperty('VIGIA_PARA', para);
       GmailApp.sendEmail(para, msg.assunto, msg.texto);
