@@ -1103,9 +1103,9 @@ function ponteTGVigiar_(data, ponte, simulado, agoraFixo) {
   if (tipo) {
     try {
       var msg = ponteTGVigiaMensagem_(PONTE_TG_CONFIG, r, tipo, agora, lembrar ? lembretes : []);
-      // destinatário dos e-mails do TG (guardado para os dias sem e-mail); a conta do script só como reserva
+      // destinatário dos e-mails do TG (guardado para os dias sem e-mail). Sem a conta do script: ler o endereço dela exige o
+      // escopo userinfo.email, que obrigaria nova autorização no editor
       var para = ponteTGDestinatario_(ponte.msgs) || props.getProperty('VIGIA_PARA') || '';
-      if (!para) { try { para = Session.getEffectiveUser().getEmail(); } catch (x) { para = ''; } }
       if (!para) throw new Error('endereço do dono desconhecido (nenhum e-mail do TG nos últimos 2 dias)');
       if (props.getProperty('VIGIA_PARA') !== para) props.setProperty('VIGIA_PARA', para);
       GmailApp.sendEmail(para, msg.assunto, msg.texto);
