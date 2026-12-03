@@ -93,8 +93,9 @@ def test_amostra_ficticia_no_leiaute_do_tg():
     assert [(m["pi"], m["desvioAntes"], m["desvioAgora"]) for m in mud] == [("XXFICTADOM", 0, -10000),
                                                                              ("XXFICTSUPL", 0, 5000)]
     t = chamar("ponteTGEtiquetaMensagem_", {"OM": "DF"}, "2026-12-01", "2026-12-02", mud)["texto"]
-    assert "item 15 provisão recebida: 1.000,00 → 900,00" in t and "item 19 crédito disponível: 0,07 → 0,00" in t
-    assert "item 23 empenhado: 499,93 → 450,00" in t and "desvio: 0,00 → −100,00 (variação −100,00)" in t
+    assert "item 15 provisão recebida: 1.000,00 → 900,00  (mudou)" in t
+    assert "item 19 crédito disponível: 0,07 → 0,00  (mudou)" in t and "item 23 empenhado: 499,93 → 450,00  (mudou)" in t
+    assert "item 19 crédito disponível: 400,00 → 400,00  (igual)" in t and "desvio: 0,00 → −100,00 (variação −100,00)" in t
 
 
 def test_config_df_liga_e_baaplog_nao():
@@ -141,9 +142,12 @@ def test_mensagem_mostra_os_tres_itens(entregas):
     assert msg["assunto"].startswith("[Painel GOF DF] ALERTA – troca de etiqueta: 3 célula(s)")
     assert "dados até 01/12" in msg["assunto"]
     t = msg["texto"]
-    assert "item 15 provisão recebida: 180.982,42 → 175.364,14" in t
-    assert "item 23 empenhado: 453.690,46 → 448.123,54" in t
-    assert "item 19 crédito disponível: 51,29 → 0,00" in t
+    assert "item 15 provisão recebida: 180.982,42 → 175.364,14  (mudou)" in t
+    assert "item 23 empenhado: 453.690,46 → 448.123,54  (mudou)" in t
+    assert "item 19 crédito disponível: 51,29 → 0,00  (mudou)" in t
+    # os três itens em CADA célula, mesmo os que não mudaram (achado 2 da auditoria): ADOM com 19 e 23 iguais
+    assert t.count("  item 15 ") == t.count("  item 19 ") == t.count("  item 23 ") == 3
+    assert "item 23 empenhado: 66.982,42 → 66.982,42  (igual)" in t
     assert "anulação de empenho e devolução de crédito" in t
     assert "@" not in t  # nenhum endereço no corpo
 
@@ -155,12 +159,32 @@ def test_mensagem_corta_em_40_e_marca_diarias():
     assert t.count("(diárias/passagens)") == 40 and "mais 5 célula(s)" in t
 
 
-def test_arquivos_pega_as_duas_mais_recentes():
+def test_arquivos_e_pares_sem_pular_entrega():
     nomes = ["2026-12-01_credito_por_nc.csv", "2026-12-03_credito_por_nc.csv", "2026-12-02_credito_por_nc.csv",
-             "2026-12-04_emissao_sem_pessoa.tsv", "x_credito_por_nc.csv", "2026-12-05_credito_por_nc.csv.bak"]
-    assert chamar("ponteTGEtiquetaArquivos_", nomes, "credito_por_nc") == {"atual": "2026-12-03", "anterior": "2026-12-02"}
-    assert chamar("ponteTGEtiquetaArquivos_", nomes[:1], "credito_por_nc") == {"atual": "2026-12-01", "anterior": None}
-    assert chamar("ponteTGEtiquetaArquivos_", [], "credito_por_nc") == {"atual": None, "anterior": None}
+             "2026-12-04_emissao_sem_pessoa.tsv", "x_credito_por_nc.csv", "2026-12-05_credito_por_nc.zip"]
+    a = chamar("ponteTGEtiquetaArquivos_", nomes, "credito_por_nc")
+    assert a == {"dias": ["2026-12-01", "2026-12-02", "2026-12-03"], "semCsv": ["2026-12-05"]}
+    dias = a["dias"]
+    pares = lambda feito: chamar("ponteTGEtiquetaPares_", dias, feito)  # noqa: E731
+    # 1ª vez: só as duas mais recentes; depois, cada entrega nova em ordem (achado 1 da auditoria)
+    assert pares(None) == {"pares": [["2026-12-02", "2026-12-03"]], "base": None, "aviso": None}
+    assert pares("2026-12-01") == {"pares": [["2026-12-01", "2026-12-02"], ["2026-12-02", "2026-12-03"]],
+                                   "base": None, "aviso": None}
+    assert pares("2026-12-03") == {"pares": [], "base": None, "aviso": None}
+    assert chamar("ponteTGEtiquetaPares_", ["2026-12-01"], None) == {"pares": [], "base": "2026-12-01", "aviso": None}
+    assert chamar("ponteTGEtiquetaPares_", [], None) == {"pares": [], "base": None, "aviso": None}
+    # a conferida por último saiu da pasta (limpeza): parte da mais nova anterior a ela, com aviso
+    r = chamar("ponteTGEtiquetaPares_", ["2026-11-20", "2026-12-02", "2026-12-03"], "2026-11-25")
+    assert r["pares"] == [["2026-11-20", "2026-12-02"], ["2026-12-02", "2026-12-03"]] and "saiu da pasta" in r["aviso"]
+    r = chamar("ponteTGEtiquetaPares_", ["2026-12-02", "2026-12-03"], "2026-11-25")
+    assert r["base"] == "2026-12-02" and r["pares"] == [["2026-12-02", "2026-12-03"]] and "base sem comparação" in r["aviso"]
+
+
+def test_pares_com_dados_reais_nao_perdem_o_02_12(entregas):
+    """Cenário do achado 1: conferida até 01/12, chegam 02/12 e 03/12 juntas; o alerta de 02/12 não pode sumir."""
+    p = chamar("ponteTGEtiquetaPares_", list(entregas), "2026-12-01")
+    mud = [len(chamar("ponteTGEtiquetaComparar_", entregas[a], entregas[b])) for a, b in p["pares"]]
+    assert mud == [3, 0]
 
 
 @pytest.mark.parametrize("valor,centavos", [("1.234,56", 123456), ("0,00", 0), ("", 0), ("-", 0), ("-7,50", -750),
@@ -183,6 +207,10 @@ def test_cabecalho_fora_do_esperado_falha_fechado():
     trocado = [[("Unidade" if c == "UG Executora" else c) for c in r] for r in ls]
     assert "falta ug" in chamar("ponteTGEtiquetaCelulas_", trocado, UGS)["erro"]
     assert chamar("ponteTGEtiquetaCelulas_", ls, ["999999"])["erro"] == "nenhuma linha das UG configuradas"
+    # título com «15» antes do cabeçalho não desvia a coluna (achado 5): a busca ancora em «UG Executora»
+    titulo = [["15", "19", "23", "PI"]] + ls
+    r = chamar("ponteTGEtiquetaCelulas_", titulo, UGS)
+    assert r["erro"] is None and list(r["celulas"].values()) == [[100, 0, 0]]
 
 
 def test_colunas_pelo_cabecalho_nao_pela_posicao():
@@ -190,6 +218,7 @@ def test_colunas_pelo_cabecalho_nao_pela_posicao():
            ["IDDSATSDESL", "", "1,00", "2,00", "10,00", "160505", "339039", "160336"],
            ["IDDSATSDESL", "", "1,00", "", "3,00", "160505", "449052", "160336"],
            ["Total", "", "99,00", "", "99,00", "", "", "160336"],
+           ["IDDSATSDESL", "", "9,00", "", "9,00", "Total da UGR", "339039", "160336"],
            ["IDDSATSDESL", "", "5,00", "", "5,00", "160505", "339039", "160505"]]
     r = chamar("ponteTGEtiquetaCelulas_", cab, UGS)
     assert r["erro"] is None and r["celulas"] == {"160336|160505|IDDSATSDESL|3": [1000, 200, 100],
@@ -208,8 +237,13 @@ def test_separador():
 
 def test_config_etiqueta_invalida_e_acusada(tmp_path):
     base = CONFIG_DF.read_text(encoding="utf-8")
-    for troca, erro in [("CHAVE: 'credito_por_nc'", "ETIQUETA.CHAVE"), ("UGS: ['160285',", "ETIQUETA.UGS")]:
-        novo = base.replace(troca, "CHAVE: 'nao_existe'" if "CHAVE" in troca else "UGS: ['16028',", 1)
+    casos = [("CHAVE: 'credito_por_nc'", "CHAVE: 'nao_existe'", "ETIQUETA.CHAVE"),
+             ("UGS: ['160285',", "UGS: ['16028',", "ETIQUETA.UGS"),
+             # chave copiada, mas de outro relatório (como o credito_por_nc da BaApLog): achado 6
+             ("CHAVE: 'credito_por_nc'", "CHAVE: 'credito_movimento'", "Credito e empenho por UG PI ND e UGR")]
+    for troca, por, erro in casos:
+        assert troca in base
+        novo = base.replace(troca, por, 1)
         f = tmp_path / "df.gs"
         f.write_text(novo, encoding="utf-8")
         r = json.loads(subprocess.run(["node", str(RODAR), "config", str(f)], capture_output=True, text=True,

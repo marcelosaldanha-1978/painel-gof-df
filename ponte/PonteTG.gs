@@ -292,6 +292,8 @@ function ponteTGConferirConfig_(c) {
     var et = c.ETIQUETA || {};
     if (!et.CHAVE || !vistas[et.CHAVE]) m.push('ETIQUETA.CHAVE tem de ser uma chave das ASSINATURAS');
     else if (!PONTE_TG_TIPOS[et.CHAVE] || PONTE_TG_TIPOS[et.CHAVE].modo !== 'copiar') m.push('ETIQUETA.CHAVE tem de ser assinatura copiada (CSV)');
+    else if (String(ponteTGAssunto_(c, et.CHAVE)).indexOf('Credito e empenho por UG PI ND e UGR') < 0)
+      m.push('ETIQUETA.CHAVE tem de ser a assinatura «Credito e empenho por UG PI ND e UGR» (o alerta lê os itens 15, 19 e 23 dela)');
     if (!Array.isArray(et.UGS) || !et.UGS.length || et.UGS.some(function (u) { return !/^\d{6}$/.test(String(u)); })) m.push('ETIQUETA.UGS tem de ser a lista das UG (6 dígitos)');
   }
   if (vg.JANELA && !(vg.JANELA.length === 2 && vg.JANELA[0] >= 0 && vg.JANELA[0] <= vg.JANELA[1] && vg.JANELA[1] <= 23)) m.push('VIGIA.JANELA tem de ser [início, fim] em horas');
@@ -1218,8 +1220,13 @@ function ponteTGSemAcento_(s) {
 /** PURA: linhas do CSV «Crédito e empenho por UG PI ND e UGR» -> {celulas: {'ug|ugr|pi|gnd': [i15, i19, i23]}, n, erro}.
  *  Colunas pelo CÓDIGO do cabeçalho (regra 9 do projeto), nunca pela posição; cabeçalho fora do esperado = erro. */
 function ponteTGEtiquetaCelulas_(linhas, ugs) {
-  var col = {}, it = {};
-  for (var i = 0; i < Math.min(linhas.length, 15); i++) {
+  var col = {}, it = {}, ini = -1;
+  // âncora: a linha com «UG Executora»; o cabeçalho é ela e as 2 seguintes (o título do e-mail fica fora da busca)
+  for (var h = 0; h < Math.min(linhas.length, 15) && ini < 0; h++) {
+    if (linhas[h].some(function (c) { return ponteTGSemAcento_(c) === 'ug executora'; })) ini = h;
+  }
+  if (ini < 0) return { celulas: {}, n: 0, erro: 'cabeçalho fora do esperado (falta ug)' };
+  for (var i = ini; i < Math.min(linhas.length, ini + 3); i++) {
     linhas[i].forEach(function (c, j) {
       var t = ponteTGSemAcento_(c);
       if (t === 'ug executora' && col.ug === undefined) col.ug = j;
@@ -1232,13 +1239,16 @@ function ponteTGEtiquetaCelulas_(linhas, ugs) {
   var falta = ['ug', 'nd', 'pi', 'ugr'].filter(function (k) { return col[k] === undefined; })
     .concat(['15', '19', '23'].filter(function (k) { return it[k] === undefined; }).map(function (k) { return 'item ' + k; }));
   if (falta.length) return { celulas: {}, n: 0, erro: 'cabeçalho fora do esperado (falta ' + falta.join(', ') + ')' };
-  var quer = {}, cel = {}, n = 0;
+  var quer = {}, cel = {}, n = 0, semNd = 0, valor = {};
+  valor[it['15']] = valor[it['19']] = valor[it['23']] = true;
   (ugs || []).forEach(function (u) { quer[String(u)] = true; });
-  linhas.forEach(function (r) {
+  linhas.slice(ini + 1).forEach(function (r) {  // linha de cabeçalho não tem UG da lista: cai no filtro abaixo
     var ug = String(r[col.ug] || '').replace(/"/g, '').trim();
     if (!quer[ug]) return;
-    if (r.slice(0, col.ugr + 1).some(function (c) { return /^total/i.test(String(c).trim()); })) return;
+    // «Total» em qualquer coluna que não seja de valor (rótulo do TG pode cair no nome da UG, do PI ou da UGR)
+    if (r.some(function (c, j) { return !valor[j] && /^total/i.test(String(c).trim()); })) return;
     var nd = String(r[col.nd] || '').trim(), gnd = /^\d/.test(nd) ? nd.charAt(0) : '?';
+    if (gnd === '?') semNd++;
     var k = [ug, String(r[col.ugr] || '').trim(), String(r[col.pi] || '').trim(), gnd].join('|');
     if (!cel[k]) { cel[k] = [0, 0, 0]; n++; }
     cel[k][0] += ponteTGCentavos_(r[it['15']]);
@@ -1246,7 +1256,7 @@ function ponteTGEtiquetaCelulas_(linhas, ugs) {
     cel[k][2] += ponteTGCentavos_(r[it['23']]);
   });
   if (!n) return { celulas: {}, n: 0, erro: 'nenhuma linha das UG configuradas' };
-  return { celulas: cel, n: n, erro: null };
+  return { celulas: cel, n: n, erro: null, semNd: semNd };
 }
 
 /** PURA: células cujo desvio (15 − 19 − 23) mudou entre duas entregas, em ordem de chave. Célula ausente vale zero. */
@@ -1264,12 +1274,40 @@ function ponteTGEtiquetaComparar_(antes, agora) {
   return out;
 }
 
-/** PURA: as duas entregas mais recentes da chave na pasta -> {atual, anterior} (datas AAAA-MM-DD) ou nulos. */
+/** PURA: entregas da chave na pasta -> {dias: [CSV, em ordem], semCsv: [dias que só têm a chave em outro formato]}. */
 function ponteTGEtiquetaArquivos_(nomes, chave) {
-  var re = new RegExp('^(\\d{4}-\\d{2}-\\d{2})_' + chave + '\\.csv$'), dias = [];
-  (nomes || []).forEach(function (n) { var m = re.exec(n); if (m && dias.indexOf(m[1]) < 0) dias.push(m[1]); });
+  var re = new RegExp('^(\\d{4}-\\d{2}-\\d{2})_' + chave + '\\.([A-Za-z0-9]+)$'), dias = [], outros = [];
+  (nomes || []).forEach(function (n) {
+    var m = re.exec(n);
+    if (!m) return;
+    var lista = m[2].toLowerCase() === 'csv' ? dias : outros;
+    if (lista.indexOf(m[1]) < 0) lista.push(m[1]);
+  });
   dias.sort();
-  return { atual: dias[dias.length - 1] || null, anterior: dias.length > 1 ? dias[dias.length - 2] : null };
+  return { dias: dias, semCsv: outros.filter(function (d) { return dias.indexOf(d) < 0; }).sort() };
+}
+
+/** PURA: pares a conferir, em ordem, desde a última entrega conferida (feito). Nenhuma entrega intermediária é pulada.
+ *  -> {pares: [[antes, depois], ...], base: dia que vira base sem comparação (ou null), aviso: texto (ou null)}.
+ *  Sem «feito» (1ª vez): compara só as duas mais recentes. «feito» fora da pasta (apagado pela limpeza): parte da entrega
+ *  mais nova anterior a ele, com aviso. */
+function ponteTGEtiquetaPares_(dias, feito) {
+  var out = { pares: [], base: null, aviso: null };
+  if (!dias.length) return out;
+  var novos = dias.filter(function (d) { return !feito || d > feito; });
+  if (!novos.length) return out;
+  var antes = !feito ? null : dias.filter(function (d) { return d <= feito; }).pop() || null;
+  if (!feito) {
+    if (dias.length === 1) { out.base = dias[0]; return out; }
+    antes = dias[dias.length - 2]; novos = [dias[dias.length - 1]];
+  } else if (!antes) {
+    out.base = antes = novos.shift();
+    out.aviso = 'a entrega conferida por último (' + feito + ') saiu da pasta; ' + out.base + ' virou base sem comparação';
+  } else if (antes !== feito) {
+    out.aviso = 'a entrega conferida por último (' + feito + ') saiu da pasta; comparado a partir de ' + antes;
+  }
+  novos.forEach(function (d) { if (antes) out.pares.push([antes, d]); antes = d; });
+  return out;
 }
 
 /** PURA: assunto e corpo do e-mail do alerta. */
@@ -1287,7 +1325,8 @@ function ponteTGEtiquetaMensagem_(c, anterior, atual, mud) {
     t.push('UG ' + x.ug + ' · UGR ' + x.ugr + ' · PI ' + x.pi + dp + ' · GND ' + x.gnd);
     t.push('  desvio: ' + ponteTGReais_(x.desvioAntes) + ' → ' + ponteTGReais_(x.desvioAgora) + ' (variação ' + ponteTGReais_(x.desvioAgora - x.desvioAntes) + ')');
     ['item 15 provisão recebida', 'item 19 crédito disponível', 'item 23 empenhado'].forEach(function (nome, i) {
-      if (x.antes[i] !== x.agora[i]) t.push('  ' + nome + ': ' + ponteTGReais_(x.antes[i]) + ' → ' + ponteTGReais_(x.agora[i]));
+      var mudou = x.antes[i] !== x.agora[i];
+      t.push('  ' + nome + ': ' + ponteTGReais_(x.antes[i]) + ' → ' + ponteTGReais_(x.agora[i]) + (mudou ? '  (mudou)' : '  (igual)'));
     });
   });
   if (mud.length > MAX) t.push('', '… e mais ' + (mud.length - MAX) + ' célula(s); ver o CSV da entrega na pasta da ponte.');
@@ -1295,33 +1334,45 @@ function ponteTGEtiquetaMensagem_(c, anterior, atual, mud) {
   return { assunto: assunto, texto: t.join('\n') };
 }
 
-/** Passo da passada: compara as duas entregas mais recentes, uma vez por entrega; e-mail só se mudou. Falha não derruba a
- *  ponte: vira texto do log e um e-mail de falha por dia. Estado: ETIQUETA_DIA (última entrega conferida). */
+/** Passo da passada: confere, em ordem, cada entrega ainda não conferida contra a anterior (nenhuma é pulada, mesmo que
+ *  duas cheguem entre passadas bem-sucedidas); e-mail só se mudou. Falha não derruba a ponte: vira texto do log e um e-mail
+ *  de falha por dia. Estado: ETIQUETA_DIA (última entrega conferida, avança par a par, só depois do e-mail do par). */
 function ponteTGEtiquetaPassada_(msgs, agora) {
   var e = PONTE_TG_CONFIG.ETIQUETA;
   if (!e) return '';
   var props = PropertiesService.getScriptProperties();
   try {
     var pasta = ponteTGPasta_(), a = ponteTGEtiquetaArquivos_(ponteTGNomesPasta_(pasta), e.CHAVE);
-    if (!a.atual) return ' | etiqueta: sem entrega na pasta';
     var feito = props.getProperty('ETIQUETA_DIA');
-    if (feito && feito >= a.atual) return ' | etiqueta: ' + a.atual + ' já conferida';
-    if (!a.anterior) { props.setProperty('ETIQUETA_DIA', a.atual); return ' | etiqueta: ' + a.atual + ' é a base (sem entrega anterior)'; }
+    var semCsv = a.semCsv.filter(function (d) { return !feito || d > feito; });
+    if (semCsv.length) throw new Error('entrega de ' + semCsv.join(', ') + ' sem CSV (veio em outro formato): conferir à mão');
+    if (!a.dias.length) return ' | etiqueta: sem entrega na pasta';
+    var p = ponteTGEtiquetaPares_(a.dias, feito), log = [];
+    if (p.aviso) log.push('AVISO ' + p.aviso);
+    if (p.base) { props.setProperty('ETIQUETA_DIA', p.base); log.push(p.base + ' é a base'); }
+    if (!p.pares.length && !p.base) return ' | etiqueta: ' + a.dias[a.dias.length - 1] + ' já conferida';
     var ler = function (dia) {
       var t = pasta.getFilesByName(dia + '_' + e.CHAVE + '.csv').next().getBlob().getDataAsString('UTF-8');
       var r = ponteTGEtiquetaCelulas_(Utilities.parseCsv(t, ponteTGSeparador_(t)), e.UGS);
       if (r.erro) throw new Error(dia + ': ' + r.erro);
       return r;
     };
-    var x = ler(a.anterior), y = ler(a.atual), mud = ponteTGEtiquetaComparar_(x.celulas, y.celulas);
-    if (mud.length) {
-      var para = props.getProperty('VIGIA_PARA') || ponteTGDestinatario_(msgs) || '';
-      if (!para) throw new Error('endereço do dono desconhecido');
-      var msg = ponteTGEtiquetaMensagem_(PONTE_TG_CONFIG, a.anterior, a.atual, mud);
-      GmailApp.sendEmail(para, msg.assunto, msg.texto);
-    }
-    props.setProperty('ETIQUETA_DIA', a.atual);  // só depois do e-mail: falha no envio refaz na próxima passada
-    return ' | etiqueta: ' + a.atual + ' × ' + a.anterior + ': ' + (mud.length ? 'ALERTA, ' + mud.length + ' célula(s), e-mail enviado' : 'sem mudança (' + y.n + ' células)');
+    p.pares.forEach(function (par) {
+      var x = ler(par[0]), y = ler(par[1]), mud = ponteTGEtiquetaComparar_(x.celulas, y.celulas);
+      if (mud.length || p.aviso) {
+        var para = props.getProperty('VIGIA_PARA') || ponteTGDestinatario_(msgs) || '';
+        if (!para) throw new Error('endereço do dono desconhecido');
+        var msg = ponteTGEtiquetaMensagem_(PONTE_TG_CONFIG, par[0], par[1], mud);
+        if (p.aviso) msg.texto = 'ATENÇÃO: ' + p.aviso + '.\n\n' + msg.texto;
+        if (mud.length) GmailApp.sendEmail(para, msg.assunto, msg.texto);
+        else GmailApp.sendEmail(para, '[Painel GOF ' + PONTE_TG_CONFIG.OM + '] AVISO – alerta da troca de etiqueta', msg.texto);
+        p.aviso = null;  // o aviso vai uma vez, no primeiro par
+      }
+      props.setProperty('ETIQUETA_DIA', par[1]);  // só depois do e-mail do par: falha no envio refaz deste par em diante
+      var aviso = (y.semNd ? ' (' + y.semNd + ' linha(s) sem ND)' : '');
+      log.push(par[1] + ' × ' + par[0] + ': ' + (mud.length ? 'ALERTA, ' + mud.length + ' célula(s), e-mail enviado' : 'sem mudança (' + y.n + ' células)') + aviso);
+    });
+    return ' | etiqueta: ' + log.join('; ');
   } catch (err) {
     var hoje = String(agora).slice(0, 10), aviso = '';
     if (props.getProperty('ETIQUETA_ERRO_DIA') !== hoje) {
