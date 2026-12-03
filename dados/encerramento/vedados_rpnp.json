@@ -1,5 +1,5 @@
 {
- "data_dado": "2026-12-01",
+ "data_dado": "2026-12-02",
  "por_ug": [
   {
    "ug": "160285",
@@ -60,12 +60,12 @@
   {
    "ug": "160336",
    "omds": "DF",
-   "n_ne": 21,
-   "valor": 24640.23,
+   "n_ne": 19,
+   "valor": 22895.04,
    "por_tipo": {
     "diárias": {
-     "n_ne": 21,
-     "valor": 24640.23
+     "n_ne": 19,
+     "valor": 22895.04
     }
    },
    "ne": [
@@ -77,12 +77,12 @@
     {
      "ne": "160336000012026NE000089",
      "tipo": "diárias",
-     "valor": 3635.0
+     "valor": 1662.5
     },
     {
      "ne": "160336000012026NE000096",
      "tipo": "diárias",
-     "valor": 162.59
+     "valor": 162.54
     },
     {
      "ne": "160336000012026NE000127",
@@ -100,11 +100,6 @@
      "valor": 62.5
     },
     {
-     "ne": "160336000012026NE000187",
-     "tipo": "diárias",
-     "valor": 1515.15
-    },
-    {
      "ne": "160336000012026NE000213",
      "tipo": "diárias",
      "valor": 147.5
@@ -113,16 +108,6 @@
      "ne": "160336000012026NE000245",
      "tipo": "diárias",
      "valor": 715.0
-    },
-    {
-     "ne": "160336000012026NE000262",
-     "tipo": "diárias",
-     "valor": 1622.5
-    },
-    {
-     "ne": "160336000012026NE000373",
-     "tipo": "diárias",
-     "valor": 230.04
     },
     {
      "ne": "160336000012026NE000376",
@@ -138,11 +123,6 @@
      "ne": "160336000012026NE000390",
      "tipo": "diárias",
      "valor": 880.0
-    },
-    {
-     "ne": "160336000012026NE000412",
-     "tipo": "diárias",
-     "valor": 2277.5
     },
     {
      "ne": "160336000012026NE000417",
@@ -167,12 +147,22 @@
     {
      "ne": "160336000012026NE000448",
      "tipo": "diárias",
-     "valor": 769.91
+     "valor": 769.96
     },
     {
      "ne": "160336000012026NE000450",
      "tipo": "diárias",
      "valor": 900.0
+    },
+    {
+     "ne": "160336000012026NE000454",
+     "tipo": "diárias",
+     "valor": 3900.0
+    },
+    {
+     "ne": "160336000012026NE000458",
+     "tipo": "diárias",
+     "valor": 1972.5
     }
    ]
   },
@@ -235,9 +225,9 @@
    ]
   }
  ],
- "n_ne": 33,
- "total": 65919.81,
+ "n_ne": 31,
+ "total": 64174.62,
  "conferencia": "Σ (622920101 + 622920102) por UG = item 24 da régua, mesma data, ao centavo",
  "regra": "Diretriz 6.d.3 da Portaria SEF/C Ex nº 399/2026: vedada a inscrição em RPNP; liquidar ou anular",
- "fonte": "TG, assinatura «PAINEL-DF-CONF-A liquidar por NE e natureza detalhada» (2026-12-02_a_liquidar_natureza.csv, via ponte)"
+ "fonte": "TG, assinatura «PAINEL-DF-CONF-A liquidar por NE e natureza detalhada» (2026-12-03_a_liquidar_natureza.csv, via ponte)"
 }

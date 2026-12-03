@@ -151,14 +151,14 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 6106082.95,
-   "liquidado": 5725560.81,
+   "liquidado": 5785110.55,
    "cancelado": 40715.19,
-   "a_liquidar": 339806.95,
+   "a_liquidar": 280257.21,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 94.43
+   "indice": 95.41
   },
   {
    "omds": "AGSP",
@@ -341,28 +341,28 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 7330865.16,
-   "liquidado": 6852341.82,
+   "liquidado": 6911891.56,
    "cancelado": 45137.06,
-   "a_liquidar": 433386.28,
+   "a_liquidar": 373836.54,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 94.09
+   "indice": 94.9
   },
   {
    "omds": "AGSP",
    "rotulo": "AGSP",
    "ano": "total",
    "inscrito": 7356483.0,
-   "liquidado": 6877959.66,
+   "liquidado": 6937509.4,
    "cancelado": 45137.06,
-   "a_liquidar": 433386.28,
+   "a_liquidar": 373836.54,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 94.11
+   "indice": 94.92
   }
  ],
  "alertas": [
@@ -906,22 +906,6 @@
    "modalidade": "12 · PREGAO"
   },
   {
-   "omds": "AGSP",
-   "ug": "160529",
-   "ne": "160529000012025NE000657",
-   "ano": 2025,
-   "favorecido": "CAMALEAO ENGENHARIA LTDA",
-   "a_liquidar": 159059.44,
-   "inscrito": 579681.56,
-   "liquidado": 420622.12,
-   "cancelado": 0.0,
-   "bloqueado": 0.0,
-   "em_liquidacao": 0.0,
-   "objeto": "CONTRATACAO DE SERVICO DE ADEQUACAO DO LAYOUT E REDE ELETRICA DO SETOR DE APROVISIONAMENTO - 2025NC422654 - 2025NC422655 CONF DIEX REQ Nº 97  (APROVISIONAMENTO) - PE 90002/2025 - 160491 UGP",
-   "chave": "16049105900022025 - UASG MINUTA: 160529",
-   "modalidade": "12 · PREGAO"
-  },
-  {
    "omds": "AGR",
    "ug": "167285",
    "ne": "167285000012024NE000008",
@@ -967,6 +951,22 @@
    "em_liquidacao": 0.0,
    "objeto": "2025NC404918 DE 08AGO25/160502-DEC 30.B6MNTCLVI-ENG COMPONENTES E ACESSSORIOS PARA EQUIPAGENS DE PORTADA TATICA LEVE E PASSADEIRA DE ALUMINIO. NC EME 2025NC002906 SI 33: MATERIAL P/ PRODUCAO INDUSTRIAL /REQUISICAO NR 206-GERENCIA DE PROJETOS/SPE/DI 64004.006869/2025-77 DE 23DEZ25. PREGAO NR 90009/2025 PDR CONF NR NE DEZ25.",
    "chave": "16028505900092025 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
+  },
+  {
+   "omds": "AGSP",
+   "ug": "160529",
+   "ne": "160529000012025NE000657",
+   "ano": 2025,
+   "favorecido": "CAMALEAO ENGENHARIA LTDA",
+   "a_liquidar": 122166.71,
+   "inscrito": 579681.56,
+   "liquidado": 457514.85,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "CONTRATACAO DE SERVICO DE ADEQUACAO DO LAYOUT E REDE ELETRICA DO SETOR DE APROVISIONAMENTO - 2025NC422654 - 2025NC422655 CONF DIEX REQ Nº 97  (APROVISIONAMENTO) - PE 90002/2025 - 160491 UGP",
+   "chave": "16049105900022025 - UASG MINUTA: 160529",
    "modalidade": "12 · PREGAO"
   },
   {
@@ -1082,22 +1082,6 @@
    "modalidade": "07 · INEXIGIBILIDADE"
   },
   {
-   "omds": "AGSP",
-   "ug": "160529",
-   "ne": "160529000012025NE000653",
-   "ano": 2025,
-   "favorecido": "CAMALEAO ENGENHARIA LTDA",
-   "a_liquidar": 50112.66,
-   "inscrito": 60000.0,
-   "liquidado": 9887.34,
-   "cancelado": 0.0,
-   "bloqueado": 0.0,
-   "em_liquidacao": 0.0,
-   "objeto": "CONTRATACAO DE SERVICO DE ADEQUACAO DO ALOJAMENTO DE OFICIAIS SEG-FEM - 2025NC411660 - CONF DIEX REQ Nº 74 (SECAO DE MANUTENCAO) - PE 90002/2025 - 160491 UGP",
-   "chave": "16049105900022025 - UASG MINUTA: 160529",
-   "modalidade": "12 · PREGAO"
-  },
-  {
    "omds": "AGR",
    "ug": "160285",
    "ne": "160285000012025NE000267",
@@ -1180,6 +1164,22 @@
   {
    "omds": "AGSP",
    "ug": "160529",
+   "ne": "160529000012025NE000653",
+   "ano": 2025,
+   "favorecido": "CAMALEAO ENGENHARIA LTDA",
+   "a_liquidar": 37402.41,
+   "inscrito": 60000.0,
+   "liquidado": 22597.59,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "CONTRATACAO DE SERVICO DE ADEQUACAO DO ALOJAMENTO DE OFICIAIS SEG-FEM - 2025NC411660 - CONF DIEX REQ Nº 74 (SECAO DE MANUTENCAO) - PE 90002/2025 - 160491 UGP",
+   "chave": "16049105900022025 - UASG MINUTA: 160529",
+   "modalidade": "12 · PREGAO"
+  },
+  {
+   "omds": "AGSP",
+   "ug": "160529",
    "ne": "160529000012025NE000443",
    "ano": 2025,
    "favorecido": "CAMALEAO ENGENHARIA LTDA",
@@ -1190,22 +1190,6 @@
    "bloqueado": 0.0,
    "em_liquidacao": 0.0,
    "objeto": "CONTRATACAO DE SERVICOS DE ENGENHARIA - 2025NC400559 DE 16JAN25 CONF DIEX REQ Nº 91 APROVISIONAMENTO - PE 90002/2025 - UGP 160491",
-   "chave": "16049105900022025 - UASG MINUTA: 160529",
-   "modalidade": "12 · PREGAO"
-  },
-  {
-   "omds": "AGSP",
-   "ug": "160529",
-   "ne": "160529000012025NE000654",
-   "ano": 2025,
-   "favorecido": "CAMALEAO ENGENHARIA LTDA",
-   "a_liquidar": 28256.24,
-   "inscrito": 32184.37,
-   "liquidado": 3928.13,
-   "cancelado": 0.0,
-   "bloqueado": 0.0,
-   "em_liquidacao": 0.0,
-   "objeto": "CONTRATACAO DE SERVICO DE ADEQUACAO DO ALOJAMENTO DE SGT FEM - 2025NC411661 - CONF DIEX REQ Nº 74 (SECAO DE MANUTENCAO) - PE 90002/2025 - 160491 UGP",
    "chave": "16049105900022025 - UASG MINUTA: 160529",
    "modalidade": "12 · PREGAO"
   },
@@ -1239,6 +1223,22 @@
    "em_liquidacao": 0.0,
    "objeto": "CONTRATACAO DE SERVICOS DE REVITALIZACAO PARA OTO MELARA - CONF DIEX REQ N° 06 - SUPRIMENTO - 2025NC406717 DE 21MAIO2025- PE 90025/2024 - UG 160529",
    "chave": "16052905900252024 - UASG MINUTA: 160529",
+   "modalidade": "12 · PREGAO"
+  },
+  {
+   "omds": "AGSP",
+   "ug": "160529",
+   "ne": "160529000012025NE000654",
+   "ano": 2025,
+   "favorecido": "CAMALEAO ENGENHARIA LTDA",
+   "a_liquidar": 18309.48,
+   "inscrito": 32184.37,
+   "liquidado": 13874.89,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "CONTRATACAO DE SERVICO DE ADEQUACAO DO ALOJAMENTO DE SGT FEM - 2025NC411661 - CONF DIEX REQ Nº 74 (SECAO DE MANUTENCAO) - PE 90002/2025 - 160491 UGP",
+   "chave": "16049105900022025 - UASG MINUTA: 160529",
    "modalidade": "12 · PREGAO"
   },
   {
@@ -1610,10 +1610,10 @@
    "modalidade": "12 · PREGAO"
   }
  ],
- "data_dado": "2026-12-01",
+ "data_dado": "2026-12-02",
  "avisos": {},
  "nes": 515,
  "conferencia": "Σ 631100000 por NE = item 43 da régua em todas as UG; Σ531 = Σ631 em cada NE",
  "criterio_indice": "(liquidado + cancelado) ÷ (inscrito + reinscrito), Diretriz 26-27",
- "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-02_rpnp_por_ne.csv (assinatura do TG via ponte))"
+ "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-03_rpnp_por_ne.csv (assinatura do TG via ponte))"
 }
