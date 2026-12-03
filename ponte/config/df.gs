@@ -28,6 +28,9 @@ var PONTE_TG_CONFIG = {
               a_liquidar_natureza: ['vedados_rpnp'] },
     FONTES: { contratos: 2, portal: 10 }
   },
+  // Alerta da troca de etiqueta (v1.7; LOG-073 e LOG-200): compara as duas entregas mais recentes do «Crédito e empenho por
+  // UG PI ND e UGR» e avisa o dono por e-mail quando o desvio 15 − 19 − 23 de alguma célula UG × UGR × PI × GND muda.
+  ETIQUETA: { CHAVE: 'credito_por_nc', UGS: ['160285', '160336', '160529', '167285', '167336', '167529'] },
   ASSINATURAS: [
     { chave: 'emissao', assunto: 'PAINEL-DF-CONF-Emissao 5229 x execucao 6229 por NE (v1.0' },              // LOG-055
     { chave: 'info', assunto: 'PAINEL-DF-CONF-NE Informacao Complementar (v1.0' },                           // N8, LOG-062
