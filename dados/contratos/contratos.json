@@ -4734,62 +4734,6 @@
      }
     },
     {
-     "numero": "00011/2022",
-     "tipo": "Contrato",
-     "objeto": "O OBJETO CONTRATUAL ABRANGE A PRESTAÇÃO DE SERVIÇOS MÉDICO AMBULATORIAIS.",
-     "vigencia_inicio": "2021-12-31",
-     "vigencia_fim": "2026-12-30",
-     "dias_para_vencer": 27,
-     "faixa": "até 90 dias",
-     "valor_global_teto": 600000.0,
-     "situacao_api": "Ativo",
-     "id_api": 144710,
-     "fornecedor": "CLINICA CIRURGICA JANDIRA LTDA",
-     "documento": "59.054.098/0001-02",
-     "responsaveis": [
-      {
-       "nome": "Daniel Guedelha da Silveira",
-       "bi": "B.I./AGSP 82, DE 08/05/2023",
-       "papel": "Gestor",
-       "subst": []
-      },
-      {
-       "papel": "Fiscal técnico",
-       "nome": null,
-       "falta": "red",
-       "motivo": "não cadastrado",
-       "subst": [],
-       "bi": ""
-      },
-      {
-       "papel": "Fiscal administrativo",
-       "nome": null,
-       "falta": "grey",
-       "motivo": "não cadastrado",
-       "subst": [],
-       "bi": ""
-      }
-     ],
-     "alertas_resp": [
-      "Sem fiscal ativo"
-     ],
-     "vigencia": {
-      "lei": "Lei 8.666/93",
-      "lei_como": "amparo: art. 25",
-      "inicio": "31/12/2021",
-      "meses_total": 60,
-      "meses_corridos": 59,
-      "termo": "contrato original",
-      "natureza": "serviço contínuo",
-      "limite": "60 meses em 30/12/2026 · excepcional até 30/12/2027",
-      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
-      "situacao": "60 meses ao fim deste termo: depois, só a excepcional (até 12 meses) ou contratação nova",
-      "acao": "excepcional",
-      "cor": "red",
-      "conferir": "Assinado em 28/06/2021, com vigência cadastrada a partir de 31/12/2021: se a execução começou na assinatura, os 60 meses vencem antes. Conferir."
-     }
-    },
-    {
      "numero": "00012/2022",
      "tipo": "Contrato",
      "objeto": "CONTRATAÇÃO DE SERVIÇOS MÉDICOS CONSTANTES NO TERMO DE ADESÃO, EM ANEXO, AOS MILITARES E DEPENDENTES QUE TIVEREM DIREITO À ASSISTÊNCIA MÉDICO-HOSPITALAR, NOS TERMOS DA LEI Nº 6.880, DE 1980, E RESPECT",
@@ -4842,62 +4786,6 @@
       "situacao": "60 meses ao fim deste termo: depois, só a excepcional (até 12 meses) ou contratação nova",
       "acao": "excepcional",
       "cor": "red"
-     }
-    },
-    {
-     "numero": "00014/2021",
-     "tipo": "Contrato",
-     "objeto": "PRESTAÇÃO DE SERVIÇOS NA ÁREA MÉDICA E LABORATORIAL. 1.1. O OBJETO CONTRATUAL ABRANGE AS SEGUINTES ESPECIALIDADES: 1.1.1. TOMOGRAFIA COMPUTADORIZADA, SEM CONTRASTE; 1.1.2.  TOMOGRAFIA COMPUTADORIZADA,",
-     "vigencia_inicio": "2021-12-31",
-     "vigencia_fim": "2026-12-30",
-     "dias_para_vencer": 27,
-     "faixa": "até 90 dias",
-     "valor_global_teto": 1800000.0,
-     "situacao_api": "Ativo",
-     "id_api": 148844,
-     "fornecedor": "TRANSDUSON MÉDICOS ASSOCIADOS LTDA",
-     "documento": "64.160.302/0001-00",
-     "responsaveis": [
-      {
-       "nome": "Daniel Guedelha da Silveira",
-       "bi": "BI Nº 82/2023 AGSP",
-       "papel": "Gestor",
-       "subst": []
-      },
-      {
-       "papel": "Fiscal técnico",
-       "nome": null,
-       "falta": "red",
-       "motivo": "não cadastrado",
-       "subst": [],
-       "bi": ""
-      },
-      {
-       "papel": "Fiscal administrativo",
-       "nome": null,
-       "falta": "grey",
-       "motivo": "não cadastrado",
-       "subst": [],
-       "bi": ""
-      }
-     ],
-     "alertas_resp": [
-      "Sem fiscal ativo"
-     ],
-     "vigencia": {
-      "lei": "Lei 8.666/93",
-      "lei_como": "amparo: art. 25",
-      "inicio": "31/12/2021",
-      "meses_total": 60,
-      "meses_corridos": 59,
-      "termo": "contrato original",
-      "natureza": "serviço contínuo",
-      "limite": "60 meses em 30/12/2026 · excepcional até 30/12/2027",
-      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
-      "situacao": "60 meses ao fim deste termo: depois, só a excepcional (até 12 meses) ou contratação nova",
-      "acao": "excepcional",
-      "cor": "red",
-      "conferir": "Assinado em 16/11/2021, com vigência cadastrada a partir de 31/12/2021: se a execução começou na assinatura, os 60 meses vencem antes. Conferir."
      }
     },
     {
@@ -7227,6 +7115,118 @@
      }
     },
     {
+     "numero": "00011/2022",
+     "tipo": "Contrato",
+     "objeto": "O OBJETO CONTRATUAL ABRANGE A PRESTAÇÃO DE SERVIÇOS MÉDICO AMBULATORIAIS.",
+     "vigencia_inicio": "2021-12-31",
+     "vigencia_fim": "2027-12-30",
+     "dias_para_vencer": 392,
+     "faixa": "mais de 365 dias",
+     "valor_global_teto": 600000.0,
+     "situacao_api": "Ativo",
+     "id_api": 144710,
+     "fornecedor": "CLINICA CIRURGICA JANDIRA LTDA",
+     "documento": "59.054.098/0001-02",
+     "responsaveis": [
+      {
+       "nome": "Daniel Guedelha da Silveira",
+       "bi": "B.I./AGSP 82, DE 08/05/2023",
+       "papel": "Gestor",
+       "subst": []
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
+     "alertas_resp": [
+      "Sem fiscal ativo"
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "amparo: art. 25",
+      "inicio": "31/12/2021",
+      "meses_total": 72,
+      "meses_corridos": 59,
+      "termo": "TA 00001/2026, de 29/10/2026",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 30/12/2026 · excepcional até 30/12/2027",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "em prorrogação excepcional: ao fim, só contratação nova",
+      "acao": "nova",
+      "cor": "orange",
+      "conferir": "Assinado em 28/06/2021, com vigência cadastrada a partir de 31/12/2021: se a execução começou na assinatura, os 60 meses vencem antes. Conferir."
+     }
+    },
+    {
+     "numero": "00014/2021",
+     "tipo": "Contrato",
+     "objeto": "PRESTAÇÃO DE SERVIÇOS NA ÁREA MÉDICA E LABORATORIAL. \r\n        1.1. O OBJETO CONTRATUAL ABRANGE AS SEGUINTES ESPECIALIDADES:\r\n            1.1.1. TOMOGRAFIA COMPUTADORIZADA, SEM CONTRASTE;\r\n           ",
+     "vigencia_inicio": "2021-12-31",
+     "vigencia_fim": "2027-12-30",
+     "dias_para_vencer": 392,
+     "faixa": "mais de 365 dias",
+     "valor_global_teto": 1800000.0,
+     "situacao_api": "Ativo",
+     "id_api": 148844,
+     "fornecedor": "TRANSDUSON MÉDICOS ASSOCIADOS LTDA",
+     "documento": "64.160.302/0001-00",
+     "responsaveis": [
+      {
+       "nome": "Daniel Guedelha da Silveira",
+       "bi": "BI Nº 82/2023 AGSP",
+       "papel": "Gestor",
+       "subst": []
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
+     "alertas_resp": [
+      "Sem fiscal ativo"
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "amparo: art. 25",
+      "inicio": "31/12/2021",
+      "meses_total": 72,
+      "meses_corridos": 59,
+      "termo": "TA 00001/2026, de 29/10/2026",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 30/12/2026 · excepcional até 30/12/2027",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "em prorrogação excepcional: ao fim, só contratação nova",
+      "acao": "nova",
+      "cor": "orange",
+      "conferir": "Assinado em 16/11/2021, com vigência cadastrada a partir de 31/12/2021: se a execução começou na assinatura, os 60 meses vencem antes. Conferir."
+     }
+    },
+    {
      "numero": "00004/2024",
      "tipo": "Contrato",
      "objeto": "CONTRATO DE PRESTAÇÃO DE SERVIÇOS MÉDICO-HOSPITALARES POR ORGANIZAÇÃO CIVIL DE SAÚDE (OCS) CREDENCIADA NO EDITAL DE CREDENCIAMENTO N. 1/2020 AGSP.",
@@ -7460,9 +7460,9 @@
    ],
    "quantidade": 53,
    "teto_total": 52441488.73,
-   "vencem_90": 22,
-   "vencem_180": 35,
-   "vencem_365": 49,
+   "vencem_90": 20,
+   "vencem_180": 33,
+   "vencem_365": 47,
    "no_limite": 17
   }
  ],
