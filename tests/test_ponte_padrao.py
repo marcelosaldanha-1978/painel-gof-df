@@ -453,3 +453,12 @@ def test_config_baaplog_valida_e_completa():
     df = node("config", CONFIG_DF)["config"]
     assert {s["chave"] for s in c["ASSINATURAS"]} == {s["chave"] for s in df["ASSINATURAS"]}
     assert all(s["assunto"].startswith(c["PREFIXO"]) and "(v" in s["assunto"] for s in c["ASSINATURAS"])
+
+
+def test_cabecalho_da_ponte_traz_a_versao_vigente():
+    """O topo do cabeçalho do PonteTG.gs tem de ser a versão de PONTE_TG_VERSAO (a v1.7 saiu com o cabeçalho na v1.6)."""
+    texto = GS.read_text(encoding="utf-8")
+    topo = re.match(r"/\*\*\s*\* PonteTG\.gs \(v(\d+\.\d+), (\d{2}[a-z]{3}\d{4})", texto)  # só a 1ª linha do cabeçalho
+    const = re.search(r"PONTE_TG_VERSAO = 'PonteTG v(\d+\.\d+) \((\d{2}[a-z]{3}\d{4})\)'", texto)
+    assert topo and const
+    assert topo.groups() == const.groups()
