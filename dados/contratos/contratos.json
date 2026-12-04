@@ -4679,61 +4679,6 @@
      }
     },
     {
-     "numero": "00006/2021",
-     "tipo": "Credenciamento",
-     "objeto": "PRESTAÇÃO DE SERVIÇOS MÉDICOS COM O INTUITO DE ATENDER A DEMANDA DE ASSISTÊNCIA MÉDICO-HOSPITALAR, ODONTOLÓGICA  E TERAPÊUTICA, AOS MILITARES E DEPENDENTES QUE TIVEREM DIREITO À ASSISTÊNCIA MÉDICO-HOS",
-     "vigencia_inicio": "2021-12-31",
-     "vigencia_fim": "2026-12-30",
-     "dias_para_vencer": 26,
-     "faixa": "até 90 dias",
-     "valor_global_teto": 400000.0,
-     "situacao_api": "Ativo",
-     "id_api": 136187,
-     "fornecedor": "CLINIC SPOT SERVICOS MEDICOS LTDA",
-     "documento": "24.737.913/0001-53",
-     "responsaveis": [
-      {
-       "nome": "Daniel Guedelha da Silveira",
-       "bi": "BI Nº 82/2023 AGSP",
-       "papel": "Gestor",
-       "subst": []
-      },
-      {
-       "papel": "Fiscal técnico",
-       "nome": null,
-       "falta": "red",
-       "motivo": "não cadastrado",
-       "subst": [],
-       "bi": ""
-      },
-      {
-       "papel": "Fiscal administrativo",
-       "nome": null,
-       "falta": "grey",
-       "motivo": "não cadastrado",
-       "subst": [],
-       "bi": ""
-      }
-     ],
-     "alertas_resp": [
-      "Sem fiscal ativo"
-     ],
-     "vigencia": {
-      "lei": "Lei 8.666/93",
-      "lei_como": "amparo: art. 25",
-      "inicio": "31/12/2021",
-      "meses_total": 60,
-      "meses_corridos": 59,
-      "termo": "contrato original",
-      "natureza": "serviço contínuo",
-      "limite": "60 meses em 30/12/2026 · excepcional até 30/12/2027",
-      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
-      "situacao": "60 meses ao fim deste termo: depois, só a excepcional (até 12 meses) ou contratação nova",
-      "acao": "excepcional",
-      "cor": "red"
-     }
-    },
-    {
      "numero": "00012/2022",
      "tipo": "Contrato",
      "objeto": "CONTRATAÇÃO DE SERVIÇOS MÉDICOS CONSTANTES NO TERMO DE ADESÃO, EM ANEXO, AOS MILITARES E DEPENDENTES QUE TIVEREM DIREITO À ASSISTÊNCIA MÉDICO-HOSPITALAR, NOS TERMOS DA LEI Nº 6.880, DE 1980, E RESPECT",
@@ -7115,6 +7060,61 @@
      }
     },
     {
+     "numero": "00006/2021",
+     "tipo": "Credenciamento",
+     "objeto": "PRESTAÇÃO DE SERVIÇOS MÉDICOS COM O INTUITO DE ATENDER A DEMANDA DE ASSISTÊNCIA MÉDICO-HOSPITALAR, ODONTOLÓGICA  E TERAPÊUTICA, AOS MILITARES E DEPENDENTES QUE TIVEREM DIREITO À ASSISTÊNCIA MÉDICO-HOS",
+     "vigencia_inicio": "2021-12-31",
+     "vigencia_fim": "2027-12-30",
+     "dias_para_vencer": 391,
+     "faixa": "mais de 365 dias",
+     "valor_global_teto": 400000.0,
+     "situacao_api": "Ativo",
+     "id_api": 136187,
+     "fornecedor": "CLINIC SPOT SERVICOS MEDICOS LTDA",
+     "documento": "24.737.913/0001-53",
+     "responsaveis": [
+      {
+       "nome": "Daniel Guedelha da Silveira",
+       "bi": "BI Nº 82/2023 AGSP",
+       "papel": "Gestor",
+       "subst": []
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
+     "alertas_resp": [
+      "Sem fiscal ativo"
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "amparo: art. 25",
+      "inicio": "31/12/2021",
+      "meses_total": 72,
+      "meses_corridos": 59,
+      "termo": "TA 00001/2026, de 29/10/2026",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 30/12/2026 · excepcional até 30/12/2027",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "em prorrogação excepcional: ao fim, só contratação nova",
+      "acao": "nova",
+      "cor": "orange"
+     }
+    },
+    {
      "numero": "00011/2022",
      "tipo": "Contrato",
      "objeto": "O OBJETO CONTRATUAL ABRANGE A PRESTAÇÃO DE SERVIÇOS MÉDICO AMBULATORIAIS.",
@@ -7460,9 +7460,9 @@
    ],
    "quantidade": 53,
    "teto_total": 52441488.73,
-   "vencem_90": 20,
-   "vencem_180": 33,
-   "vencem_365": 47,
+   "vencem_90": 19,
+   "vencem_180": 32,
+   "vencem_365": 46,
    "no_limite": 17
   }
  ],
