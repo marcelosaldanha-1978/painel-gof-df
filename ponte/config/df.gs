@@ -1,5 +1,5 @@
 /**
- * PonteTG_config.gs da DF (v1.0, 01dez2026) — configuração da ponte padrão (ponte/PonteTG.gs) para o PAINEL GOF DF.
+ * PonteTG_config.gs da DF (v1.0, 01dez2026; bloco VIGIA na ponte v1.5 e opção ETIQUETA na v1.7, 03dez2026) — configuração da ponte padrão (ponte/PonteTG.gs) para o PAINEL GOF DF.
  * No projeto do Apps Script «Ponte TG DF», este arquivo se chama PonteTG_config.gs; o PonteTG.gs é copiado sem mudança.
  * Tem de bater com config/om.json (conferido em tests/test_ponte_padrao.py):
  *   PASTA = assinaturas_tg.pasta_drive; PREFIXO = assinaturas_tg.prefixo_assunto;
@@ -28,8 +28,9 @@ var PONTE_TG_CONFIG = {
               a_liquidar_natureza: ['vedados_rpnp'] },
     FONTES: { contratos: 2, portal: 10 }
   },
-  // Alerta da troca de etiqueta (v1.7; LOG-073 e LOG-200): compara as duas entregas mais recentes do «Crédito e empenho por
-  // UG PI ND e UGR» e avisa o dono por e-mail quando o desvio 15 − 19 − 23 de alguma célula UG × UGR × PI × GND muda.
+  // Alerta da troca de etiqueta (v1.7; LOG-073 e LOG-200): confere em ordem cada entrega ainda não conferida do «Crédito e
+  // empenho por UG PI ND e UGR» contra a anterior (na primeira vez, só as duas mais recentes) e avisa o dono por e-mail
+  // quando o desvio 15 − 19 − 23 de alguma célula UG × UGR × PI × GND muda.
   ETIQUETA: { CHAVE: 'credito_por_nc', UGS: ['160285', '160336', '160529', '167285', '167336', '167529'] },
   ASSINATURAS: [
     { chave: 'emissao', assunto: 'PAINEL-DF-CONF-Emissao 5229 x execucao 6229 por NE (v1.0' },              // LOG-055

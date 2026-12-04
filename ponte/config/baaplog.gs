@@ -1,5 +1,5 @@
 /**
- * PonteTG_config.gs da BaApLog (v1.0, 02dez2026) — configuração da ponte padrão (ponte/PonteTG.gs) para o painel GOF-BaApLog.
+ * PonteTG_config.gs da BaApLog (v1.0, 02dez2026; bloco VIGIA na ponte v1.5, 03dez2026; sem ETIQUETA) — configuração da ponte padrão (ponte/PonteTG.gs) para o painel GOF-BaApLog.
  * No projeto do Apps Script da BaApLog («GCALC_BAAPLOG_-_VF»), este arquivo se chama PonteTG_config.gs e o PonteTG.gs é
  * copiado sem mudança (no lugar da ponte própria v1.5). Decisão do usuário, 02/12/2026 (LOG-321 do GCALC): a BaApLog segue
  * o padrão da DF — favorecido como vem do TG, só o CPF mascarado; deixa o «cortar».

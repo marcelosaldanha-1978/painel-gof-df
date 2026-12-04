@@ -1,5 +1,7 @@
 /**
- * PonteTG.gs (v1.6, 03dez2026: o lote anterior que faltou e não foi coberto segue em alarme no dia seguinte — sem falso
+ * PonteTG.gs (v1.7, 03dez2026: alerta da troca de etiqueta por e-mail privado ao dono — opção ETIQUETA da OM; confere
+ *   em ordem cada entrega nova do «Crédito e empenho por UG PI ND e UGR» contra a anterior, célula UG × UGR × PI × GND,
+ *   desvio = item 15 − item 19 − item 23; PAINEL GOF DF, LOG-200 a 203; v1.6, 03dez2026: o lote anterior que faltou e não foi coberto segue em alarme no dia seguinte — sem falso
  *   «voltou ao normal» na segunda depois de um sábado sem lote; PAINEL GOF DF, LOG-194; v1.5, 03dez2026: VIGIA ÚNICO dentro da ponte — acionador de hora em hora com janela 05h–13h no código,
  *   busca curta no Gmail com marca pelos IDs das mensagens, disparo só com o lote completo (ou na hora da passada completa) e até 3
  *   tentativas, estados da cadeia com e-mail só na mudança e «OK» diário, batimento vigia_estado.json lido pela página,
@@ -14,7 +16,8 @@
  * (`PonteTG_config.gs`, cópia de `ponte/config/<om>.gs` deste repositório), que define PONTE_TG_CONFIG.
  * Um projeto do Apps Script por OM (LOG-028 do PAINEL GOF DF): nunca duas OM no mesmo projeto.
  *
- * Origem: PonteTG_DF v0.9 (26nov2026) da DF e PonteTG v1.2 (01dez2026) da BaApLog, unificadas. Diferenças de fundo:
+ * Origem: PonteTG_DF v0.9 (26nov2026) da DF e PonteTG v1.2 (01dez2026) da BaApLog, unificadas em 01/12. A ponte própria
+ * da BaApLog seguiu até a v1.5 (02/12; GCALC, LOG-317 a 322) e foi trocada por esta. Diferenças de fundo:
  *   - o favorecido da Emissão sai pelo NOME do cabeçalho («NE CCor - Favorecido» e a coluna companheira sem rótulo,
  *     que traz o CPF/CNPJ), não mais pela posição (slice(0,3)+slice(5)); sem a coluna, nada é gravado (P-090);
  *   - o corte pelo cabeçalho leva também as colunas companheiras (cabeçalho vazio logo à direita do rótulo de pessoa);
@@ -38,13 +41,16 @@
  *       -> workflow «Montagem e publicação» do repositório da OM (disparo por evento «csv-chegou» e agenda).
  *       -> vigia (mesma passada): confere Gmail, pasta e a página publicada; e-mail ao dono na mudança de estado;
  *            grava vigia_estado.json na pasta (a montagem o lê e mostra a hora no rodapé) e chegadas.csv.
+ *       -> alerta da troca de etiqueta (mesma passada; só com PONTE_TG_CONFIG.ETIQUETA; v1.7): e-mail PRIVADO ao dono
+ *            quando o desvio de alguma célula muda; nada vai para a pasta, o motor ou a página.
  * <AAAA-MM-DD> = dia da ENTREGA do e-mail (dados até o dia útil anterior). Idempotente: arquivo já gravado = nada a fazer.
  *
  * Instalação (UMA vez por OM): colar este arquivo e o PonteTG_config.gs da OM num projeto do Apps Script PRÓPRIO,
  * executar ponteTGTestarTrava() e depois ponteTGInstalar() no editor (autorizar Gmail, Drive, envio de e-mail ao dono e
  * chamada externa). Conferência sem efeito: vigiarSimulado('AAAA-MM-DD HH:mm').
  * As funções marcadas PURA não usam serviço do Google e são testadas no CI (tests/test_ponte_padrao.py e, as do vigia,
- * tests/test_vigia_ponte.py).
+ * tests/test_vigia_ponte.py; as do alerta da etiqueta, tests/test_etiqueta_ponte.py). O CI confere também que a
+ * versão do topo deste cabeçalho é a de PONTE_TG_VERSAO (tests/test_ponte_padrao.py).
  */
 
 var PONTE_TG_VERSAO = 'PonteTG v1.7 (03dez2026)';
