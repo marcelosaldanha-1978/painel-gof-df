@@ -1610,10 +1610,10 @@
    "modalidade": "12 · PREGAO"
   }
  ],
- "data_dado": "2026-12-02",
+ "data_dado": "2026-12-03",
  "avisos": {},
  "nes": 515,
  "conferencia": "Σ 631100000 por NE = item 43 da régua em todas as UG; Σ531 = Σ631 em cada NE",
  "criterio_indice": "(liquidado + cancelado) ÷ (inscrito + reinscrito), Diretriz 26-27",
- "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-03_rpnp_por_ne.csv (assinatura do TG via ponte))"
+ "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-04_rpnp_por_ne.csv (assinatura do TG via ponte))"
 }

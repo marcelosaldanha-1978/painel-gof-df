@@ -1,5 +1,5 @@
 {
- "data_dado": "2026-12-02",
+ "data_dado": "2026-12-03",
  "por_ug": [
   {
    "ug": "160285",
@@ -60,12 +60,12 @@
   {
    "ug": "160336",
    "omds": "DF",
-   "n_ne": 19,
-   "valor": 22895.04,
+   "n_ne": 15,
+   "valor": 19357.58,
    "por_tipo": {
     "diárias": {
-     "n_ne": 19,
-     "valor": 22895.04
+     "n_ne": 15,
+     "valor": 19357.58
     }
    },
    "ne": [
@@ -125,29 +125,9 @@
      "valor": 880.0
     },
     {
-     "ne": "160336000012026NE000417",
-     "tipo": "diárias",
-     "valor": 1500.0
-    },
-    {
      "ne": "160336000012026NE000419",
      "tipo": "diárias",
      "valor": 1045.0
-    },
-    {
-     "ne": "160336000012026NE000428",
-     "tipo": "diárias",
-     "valor": 335.0
-    },
-    {
-     "ne": "160336000012026NE000447",
-     "tipo": "diárias",
-     "valor": 932.5
-    },
-    {
-     "ne": "160336000012026NE000448",
-     "tipo": "diárias",
-     "valor": 769.96
     },
     {
      "ne": "160336000012026NE000450",
@@ -225,9 +205,9 @@
    ]
   }
  ],
- "n_ne": 31,
- "total": 64174.62,
+ "n_ne": 27,
+ "total": 60637.16,
  "conferencia": "Σ (622920101 + 622920102) por UG = item 24 da régua, mesma data, ao centavo",
  "regra": "Diretriz 6.d.3 da Portaria SEF/C Ex nº 399/2026: vedada a inscrição em RPNP; liquidar ou anular",
- "fonte": "TG, assinatura «PAINEL-DF-CONF-A liquidar por NE e natureza detalhada» (2026-12-03_a_liquidar_natureza.csv, via ponte)"
+ "fonte": "TG, assinatura «PAINEL-DF-CONF-A liquidar por NE e natureza detalhada» (2026-12-04_a_liquidar_natureza.csv, via ponte)"
 }
