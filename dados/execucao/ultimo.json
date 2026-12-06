@@ -1,13 +1,13 @@
 {
 "versao": 2,
-"data_execucao": "2026-12-03",
+"data_execucao": "2026-12-04",
 "origem": [
 {
-"arquivo": "2026-12-04_emissao_sem_pessoa.tsv (assinatura do TG via ponte)",
-"sha256": "f3500448632ef6bcfbc218404e4c316afc7250d49061ad6c887786a6499363a4"
+"arquivo": "2026-12-06_emissao_sem_pessoa.tsv (assinatura do TG via ponte)",
+"sha256": "919688fd80a78297b7283c1167f3562be5e3d9eea8abc14e314de40ceb691174"
 },
 {
-"arquivo": "2026-12-04_info_complementar.tsv (assinatura do TG via ponte)",
+"arquivo": "2026-12-06_info_complementar.tsv (assinatura do TG via ponte)",
 "sha256": "94080d7efc87cbb21bdb12599623b4098be84ff0c9c8b347563fb0391db4884d"
 }
 ],

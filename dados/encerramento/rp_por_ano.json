@@ -23,14 +23,14 @@
    "bloqueio": "2026-06-30",
    "cancelamento": "2027-12-31",
    "inscrito": 85911269.09,
-   "liquidado": 32261312.16,
+   "liquidado": 38906404.26,
    "cancelado": 0.0,
-   "a_liquidar": 53649956.93,
+   "a_liquidar": 47004864.83,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 37.55
+   "indice": 45.29
   },
   {
    "omds": "DF",
@@ -217,14 +217,14 @@
    "bloqueio": "2026-06-30",
    "cancelamento": "2027-12-31",
    "inscrito": 85911269.09,
-   "liquidado": 32261312.16,
+   "liquidado": 38906404.26,
    "cancelado": 0.0,
-   "a_liquidar": 53649956.93,
+   "a_liquidar": 47004864.83,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 37.55
+   "indice": 45.29
   },
   {
    "omds": "DF",
@@ -247,14 +247,14 @@
    "rotulo": "DF",
    "ano": "total",
    "inscrito": 221303455.84,
-   "liquidado": 36396338.23,
+   "liquidado": 43041430.33,
    "cancelado": 0.0,
-   "a_liquidar": 184907117.61,
+   "a_liquidar": 178262025.51,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 16.45
+   "indice": 19.45
   },
   {
    "omds": "AGR",
@@ -428,22 +428,6 @@
   {
    "omds": "DF",
    "ug": "160336",
-   "ne": "160336000012024NE000505",
-   "ano": 2024,
-   "favorecido": "IVG BRASIL LTDA",
-   "a_liquidar": 16162767.15,
-   "inscrito": 19358576.99,
-   "liquidado": 3195809.84,
-   "cancelado": 0.0,
-   "bloqueado": 0.0,
-   "em_liquidacao": 0.0,
-   "objeto": "44.90.52.53 - CARRO DE COMBATE - 01 (UMA) VIATURA BLINDADA MULTITAREFA - LEVE SOBRE RODAS (VBMT - LSR) 4X4 (1A) PARC MAT 1 E 05 (CINCO)VIATURAS BLINDADAS MULTITAREFA - LEVE SOBRE RODAS (VBMT - LSR) 4X4 (1A) PARC MAT 2  , CTT Nº 05/2024-DF VBMT-LSR 4X4 GUAICURUS. CONF SOLICITADO NO DIEX SIMPLIFICADO Nº 200-SGC/DO/SUBDIR/DF DE 03DEZ24.2024NC001447 DE 20SET24, 2024NC001832 DE 23OUT24 E 2024NC002341 DE 03DEZ24 AMBAS DO EME (160507).",
-   "chave": "16033606000052024 - UASG MINUTA: 160336",
-   "modalidade": "06 · DISPENSA DE LICITACAO"
-  },
-  {
-   "omds": "DF",
-   "ug": "160336",
    "ne": "160336000012025NE000311",
    "ano": 2025,
    "favorecido": "CONSORCIO FORCA TERRESTRE",
@@ -470,6 +454,22 @@
    "bloqueado": 0.0,
    "em_liquidacao": 0.0,
    "objeto": "44.90.52.53 - CARRO DE COMBATE - 03 (TRES) VIATURAS BLINDADAS MULTITAREFA - LEVE SOBRE RODAS (VBMT - LSR) 4X4 PARC MAT 2 ENTREG (1A) CTT Nº 05/2024-DF. VBMT-LSR 4X4 GUAICURUS. DFD Nº 147/2024 (PCA 2025) . CONF SOL DIEX SIMPL Nº 567-SGC/DO/SUBDIR/DF  DE 19MAIO25. 2025NC000443, DE 16MAIO25 DO EME (160507).",
+   "chave": "16033606000052024 - UASG MINUTA: 160336",
+   "modalidade": "06 · DISPENSA DE LICITACAO"
+  },
+  {
+   "omds": "DF",
+   "ug": "160336",
+   "ne": "160336000012024NE000505",
+   "ano": 2024,
+   "favorecido": "IVG BRASIL LTDA",
+   "a_liquidar": 9517675.05,
+   "inscrito": 19358576.99,
+   "liquidado": 9840901.94,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "44.90.52.53 - CARRO DE COMBATE - 01 (UMA) VIATURA BLINDADA MULTITAREFA - LEVE SOBRE RODAS (VBMT - LSR) 4X4 (1A) PARC MAT 1 E 05 (CINCO)VIATURAS BLINDADAS MULTITAREFA - LEVE SOBRE RODAS (VBMT - LSR) 4X4 (1A) PARC MAT 2  , CTT Nº 05/2024-DF VBMT-LSR 4X4 GUAICURUS. CONF SOLICITADO NO DIEX SIMPLIFICADO Nº 200-SGC/DO/SUBDIR/DF DE 03DEZ24.2024NC001447 DE 20SET24, 2024NC001832 DE 23OUT24 E 2024NC002341 DE 03DEZ24 AMBAS DO EME (160507).",
    "chave": "16033606000052024 - UASG MINUTA: 160336",
    "modalidade": "06 · DISPENSA DE LICITACAO"
   },
@@ -1610,10 +1610,10 @@
    "modalidade": "12 · PREGAO"
   }
  ],
- "data_dado": "2026-12-03",
+ "data_dado": "2026-12-04",
  "avisos": {},
  "nes": 515,
  "conferencia": "Σ 631100000 por NE = item 43 da régua em todas as UG; Σ531 = Σ631 em cada NE",
  "criterio_indice": "(liquidado + cancelado) ÷ (inscrito + reinscrito), Diretriz 26-27",
- "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-04_rpnp_por_ne.csv (assinatura do TG via ponte))"
+ "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-06_rpnp_por_ne.csv (assinatura do TG via ponte))"
 }
