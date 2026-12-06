@@ -63,12 +63,12 @@
   "data_portal": "2026-11-27",
   "data_tg": "2026-12-04",
   "vigia": {
-   "hora": "2026-12-05 13:13",
-   "estado": "TG_NAO_ENTREGOU",
-   "nivel": "FALHA",
+   "hora": "2026-12-06 13:13",
+   "estado": "OK",
+   "nivel": "OK",
    "atrasado": false
   },
-  "commit": "f2757675f352",
+  "commit": "fc37fc6f16cb",
   "rodape": {
    "dado_pessoal": "Favorecido identificado; CPF de pessoa física mascarado.",
    "fontes": [
@@ -119,9 +119,9 @@
     "Crédito em tela e RPNP: TG, assinaturas entregues em 06/12 (dados até 04/12). Vencido = saldo da célula coberto por NC de outra UG com prazo escrito anterior a 06/12; NC de «empenho imediato» conta como vencida; piso e teto porque o TG não dá saldo por NC; ajuste de ND da própria UG não é rastreado à NC de origem (piso conservador). Etiqueta pela Portaria: a UGR recolhe todo o crédito em tela em 26/11; depois disso, saldo sem prazo escrito futuro (ou prorrogação registrada) fica «fora da Portaria»; menos de R$ 10 é resíduo.",
     "Empenho e liquidação: TG, assinatura «PAINEL-DF-CONF-Emissao 5229 x execucao 6229 por NE» (contas 6229201xx), pela «Ponte TG DF»; a liquidar = 622920101 + 622920102; liquidado = 622920103 + 622920104; idade em dias corridos desde a emissão."
    ],
-   "vigia": "Vigia da ponte: última conferência em 05/12/2026 às 13h13 (TG_NAO_ENTREGOU).",
+   "vigia": "Vigia da ponte: última conferência em 06/12/2026 às 13h13 (OK).",
    "vigia_atrasado": false,
-   "versao": "Motor v0.5 · código f2757675f352"
+   "versao": "Motor v0.5 · código fc37fc6f16cb"
   }
  },
  "b1": {
