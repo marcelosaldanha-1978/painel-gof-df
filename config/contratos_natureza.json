@@ -1,5 +1,5 @@
 {
- "versao": "v1.1 (30nov2026)",
+ "versao": "v1.2 (07dez2026)",
  "fonte": "leitura do objeto, do amparo e dos aditivos de cada contrato no Contratos.gov.br, conferida por auditor independente; o Contratos.gov.br não informa se o objeto é contínuo ou de escopo",
  "valores": {
   "continuo": "serviço ou fornecimento contínuo",
@@ -67,6 +67,7 @@
    "00043/2025": "escopo",
    "00044/2025": "escopo",
    "00045/2023": "continuo",
+   "00045/2024": "escopo",
    "00045/2025": "escopo",
    "00046/2025": "escopo",
    "00048/2025": "escopo",
@@ -120,6 +121,7 @@
    "00020/2022": "continuo",
    "00020/2026": "escopo",
    "00021/2022": "continuo",
+   "00021/2026": "escopo",
    "00023/2022": "continuo",
    "00024/2022": "continuo",
    "00028/2022": "continuo",
@@ -164,6 +166,8 @@
   "160529:00024/2022": "Assinado em 06/06/2022, com vigência cadastrada a partir de 15/08/2022: se a execução começou na assinatura, os 60 meses vencem antes. Conferir.",
   "160529:00029/2022": "Assinado em 01/08/2022, com vigência cadastrada a partir de 10/11/2022: se a execução começou na assinatura, os 60 meses vencem antes. Conferir.",
   "160529:00050/2022": "Assinado em 03/10/2022, com vigência cadastrada a partir de 10/11/2022: se a execução começou na assinatura, os 60 meses vencem antes. Conferir.",
-  "160529:00004/2023": "Assinado em 24/08/2023, com vigência cadastrada a partir de 25/10/2023: se a execução começou na assinatura, os 60 meses vencem antes. Conferir."
+  "160529:00004/2023": "Assinado em 24/08/2023, com vigência cadastrada a partir de 25/10/2023: se a execução começou na assinatura, os 60 meses vencem antes. Conferir.",
+  "160285:00045/2024": "Compra com entrega (pregão, Dec. 10.024/2019, 8.666 subsidiária): escopo, art. 57, caput e §1º. Oito TAs só de prazo levaram a vigência de 8 para cerca de 31 meses (fim 31/12/2026): conferir a justificativa escrita de cada prorrogação (§2º). TA 00005/2026 com assinatura cadastrada em 09/01/2025 (provável 09/01/2026) e TA 00006/2026 sobreposto a ele, publicado após o fim do TA 5.",
+  "160529:00021/2026": "Serviço comum de engenharia (adequação de telhados), pregão da 14.133: escopo, art. 111. Categoria cadastrada «Obras» e data de publicação vazia: conferir a divulgação no PNCP (art. 94)."
  }
 }
