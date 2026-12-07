@@ -1,5 +1,5 @@
 {
- "versao": "v1.2 (07dez2026)",
+ "versao": "v1.3 (07dez2026)",
  "fonte": "leitura do objeto, do amparo e dos aditivos de cada contrato no Contratos.gov.br, conferida por auditor independente; o Contratos.gov.br não informa se o objeto é contínuo ou de escopo",
  "valores": {
   "continuo": "serviço ou fornecimento contínuo",
@@ -167,7 +167,7 @@
   "160529:00029/2022": "Assinado em 01/08/2022, com vigência cadastrada a partir de 10/11/2022: se a execução começou na assinatura, os 60 meses vencem antes. Conferir.",
   "160529:00050/2022": "Assinado em 03/10/2022, com vigência cadastrada a partir de 10/11/2022: se a execução começou na assinatura, os 60 meses vencem antes. Conferir.",
   "160529:00004/2023": "Assinado em 24/08/2023, com vigência cadastrada a partir de 25/10/2023: se a execução começou na assinatura, os 60 meses vencem antes. Conferir.",
-  "160285:00045/2024": "Compra com entrega (pregão, Dec. 10.024/2019, 8.666 subsidiária): escopo, art. 57, caput e §1º. Oito TAs só de prazo levaram a vigência de 8 para cerca de 31 meses (fim 31/12/2026): conferir a justificativa escrita de cada prorrogação (§2º). TA 00005/2026 com assinatura cadastrada em 09/01/2025 (provável 09/01/2026) e TA 00006/2026 sobreposto a ele, publicado após o fim do TA 5.",
+  "160285:00045/2024": "Compra com entrega (pregão, Dec. 10.024/2019, 8.666 subsidiária): escopo, art. 57, caput e §1º. Regime: o contrato é de 23/05/2024, mas o pregão 30/2023 (mesmo processo) tem edital de 23/11/2023, anterior a 30/12/2023 (base legada do Compras.gov.br, 07/12/2026), o que sustenta a 8.666 (Lei 14.133, art. 191, com a LC 198/2023): conferir a data no edital. Oito TAs só de prazo levaram a vigência de 8 para cerca de 31 meses (fim 31/12/2026): conferir a justificativa escrita de cada prorrogação (§2º) e o inciso do §1º. TA 00005/2026 com assinatura cadastrada em 09/01/2025, anterior à do TA 00004/2025 (provável 09/01/2026). TA 00005/2026 (15/01 a 30/03/2026) e TA 00006/2026 (15/01 a 30/06/2026) se sobrepõem; o TA 6 foi publicado só em 15/04/2026: verificar se houve vigência sem publicação de 31/03 a 14/04/2026 (Lei 8.666, art. 61, parágrafo único) ou se o TA 6 substitui o TA 5.",
   "160529:00021/2026": "Serviço comum de engenharia (adequação de telhados), pregão da 14.133: escopo, art. 111. Categoria cadastrada «Obras» e data de publicação vazia: conferir a divulgação no PNCP (art. 94)."
  }
 }
