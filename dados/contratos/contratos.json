@@ -1280,7 +1280,7 @@
       "situacao": "prorrogação só pelos motivos do §1º, pelo prazo necessário à conclusão",
       "acao": null,
       "cor": "",
-      "alerta": "Amparo da lei revogada num contrato assinado em 19/12/2025: conferir"
+      "alerta": "Contratação direta pela 8.666 com contrato assinado em 19/12/2025, após 30/12/2023: conferir o art. 191, caput"
      }
     },
     {
@@ -1395,7 +1395,7 @@
       "situacao": "prorrogação só pelos motivos do §1º, pelo prazo necessário à conclusão",
       "acao": null,
       "cor": "",
-      "alerta": "Amparo da lei revogada num contrato assinado em 22/12/2025: conferir"
+      "alerta": "Contratação direta pela 8.666 com contrato assinado em 22/12/2025, após 30/12/2023: conferir o art. 191, caput"
      }
     },
     {
@@ -1508,7 +1508,7 @@
      ],
      "vigencia": {
       "lei": "Lei 8.666/93",
-      "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
+      "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666; art. 191, parágrafo único: edital do pregão SRP 30/2023 (UASG 160285) de 23/11/2023",
       "inicio": "01/04/2025",
       "meses_total": 21,
       "meses_corridos": 20,
@@ -1518,8 +1518,7 @@
       "base": "Lei 8.666, art. 57, §1º; IN 5/2017, Anexo IX, item 2",
       "situacao": "prorrogação só pelos motivos do §1º, pelo prazo necessário à conclusão",
       "acao": null,
-      "cor": "",
-      "alerta": "Amparo da lei revogada num contrato assinado em 01/04/2025: conferir"
+      "cor": ""
      }
     },
     {
@@ -1623,7 +1622,7 @@
      ],
      "vigencia": {
       "lei": "Lei 8.666/93",
-      "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
+      "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666; art. 191, parágrafo único: edital do pregão SRP 30/2023 (UASG 160285) de 23/11/2023",
       "inicio": "31/03/2025",
       "meses_total": 21,
       "meses_corridos": 20,
@@ -1633,8 +1632,7 @@
       "base": "Lei 8.666, art. 57, §1º; IN 5/2017, Anexo IX, item 2",
       "situacao": "prorrogação só pelos motivos do §1º, pelo prazo necessário à conclusão",
       "acao": null,
-      "cor": "",
-      "alerta": "Amparo da lei revogada num contrato assinado em 31/03/2025: conferir"
+      "cor": ""
      }
     },
     {
@@ -2028,7 +2026,7 @@
      ],
      "vigencia": {
       "lei": "Lei 8.666/93",
-      "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
+      "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666; art. 191, parágrafo único: edital do pregão SRP 30/2023 (UASG 160285) de 23/11/2023",
       "inicio": "23/05/2024",
       "meses_total": 31,
       "meses_corridos": 30,
@@ -2039,7 +2037,6 @@
       "situacao": "prorrogação só pelos motivos do §1º, pelo prazo necessário à conclusão",
       "acao": null,
       "cor": "",
-      "alerta": "Amparo da lei revogada num contrato assinado em 23/05/2024: conferir",
       "conferir": "Compra com entrega (pregão, Dec. 10.024/2019, 8.666 subsidiária): escopo, art. 57, caput e §1º. Regime: o contrato é de 23/05/2024, mas o pregão 30/2023 (mesmo processo) tem edital de 23/11/2023, anterior a 30/12/2023 (base legada do Compras.gov.br, 07/12/2026), o que sustenta a 8.666 (Lei 14.133, art. 191, com a LC 198/2023): conferir a data no edital. Oito TAs só de prazo levaram a vigência de 8 para cerca de 31 meses (fim 31/12/2026): conferir a justificativa escrita de cada prorrogação (§2º) e o inciso do §1º. TA 00005/2026 com assinatura cadastrada em 09/01/2025, anterior à do TA 00004/2025 (provável 09/01/2026). TA 00005/2026 (15/01 a 30/03/2026) e TA 00006/2026 (15/01 a 30/06/2026) se sobrepõem; o TA 6 foi publicado só em 15/04/2026: verificar se houve vigência sem publicação de 31/03 a 14/04/2026 (Lei 8.666, art. 61, parágrafo único) ou se o TA 6 substitui o TA 5."
      }
     },
@@ -2427,7 +2424,7 @@
      ],
      "vigencia": {
       "lei": "Lei 8.666/93",
-      "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
+      "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666; art. 191, parágrafo único: edital do pregão SRP 3/2022 (UASG 160241, OCEx) de 22/12/2022",
       "inicio": "19/01/2024",
       "meses_total": 36,
       "meses_corridos": 34,
@@ -2438,7 +2435,6 @@
       "situacao": "cabe prorrogação ordinária",
       "acao": null,
       "cor": "",
-      "alerta": "Amparo da lei revogada num contrato assinado em 19/01/2024: conferir",
       "conferir": "Outsourcing de impressão tratado como serviço contínuo (60 meses); se o objeto for aluguel de equipamento, o teto é o do art. 57, IV (48 meses)."
      }
     },
@@ -7281,7 +7277,7 @@
       "situacao": "60 meses ao fim deste termo: depois, só a excepcional (até 12 meses) ou contratação nova",
       "acao": "excepcional",
       "cor": "orange",
-      "alerta": "Amparo da lei revogada num contrato assinado em 15/05/2024: conferir",
+      "alerta": "Contratação direta pela 8.666 com contrato assinado em 15/05/2024, após 30/12/2023: conferir o art. 191, caput",
       "conferir": "Amparo da 8.666 com vigência iniciada em 15/05/2024: conferir a data do ato autorizativo (art. 191)."
      }
     },
