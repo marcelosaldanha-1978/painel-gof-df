@@ -23,14 +23,14 @@
    "bloqueio": "2026-06-30",
    "cancelamento": "2027-12-31",
    "inscrito": 85911269.09,
-   "liquidado": 38906404.26,
+   "liquidado": 48424079.31,
    "cancelado": 0.0,
-   "a_liquidar": 47004864.83,
+   "a_liquidar": 37487189.78,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 45.29
+   "indice": 56.37
   },
   {
    "omds": "DF",
@@ -87,14 +87,14 @@
    "bloqueio": "2025-06-30",
    "cancelamento": "2026-12-31",
    "inscrito": 1461917.09,
-   "liquidado": 698925.48,
+   "liquidado": 1136285.48,
    "cancelado": 324870.0,
-   "a_liquidar": 438121.61,
+   "a_liquidar": 761.61,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 70.03
+   "indice": 99.95
   },
   {
    "omds": "AGR",
@@ -217,14 +217,14 @@
    "bloqueio": "2026-06-30",
    "cancelamento": "2027-12-31",
    "inscrito": 85911269.09,
-   "liquidado": 38906404.26,
+   "liquidado": 48424079.31,
    "cancelado": 0.0,
-   "a_liquidar": 47004864.83,
+   "a_liquidar": 37487189.78,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 45.29
+   "indice": 56.37
   },
   {
    "omds": "DF",
@@ -247,14 +247,14 @@
    "rotulo": "DF",
    "ano": "total",
    "inscrito": 221303455.84,
-   "liquidado": 43041430.33,
+   "liquidado": 52559105.38,
    "cancelado": 0.0,
-   "a_liquidar": 178262025.51,
+   "a_liquidar": 168744350.46,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 19.45
+   "indice": 23.75
   },
   {
    "omds": "AGR",
@@ -263,14 +263,14 @@
    "bloqueio": "2025-06-30",
    "cancelamento": "2026-12-31",
    "inscrito": 1461917.09,
-   "liquidado": 698925.48,
+   "liquidado": 1136285.48,
    "cancelado": 324870.0,
-   "a_liquidar": 438121.61,
+   "a_liquidar": 761.61,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 70.03
+   "indice": 99.95
   },
   {
    "omds": "AGR",
@@ -309,14 +309,14 @@
    "rotulo": "AGR",
    "ano": "total",
    "inscrito": 34639889.49,
-   "liquidado": 26413679.98,
+   "liquidado": 26851039.98,
    "cancelado": 357718.36,
-   "a_liquidar": 7868491.15,
+   "a_liquidar": 7431131.15,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 77.28
+   "indice": 78.55
   },
   {
    "omds": "AGSP",
@@ -370,7 +370,7 @@
    "omds": "AGR",
    "ug": "167285",
    "ano": 2023,
-   "saldo": 438121.61,
+   "saldo": 761.61,
    "evento": "cancelamento",
    "data": "2026-12-31",
    "texto": "RPNP de 2023 com saldo: liquidar até 30/12 (até 29/12 para pagar ainda em 2026; Portaria 399, ev. 26 e 27). O que restar é cancelado em 31/12/2026 (Dec. 93.872, art. 68, § 7º) e a UGE justifica à UGR (Dtz 6.b.1)"
@@ -454,22 +454,6 @@
    "bloqueado": 0.0,
    "em_liquidacao": 0.0,
    "objeto": "44.90.52.53 - CARRO DE COMBATE - 03 (TRES) VIATURAS BLINDADAS MULTITAREFA - LEVE SOBRE RODAS (VBMT - LSR) 4X4 PARC MAT 2 ENTREG (1A) CTT Nº 05/2024-DF. VBMT-LSR 4X4 GUAICURUS. DFD Nº 147/2024 (PCA 2025) . CONF SOL DIEX SIMPL Nº 567-SGC/DO/SUBDIR/DF  DE 19MAIO25. 2025NC000443, DE 16MAIO25 DO EME (160507).",
-   "chave": "16033606000052024 - UASG MINUTA: 160336",
-   "modalidade": "06 · DISPENSA DE LICITACAO"
-  },
-  {
-   "omds": "DF",
-   "ug": "160336",
-   "ne": "160336000012024NE000505",
-   "ano": 2024,
-   "favorecido": "IVG BRASIL LTDA",
-   "a_liquidar": 9517675.05,
-   "inscrito": 19358576.99,
-   "liquidado": 9840901.94,
-   "cancelado": 0.0,
-   "bloqueado": 0.0,
-   "em_liquidacao": 0.0,
-   "objeto": "44.90.52.53 - CARRO DE COMBATE - 01 (UMA) VIATURA BLINDADA MULTITAREFA - LEVE SOBRE RODAS (VBMT - LSR) 4X4 (1A) PARC MAT 1 E 05 (CINCO)VIATURAS BLINDADAS MULTITAREFA - LEVE SOBRE RODAS (VBMT - LSR) 4X4 (1A) PARC MAT 2  , CTT Nº 05/2024-DF VBMT-LSR 4X4 GUAICURUS. CONF SOLICITADO NO DIEX SIMPLIFICADO Nº 200-SGC/DO/SUBDIR/DF DE 03DEZ24.2024NC001447 DE 20SET24, 2024NC001832 DE 23OUT24 E 2024NC002341 DE 03DEZ24 AMBAS DO EME (160507).",
    "chave": "16033606000052024 - UASG MINUTA: 160336",
    "modalidade": "06 · DISPENSA DE LICITACAO"
   },
@@ -808,22 +792,6 @@
    "objeto": "44.90.39.05. SERVICOS TECNICOS PROFISSIONAIS. PAGAMENTO DE ETAPAS DO DESENVOLVIMENTO DO SIMULADOR DE PROCEDIMENTO PARA MOTORISTA (SPM) GUARANI - CTR Nº 06/2020-DF. CONF DIEX Nº 11254 PRG EE F BLD/EPEX/EME, DE 12AGO25 E DIEX SIMPLIFICADO Nº 1103 SGC/DO/SUBDIR/DF, DE 18AGO25. 2025NC402626 DCT, DE 15AGO25.",
    "chave": "16033606000062020 - UASG MINUTA: 160336",
    "modalidade": "06 · DISPENSA DE LICITACAO"
-  },
-  {
-   "omds": "AGR",
-   "ug": "167285",
-   "ne": "167285000012023NE000152",
-   "ano": 2023,
-   "favorecido": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
-   "a_liquidar": 437360.0,
-   "inscrito": 588500.0,
-   "liquidado": 151140.0,
-   "cancelado": 0.0,
-   "bloqueado": 0.0,
-   "em_liquidacao": 0.0,
-   "objeto": "2023NC400169 DE 14NOV23/167035-DCT/FABRICACAO MRT 81 MM (ADIANTAMENTO DO PDR 24). ATENDE DIEX Nº 15752-SGOP/4 SCH/EME, DE 8 NOV 23. SI 37: SOBRESSALENTES DE ARMAMENTO. DIEX 3235-DI/SUBDIR/DIR/64004.006342/2023-81. PR 09/2023. PDR CONF NR NE NOV2023.",
-   "chave": "16028505000092023 - UASG MINUTA: 160285",
-   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGR",
@@ -1610,10 +1578,10 @@
    "modalidade": "12 · PREGAO"
   }
  ],
- "data_dado": "2026-12-04",
+ "data_dado": "2026-12-07",
  "avisos": {},
  "nes": 515,
  "conferencia": "Σ 631100000 por NE = item 43 da régua em todas as UG; Σ531 = Σ631 em cada NE",
  "criterio_indice": "(liquidado + cancelado) ÷ (inscrito + reinscrito), Diretriz 26-27",
- "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-06_rpnp_por_ne.csv (assinatura do TG via ponte))"
+ "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-08_rpnp_por_ne.csv (assinatura do TG via ponte))"
 }
