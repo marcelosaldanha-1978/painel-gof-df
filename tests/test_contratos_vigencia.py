@@ -39,6 +39,41 @@ def test_alerta_8666_depois_da_revogacao():
     assert al and "19/12/2025" in al
 
 
+REG = {"data_origem": "2023-11-23", "origem": "edital do pregão SRP 30/2023 (UASG 160285)"}
+
+
+def test_regime_conferido_tira_o_alerta_da_licitacao_anterior_ao_corte():
+    """Art. 191, parágrafo único: licitação aberta pela 8.666 antes de 30/12/2023 rege o contrato por toda a vigência."""
+    c = ctr(amparo_legal="DECRETO 10.024/2019 - Artigo: 1", data_assinatura="2024-05-23", vigencia_inicio="2024-05-23",
+            modalidade="Pregão", licitacao_numero="00030/2023")
+    cod, _, como, al = V.lei(c, REG)
+    assert cod == "8666" and al is None and "art. 191, parágrafo único" in como and "23/11/2023" in como
+    sem = V.lei(c)[3]  # sem a origem conferida: alerta pede a data do edital, sem a frase «lei revogada»
+    assert sem and "conferir a data do edital" in sem and "revogada" not in sem
+    tarde = V.lei(c, {"data_origem": "2024-01-10", "origem": "edital"})[3]  # origem depois do corte: alerta real
+    assert tarde and "10/01/2024" in tarde
+    assert V.chave_regime("160285", c) == "160285|Pregão|00030/2023"
+
+
+def test_contratacao_direta_continua_com_conferir_art_191_caput():
+    """O parágrafo único só fala em «licitar»: inexigibilidade com contrato após o corte segue em alerta, mesmo na tabela."""
+    c = ctr(amparo_legal="LEI 8.666 / 1993 - Artigo: 25 - Inciso: III", data_assinatura="2025-12-19",
+            modalidade="Inexigibilidade", licitacao_numero="00003/2023")
+    for reg in (None, {"data_origem": "2023-12-01", "origem": "ratificação"}):
+        al = V.lei(c, reg)[3]
+        assert al and "art. 191, caput" in al and "19/12/2025" in al
+
+
+def test_montar_le_regime_da_tabela_real():
+    """A tabela do repositório traz o pregão 30/2023 do AGR: os contratos dele saem sem alerta."""
+    c = ctr(amparo_legal="LEI 10.520 / 2002 - Artigo: 1", data_assinatura="2025-03-31", vigencia_inicio="2025-03-31",
+            modalidade="Pregão", licitacao_numero="00030/2023", numero="00016/2025")
+    r = C.montar(HOJE, ler=lambda ug: [c] if str(ug) == "160285" else [], ler_resp=None, ler_hist=lambda i: [])
+    agr = next(o for o in r["por_omds"] if str(o["ug"]) == "160285")
+    v = agr["contratos"][0]["vigencia"]
+    assert "alerta" not in v and "23/11/2023" in v["lei_como"]
+
+
 def test_termo_vigente_e_o_ultimo_que_estendeu_o_fim():
     hist = [termo("Contrato", "00006/2020", "2020-11-17", "2023-11-16"),
             termo("Termo Aditivo", "00004/2024", "2024-12-30", "2028-02-17"),
