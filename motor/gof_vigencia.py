@@ -12,6 +12,11 @@ Textos legais conferidos no Planalto em 30/11/2026:
   - Lei 14.133/21: arts. 106 (contínuos, até 5 anos), 107 (prorrogação até 10 anos), 108 (art. 75, IV, f e g, V, VI,
     XII e XVI: até 10 anos), 109 (monopólio: prazo indeterminado), 111 (escopo: prorrogação automática), 190 (contrato
     assinado antes da Lei segue a lei revogada) e 191 (opção até 30/12/2023, LC 198/2023).
+  - Art. 191 (texto lido no Planalto em 08/12/2026): o caput deixava «licitar ou contratar diretamente» pela lei antiga
+    até o decurso do prazo; o parágrafo único só garante a lei antiga «durante toda a vigência» do contrato quando a
+    Administração optou por «licitar». Por isso o contrato da 8.666 assinado depois de 30/12/2023 sai sem alerta só quando
+    a data da licitação de origem foi conferida e é anterior ao corte (`regime_conferido` na tabela, decisão do usuário,
+    opção A de 08/12/2026); contratação direta com contrato posterior ao corte continua com «conferir o art. 191, caput».
 
 Normas complementares (texto lido no portal Compras.gov.br em 30/11/2026): IN SEGES/MPDG 5/2017, art. 15 (conceito de
 serviço contínuo) e Anexo IX, itens 1.1 (prazo indeterminado: energia, água e esgoto, Correios e Imprensa Nacional),
@@ -71,8 +76,14 @@ def artigo(a):
     return "amparo: " + ", ".join(partes)
 
 
-def lei(c):
-    """-> (codigo, rotulo, como_se_sabe, alerta). `codigo` é "8666", "14133" ou None."""
+DIRETA = ("INEXIGIBILIDADE", "DISPENSA")
+
+
+def lei(c, regime=None):
+    """-> (codigo, rotulo, como_se_sabe, alerta). `codigo` é "8666", "14133" ou None.
+
+    `regime`: origem conferida da licitação, {"data_origem": "AAAA-MM-DD", "origem": texto}, da tabela
+    `regime_conferido` (chave UG|modalidade|número da licitação)."""
     a = str(c.get("amparo_legal") or "").upper()
     ass = str(c.get("data_assinatura") or c.get("vigencia_inicio") or "")[:10]
     alerta = None
@@ -87,7 +98,21 @@ def lei(c):
     else:
         return None, "lei não informada no Contratos.gov.br", "", "amparo legal não cadastrado: conferir"
     if cod == "8666" and ass > FIM_8666:
-        alerta = "Amparo da lei revogada num contrato assinado em %s: conferir" % br(dt.date.fromisoformat(ass))
+        quando = br(dt.date.fromisoformat(ass))
+        origem = str((regime or {}).get("data_origem") or "")[:10]
+        direta = str(c.get("modalidade") or "").upper() in DIRETA
+        if origem and not direta and origem < FIM_8666:
+            como += "; art. 191, parágrafo único: %s de %s" % (regime.get("origem") or "licitação",
+                                                                br(dt.date.fromisoformat(origem)))
+        elif origem and not direta:
+            alerta = "Licitação de origem em %s, depois da revogação da 8.666 (30/12/2023): conferir" % br(
+                dt.date.fromisoformat(origem))
+        elif direta:
+            alerta = ("Contratação direta pela 8.666 com contrato assinado em %s, após 30/12/2023: "
+                      "conferir o art. 191, caput" % quando)
+        else:
+            alerta = ("Contrato pela 8.666 assinado em %s, após a revogação: conferir a data do edital "
+                      "(art. 191)" % quando)
     return cod, ("Lei 8.666/93" if cod == "8666" else "Lei 14.133/21"), como, alerta
 
 
@@ -226,9 +251,14 @@ def limite(cod, nat, ini, fim, hoje, fim_original=None):
     return r
 
 
-def enquadrar(c, hist, hoje, natureza=None, conferir=None):
+def chave_regime(ug, c):
+    """Chave da tabela `regime_conferido`: UG 160 | modalidade | número da licitação (cobre todos os contratos da ata)."""
+    return "%s|%s|%s" % (ug, str(c.get("modalidade") or "").strip(), str(c.get("licitacao_numero") or "").strip())
+
+
+def enquadrar(c, hist, hoje, natureza=None, conferir=None, regime=None):
     """Contrato da API + histórico + natureza da tabela -> bloco `vigencia` do contrato."""
-    cod, rot, como, alerta = lei(c)
+    cod, rot, como, alerta = lei(c, regime)
     ini = dt.date.fromisoformat(str(c.get("vigencia_inicio"))[:10])
     fim = dt.date.fromisoformat(str(c.get("vigencia_fim"))[:10])
     meses = round((fim - ini).days / MES)  # 01/11/2012 a 01/11/2027 -> 180; 05/01/2022 a 04/01/2027 -> 60

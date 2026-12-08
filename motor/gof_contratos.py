@@ -168,7 +168,7 @@ def vigentes(lista, hoje, pessoais=None):
             reg["fornecedor"], reg["documento"] = fornecedor(c, pessoais["cpf"])
         # campos da API que o enquadramento usa; saem antes de gravar (montar)
         reg["_api"] = {k: c.get(k) for k in ("tipo", "numero", "amparo_legal", "data_assinatura", "vigencia_inicio",
-                                              "vigencia_fim", "categoria", "modalidade")}
+                                              "vigencia_fim", "categoria", "modalidade", "licitacao_numero")}
         reg["_api"]["objeto"] = objeto  # o texto já sem CPF/CNPJ: a presunção só lê as palavras do objeto
         out.append(reg)
     return sorted(out, key=lambda x: (x["vigencia_fim"], x["numero"] or ""))
@@ -226,7 +226,8 @@ def montar(hoje, ler=coletar, config=None, ler_resp=None, ler_hist=None):
             try:
                 c["vigencia"] = vig.enquadrar(api, hist, hoje,
                                               (tab.get("por_ug") or {}).get(str(o["ug160"]), {}).get(c["numero"]),
-                                              (tab.get("conferir") or {}).get("%s:%s" % (o["ug160"], c["numero"])))
+                                              (tab.get("conferir") or {}).get("%s:%s" % (o["ug160"], c["numero"])),
+                                              (tab.get("regime_conferido") or {}).get(vig.chave_regime(o["ug160"], api)))
             except (ValueError, TypeError) as e:
                 ressalvas.append("%s: enquadramento do contrato %s falhou (%s)" % (o["rotulo"], c["numero"], str(e)[-60:]))
         if falhas:

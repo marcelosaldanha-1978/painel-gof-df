@@ -1,5 +1,5 @@
 {
- "versao": "v1.3 (07dez2026)",
+ "versao": "v1.4 (08dez2026)",
  "fonte": "leitura do objeto, do amparo e dos aditivos de cada contrato no Contratos.gov.br, conferida por auditor independente; o Contratos.gov.br não informa se o objeto é contínuo ou de escopo",
  "valores": {
   "continuo": "serviço ou fornecimento contínuo",
@@ -169,5 +169,26 @@
   "160529:00004/2023": "Assinado em 24/08/2023, com vigência cadastrada a partir de 25/10/2023: se a execução começou na assinatura, os 60 meses vencem antes. Conferir.",
   "160285:00045/2024": "Compra com entrega (pregão, Dec. 10.024/2019, 8.666 subsidiária): escopo, art. 57, caput e §1º. Regime: o contrato é de 23/05/2024, mas o pregão 30/2023 (mesmo processo) tem edital de 23/11/2023, anterior a 30/12/2023 (base legada do Compras.gov.br, 07/12/2026), o que sustenta a 8.666 (Lei 14.133, art. 191, com a LC 198/2023): conferir a data no edital. Oito TAs só de prazo levaram a vigência de 8 para cerca de 31 meses (fim 31/12/2026): conferir a justificativa escrita de cada prorrogação (§2º) e o inciso do §1º. TA 00005/2026 com assinatura cadastrada em 09/01/2025, anterior à do TA 00004/2025 (provável 09/01/2026). TA 00005/2026 (15/01 a 30/03/2026) e TA 00006/2026 (15/01 a 30/06/2026) se sobrepõem; o TA 6 foi publicado só em 15/04/2026: verificar se houve vigência sem publicação de 31/03 a 14/04/2026 (Lei 8.666, art. 61, parágrafo único) ou se o TA 6 substitui o TA 5.",
   "160529:00021/2026": "Serviço comum de engenharia (adequação de telhados), pregão da 14.133: escopo, art. 111. Categoria cadastrada «Obras» e data de publicação vazia: conferir a divulgação no PNCP (art. 94)."
+ },
+ "regime_conferido": {
+  "_regra": "Contrato da 8.666 assinado após 30/12/2023 sai sem alerta só quando a licitação de origem tem data conferida anterior ao corte (Lei 14.133, art. 191, parágrafo único). Chave: UG 160 | modalidade | número da licitação, como no Contratos.gov.br. Contratação direta (inexigibilidade, dispensa) não entra aqui: continua com «conferir o art. 191, caput». Decisão do usuário, opção A, 08/12/2026.",
+  "160285|Pregão|00030/2023": {
+   "data_origem": "2023-11-23",
+   "origem": "edital do pregão SRP 30/2023 (UASG 160285)",
+   "fonte": "base legada do Compras.gov.br (dadosabertos, modulo-legado/3_consultarPregoes): dt_data_edital 23/11/2023, pertence14133 false; consultada em 07 e 08/12/2026",
+   "contratos": [
+    "00045/2024",
+    "00016/2025",
+    "00019/2025"
+   ]
+  },
+  "160285|Pregão|00003/2022": {
+   "data_origem": "2022-12-22",
+   "origem": "edital do pregão SRP 3/2022 (UASG 160241, OCEx)",
+   "fonte": "base legada do Compras.gov.br (3_consultarPregoes, processo 64616.000727/2022-55): dt_data_edital 22/12/2022; consultada em 08/12/2026",
+   "contratos": [
+    "00014/2024"
+   ]
+  }
  }
 }
