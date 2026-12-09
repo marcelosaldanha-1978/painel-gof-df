@@ -23,14 +23,14 @@
    "bloqueio": "2026-06-30",
    "cancelamento": "2027-12-31",
    "inscrito": 85911269.09,
-   "liquidado": 48424079.31,
+   "liquidado": 48803303.11,
    "cancelado": 0.0,
-   "a_liquidar": 37487189.78,
+   "a_liquidar": 37107965.98,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 56.37
+   "indice": 56.81
   },
   {
    "omds": "DF",
@@ -71,14 +71,14 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 4097220.72,
-   "liquidado": 3523566.72,
+   "liquidado": 3533594.86,
    "cancelado": 17961.4,
-   "a_liquidar": 555692.6,
+   "a_liquidar": 545664.46,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 86.44
+   "indice": 86.68
   },
   {
    "omds": "AGR",
@@ -119,14 +119,14 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 15082524.24,
-   "liquidado": 9573926.34,
+   "liquidado": 9577422.34,
    "cancelado": 0.0,
-   "a_liquidar": 5508597.9,
+   "a_liquidar": 5505101.9,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 63.48
+   "indice": 63.5
   },
   {
    "omds": "AGSP",
@@ -152,13 +152,13 @@
    "cancelamento": "2028-12-31",
    "inscrito": 6106082.95,
    "liquidado": 5785110.55,
-   "cancelado": 40715.19,
-   "a_liquidar": 280257.21,
+   "cancelado": 42715.19,
+   "a_liquidar": 278257.21,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 95.41
+   "indice": 95.44
   },
   {
    "omds": "AGSP",
@@ -183,14 +183,14 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 1224782.21,
-   "liquidado": 1126781.01,
+   "liquidado": 1128171.81,
    "cancelado": 4421.87,
-   "a_liquidar": 93579.33,
+   "a_liquidar": 92188.53,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 92.36
+   "indice": 92.47
   }
  ],
  "por_omds": [
@@ -217,14 +217,14 @@
    "bloqueio": "2026-06-30",
    "cancelamento": "2027-12-31",
    "inscrito": 85911269.09,
-   "liquidado": 48424079.31,
+   "liquidado": 48803303.11,
    "cancelado": 0.0,
-   "a_liquidar": 37487189.78,
+   "a_liquidar": 37107965.98,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 56.37
+   "indice": 56.81
   },
   {
    "omds": "DF",
@@ -247,14 +247,14 @@
    "rotulo": "DF",
    "ano": "total",
    "inscrito": 221303455.84,
-   "liquidado": 52559105.38,
+   "liquidado": 52938329.18,
    "cancelado": 0.0,
-   "a_liquidar": 168744350.46,
+   "a_liquidar": 168365126.66,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 23.75
+   "indice": 23.92
   },
   {
    "omds": "AGR",
@@ -295,28 +295,28 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 19179744.96,
-   "liquidado": 13097493.06,
+   "liquidado": 13111017.2,
    "cancelado": 17961.4,
-   "a_liquidar": 6064290.5,
+   "a_liquidar": 6050766.36,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 68.38
+   "indice": 68.45
   },
   {
    "omds": "AGR",
    "rotulo": "AGR",
    "ano": "total",
    "inscrito": 34639889.49,
-   "liquidado": 26851039.98,
+   "liquidado": 26864564.12,
    "cancelado": 357718.36,
-   "a_liquidar": 7431131.15,
+   "a_liquidar": 7417607.01,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 78.55
+   "indice": 78.59
   },
   {
    "omds": "AGSP",
@@ -341,28 +341,28 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 7330865.16,
-   "liquidado": 6911891.56,
-   "cancelado": 45137.06,
-   "a_liquidar": 373836.54,
+   "liquidado": 6913282.36,
+   "cancelado": 47137.06,
+   "a_liquidar": 370445.74,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 94.9
+   "indice": 94.95
   },
   {
    "omds": "AGSP",
    "rotulo": "AGSP",
    "ano": "total",
    "inscrito": 7356483.0,
-   "liquidado": 6937509.4,
-   "cancelado": 45137.06,
-   "a_liquidar": 373836.54,
+   "liquidado": 6938900.2,
+   "cancelado": 47137.06,
+   "a_liquidar": 370445.74,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 94.92
+   "indice": 94.96
   }
  ],
  "alertas": [
@@ -399,9 +399,9 @@
    "ne": "160336000012024NE000125",
    "ano": 2024,
    "favorecido": "CONSORCIO FORCA TERRESTRE",
-   "a_liquidar": 23710212.22,
+   "a_liquidar": 23330988.42,
    "inscrito": 25318620.69,
-   "liquidado": 1608408.47,
+   "liquidado": 1987632.27,
    "cancelado": 0.0,
    "bloqueado": 0.0,
    "em_liquidacao": 0.0,
@@ -891,22 +891,6 @@
   },
   {
    "omds": "AGR",
-   "ug": "167285",
-   "ne": "167285000012025NE000142",
-   "ano": 2025,
-   "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
-   "a_liquidar": 130194.0,
-   "inscrito": 244546.0,
-   "liquidado": 114352.0,
-   "cancelado": 0.0,
-   "bloqueado": 0.0,
-   "em_liquidacao": 0.0,
-   "objeto": "2025NC000201 DE 29NOV25/EME 30/ - FINALIDADE: (PDT 1.1) AQUISICAO DE INSUMOS P/ FABRICACAO DE MORTEIRO 81MM -ADIANTAMENTO DO PDR 2026.SI 37:SOBRESSALENTES DE ARMAMENTO.PREGAO Nº 90012/2024-AGR.REQUISICAO Nº 135-GERENCIA DE PROJETOS/SPE/DI DE 27 DE NOVEMBRO DE 2025.NUP:64004.006340/2025-53.PDR CONF NR NE NOVEMBRO DE 2025.",
-   "chave": "16028505900122024 - UASG MINUTA: 160285",
-   "modalidade": "12 · PREGAO"
-  },
-  {
-   "omds": "AGR",
    "ug": "160285",
    "ne": "160285000012025NE000343",
    "ano": 2025,
@@ -919,6 +903,22 @@
    "em_liquidacao": 0.0,
    "objeto": "2025NC404918 DE 08AGO25/160502-DEC 30.B6MNTCLVI-ENG COMPONENTES E ACESSSORIOS PARA EQUIPAGENS DE PORTADA TATICA LEVE E PASSADEIRA DE ALUMINIO. NC EME 2025NC002906 SI 33: MATERIAL P/ PRODUCAO INDUSTRIAL /REQUISICAO NR 206-GERENCIA DE PROJETOS/SPE/DI 64004.006869/2025-77 DE 23DEZ25. PREGAO NR 90009/2025 PDR CONF NR NE DEZ25.",
    "chave": "16028505900092025 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
+  },
+  {
+   "omds": "AGR",
+   "ug": "167285",
+   "ne": "167285000012025NE000142",
+   "ano": 2025,
+   "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
+   "a_liquidar": 126698.0,
+   "inscrito": 244546.0,
+   "liquidado": 117848.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2025NC000201 DE 29NOV25/EME 30/ - FINALIDADE: (PDT 1.1) AQUISICAO DE INSUMOS P/ FABRICACAO DE MORTEIRO 81MM -ADIANTAMENTO DO PDR 2026.SI 37:SOBRESSALENTES DE ARMAMENTO.PREGAO Nº 90012/2024-AGR.REQUISICAO Nº 135-GERENCIA DE PROJETOS/SPE/DI DE 27 DE NOVEMBRO DE 2025.NUP:64004.006340/2025-53.PDR CONF NR NE NOVEMBRO DE 2025.",
+   "chave": "16028505900122024 - UASG MINUTA: 160285",
    "modalidade": "12 · PREGAO"
   },
   {
@@ -1039,9 +1039,9 @@
    "ne": "160285000012025NE000016",
    "ano": 2025,
    "favorecido": "AGUAS DO RIO 4 SPE S.A",
-   "a_liquidar": 62771.32,
+   "a_liquidar": 52743.18,
    "inscrito": 493242.09,
-   "liquidado": 430470.77,
+   "liquidado": 440498.91,
    "cancelado": 0.0,
    "bloqueado": 0.0,
    "em_liquidacao": 0.0,
@@ -1322,22 +1322,6 @@
    "modalidade": "12 · PREGAO"
   },
   {
-   "omds": "AGSP",
-   "ug": "167529",
-   "ne": "167529000012025NE000404",
-   "ano": 2025,
-   "favorecido": "BIGI LAVANDERIA LTDA",
-   "a_liquidar": 4200.0,
-   "inscrito": 11844.0,
-   "liquidado": 7644.0,
-   "cancelado": 0.0,
-   "bloqueado": 0.0,
-   "em_liquidacao": 0.0,
-   "objeto": "CONTRATACAO DE SERVICO DE LAVANDERIA - 2025NC419015 - CONF TERMO DE ABERTURA NUP 64005.006590/2025-83 - DI 35/2025 UG 160529",
-   "chave": "16052906000352025 - UASG MINUTA: 160529",
-   "modalidade": "06 · DISPENSA DE LICITACAO"
-  },
-  {
    "omds": "AGR",
    "ug": "167285",
    "ne": "167285000012025NE000005",
@@ -1371,19 +1355,19 @@
   },
   {
    "omds": "AGSP",
-   "ug": "160529",
-   "ne": "160529000012025NE000609",
+   "ug": "167529",
+   "ne": "167529000012025NE000404",
    "ano": 2025,
-   "favorecido": "EMPRESA BRASIL DE COMUNICACAO S.A",
-   "a_liquidar": 2000.0,
-   "inscrito": 2000.0,
-   "liquidado": 0.0,
+   "favorecido": "BIGI LAVANDERIA LTDA",
+   "a_liquidar": 2809.2,
+   "inscrito": 11844.0,
+   "liquidado": 9034.8,
    "cancelado": 0.0,
    "bloqueado": 0.0,
    "em_liquidacao": 0.0,
-   "objeto": "SERVICO DE DIVULGACAO DE EDITAIS - 2025NC400282 - INEXIGIBILIDADE N º 58/2025 - UG 160529",
-   "chave": "16052907000582025 - UASG MINUTA: 160529",
-   "modalidade": "07 · INEXIGIBILIDADE"
+   "objeto": "CONTRATACAO DE SERVICO DE LAVANDERIA - 2025NC419015 - CONF TERMO DE ABERTURA NUP 64005.006590/2025-83 - DI 35/2025 UG 160529",
+   "chave": "16052906000352025 - UASG MINUTA: 160529",
+   "modalidade": "06 · DISPENSA DE LICITACAO"
   },
   {
    "omds": "AGR",
@@ -1578,10 +1562,10 @@
    "modalidade": "12 · PREGAO"
   }
  ],
- "data_dado": "2026-12-07",
+ "data_dado": "2026-12-08",
  "avisos": {},
  "nes": 515,
  "conferencia": "Σ 631100000 por NE = item 43 da régua em todas as UG; Σ531 = Σ631 em cada NE",
  "criterio_indice": "(liquidado + cancelado) ÷ (inscrito + reinscrito), Diretriz 26-27",
- "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-08_rpnp_por_ne.csv (assinatura do TG via ponte))"
+ "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-09_rpnp_por_ne.csv (assinatura do TG via ponte))"
 }
