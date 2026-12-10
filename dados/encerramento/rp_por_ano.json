@@ -71,14 +71,14 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 4097220.72,
-   "liquidado": 3533594.86,
+   "liquidado": 3541504.54,
    "cancelado": 17961.4,
-   "a_liquidar": 545664.46,
+   "a_liquidar": 537754.78,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 86.68
+   "indice": 86.88
   },
   {
    "omds": "AGR",
@@ -295,28 +295,28 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 19179744.96,
-   "liquidado": 13111017.2,
+   "liquidado": 13118926.88,
    "cancelado": 17961.4,
-   "a_liquidar": 6050766.36,
+   "a_liquidar": 6042856.68,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 68.45
+   "indice": 68.49
   },
   {
    "omds": "AGR",
    "rotulo": "AGR",
    "ano": "total",
    "inscrito": 34639889.49,
-   "liquidado": 26864564.12,
+   "liquidado": 26872473.8,
    "cancelado": 357718.36,
-   "a_liquidar": 7417607.01,
+   "a_liquidar": 7409697.33,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 78.59
+   "indice": 78.61
   },
   {
    "omds": "AGSP",
@@ -1036,22 +1036,6 @@
   {
    "omds": "AGR",
    "ug": "160285",
-   "ne": "160285000012025NE000016",
-   "ano": 2025,
-   "favorecido": "AGUAS DO RIO 4 SPE S.A",
-   "a_liquidar": 52743.18,
-   "inscrito": 493242.09,
-   "liquidado": 440498.91,
-   "cancelado": 0.0,
-   "bloqueado": 0.0,
-   "em_liquidacao": 0.0,
-   "objeto": "2025NC004745 DE 18FEV25/DGO 39/ATD COMPLEMENTO DE CONCESSIONARIAS DE AGUA E ESGOTO.DOC DE REFERENCIA  DIEX NR 1209 SPAA SGS SDIR DE 14 NOV.SI 44:SERVICO DE AGUA E ESGOTO.INEXIGIBILIDADE Nº 09/2021.CONTRATO Nº 140/2021.TERMO ADITIVO Nº 01/2024.DIEX REQ Nº 415-MNT/DA/SUBDIR DE 19 FEVEREIRO DE 2025.PDR CONF NR NE FEV DE 2025.",
-   "chave": "16028507001402021 - UASG MINUTA: 160285",
-   "modalidade": "07 · INEXIGIBILIDADE"
-  },
-  {
-   "omds": "AGR",
-   "ug": "160285",
    "ne": "160285000012025NE000267",
    "ano": 2025,
    "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
@@ -1096,6 +1080,22 @@
    "objeto": "2025NC400536 DE 23DEZ25/167035. FINALIDADE (PDT 1.5) AQUISICAO DE INSUMOS MRT 120MM. ATENDE DIEX SIMPLIFICADO Nº 19200-PRG ESTRT/4 SCH/EME, DE 23 DEZ 25. SI 37: SOBRESSALENTES DE ARMAMENTO. REQ 202-GERENCIA DE PROJETOS/SPE/DI/64004.006839/2025-61. PR 90006/2025 DO AGR. PDR CONF NR NE DEZ25.",
    "chave": "16028505900062025 - UASG MINUTA: 160285",
    "modalidade": "12 · PREGAO"
+  },
+  {
+   "omds": "AGR",
+   "ug": "160285",
+   "ne": "160285000012025NE000016",
+   "ano": 2025,
+   "favorecido": "AGUAS DO RIO 4 SPE S.A",
+   "a_liquidar": 44833.5,
+   "inscrito": 493242.09,
+   "liquidado": 448408.59,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2025NC004745 DE 18FEV25/DGO 39/ATD COMPLEMENTO DE CONCESSIONARIAS DE AGUA E ESGOTO.DOC DE REFERENCIA  DIEX NR 1209 SPAA SGS SDIR DE 14 NOV.SI 44:SERVICO DE AGUA E ESGOTO.INEXIGIBILIDADE Nº 09/2021.CONTRATO Nº 140/2021.TERMO ADITIVO Nº 01/2024.DIEX REQ Nº 415-MNT/DA/SUBDIR DE 19 FEVEREIRO DE 2025.PDR CONF NR NE FEV DE 2025.",
+   "chave": "16028507001402021 - UASG MINUTA: 160285",
+   "modalidade": "07 · INEXIGIBILIDADE"
   },
   {
    "omds": "AGSP",
@@ -1562,10 +1562,10 @@
    "modalidade": "12 · PREGAO"
   }
  ],
- "data_dado": "2026-12-08",
+ "data_dado": "2026-12-09",
  "avisos": {},
  "nes": 515,
  "conferencia": "Σ 631100000 por NE = item 43 da régua em todas as UG; Σ531 = Σ631 em cada NE",
  "criterio_indice": "(liquidado + cancelado) ÷ (inscrito + reinscrito), Diretriz 26-27",
- "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-09_rpnp_por_ne.csv (assinatura do TG via ponte))"
+ "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-10_rpnp_por_ne.csv (assinatura do TG via ponte))"
 }

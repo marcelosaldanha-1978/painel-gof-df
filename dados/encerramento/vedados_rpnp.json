@@ -1,5 +1,5 @@
 {
- "data_dado": "2026-12-08",
+ "data_dado": "2026-12-09",
  "por_ug": [
   {
    "ug": "160285",
@@ -60,12 +60,24 @@
   {
    "ug": "160336",
    "omds": "DF",
-   "n_ne": 12,
-   "valor": 10485.08,
+   "n_ne": 15,
+   "valor": 46452.78,
    "por_tipo": {
     "diárias": {
      "n_ne": 12,
      "valor": 10485.08
+    },
+    "ajuda de custo": {
+     "n_ne": 1,
+     "valor": 22846.12
+    },
+    "ressarcimento de passagens": {
+     "n_ne": 1,
+     "valor": 1798.58
+    },
+    "indenização de transporte": {
+     "n_ne": 1,
+     "valor": 11323.0
     }
    },
    "ne": [
@@ -128,18 +140,33 @@
      "ne": "160336000012026NE000450",
      "tipo": "diárias",
      "valor": 900.0
+    },
+    {
+     "ne": "160336000012026NE000463",
+     "tipo": "ajuda de custo",
+     "valor": 22846.12
+    },
+    {
+     "ne": "160336000012026NE000464",
+     "tipo": "ressarcimento de passagens",
+     "valor": 1798.58
+    },
+    {
+     "ne": "160336000012026NE000464",
+     "tipo": "indenização de transporte",
+     "valor": 11323.0
     }
    ]
   },
   {
    "ug": "167336",
    "omds": "DF",
-   "n_ne": 5,
-   "valor": 4744.34,
+   "n_ne": 3,
+   "valor": 2452.5,
    "por_tipo": {
     "diárias": {
-     "n_ne": 5,
-     "valor": 4744.34
+     "n_ne": 3,
+     "valor": 2452.5
     }
    },
    "ne": [
@@ -147,16 +174,6 @@
      "ne": "167336000012026NE000035",
      "tipo": "diárias",
      "valor": 725.0
-    },
-    {
-     "ne": "167336000012026NE000057",
-     "tipo": "diárias",
-     "valor": 1246.84
-    },
-    {
-     "ne": "167336000012026NE000058",
-     "tipo": "diárias",
-     "valor": 1045.0
     },
     {
      "ne": "167336000012026NE000072",
@@ -171,9 +188,9 @@
    ]
   }
  ],
- "n_ne": 23,
- "total": 51669.66,
+ "n_ne": 24,
+ "total": 85345.52,
  "conferencia": "Σ (622920101 + 622920102) por UG = item 24 da régua, mesma data, ao centavo",
  "regra": "Diretriz 6.d.3 da Portaria SEF/C Ex nº 399/2026: vedada a inscrição em RPNP; liquidar ou anular",
- "fonte": "TG, assinatura «PAINEL-DF-CONF-A liquidar por NE e natureza detalhada» (2026-12-09_a_liquidar_natureza.csv, via ponte)"
+ "fonte": "TG, assinatura «PAINEL-DF-CONF-A liquidar por NE e natureza detalhada» (2026-12-10_a_liquidar_natureza.csv, via ponte)"
 }
