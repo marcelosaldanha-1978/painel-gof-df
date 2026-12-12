@@ -71,14 +71,14 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 4097220.72,
-   "liquidado": 3541504.54,
+   "liquidado": 3574205.75,
    "cancelado": 17961.4,
-   "a_liquidar": 537754.78,
+   "a_liquidar": 505053.57,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 86.88
+   "indice": 87.67
   },
   {
    "omds": "AGR",
@@ -295,28 +295,28 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 19179744.96,
-   "liquidado": 13118926.88,
+   "liquidado": 13151628.09,
    "cancelado": 17961.4,
-   "a_liquidar": 6042856.68,
+   "a_liquidar": 6010155.47,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 68.49
+   "indice": 68.66
   },
   {
    "omds": "AGR",
    "rotulo": "AGR",
    "ano": "total",
    "inscrito": 34639889.49,
-   "liquidado": 26872473.8,
+   "liquidado": 26905175.01,
    "cancelado": 357718.36,
-   "a_liquidar": 7409697.33,
+   "a_liquidar": 7376996.12,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 78.61
+   "indice": 78.7
   },
   {
    "omds": "AGSP",
@@ -1035,22 +1035,6 @@
   },
   {
    "omds": "AGR",
-   "ug": "160285",
-   "ne": "160285000012025NE000267",
-   "ano": 2025,
-   "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
-   "a_liquidar": 46690.72,
-   "inscrito": 177279.28,
-   "liquidado": 130588.56,
-   "cancelado": 0.0,
-   "bloqueado": 0.0,
-   "em_liquidacao": 0.0,
-   "objeto": "2025NC020313 DE 07NOV25/DGO 39/ATD DESP ENERGIA ELETRICA EXCLUSIVAMENTE CONTRATO MERC LIVRE ENERGIA.DOC DE REFERENCIA DIEX NR 1209 SPAA SGS SDIR DE 14 NOV 24.SI 43:SERVICO DE ENERGIA ELETRICA.PREGAO Nº 90004/2025-AGR.CONTRATO Nº 39/2025-AGR.REQUISICAO Nº 172-DA/SUBDIR/DIR DE 02 DE DEZEMBRO DE 2025.NUP:64004.001607/2025-16.PDR CONF NR NE DEZEMBRO DE 2025.",
-   "chave": "16028505900042025 - UASG MINUTA: 160285",
-   "modalidade": "12 · PREGAO"
-  },
-  {
-   "omds": "AGR",
    "ug": "167285",
    "ne": "167285000012025NE000125",
    "ano": 2025,
@@ -1164,6 +1148,22 @@
   {
    "omds": "AGR",
    "ug": "160285",
+   "ne": "160285000012025NE000267",
+   "ano": 2025,
+   "favorecido": "MATRIX COMERCIALIZADORA DE ENERGIA ELETRICA S/A",
+   "a_liquidar": 27789.51,
+   "inscrito": 177279.28,
+   "liquidado": 149489.77,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2025NC020313 DE 07NOV25/DGO 39/ATD DESP ENERGIA ELETRICA EXCLUSIVAMENTE CONTRATO MERC LIVRE ENERGIA.DOC DE REFERENCIA DIEX NR 1209 SPAA SGS SDIR DE 14 NOV 24.SI 43:SERVICO DE ENERGIA ELETRICA.PREGAO Nº 90004/2025-AGR.CONTRATO Nº 39/2025-AGR.REQUISICAO Nº 172-DA/SUBDIR/DIR DE 02 DE DEZEMBRO DE 2025.NUP:64004.001607/2025-16.PDR CONF NR NE DEZEMBRO DE 2025.",
+   "chave": "16028505900042025 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
+  },
+  {
+   "omds": "AGR",
+   "ug": "160285",
    "ne": "160285000012025NE000342",
    "ano": 2025,
    "favorecido": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
@@ -1240,22 +1240,6 @@
    "objeto": "44.90.52.18 -  COLECOES E MATERIAIS BIBLIOGRAFICOS.  MANUAIS DE OPERACAO, MANUTENCAO (1º E 2º ESCALAO) E CATALOGO DE PECAS DO SARCUT30BR2.  CTT 01/2023-DF. INEX Nº 01/2023-DF. DIEX Nº 1548 SGC/DO/SUBDIR/DF, DE 30OUT25. 2025NC403954 DCT, DE 29OUT25.",
    "chave": "16033607000012023 - UASG MINUTA: 160336",
    "modalidade": "07 · INEXIGIBILIDADE"
-  },
-  {
-   "omds": "AGR",
-   "ug": "160285",
-   "ne": "160285000012025NE000344",
-   "ano": 2025,
-   "favorecido": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
-   "a_liquidar": 13800.0,
-   "inscrito": 13800.0,
-   "liquidado": 0.0,
-   "cancelado": 0.0,
-   "bloqueado": 0.0,
-   "em_liquidacao": 0.0,
-   "objeto": "2025NC404918 DE 08AGO25/160502-DEC 30.B6MNTCLVI-ENG COMPONENTES E ACESSSORIOS PARA EQUIPAGENS DE PORTADA TATICA LEVE E PASSADEIRA DE ALUMINIO. NC EME 2025NC002906 SI 33: MATERIAL P/ PRODUCAO INDUSTRIAL /REQUISICAO NR 206-GERENCIA DE PROJETOS/SPE/DI 64004.006869/2025-77 DE 23DEZ25. PREGAO NR 90009/2025 PDR CONF NR NE DEZ25.",
-   "chave": "16028505900092025 - UASG MINUTA: 160285",
-   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "DF",
@@ -1562,10 +1546,10 @@
    "modalidade": "12 · PREGAO"
   }
  ],
- "data_dado": "2026-12-10",
+ "data_dado": "2026-12-11",
  "avisos": {},
  "nes": 515,
  "conferencia": "Σ 631100000 por NE = item 43 da régua em todas as UG; Σ531 = Σ631 em cada NE",
  "criterio_indice": "(liquidado + cancelado) ÷ (inscrito + reinscrito), Diretriz 26-27",
- "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-11_rpnp_por_ne.csv (assinatura do TG via ponte))"
+ "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-12_rpnp_por_ne.csv (assinatura do TG via ponte))"
 }
