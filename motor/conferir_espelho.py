@@ -50,6 +50,7 @@ IDENTICOS = (
     "tests/test_conferir_espelho.py",
     "tests/test_contratos_responsaveis.py",
     "tests/test_estado_tela.py",
+    "tests/test_mutacao_portao.py",
     "tests/test_resumo_execucao.py",
 )
 RE_VERSAO = re.compile(r'^VERSAO_MOTOR\s*=\s*"([^"]+)"', re.M)
