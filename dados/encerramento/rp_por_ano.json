@@ -71,14 +71,14 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 4097220.72,
-   "liquidado": 3574205.75,
+   "liquidado": 3598712.64,
    "cancelado": 17961.4,
-   "a_liquidar": 505053.57,
+   "a_liquidar": 480546.68,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 87.67
+   "indice": 88.27
   },
   {
    "omds": "AGR",
@@ -295,28 +295,28 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 19179744.96,
-   "liquidado": 13151628.09,
+   "liquidado": 13176134.98,
    "cancelado": 17961.4,
-   "a_liquidar": 6010155.47,
+   "a_liquidar": 5985648.58,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 68.66
+   "indice": 68.79
   },
   {
    "omds": "AGR",
    "rotulo": "AGR",
    "ano": "total",
    "inscrito": 34639889.49,
-   "liquidado": 26905175.01,
+   "liquidado": 26929681.9,
    "cancelado": 357718.36,
-   "a_liquidar": 7376996.12,
+   "a_liquidar": 7352489.23,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 78.7
+   "indice": 78.77
   },
   {
    "omds": "AGSP",
@@ -1071,9 +1071,9 @@
    "ne": "160285000012025NE000016",
    "ano": 2025,
    "favorecido": "AGUAS DO RIO 4 SPE S.A",
-   "a_liquidar": 44833.5,
+   "a_liquidar": 44575.61,
    "inscrito": 493242.09,
-   "liquidado": 448408.59,
+   "liquidado": 448666.48,
    "cancelado": 0.0,
    "bloqueado": 0.0,
    "em_liquidacao": 0.0,
@@ -1159,22 +1159,6 @@
    "em_liquidacao": 0.0,
    "objeto": "2025NC020313 DE 07NOV25/DGO 39/ATD DESP ENERGIA ELETRICA EXCLUSIVAMENTE CONTRATO MERC LIVRE ENERGIA.DOC DE REFERENCIA DIEX NR 1209 SPAA SGS SDIR DE 14 NOV 24.SI 43:SERVICO DE ENERGIA ELETRICA.PREGAO Nº 90004/2025-AGR.CONTRATO Nº 39/2025-AGR.REQUISICAO Nº 172-DA/SUBDIR/DIR DE 02 DE DEZEMBRO DE 2025.NUP:64004.001607/2025-16.PDR CONF NR NE DEZEMBRO DE 2025.",
    "chave": "16028505900042025 - UASG MINUTA: 160285",
-   "modalidade": "12 · PREGAO"
-  },
-  {
-   "omds": "AGR",
-   "ug": "160285",
-   "ne": "160285000012025NE000342",
-   "ano": 2025,
-   "favorecido": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
-   "a_liquidar": 24249.0,
-   "inscrito": 24249.0,
-   "liquidado": 0.0,
-   "cancelado": 0.0,
-   "bloqueado": 0.0,
-   "em_liquidacao": 0.0,
-   "objeto": "2025NC404918 DE 08AGO25/160502-DEC 30.B6MNTCLVI-ENG COMPONENTES E ACESSSORIOS PARA EQUIPAGENS DE PORTADA TATICA LEVE E PASSADEIRA DE ALUMINIO. NC EME 2025NC002906 SI 33: MATERIAL P/ PRODUCAO INDUSTRIAL /REQUISICAO NR 206-GERENCIA DE PROJETOS/SPE/DI 64004.006869/2025-77 DE 23DEZ25. PREGAO NR 90009/2025 PDR CONF NR NE DEZ25.",
-   "chave": "16028505900092025 - UASG MINUTA: 160285",
    "modalidade": "12 · PREGAO"
   },
   {
@@ -1546,10 +1530,10 @@
    "modalidade": "12 · PREGAO"
   }
  ],
- "data_dado": "2026-12-11",
+ "data_dado": "2026-12-14",
  "avisos": {},
  "nes": 515,
  "conferencia": "Σ 631100000 por NE = item 43 da régua em todas as UG; Σ531 = Σ631 em cada NE",
  "criterio_indice": "(liquidado + cancelado) ÷ (inscrito + reinscrito), Diretriz 26-27",
- "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-12_rpnp_por_ne.csv (assinatura do TG via ponte))"
+ "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-15_rpnp_por_ne.csv (assinatura do TG via ponte))"
 }
