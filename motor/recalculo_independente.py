@@ -7,7 +7,7 @@ pessoa e os blocos publicados), e compara com tolerância de R$ 0,01. Se um núm
 publicação não acontece (CI e montagem do `painel-gof-df`).
 
 O que se recalcula:
-  B1  total e nº de NE das 3 OMDS; por OMDS, UG 160 e 167; soma dos meses = total da OMDS. Extrato versão 2 = base
+  B1  total e nº de NE das 3 OMDS; por OMDS, UG 160 e 167; cada mês e a soma dos meses = total da OMDS. Extrato versão 2 = base
       LÍQUIDA; NE com valor 0,00 (anulada por inteiro) fora da contagem; emissão bruta de apoio; total líquido =
       total_item23 declarado no extrato.
   rp_por_ano, liquidacao e contratos, quando presentes: somas por OMDS/ano, índice, a liquidar = item 43 da régua,
@@ -195,6 +195,13 @@ def main(argv=None):
         chk("B1 %s total" % linha["omds"], round(v["160"] + v["167"], 2), linha["total"])
         chk("B1 %s ne" % linha["omds"], v["n160"] + v["n167"], linha["ne"])
         chk("B1 %s soma dos meses" % linha["omds"], round(sum(v["meses"]), 2), round(sum(linha["por_mes"]), 2))
+        # mês a mês (14/12/2026): a soma não pega valor trocado ou deslocado de um mês para outro; conferido com os 20
+        # dias de histórico versionado (dados/painel x dados/execucao), sem divergência acima de R$ 0,01
+        if len(linha["por_mes"]) != 12:
+            falhas.append("B1 %s por_mes com %d posições, esperado 12" % (linha["omds"], len(linha["por_mes"])))
+        else:
+            for m in range(12):
+                chk("B1 %s mês %02d" % (linha["omds"], m + 1), round(v["meses"][m], 2), linha["por_mes"][m])
     falhas += conferir_v24(D)  # blocos do encerramento: só age sobre os que o dados.json tiver
     if falhas:
         print("RECALCULO: %d divergencia(s)" % len(falhas))
