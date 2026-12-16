@@ -23,14 +23,14 @@
    "bloqueio": "2026-06-30",
    "cancelamento": "2027-12-31",
    "inscrito": 85911269.09,
-   "liquidado": 48803303.11,
+   "liquidado": 49025583.15,
    "cancelado": 0.0,
-   "a_liquidar": 37107965.98,
+   "a_liquidar": 36885685.94,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 56.81
+   "indice": 57.07
   },
   {
    "omds": "DF",
@@ -39,14 +39,14 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 133112192.12,
-   "liquidado": 1855031.44,
+   "liquidado": 1865695.16,
    "cancelado": 0.0,
-   "a_liquidar": 131257160.68,
+   "a_liquidar": 131246496.96,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 1.39
+   "indice": 1.4
   },
   {
    "omds": "AGR",
@@ -55,14 +55,14 @@
    "bloqueio": "2026-06-30",
    "cancelamento": "2027-12-31",
    "inscrito": 13149568.44,
-   "liquidado": 11900602.44,
+   "liquidado": 12136501.34,
    "cancelado": 14886.96,
-   "a_liquidar": 1234079.04,
+   "a_liquidar": 998180.14,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 90.62
+   "indice": 92.41
   },
   {
    "omds": "AGR",
@@ -119,14 +119,14 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 15082524.24,
-   "liquidado": 9577422.34,
+   "liquidado": 9672536.34,
    "cancelado": 0.0,
-   "a_liquidar": 5505101.9,
+   "a_liquidar": 5409987.9,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 63.5
+   "indice": 64.13
   },
   {
    "omds": "AGSP",
@@ -217,14 +217,14 @@
    "bloqueio": "2026-06-30",
    "cancelamento": "2027-12-31",
    "inscrito": 85911269.09,
-   "liquidado": 48803303.11,
+   "liquidado": 49025583.15,
    "cancelado": 0.0,
-   "a_liquidar": 37107965.98,
+   "a_liquidar": 36885685.94,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 56.81
+   "indice": 57.07
   },
   {
    "omds": "DF",
@@ -233,28 +233,28 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 133112192.12,
-   "liquidado": 1855031.44,
+   "liquidado": 1865695.16,
    "cancelado": 0.0,
-   "a_liquidar": 131257160.68,
+   "a_liquidar": 131246496.96,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 1.39
+   "indice": 1.4
   },
   {
    "omds": "DF",
    "rotulo": "DF",
    "ano": "total",
    "inscrito": 221303455.84,
-   "liquidado": 52938329.18,
+   "liquidado": 53171272.94,
    "cancelado": 0.0,
-   "a_liquidar": 168365126.66,
+   "a_liquidar": 168132182.9,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 23.92
+   "indice": 24.03
   },
   {
    "omds": "AGR",
@@ -279,14 +279,14 @@
    "bloqueio": "2026-06-30",
    "cancelamento": "2027-12-31",
    "inscrito": 13998227.44,
-   "liquidado": 12617261.44,
+   "liquidado": 12853160.34,
    "cancelado": 14886.96,
-   "a_liquidar": 1366079.04,
+   "a_liquidar": 1130180.14,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 90.24
+   "indice": 91.93
   },
   {
    "omds": "AGR",
@@ -295,28 +295,28 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 19179744.96,
-   "liquidado": 13176134.98,
+   "liquidado": 13271248.98,
    "cancelado": 17961.4,
-   "a_liquidar": 5985648.58,
+   "a_liquidar": 5890534.58,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 68.79
+   "indice": 69.29
   },
   {
    "omds": "AGR",
    "rotulo": "AGR",
    "ano": "total",
    "inscrito": 34639889.49,
-   "liquidado": 26929681.9,
+   "liquidado": 27260694.8,
    "cancelado": 357718.36,
-   "a_liquidar": 7352489.23,
+   "a_liquidar": 7021476.33,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 78.77
+   "indice": 79.73
   },
   {
    "omds": "AGSP",
@@ -415,9 +415,9 @@
    "ne": "160336000012025NE000424",
    "ano": 2025,
    "favorecido": "ARES AEROESPACIAL E DEFESA S.A.",
-   "a_liquidar": 18453078.6,
+   "a_liquidar": 18442414.88,
    "inscrito": 19286477.82,
-   "liquidado": 833399.22,
+   "liquidado": 844062.94,
    "cancelado": 0.0,
    "bloqueado": 0.0,
    "em_liquidacao": 0.0,
@@ -751,9 +751,9 @@
    "ne": "167285000012025NE000041",
    "ano": 2025,
    "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
-   "a_liquidar": 703304.0,
+   "a_liquidar": 608190.0,
    "inscrito": 1602480.0,
-   "liquidado": 899176.0,
+   "liquidado": 994290.0,
    "cancelado": 0.0,
    "bloqueado": 0.0,
    "em_liquidacao": 0.0,
@@ -795,22 +795,6 @@
   },
   {
    "omds": "AGR",
-   "ug": "160285",
-   "ne": "160285000012024NE000359",
-   "ano": 2024,
-   "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
-   "a_liquidar": 419568.0,
-   "inscrito": 452038.0,
-   "liquidado": 32470.0,
-   "cancelado": 0.0,
-   "bloqueado": 0.0,
-   "em_liquidacao": 0.0,
-   "objeto": "2024NC002266 DE 28NOV24/EME 30/FINALIDADE: AQUISICAO DE MATERIAL PARA FABRICACAO E APOIO A FABRICACAO DE MRT 81 MM.ATENDE DIEX Nº 1620-PRG EE F BLD/EPEX/EME, DE 27 NOV 24.SI 37:SOBRESSALENTES DE ARMAMENTO.PREGAO Nº 90005/2024-AGR.DIEX REQ Nº 36-DI/SUBDIR/DIR DE 28 DE NOVEMBRO DE 2024.PDR CONF NR NE DE NOVEMBRO DE 2024.",
-   "chave": "16028505900052024 - UASG MINUTA: 160285",
-   "modalidade": "12 · PREGAO"
-  },
-  {
-   "omds": "AGR",
    "ug": "167285",
    "ne": "167285000012025NE000091",
    "ano": 2025,
@@ -842,20 +826,20 @@
    "modalidade": "07 · INEXIGIBILIDADE"
   },
   {
-   "omds": "DF",
-   "ug": "160336",
-   "ne": "160336000012024NE000391",
+   "omds": "AGR",
+   "ug": "160285",
+   "ne": "160285000012024NE000359",
    "ano": 2024,
-   "favorecido": "ARES AEROESPACIAL E DEFESA S.A.",
-   "a_liquidar": 222280.04,
-   "inscrito": 17598357.18,
-   "liquidado": 17376077.14,
+   "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
+   "a_liquidar": 187008.0,
+   "inscrito": 452038.0,
+   "liquidado": 265030.0,
    "cancelado": 0.0,
    "bloqueado": 0.0,
    "em_liquidacao": 0.0,
-   "objeto": "44.90.39.05 - SERVICOS TECNICOS PROFISSIONAIS - REFERENTE AO ITEM 3 DOOBJETO DO CONTRATO Nº 01/2023-DF (ATUALIZACAO TECNOLOGICA DE 08 SISTEMAS DE ARMAS REMOTAMENTE CONTROLADOS UT30BR PARA UT30BR2).  CONF SOL DIEX SIMPLIFICADO Nº 123-SGC/DO/SUBDIR/DF DE 18SET24. 2024NC403233 DE 18SET24 DO DCT (160035).",
-   "chave": "16033607000012023 - UASG MINUTA: 160336",
-   "modalidade": "07 · INEXIGIBILIDADE"
+   "objeto": "2024NC002266 DE 28NOV24/EME 30/FINALIDADE: AQUISICAO DE MATERIAL PARA FABRICACAO E APOIO A FABRICACAO DE MRT 81 MM.ATENDE DIEX Nº 1620-PRG EE F BLD/EPEX/EME, DE 27 NOV 24.SI 37:SOBRESSALENTES DE ARMAMENTO.PREGAO Nº 90005/2024-AGR.DIEX REQ Nº 36-DI/SUBDIR/DIR DE 28 DE NOVEMBRO DE 2024.PDR CONF NR NE DE NOVEMBRO DE 2024.",
+   "chave": "16028505900052024 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGR",
@@ -1275,22 +1259,6 @@
   },
   {
    "omds": "AGR",
-   "ug": "160285",
-   "ne": "160285000012024NE000204",
-   "ano": 2024,
-   "favorecido": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
-   "a_liquidar": 4297.8,
-   "inscrito": 4297.8,
-   "liquidado": 0.0,
-   "cancelado": 0.0,
-   "bloqueado": 0.0,
-   "em_liquidacao": 0.0,
-   "objeto": "*CMAT*ARMT/ 2024NC409773 DE 13MAI24/COEX 30/ AQS FERRAMENTAL AVULSO PARA MNT MRT 120MM A SER REMETIDO AOS PQ R MNT E B LOG. CFM PIT REDAG 2024.SI 37: SOBRESSALENTES DE ARMAMENTO.PREGAO Nº 30/2023-AGR.CONFORME DIEX Nº 22-DI/SUBDIR/DIR DE 14 DE JUNHO DE 2024.PDR CONF NR NE JUN 2024.",
-   "chave": "16028505000302023 - UASG MINUTA: 160285",
-   "modalidade": "12 · PREGAO"
-  },
-  {
-   "omds": "AGR",
    "ug": "167285",
    "ne": "167285000012025NE000005",
    "ano": 2025,
@@ -1399,6 +1367,22 @@
    "em_liquidacao": 0.0,
    "objeto": "2024NC001404 DE 17SET24/160507/FINALIDADE: FABRICACAO DE KITS PARA TRANSPORTE DO MRT 81MM E MUNICAO(ATMM) NA VBTP GUARANI. ATENDE DIEX N 1514-PRG EE F BLD/EPEX/EME, DE 11SET24. SI 33: MATERIAL P/PRODUCAO INDUSTRIAL. DIEX Nº 30-DI-SUBDIR/DIR/64004.004696/2024-71 DE 19SET24. PREGAO 33/2023-AGR. PDR CONF NR NE SET24.",
    "chave": "16028505000332023 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
+  },
+  {
+   "omds": "AGR",
+   "ug": "160285",
+   "ne": "160285000012024NE000204",
+   "ano": 2024,
+   "favorecido": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
+   "a_liquidar": 958.9,
+   "inscrito": 4297.8,
+   "liquidado": 3338.9,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "*CMAT*ARMT/ 2024NC409773 DE 13MAI24/COEX 30/ AQS FERRAMENTAL AVULSO PARA MNT MRT 120MM A SER REMETIDO AOS PQ R MNT E B LOG. CFM PIT REDAG 2024.SI 37: SOBRESSALENTES DE ARMAMENTO.PREGAO Nº 30/2023-AGR.CONFORME DIEX Nº 22-DI/SUBDIR/DIR DE 14 DE JUNHO DE 2024.PDR CONF NR NE JUN 2024.",
+   "chave": "16028505000302023 - UASG MINUTA: 160285",
    "modalidade": "12 · PREGAO"
   },
   {
@@ -1530,10 +1514,10 @@
    "modalidade": "12 · PREGAO"
   }
  ],
- "data_dado": "2026-12-14",
+ "data_dado": "2026-12-15",
  "avisos": {},
  "nes": 515,
  "conferencia": "Σ 631100000 por NE = item 43 da régua em todas as UG; Σ531 = Σ631 em cada NE",
  "criterio_indice": "(liquidado + cancelado) ÷ (inscrito + reinscrito), Diretriz 26-27",
- "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-15_rpnp_por_ne.csv (assinatura do TG via ponte))"
+ "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-16_rpnp_por_ne.csv (assinatura do TG via ponte))"
 }
