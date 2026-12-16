@@ -53,11 +53,19 @@ def main(argv=None):
     o = ap.parse_args(argv)
     ate = dt.date.fromisoformat(o.ate) if o.ate else dt.date.today()
     desde = dt.date.fromisoformat(o.desde) if o.desde else janela(ate, o.dias_uteis)
-    regs, falhas = tr.coletar(desde, ate)
+    try:
+        regs, falhas = tr.coletar(desde, ate)
+    except tr.ChaveRecusada as e:
+        print("PORTAL: chave recusada (%s); coleta interrompida na primeira ocorrencia, sem repetir os pares; nada gravado" % e)
+        return 1
     # segunda tentativa, so nos pares (UG, dia) que falharam
     resta = []
     for f in falhas:
-        r2, f2 = tr.coletar(dt.date.fromisoformat(f["dia"]), dt.date.fromisoformat(f["dia"]), {f["ug"]: tr.UGS[f["ug"]]})
+        try:
+            r2, f2 = tr.coletar(dt.date.fromisoformat(f["dia"]), dt.date.fromisoformat(f["dia"]), {f["ug"]: tr.UGS[f["ug"]]})
+        except tr.ChaveRecusada as e:
+            print("PORTAL: chave recusada na nova tentativa (%s); interrompido; nada gravado" % e)
+            return 1
         regs += r2
         resta += f2
     pares = sum(1 for i in range((ate - desde).days + 1) if (desde + dt.timedelta(days=i)).weekday() < 5) * len(tr.UGS)

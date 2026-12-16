@@ -28,6 +28,11 @@ class Truncado(RuntimeError):
     pass
 
 
+class ChaveRecusada(RuntimeError):
+    """HTTP 401: a chave foi recusada (bloqueio por excesso de requisicoes, 8 h; e-mail do Portal de 15/12/2026) ou e invalida.
+    Interrompe a coleta inteira na primeira ocorrencia: repetir os demais pares so gasta requisicoes contra uma chave suspensa."""
+
+
 def chave_api():
     """Chave da API pela variável de ambiente. Nunca é impressa."""
     return os.environ.get("PORTAL_TRANSPARENCIA_API_KEY", "").strip()
@@ -41,6 +46,8 @@ def _pega(sess, headers, ug, dia, pag):
                          params={"unidadeGestora": ug, "dataEmissao": dia.strftime("%d/%m/%Y"), "fase": 1, "pagina": pag})
         if r.status_code == 200:
             return r.json()
+        if r.status_code == 401:
+            raise ChaveRecusada("HTTP 401 em %s %s p%d" % (ug, dia, pag))
         if r.status_code == 429:
             time.sleep(30 * (i + 1))
             continue
@@ -75,6 +82,8 @@ def coletar(inicio, fim, ugs=UGS):
                         if len(d) < POR_PAGINA:
                             break
                         pag += 1
+                except ChaveRecusada:
+                    raise  # nao vira falha de par: interrompe a coleta (ver a classe)
                 except (OSError, RuntimeError, ValueError, KeyError) as e:  # rede (requests herda de OSError), HTTP e JSON: registrada, nunca silenciada
                     falhas.append({"ug": ug, "dia": dia.isoformat(), "erro": str(e)[:120]})
         dia += dt.timedelta(days=1)
