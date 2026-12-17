@@ -151,14 +151,14 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 6106082.95,
-   "liquidado": 5785110.55,
+   "liquidado": 5808186.6,
    "cancelado": 42715.19,
-   "a_liquidar": 278257.21,
+   "a_liquidar": 255181.16,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 95.44
+   "indice": 95.82
   },
   {
    "omds": "AGSP",
@@ -183,14 +183,14 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 1224782.21,
-   "liquidado": 1128171.81,
+   "liquidado": 1133071.81,
    "cancelado": 4421.87,
-   "a_liquidar": 92188.53,
+   "a_liquidar": 87288.53,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 92.47
+   "indice": 92.87
   }
  ],
  "por_omds": [
@@ -341,28 +341,28 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 7330865.16,
-   "liquidado": 6913282.36,
+   "liquidado": 6941258.41,
    "cancelado": 47137.06,
-   "a_liquidar": 370445.74,
+   "a_liquidar": 342469.69,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 94.95
+   "indice": 95.33
   },
   {
    "omds": "AGSP",
    "rotulo": "AGSP",
    "ano": "total",
    "inscrito": 7356483.0,
-   "liquidado": 6938900.2,
+   "liquidado": 6966876.25,
    "cancelado": 47137.06,
-   "a_liquidar": 370445.74,
+   "a_liquidar": 342469.69,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 94.96
+   "indice": 95.34
   }
  ],
  "alertas": [
@@ -1148,22 +1148,6 @@
   {
    "omds": "AGSP",
    "ug": "160529",
-   "ne": "160529000012025NE000205",
-   "ano": 2025,
-   "favorecido": "SUPER FINISHING DO BRASIL COMERCIAL LTDA.",
-   "a_liquidar": 23076.05,
-   "inscrito": 23076.05,
-   "liquidado": 0.0,
-   "cancelado": 0.0,
-   "bloqueado": 0.0,
-   "em_liquidacao": 0.0,
-   "objeto": "CONTRATACAO DE SERVICOS DE REVITALIZACAO PARA OTO MELARA - CONF DIEX REQ N° 06 - SUPRIMENTO - 2025NC406717 DE 21MAIO2025- PE 90025/2024 - UG 160529",
-   "chave": "16052905900252024 - UASG MINUTA: 160529",
-   "modalidade": "12 · PREGAO"
-  },
-  {
-   "omds": "AGSP",
-   "ug": "160529",
    "ne": "160529000012025NE000654",
    "ano": 2025,
    "favorecido": "CAMALEAO ENGENHARIA LTDA",
@@ -1239,22 +1223,6 @@
    "em_liquidacao": 0.0,
    "objeto": "AQUISICAO DE GAS LIQUEFEITO PARA O SETOR DE APROVISIONAMENTO - 2025NC418526 DE 23OUT25 - DIEX 101 DE 27OUT25  - SETOR DE APROVISIONAMENTO - PE 90018/2024 - 160488 - UGP",
    "chave": "16048805900182025 - UASG MINUTA: 160529",
-   "modalidade": "12 · PREGAO"
-  },
-  {
-   "omds": "AGSP",
-   "ug": "167529",
-   "ne": "167529000012025NE000466",
-   "ano": 2025,
-   "favorecido": "THADIG INDUSTRIA MECANICA LTDA",
-   "a_liquidar": 4900.0,
-   "inscrito": 18574.0,
-   "liquidado": 13674.0,
-   "cancelado": 0.0,
-   "bloqueado": 0.0,
-   "em_liquidacao": 0.0,
-   "objeto": "AQUISICAO DE INSUMOS PARA A MANUTENCAO DE OBUSEIROS EM APOIO A ATV INDU - 2025NC400345 - CONF DIEX REQ N° 32 (SUPRIMENTO) PE 90019/2025 - 160529 UG",
-   "chave": "16052905900192025 - UASG MINUTA: 160529",
    "modalidade": "12 · PREGAO"
   },
   {
@@ -1514,10 +1482,10 @@
    "modalidade": "12 · PREGAO"
   }
  ],
- "data_dado": "2026-12-15",
+ "data_dado": "2026-12-16",
  "avisos": {},
  "nes": 515,
  "conferencia": "Σ 631100000 por NE = item 43 da régua em todas as UG; Σ531 = Σ631 em cada NE",
  "criterio_indice": "(liquidado + cancelado) ÷ (inscrito + reinscrito), Diretriz 26-27",
- "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-16_rpnp_por_ne.csv (assinatura do TG via ponte))"
+ "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-17_rpnp_por_ne.csv (assinatura do TG via ponte))"
 }

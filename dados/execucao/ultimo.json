@@ -1,18 +1,18 @@
 {
 "versao": 2,
-"data_execucao": "2026-12-15",
+"data_execucao": "2026-12-16",
 "origem": [
 {
-"arquivo": "2026-12-16_emissao_sem_pessoa.tsv (assinatura do TG via ponte)",
-"sha256": "5d4d6c61c19253df575c6d0292b1cabf4630fa5e36f367293f78212c1e613a5f"
+"arquivo": "2026-12-17_emissao_sem_pessoa.tsv (assinatura do TG via ponte)",
+"sha256": "a16374dcb7b716076ffd113346eb6f56ab6cd4b6df81a8880e0ea63435267783"
 },
 {
-"arquivo": "2026-12-16_info_complementar.tsv (assinatura do TG via ponte)",
-"sha256": "5b4ff0fab06a0921224e3cd3ef94a8815af45101cf0e783ad6f3c6912fb85bc3"
+"arquivo": "2026-12-17_info_complementar.tsv (assinatura do TG via ponte)",
+"sha256": "3dd59d531c0102bf4e0aab1c3e3baad1214d1f12dc8466ce869c94a7eea06d77"
 }
 ],
 "base": "liquido_6229201",
-"total_item23": 255747465.92,
+"total_item23": 281868003.97,
 "campos": [
 "documento",
 "ug",
@@ -3298,8 +3298,16 @@
 "documento": "160285000012026NE000410",
 "ug": "160285",
 "data": "15/12/2026",
-"valor": 9950.0,
+"valor": 0.0,
 "valor_emitido": 9950.0,
+"modalidade": "06"
+},
+{
+"documento": "160285000012026NE000411",
+"ug": "160285",
+"data": "16/12/2026",
+"valor": 9960.0,
+"valor_emitido": 9960.0,
 "modalidade": "06"
 },
 {
@@ -7061,6 +7069,14 @@
 "valor": 125588.0,
 "valor_emitido": 125588.0,
 "modalidade": "12"
+},
+{
+"documento": "160336000012026NE000471",
+"ug": "160336",
+"data": "16/12/2026",
+"valor": 26120105.05,
+"valor_emitido": 26120105.05,
+"modalidade": "07"
 },
 {
 "documento": "160529000012026NE000001",
@@ -11463,6 +11479,14 @@
 "modalidade": "06"
 },
 {
+"documento": "160529000012026NE000551",
+"ug": "160529",
+"data": "16/12/2026",
+"valor": 315.0,
+"valor_emitido": 315.0,
+"modalidade": "07"
+},
+{
 "documento": "167285000012026NE000001",
 "ug": "167285",
 "data": "12/02/2026",
@@ -13714,7 +13738,7 @@
 "documento": "167529000012026NE000098",
 "ug": "167529",
 "data": "27/03/2026",
-"valor": 960.0,
+"valor": 0.0,
 "valor_emitido": 960.0,
 "modalidade": "12"
 },
@@ -16861,6 +16885,14 @@
 "valor": 1039.4,
 "valor_emitido": 1039.4,
 "modalidade": "08"
+},
+{
+"documento": "167529000012026NE000492",
+"ug": "167529",
+"data": "16/12/2026",
+"valor": 1068.0,
+"valor_emitido": 1068.0,
+"modalidade": "06"
 }
 ]
 }
