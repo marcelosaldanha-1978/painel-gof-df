@@ -94,3 +94,50 @@ def test_portal_main_com_chave_recusada_retorna_1_e_nao_grava(monkeypatch, tmp_p
     assert gpo.main(["--saida", str(tmp_path / "portal"), "--desde", "2026-12-14", "--ate", "2026-12-15"]) == 1
     assert "chave recusada" in capsys.readouterr().out
     assert not (tmp_path / "portal" / "extrato_portal.json").exists()
+
+
+# ---------------------------------------------------------------- reforco por COMPORTAMENTO (16/12/2026)
+# Estes testes nao citam a classe nova: falham no codigo antigo pelo que ele FAZ (centenas de requisicoes contra uma chave
+# recusada) e travam o que NAO pode mudar (503 e 429 seguem virando falha de par, sem interromper a coleta).
+def _resp(codigo):
+    class R:
+        status_code = codigo
+
+        def json(self):
+            return []
+    return R()
+
+
+def test_portal_chave_recusada_gasta_uma_requisicao_so_ate_o_main(monkeypatch, tmp_path, capsys):
+    import gof_portal as gpo
+    import requests
+    chamadas = []
+    monkeypatch.setenv("PORTAL_TRANSPARENCIA_API_KEY", "chave-ficticia-de-teste")
+    monkeypatch.setattr(tr, "PAUSA", 0)
+    monkeypatch.setattr(tr.time, "sleep", lambda s: None)
+    monkeypatch.setattr(requests, "get", lambda *a, **k: chamadas.append(1) or _resp(401))
+    saida = tmp_path / "portal"
+    assert gpo.main(["--saida", str(saida), "--desde", "2026-12-14", "--ate", "2026-12-15"]) == 1
+    assert len(chamadas) == 1, "chave recusada: nem os demais pares nem a segunda tentativa podem consultar o Portal"
+    assert not (saida / "extrato_portal.json").exists()
+    assert "PORTAL:" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("codigo", [503, 429])
+def test_portal_erro_nao_401_segue_virando_falha_de_par_sem_interromper(monkeypatch, codigo):
+    import datetime as dt
+
+    import requests
+    chamadas = []
+    ug_ruim = next(iter(tr.UGS))
+
+    def _get(*a, **k):
+        chamadas.append(k["params"]["unidadeGestora"])
+        return _resp(codigo) if k["params"]["unidadeGestora"] == ug_ruim else _resp(200)
+    monkeypatch.setenv("PORTAL_TRANSPARENCIA_API_KEY", "chave-ficticia-de-teste")
+    monkeypatch.setattr(tr, "PAUSA", 0)
+    monkeypatch.setattr(tr.time, "sleep", lambda s: None)
+    monkeypatch.setattr(requests, "get", _get)
+    regs, falhas = tr.coletar(dt.date(2026, 12, 14), dt.date(2026, 12, 14))  # 1 dia util: a coleta nao pode parar na UG que falhou
+    assert [f["ug"] for f in falhas] == [ug_ruim]
+    assert set(chamadas) == set(tr.UGS), "as demais UG precisam ter sido consultadas"
