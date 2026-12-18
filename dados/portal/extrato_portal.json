@@ -1,7 +1,7 @@
 {
 "versao": 1,
-"data_execucao": "2026-12-15",
-"origem": "Portal da Transparência, API despesas/documentos fase 1, coleta de 2026-12-03 a 2026-12-17 em 2026-12-17",
+"data_execucao": "2026-12-16",
+"origem": "Portal da Transparência, API despesas/documentos fase 1, coleta de 2026-12-04 a 2026-12-18 em 2026-12-18",
 "campos": [
 "documento",
 "ug",
@@ -1812,13 +1812,6 @@
 "modalidade": ""
 },
 {
-"documento": "160285000012026NE000410",
-"ug": "160285",
-"data": "15/12/2026",
-"valor": 9950.0,
-"modalidade": ""
-},
-{
 "documento": "160336000012026NE000469",
 "ug": "160336",
 "data": "15/12/2026",
@@ -1845,17 +1838,45 @@
 "data": "15/12/2026",
 "valor": 1039.4,
 "modalidade": ""
+},
+{
+"documento": "160285000012026NE000411",
+"ug": "160285",
+"data": "16/12/2026",
+"valor": 9960.0,
+"modalidade": ""
+},
+{
+"documento": "160336000012026NE000471",
+"ug": "160336",
+"data": "16/12/2026",
+"valor": 26120105.05,
+"modalidade": ""
+},
+{
+"documento": "160529000012026NE000551",
+"ug": "160529",
+"data": "16/12/2026",
+"valor": 315.0,
+"modalidade": ""
+},
+{
+"documento": "167529000012026NE000492",
+"ug": "167529",
+"data": "16/12/2026",
+"valor": 1068.0,
+"modalidade": ""
 }
 ],
 "meta": {
 "janela": [
-"2026-12-03",
-"2026-12-17"
+"2026-12-04",
+"2026-12-18"
 ],
-"ne_na_janela": 82,
-"ne_zero_retiradas": 24,
+"ne_na_janela": 85,
+"ne_zero_retiradas": 26,
 "ne_fora_da_janela_mantidas": 173,
 "pares_falhos": [],
-"coletado_em": "2026-12-17T19:57:29"
+"coletado_em": "2026-12-18T08:17:21"
 }
 }

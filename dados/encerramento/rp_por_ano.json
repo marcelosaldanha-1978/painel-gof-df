@@ -23,14 +23,14 @@
    "bloqueio": "2026-06-30",
    "cancelamento": "2027-12-31",
    "inscrito": 85911269.09,
-   "liquidado": 49025583.15,
+   "liquidado": 50033659.85,
    "cancelado": 0.0,
-   "a_liquidar": 36885685.94,
+   "a_liquidar": 35877609.24,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 57.07
+   "indice": 58.24
   },
   {
    "omds": "DF",
@@ -39,9 +39,9 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 133112192.12,
-   "liquidado": 1865695.16,
+   "liquidado": 1866105.16,
    "cancelado": 0.0,
-   "a_liquidar": 131246496.96,
+   "a_liquidar": 131246086.96,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
@@ -87,14 +87,14 @@
    "bloqueio": "2025-06-30",
    "cancelamento": "2026-12-31",
    "inscrito": 1461917.09,
-   "liquidado": 1136285.48,
+   "liquidado": 1136513.32,
    "cancelado": 324870.0,
-   "a_liquidar": 761.61,
+   "a_liquidar": 533.77,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 99.95
+   "indice": 99.96
   },
   {
    "omds": "AGR",
@@ -217,14 +217,14 @@
    "bloqueio": "2026-06-30",
    "cancelamento": "2027-12-31",
    "inscrito": 85911269.09,
-   "liquidado": 49025583.15,
+   "liquidado": 50033659.85,
    "cancelado": 0.0,
-   "a_liquidar": 36885685.94,
+   "a_liquidar": 35877609.24,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 57.07
+   "indice": 58.24
   },
   {
    "omds": "DF",
@@ -233,9 +233,9 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 133112192.12,
-   "liquidado": 1865695.16,
+   "liquidado": 1866105.16,
    "cancelado": 0.0,
-   "a_liquidar": 131246496.96,
+   "a_liquidar": 131246086.96,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
@@ -247,14 +247,14 @@
    "rotulo": "DF",
    "ano": "total",
    "inscrito": 221303455.84,
-   "liquidado": 53171272.94,
+   "liquidado": 54179759.64,
    "cancelado": 0.0,
-   "a_liquidar": 168132182.9,
+   "a_liquidar": 167123696.2,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 24.03
+   "indice": 24.48
   },
   {
    "omds": "AGR",
@@ -263,14 +263,14 @@
    "bloqueio": "2025-06-30",
    "cancelamento": "2026-12-31",
    "inscrito": 1461917.09,
-   "liquidado": 1136285.48,
+   "liquidado": 1136513.32,
    "cancelado": 324870.0,
-   "a_liquidar": 761.61,
+   "a_liquidar": 533.77,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 99.95
+   "indice": 99.96
   },
   {
    "omds": "AGR",
@@ -309,9 +309,9 @@
    "rotulo": "AGR",
    "ano": "total",
    "inscrito": 34639889.49,
-   "liquidado": 27260694.8,
+   "liquidado": 27260922.64,
    "cancelado": 357718.36,
-   "a_liquidar": 7021476.33,
+   "a_liquidar": 7021248.49,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
@@ -370,7 +370,7 @@
    "omds": "AGR",
    "ug": "167285",
    "ano": 2023,
-   "saldo": 761.61,
+   "saldo": 533.77,
    "evento": "cancelamento",
    "data": "2026-12-31",
    "texto": "RPNP de 2023 com saldo: liquidar até 30/12 (até 29/12 para pagar ainda em 2026; Portaria 399, ev. 26 e 27). O que restar é cancelado em 31/12/2026 (Dec. 93.872, art. 68, § 7º) e a UGE justifica à UGR (Dtz 6.b.1)"
@@ -399,9 +399,9 @@
    "ne": "160336000012024NE000125",
    "ano": 2024,
    "favorecido": "CONSORCIO FORCA TERRESTRE",
-   "a_liquidar": 23330988.42,
+   "a_liquidar": 22322911.72,
    "inscrito": 25318620.69,
-   "liquidado": 1987632.27,
+   "liquidado": 2995708.97,
    "cancelado": 0.0,
    "bloqueado": 0.0,
    "em_liquidacao": 0.0,
@@ -1290,22 +1290,6 @@
    "modalidade": "12 · PREGAO"
   },
   {
-   "omds": "DF",
-   "ug": "160336",
-   "ne": "160336000012025NE000420",
-   "ano": 2025,
-   "favorecido": "W P SISTEMAS REPROGRAFICOS E IMPRESSAO LTDA",
-   "a_liquidar": 1179.07,
-   "inscrito": 5689.07,
-   "liquidado": 4510.0,
-   "cancelado": 0.0,
-   "bloqueado": 0.0,
-   "em_liquidacao": 0.0,
-   "objeto": "33.90.40.16 OUTSOURCING DE IMPRESSAO. REF TERMO ADITIVO 01/2025 DO CONTRATO Nº 06/2024. CONF DIEX SIMPLIFICADO Nº 1533 OD/DIRECAO, DE 28OUT25. UASG 168008. PR 90014/2024. PARTICIPANTE. 2025NC010761 DGO, DE 12JUN25 E 2025NC016456 DGO, DE 11AGO25.",
-   "chave": "16800805000062024 - UASG MINUTA: 160336",
-   "modalidade": "12 · PREGAO"
-  },
-  {
    "omds": "AGR",
    "ug": "160285",
    "ne": "160285000012024NE000057",
@@ -1370,20 +1354,20 @@
    "modalidade": "12 · PREGAO"
   },
   {
-   "omds": "AGR",
-   "ug": "167285",
-   "ne": "167285000012023NE000007",
-   "ano": 2023,
-   "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
-   "a_liquidar": 761.61,
-   "inscrito": 2540.53,
-   "liquidado": 1778.92,
+   "omds": "DF",
+   "ug": "160336",
+   "ne": "160336000012025NE000420",
+   "ano": 2025,
+   "favorecido": "W P SISTEMAS REPROGRAFICOS E IMPRESSAO LTDA",
+   "a_liquidar": 769.07,
+   "inscrito": 5689.07,
+   "liquidado": 4920.0,
    "cancelado": 0.0,
    "bloqueado": 0.0,
    "em_liquidacao": 0.0,
-   "objeto": "2023NC000337 DE 10FEV23/FEX 39/ ATENDER AQUISICAO SERVICOS DE APOIO ADMINISTRATIVO. CONFORME DIEX Nº 236-SECCOMPRAS/DA/SUBDIR, DE 09 FEV 23.SI 47:SERVICOS DE COMUNICACAO EM GERAL.INEXIGIBILIDADE N° 02/2022.CONTRATO N° 99914/2022-AGR.PDR CONF NR NE FEV2023.",
-   "chave": "16028507999142022 - UASG MINUTA: 160285",
-   "modalidade": "07 · INEXIGIBILIDADE"
+   "objeto": "33.90.40.16 OUTSOURCING DE IMPRESSAO. REF TERMO ADITIVO 01/2025 DO CONTRATO Nº 06/2024. CONF DIEX SIMPLIFICADO Nº 1533 OD/DIRECAO, DE 28OUT25. UASG 168008. PR 90014/2024. PARTICIPANTE. 2025NC010761 DGO, DE 12JUN25 E 2025NC016456 DGO, DE 11AGO25.",
+   "chave": "16800805000062024 - UASG MINUTA: 160336",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "DF",
@@ -1416,6 +1400,22 @@
    "objeto": "DESP CONCESSIONARIA - 2025NC015647 DE 11AGO25/ CONF DIEX 04/2025 DE 14AGO25 - FISCAL DE CONTRATO - CONTRATO 0004/2023 - 160529 - UG",
    "chave": "20105705000042023 - UASG MINUTA: 160529",
    "modalidade": "12 · PREGAO"
+  },
+  {
+   "omds": "AGR",
+   "ug": "167285",
+   "ne": "167285000012023NE000007",
+   "ano": 2023,
+   "favorecido": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
+   "a_liquidar": 533.77,
+   "inscrito": 2540.53,
+   "liquidado": 2006.76,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2023NC000337 DE 10FEV23/FEX 39/ ATENDER AQUISICAO SERVICOS DE APOIO ADMINISTRATIVO. CONFORME DIEX Nº 236-SECCOMPRAS/DA/SUBDIR, DE 09 FEV 23.SI 47:SERVICOS DE COMUNICACAO EM GERAL.INEXIGIBILIDADE N° 02/2022.CONTRATO N° 99914/2022-AGR.PDR CONF NR NE FEV2023.",
+   "chave": "16028507999142022 - UASG MINUTA: 160285",
+   "modalidade": "07 · INEXIGIBILIDADE"
   },
   {
    "omds": "AGSP",
@@ -1482,10 +1482,10 @@
    "modalidade": "12 · PREGAO"
   }
  ],
- "data_dado": "2026-12-16",
+ "data_dado": "2026-12-17",
  "avisos": {},
  "nes": 515,
  "conferencia": "Σ 631100000 por NE = item 43 da régua em todas as UG; Σ531 = Σ631 em cada NE",
  "criterio_indice": "(liquidado + cancelado) ÷ (inscrito + reinscrito), Diretriz 26-27",
- "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-17_rpnp_por_ne.csv (assinatura do TG via ponte))"
+ "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-18_rpnp_por_ne.csv (assinatura do TG via ponte))"
 }

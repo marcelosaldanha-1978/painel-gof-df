@@ -1,18 +1,18 @@
 {
 "versao": 2,
-"data_execucao": "2026-12-16",
+"data_execucao": "2026-12-17",
 "origem": [
 {
-"arquivo": "2026-12-17_emissao_sem_pessoa.tsv (assinatura do TG via ponte)",
-"sha256": "a16374dcb7b716076ffd113346eb6f56ab6cd4b6df81a8880e0ea63435267783"
+"arquivo": "2026-12-18_emissao_sem_pessoa.tsv (assinatura do TG via ponte)",
+"sha256": "a95beb13a0d8eb610ae76ee6eafbfb84110d3a7d359e968f949154e73de86f5e"
 },
 {
-"arquivo": "2026-12-17_info_complementar.tsv (assinatura do TG via ponte)",
-"sha256": "3dd59d531c0102bf4e0aab1c3e3baad1214d1f12dc8466ce869c94a7eea06d77"
+"arquivo": "2026-12-18_info_complementar.tsv (assinatura do TG via ponte)",
+"sha256": "4d48535303df6db88b24534164a0840850f78e0b1455bfda7d14013e068804fc"
 }
 ],
 "base": "liquido_6229201",
-"total_item23": 281868003.97,
+"total_item23": 282708794.15,
 "campos": [
 "documento",
 "ug",
@@ -2762,7 +2762,7 @@
 "documento": "160285000012026NE000343",
 "ug": "160285",
 "data": "11/11/2026",
-"valor": 7056.62,
+"valor": 0.0,
 "valor_emitido": 242934.83,
 "modalidade": "07"
 },
@@ -3282,7 +3282,7 @@
 "documento": "160285000012026NE000408",
 "ug": "160285",
 "data": "10/12/2026",
-"valor": 123648.0,
+"valor": 0.0,
 "valor_emitido": 123647.95,
 "modalidade": "07"
 },
@@ -3309,6 +3309,46 @@
 "valor": 9960.0,
 "valor_emitido": 9960.0,
 "modalidade": "06"
+},
+{
+"documento": "160285000012026NE000412",
+"ug": "160285",
+"data": "17/12/2026",
+"valor": 6560.0,
+"valor_emitido": 6560.0,
+"modalidade": "12"
+},
+{
+"documento": "160285000012026NE000413",
+"ug": "160285",
+"data": "17/12/2026",
+"valor": 460.0,
+"valor_emitido": 460.0,
+"modalidade": "12"
+},
+{
+"documento": "160285000012026NE000414",
+"ug": "160285",
+"data": "17/12/2026",
+"valor": 23.4,
+"valor_emitido": 23.4,
+"modalidade": "12"
+},
+{
+"documento": "160285000012026NE000415",
+"ug": "160285",
+"data": "17/12/2026",
+"valor": 13.2,
+"valor_emitido": 13.2,
+"modalidade": "12"
+},
+{
+"documento": "160285000012026NE000416",
+"ug": "160285",
+"data": "17/12/2026",
+"valor": 123648.0,
+"valor_emitido": 123647.95,
+"modalidade": "07"
 },
 {
 "documento": "160336000012026NE000001",
@@ -4018,7 +4058,7 @@
 "documento": "160336000012026NE000089",
 "ug": "160336",
 "data": "12/03/2026",
-"valor": 1662.5,
+"valor": 0.0,
 "valor_emitido": 5712.5,
 "modalidade": "08"
 },
@@ -4026,7 +4066,7 @@
 "documento": "160336000012026NE000090",
 "ug": "160336",
 "data": "12/03/2026",
-"valor": 3825.82,
+"valor": 3664.12,
 "valor_emitido": 8000.0,
 "modalidade": "12"
 },
@@ -5042,7 +5082,7 @@
 "documento": "160336000012026NE000217",
 "ug": "160336",
 "data": "17/06/2026",
-"valor": 350.0,
+"valor": 0.0,
 "valor_emitido": 350.0,
 "modalidade": "06"
 },
@@ -5266,7 +5306,7 @@
 "documento": "160336000012026NE000245",
 "ug": "160336",
 "data": "10/07/2026",
-"valor": 715.0,
+"valor": 0.0,
 "valor_emitido": 9095.0,
 "modalidade": "08"
 },
@@ -5282,7 +5322,7 @@
 "documento": "160336000012026NE000247",
 "ug": "160336",
 "data": "10/07/2026",
-"valor": 1980.54,
+"valor": 1832.06,
 "valor_emitido": 7059.39,
 "modalidade": "12"
 },
@@ -5306,7 +5346,7 @@
 "documento": "160336000012026NE000250",
 "ug": "160336",
 "data": "13/07/2026",
-"valor": 634.92,
+"valor": 0.0,
 "valor_emitido": 7500.0,
 "modalidade": "12"
 },
@@ -6314,7 +6354,7 @@
 "documento": "160336000012026NE000376",
 "ug": "160336",
 "data": "26/10/2026",
-"valor": 3760.0,
+"valor": 1880.0,
 "valor_emitido": 3665.0,
 "modalidade": "08"
 },
@@ -6458,7 +6498,7 @@
 "documento": "160336000012026NE000394",
 "ug": "160336",
 "data": "29/10/2026",
-"valor": 7500.0,
+"valor": 0.0,
 "valor_emitido": 7500.0,
 "modalidade": "12"
 },
@@ -6634,7 +6674,7 @@
 "documento": "160336000012026NE000416",
 "ug": "160336",
 "data": "17/11/2026",
-"valor": 413.15,
+"valor": 368.0,
 "valor_emitido": 413.15,
 "modalidade": "07"
 },
@@ -6658,7 +6698,7 @@
 "documento": "160336000012026NE000419",
 "ug": "160336",
 "data": "19/11/2026",
-"valor": 5750.0,
+"valor": 4705.0,
 "valor_emitido": 5750.0,
 "modalidade": "08"
 },
@@ -6666,7 +6706,7 @@
 "documento": "160336000012026NE000420",
 "ug": "160336",
 "data": "19/11/2026",
-"valor": 14000.0,
+"valor": 13297.68,
 "valor_emitido": 14000.0,
 "modalidade": "12"
 },
@@ -6778,7 +6818,7 @@
 "documento": "160336000012026NE000434",
 "ug": "160336",
 "data": "26/11/2026",
-"valor": 5361.48,
+"valor": 0.0,
 "valor_emitido": 5361.48,
 "modalidade": "12"
 },
@@ -6794,7 +6834,7 @@
 "documento": "160336000012026NE000436",
 "ug": "160336",
 "data": "26/11/2026",
-"valor": 7500.0,
+"valor": 7178.34,
 "valor_emitido": 7178.34,
 "modalidade": "12"
 },
@@ -6906,7 +6946,7 @@
 "documento": "160336000012026NE000450",
 "ug": "160336",
 "data": "30/11/2026",
-"valor": 900.0,
+"valor": 0.0,
 "valor_emitido": 900.0,
 "modalidade": "08"
 },
@@ -6914,7 +6954,7 @@
 "documento": "160336000012026NE000451",
 "ug": "160336",
 "data": "30/11/2026",
-"valor": 5600.0,
+"valor": 0.0,
 "valor_emitido": 5600.0,
 "modalidade": "12"
 },
@@ -7077,6 +7117,38 @@
 "valor": 26120105.05,
 "valor_emitido": 26120105.05,
 "modalidade": "07"
+},
+{
+"documento": "160336000012026NE000472",
+"ug": "160336",
+"data": "17/12/2026",
+"valor": 0.0,
+"valor_emitido": 350.0,
+"modalidade": "06"
+},
+{
+"documento": "160336000012026NE000473",
+"ug": "160336",
+"data": "17/12/2026",
+"valor": 940.0,
+"valor_emitido": 940.0,
+"modalidade": "12"
+},
+{
+"documento": "160336000012026NE000474",
+"ug": "160336",
+"data": "17/12/2026",
+"valor": 831808.7,
+"valor_emitido": 831799.4,
+"modalidade": "06"
+},
+{
+"documento": "160336000012026NE000475",
+"ug": "160336",
+"data": "17/12/2026",
+"valor": 4799.0,
+"valor_emitido": 4795.78,
+"modalidade": "06"
 },
 {
 "documento": "160529000012026NE000001",
@@ -10954,7 +11026,7 @@
 "documento": "160529000012026NE000485",
 "ug": "160529",
 "data": "04/11/2026",
-"valor": 4806.0,
+"valor": 4805.96,
 "valor_emitido": 4806.0,
 "modalidade": "12"
 },
@@ -11485,6 +11557,22 @@
 "valor": 315.0,
 "valor_emitido": 315.0,
 "modalidade": "07"
+},
+{
+"documento": "160529000012026NE000552",
+"ug": "160529",
+"data": "17/12/2026",
+"valor": 32122.72,
+"valor_emitido": 32122.72,
+"modalidade": "08"
+},
+{
+"documento": "160529000012026NE000553",
+"ug": "160529",
+"data": "17/12/2026",
+"valor": 393.36,
+"valor_emitido": 393.36,
+"modalidade": "08"
 },
 {
 "documento": "167285000012026NE000001",
@@ -12866,7 +12954,7 @@
 "documento": "167336000012026NE000072",
 "ug": "167336",
 "data": "29/10/2026",
-"valor": 1500.0,
+"valor": 900.0,
 "valor_emitido": 1500.0,
 "modalidade": "08"
 },
@@ -12874,7 +12962,7 @@
 "documento": "167336000012026NE000073",
 "ug": "167336",
 "data": "29/10/2026",
-"valor": 4000.0,
+"valor": 2354.67,
 "valor_emitido": 4000.0,
 "modalidade": "12"
 },
@@ -16874,7 +16962,7 @@
 "documento": "167529000012026NE000490",
 "ug": "167529",
 "data": "14/12/2026",
-"valor": 1039.4,
+"valor": 0.0,
 "valor_emitido": 1039.4,
 "modalidade": "08"
 },
@@ -16893,6 +16981,14 @@
 "valor": 1068.0,
 "valor_emitido": 1068.0,
 "modalidade": "06"
+},
+{
+"documento": "167529000012026NE000493",
+"ug": "167529",
+"data": "17/12/2026",
+"valor": 1039.4,
+"valor_emitido": 1039.4,
+"modalidade": "08"
 }
 ]
 }
