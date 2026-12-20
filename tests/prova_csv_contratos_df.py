@@ -66,7 +66,7 @@ JS_STATE = """(arg) => {
 }"""
 
 
-def exportar(page, ug, base_keys):
+def exportar(page, ug, base_keys, captura=None):
     # Página nova por UG: uma resposta vazia jamais reaproveita o filtro anterior.
     page.goto(URL, wait_until="domcontentloaded", timeout=25000)
     page.locator("#crudTable_info").wait_for(timeout=20000)
@@ -94,6 +94,8 @@ def exportar(page, ug, base_keys):
         page.get_by_role("button", name="CSV", exact=True).click(timeout=8000)
     payload = Path(d.value.path()).read_text(encoding="utf-8-sig")
     keys, ambiguos, sem_fim = parse_export(payload, ug, total)
+    if captura is not None:
+        captura[ug] = list(csv.DictReader(io.StringIO(payload, newline=""), strict=True))
     ausentes = len(base_keys - keys)
     return {"ug": ug, "situacao": "csv_integro_no_recorte", "linhas": total,
             "referencia": len(base_keys), "da_referencia_encontrados": len(base_keys & keys),
