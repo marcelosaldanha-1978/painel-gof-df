@@ -1,0 +1,35 @@
+name: DF Recuperacao com CSV real (sem publicar)
+on:
+  push:
+    branches: [dot/df-prova-csv-nuvem]
+    paths:
+      - .github/workflows/prova-recuperacao-csv-real-df.yml
+      - tests/prova_recuperacao_csv_real_df.py
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.14'
+      - name: Instalar navegador de teste
+        run: |
+          python -m pip install 'playwright>=1.50,<2'
+          python -m playwright install --with-deps chromium
+      - run: python tests/prova_recuperacao_csv_real_df.py guardar
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: estado-minimo-df-${{ github.run_id }}
+          path: ${{ runner.temp }}/gof-df-real/estado.json
+          if-no-files-found: error
+          retention-days: 3
+      - name: Verificar que a base oficial ficou intacta
+        if: always()
+        run: git diff --exit-code -- dados
