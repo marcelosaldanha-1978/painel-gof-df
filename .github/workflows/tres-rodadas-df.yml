@@ -1,0 +1,71 @@
+name: Salvaguarda DF - tres rodadas sem publicar
+on:
+  push:
+    branches: [dot/df-tres-rodadas-salvaguarda]
+    paths: [tests/rodada_programada_df.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: df-tres-rodadas-salvaguarda
+  cancel-in-progress: false
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.14'
+      - id: cfg
+        name: Ler rodada isolada
+        run: |
+          python - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          c = json.loads(Path('tests/rodada_programada_df.json').read_text())
+          n = c['etapa']
+          old = c.get('run_anterior')
+          assert n in (1, 2, 3)
+          assert (n == 1 and old is None) or (n > 1 and isinstance(old, str) and re.fullmatch(r'[0-9]+', old))
+          assert not old or old != os.environ['GITHUB_RUN_ID']
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write(f'etapa={n}\nrun_anterior={old or ""}\n')
+          PY
+      - name: Preparar navegador nas rodadas com coleta real
+        if: steps.cfg.outputs.etapa != '3'
+        run: |
+          python -m pip install 'playwright>=1.50,<2'
+          python -m playwright install --with-deps chromium
+      - name: Instalar dependência de importação da prova
+        if: steps.cfg.outputs.etapa == '3'
+        run: python -m pip install 'playwright>=1.50,<2'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: steps.cfg.outputs.etapa != '1'
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.cfg.outputs.run_anterior }}
+          name: df-evidencia-${{ steps.cfg.outputs.run_anterior }}
+          path: ${{ runner.temp }}/gof-df-real
+      - name: Executar rodada de teste
+        run: python tests/tres_rodadas_df.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.cfg.outputs.etapa == '1'
+        with:
+          name: df-evidencia-${{ github.run_id }}
+          path: ${{ runner.temp }}/gof-df-real/estado.json
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.cfg.outputs.etapa == '2'
+        with:
+          name: df-evidencia-${{ github.run_id }}
+          path: ${{ runner.temp }}/gof-df-real/resultado.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Confirmar que dados e motor oficiais não mudaram
+        if: always()
+        run: git diff --exit-code -- dados motor
