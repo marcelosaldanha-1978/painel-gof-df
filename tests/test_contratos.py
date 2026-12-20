@@ -124,3 +124,61 @@ def test_falha_repetida_preserva_a_data_da_ultima_coleta_boa():
     assert x["coleta"] == dia1["data_coleta"] and len(dia3["ressalvas"]) == 1
     volta = C.manter_anterior(_coleta(), dia3)  # a API voltou: some a ressalva e o campo
     assert volta["ressalvas"] == [] and all("coleta" not in o for o in volta["por_omds"])
+
+
+def test_consulta_as_seis_ugs_da_df_e_deduplica_por_id():
+    chamadas = []
+
+    def ler(ug):
+        chamadas.append(ug)
+        if ug in ("160336", "167336"):
+            comum = dict(reg("3/2026", "2027-12-31"), id=10)
+            if ug == "167336":
+                return [comum, dict(reg("4/2026", "2027-12-31"), id=11)]
+            return [comum]
+        return []
+
+    r = C.montar(HOJE, ler=ler)
+    assert chamadas == ["160336", "167336", "160285", "167285", "160529", "167529"]
+    df = r["por_omds"][0]
+    assert df["ugs_consultadas"] == ["160336", "167336"]
+    assert df["quantidade"] == 2 and df["teto_total"] == 2000
+    assert [c["ugs_api"] for c in df["contratos"]] == [["160336", "167336"], ["167336"]]
+
+
+def test_falha_da_167_nao_substitui_o_snapshot_da_unidade():
+    anterior = _coleta()
+    parcial = _coleta(falha_ug="167336")
+    assert parcial["por_omds"][0]["indisponivel"]
+    assert not parcial["por_omds"][1]["indisponivel"]
+    df = C.manter_anterior(parcial, anterior)["por_omds"][0]
+    assert df["contratos"] == anterior["por_omds"][0]["contratos"]
+    assert df["coleta"] == anterior["data_coleta"]
+    assert df["ugs_falha_na_tentativa"] == ["167336"]
+
+
+def test_mesmo_id_com_valor_divergente_nao_escolhe_nem_soma():
+    def ler(ug):
+        valor = "1.000,00" if ug == "160336" else "2.000,00"
+        return [dict(reg("3/2026", "2027-12-31", valor=valor), id=10)] if ug.endswith("336") else []
+
+    r = C.montar(HOJE, ler=ler)
+    assert r["por_omds"][0]["indisponivel"]
+    assert "registros divergentes" in r["ressalvas"][0]
+
+
+def test_mesmo_numero_com_ids_distintos_nao_aglutina():
+    def ler(ug):
+        return [dict(reg("3/2026", "2027-12-31"), id=int(ug))] if ug.endswith("336") else []
+
+    r = C.montar(HOJE, ler=ler)
+    assert r["por_omds"][0]["quantidade"] == 2
+
+
+def test_validacao_final_bloqueia_id_repetido_entre_unidades():
+    a = {"ug": "160336", "contratos": [{"id_api": 9}]}
+    b = {"ug": "160285", "coleta": "2026-12-09", "contratos": [{"id_api": "9"}]}
+    with pytest.raises(ValueError, match="ID de contrato repetido"):
+        C.validar_ids_unicos({"por_omds": [a, b]})
+    b["contratos"] = [{"id_api": 10}]
+    C.validar_ids_unicos({"por_omds": [a, b]})

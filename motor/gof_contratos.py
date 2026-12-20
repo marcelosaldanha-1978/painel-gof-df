@@ -2,7 +2,7 @@
 """
 gof_contratos.py (v0.1, 24nov2026) — CONTRATOS VIGENTES por OMDS (bloco `contratos`).
 
-Fonte: API pública do Contratos.gov.br, `/contrato/ug/{ug}` (sem login), pela UG 160 de cada OMDS do config.
+Fonte: API pública do Contratos.gov.br, `/contrato/ug/{ug}` (sem login), pelas UGs 160 e 167 de cada OMDS do config, quando cadastradas.
 Usa `http()` (repetição e espera em HTTP 429, cache opcional, TLS ajustado) e `num()` de gof_http.py.
 
 Regras (especificação P-003 do PAINEL GOF DF):
@@ -186,6 +186,33 @@ def coletar_hist(id_api):
     return cap.http(cap.CTR + "/contrato/%s/historico" % id_api, tentativas=TENTATIVAS)
 
 
+def coletar_omds(ugs, ler, hoje, pessoais):
+    """Consulta cada UG e consolida por ID; uma falha impede substituir a coleta da OMDS."""
+    registros, falhas = {}, {}
+    for ug in ugs:
+        try:
+            atuais = vigentes(ler(ug), hoje, pessoais=pessoais)
+        except (RuntimeError, OSError, ValueError, TypeError, AttributeError) as erro:
+            falhas[ug] = str(erro)[-80:]
+            continue
+        for c in atuais:
+            ident = c["id_api"]
+            # Sem ID, só deduplicamos cópias iguais. Mesmo número sem ID e dados
+            # divergentes não autoriza escolher uma versão ou somar as duas.
+            chave = ("id", str(ident)) if ident not in (None, "") else ("numero", c["numero"])
+            anterior = registros.get(chave)
+            if anterior is None:
+                registros[chave] = (c, [ug])
+                continue
+            outro, fontes = anterior
+            if {k: v for k, v in outro.items() if k != "id_api"} != {k: v for k, v in c.items() if k != "id_api"}:
+                falhas[ug] = "registros divergentes para o mesmo contrato"
+            elif ug not in fontes:
+                fontes.append(ug)
+    saida = [dict(c, ugs_api=fontes) for c, fontes in registros.values()]
+    return sorted(saida, key=lambda c: (c["vigencia_fim"], c["numero"] or "")), falhas
+
+
 def montar(hoje, ler=coletar, config=None, ler_resp=None, ler_hist=None):
     """-> dict de contratos.json; `ler(ug)` devolve a lista da API (trocável nos testes).
     Responsáveis (gestor e fiscais, sem CPF) só com o favorecido liberado no config; `ler_resp(id)` trocável nos testes."""
@@ -198,12 +225,13 @@ def montar(hoje, ler=coletar, config=None, ler_resp=None, ler_hist=None):
         ler_resp = None
     por_omds, ressalvas = [], []
     for o in cfg.omds(config):
-        base = {"omds": o["chave"], "rotulo": o["rotulo"], "ug": o["ug160"]}
-        try:
-            cs = vigentes(ler(o["ug160"]), hoje, pessoais=cfg.dados_pessoais(config))
-        except (RuntimeError, OSError, ValueError, TypeError, AttributeError) as e:
-            por_omds.append(dict(base, indisponivel=True, contratos=[]))
-            ressalvas.append("%s: API do Contratos.gov.br não respondeu (%s)" % (o["rotulo"], str(e)[-80:]))
+        ugs = list(dict.fromkeys(ug for ug in (o["ug160"], o.get("ug167")) if ug))
+        base = {"omds": o["chave"], "rotulo": o["rotulo"], "ug": o["ug160"], "ugs_consultadas": ugs}
+        cs, falhas_ug = coletar_omds(ugs, ler, hoje, cfg.dados_pessoais(config))
+        if falhas_ug:
+            por_omds.append(dict(base, indisponivel=True, contratos=[], ugs_com_falha=list(falhas_ug)))
+            detalhe = "; ".join(f"UG {ug}: {erro}" for ug, erro in falhas_ug.items())
+            ressalvas.append("%s: API do Contratos.gov.br não respondeu (%s)" % (o["rotulo"], detalhe))
             continue
         if ler_resp:
             falhas = 0
@@ -217,6 +245,7 @@ def montar(hoje, ler=coletar, config=None, ler_resp=None, ler_hist=None):
         falhas = 0
         for c in cs:
             api = c.pop("_api")
+            ug_regra = c["ugs_api"][0]
             hist = []
             if ler_hist:
                 try:
@@ -225,9 +254,9 @@ def montar(hoje, ler=coletar, config=None, ler_resp=None, ler_hist=None):
                     falhas += 1
             try:
                 c["vigencia"] = vig.enquadrar(api, hist, hoje,
-                                              (tab.get("por_ug") or {}).get(str(o["ug160"]), {}).get(c["numero"]),
-                                              (tab.get("conferir") or {}).get("%s:%s" % (o["ug160"], c["numero"])),
-                                              (tab.get("regime_conferido") or {}).get(vig.chave_regime(o["ug160"], api)))
+                                              (tab.get("por_ug") or {}).get(str(ug_regra), {}).get(c["numero"]),
+                                              (tab.get("conferir") or {}).get("%s:%s" % (ug_regra, c["numero"])),
+                                              (tab.get("regime_conferido") or {}).get(vig.chave_regime(ug_regra, api)))
             except (ValueError, TypeError) as e:
                 ressalvas.append("%s: enquadramento do contrato %s falhou (%s)" % (o["rotulo"], c["numero"], str(e)[-60:]))
         if falhas:
@@ -241,7 +270,7 @@ def montar(hoje, ler=coletar, config=None, ler_resp=None, ler_hist=None):
     if por_omds and all(x["indisponivel"] for x in por_omds):
         raise RuntimeError("API do Contratos.gov.br indisponível para todas as OMDS: " + " | ".join(ressalvas))
     return {"data_coleta": hoje.isoformat(), "por_omds": por_omds, "ressalvas": ressalvas,
-            "fonte": "API pública do Contratos.gov.br (/contrato/ug/{ug}), UG 160 de cada OMDS",
+            "fonte": "API pública do Contratos.gov.br (/contrato/ug/{ug}), UGs 160 e 167 cadastradas de cada OMDS",
             "regra": "vigente = fim da vigência na data da coleta ou depois; valor global como teto do instrumento; "
                      + ("com fornecedor e documento (CPF %s); " % cfg.dados_pessoais(config)["cpf"]
                         if cfg.dados_pessoais(config)["favorecido"] else "sem fornecedor nem CNPJ; ")
@@ -259,13 +288,26 @@ def manter_anterior(novo, anterior):
         if not (x.get("indisponivel") and a and a.get("ug") == x.get("ug")):
             continue
         coleta = a.get("coleta") or (anterior or {}).get("data_coleta")
-        novo["por_omds"][i] = dict(a, coleta=coleta)
+        novo["por_omds"][i] = dict(a, coleta=coleta, ugs_falha_na_tentativa=x.get("ugs_com_falha", []))
         rot = x.get("rotulo") or x["omds"]
         novo["ressalvas"] = [r for r in novo["ressalvas"] if not r.startswith("%s: API do Contratos.gov.br não respondeu" % rot)]
         d = "/".join(reversed(str(coleta or "").split("-"))) or "data não registrada"
         novo["ressalvas"].append("%s: a API do Contratos.gov.br não respondeu nesta coleta; mantidos os %d contrato(s) "
                                  "da coleta de %s (prazos contados naquela data)" % (rot, len(a.get("contratos") or []), d))
     return novo
+
+
+def validar_ids_unicos(colecao):
+    """Valida também a combinação de coletas novas com snapshots preservados."""
+    vistos = set()
+    for o in colecao["por_omds"]:
+        for c in o.get("contratos", []):
+            ident = c.get("id_api")
+            if ident in (None, ""):
+                continue
+            if str(ident) in vistos:
+                raise ValueError("ID de contrato repetido na coleção final; UGs precisam de conferência")
+            vistos.add(str(ident))
 
 
 def main(argv=None):
@@ -294,6 +336,11 @@ def main(argv=None):
             r = manter_anterior(r, json.loads(saida.read_text(encoding="utf-8")))
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
             print("CONTRATOS: coleta anterior ilegível (%s); segue só a de hoje" % e)
+    try:
+        validar_ids_unicos(r)
+    except ValueError as e:
+        print("CONTRATOS: falhou (%s); arquivo vigente mantido" % e)
+        return 2
     saida.parent.mkdir(parents=True, exist_ok=True)
     saida.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
     print("CONTRATOS: %s — %d contrato(s) vigente(s), %d ressalva(s)"
