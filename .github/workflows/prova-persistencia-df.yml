@@ -1,0 +1,28 @@
+name: Prova DF persistencia isolada
+on:
+  push:
+    branches: [dot/df-prova-csv-nuvem]
+    paths:
+      - .github/workflows/prova-persistencia-df.yml
+      - tests/prova_persistencia_df.py
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 tests/prova_persistencia_df.py guardar
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: estado-sintetico-df-${{ github.run_id }}
+          path: ${{ runner.temp }}/prova-df/estado.json
+          if-no-files-found: error
+          retention-days: 3
+      - name: Confirmar que a base não mudou
+        if: always()
+        run: git diff --exit-code -- dados
