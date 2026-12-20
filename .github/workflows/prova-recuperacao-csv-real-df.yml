@@ -23,13 +23,13 @@ jobs:
         run: |
           python -m pip install 'playwright>=1.50,<2'
           python -m playwright install --with-deps chromium
-      - run: python tests/prova_recuperacao_csv_real_df.py guardar
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: estado-minimo-df-${{ github.run_id }}
-          path: ${{ runner.temp }}/gof-df-real/estado.json
-          if-no-files-found: error
-          retention-days: 3
+          name: estado-minimo-df-50690059132
+          github-token: ${{ github.token }}
+          run-id: '50690059132'
+          path: ${{ runner.temp }}/gof-df-real
+      - run: python tests/prova_recuperacao_csv_real_df.py restaurar '50690059132'
       - name: Verificar que a base oficial ficou intacta
         if: always()
         run: git diff --exit-code -- dados
