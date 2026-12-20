@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import sys
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import TimeoutError as BrowserTimeout, sync_playwright
 from contingencia_df_previa import montar, numero
 from prova_csv_contratos_df import BASE, exportar
 
@@ -34,11 +34,18 @@ def coletar(base):
         nav = p.chromium.launch(headless=True)
         for o in base["por_omds"]:
             ug = str(o["ug"])
-            ctx = nav.new_context(accept_downloads=True, locale="pt-BR")
-            try:
-                res[ug] = exportar(ctx.new_page(), ug, {numero(x["numero"]) for x in o["contratos"]}, captura=dados)
-            finally:
-                ctx.close()
+            for tentativa in (1, 2):
+                ctx = nav.new_context(accept_downloads=True, locale="pt-BR")
+                try:
+                    res[ug] = exportar(ctx.new_page(), ug, {numero(x["numero"]) for x in o["contratos"]}, captura=dados)
+                    break
+                except BrowserTimeout:
+                    dados.pop(ug, None)
+                    print(json.dumps({"ug": ug, "tentativa": tentativa, "motivo": "tempo_limite_portal"}), flush=True)
+                    if tentativa == 2:
+                        raise
+                finally:
+                    ctx.close()
             info = res[ug]
             if info["situacao"] != "csv_integro_no_recorte" or len(dados.get(ug, ())) != info["linhas"]:
                 raise RuntimeError(f"Portal não entregou CSV completo para {ug}")
