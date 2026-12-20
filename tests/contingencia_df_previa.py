@@ -48,10 +48,11 @@ def cruzar(r, e):
     )
 
 
-def montar(base, coletas, resultados, evidencias, hoje, primaria):
+def montar(base, coletas, resultados, evidencias, hoje, primaria, retencoes=None):
     if primaria not in {"http_404_simulado", "http_404"}:
         raise ValueError("a prévia não ativa a contingência sem o gatilho de falha")
     dia = date.fromisoformat(hoje)
+    retencoes = retencoes or {}
     saida = deepcopy(base)
     saida["contingencia_previa"] = {
         "sem_publicacao": True, "falha_primaria": primaria,
@@ -121,7 +122,7 @@ def montar(base, coletas, resultados, evidencias, hoje, primaria):
                 continue
             e = evidencias.get((ug, n))
             if not e or not cruzar(r, e):
-                info["pendencias"].append({"contrato": n, "motivo": "novo_sem_confirmacao_equivalente"})
+                info["pendencias"].append({"contrato": r["Número Contrato"], "motivo": retencoes.get((ug, n), "novo_sem_confirmacao_equivalente")})
                 continue
             if e["tratamento"] == "sobreposicao":
                 info["pendencias"].append({"contrato": e["numero"], "motivo": "sobreposicao_sabesp"})

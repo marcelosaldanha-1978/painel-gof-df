@@ -66,7 +66,22 @@ JS_STATE = """(arg) => {
 }"""
 
 
-def exportar(page, ug, base_keys, captura=None):
+CAMPOS_IDENTIDADE = ("Unidade Gestora Origem do Contrato", "Processo", "Objeto", "Tipo", "Situação", "Receita / Despesa")
+
+
+def ampliar_colunas(page):
+    page.get_by_role("button", name="Visibilidade da coluna").click(timeout=8000)
+    for nome in CAMPOS_IDENTIDADE:
+        link = page.get_by_role("menu").get_by_role("link", name=nome, exact=True)
+        if not link.is_visible():
+            page.get_by_role("button", name="Visibilidade da coluna").click(timeout=8000)
+        link.click(timeout=8000)
+    page.locator("#crudTable thead").get_by_text("Unidade Gestora Origem do Contrato", exact=True).first.wait_for(timeout=8000)
+    if page.get_by_role("menu").is_visible():
+        page.get_by_role("button", name="Visibilidade da coluna").click(timeout=8000)
+
+
+def exportar(page, ug, base_keys, captura=None, identidade_ampliada=False):
     # Página nova por UG: uma resposta vazia jamais reaproveita o filtro anterior.
     page.goto(URL, wait_until="domcontentloaded", timeout=25000)
     page.locator("#crudTable_info").wait_for(timeout=20000)
@@ -90,6 +105,11 @@ def exportar(page, ug, base_keys, captura=None):
     final = page.wait_for_function(JS_STATE, arg={"ug": ug, "all": True}, timeout=22000).json_value()
     if final["total"] != total:
         raise ValueError("total mudou antes da exportação")
+    if identidade_ampliada:
+        ampliar_colunas(page)
+        final = page.wait_for_function(JS_STATE, arg={"ug": ug, "all": True}, timeout=18000).json_value()
+        if final["total"] != total:
+            raise ValueError("total mudou ao habilitar identificação")
     with page.expect_download(timeout=12000) as d:
         page.get_by_role("button", name="CSV", exact=True).click(timeout=8000)
     payload = Path(d.value.path()).read_text(encoding="utf-8-sig")
