@@ -55,7 +55,7 @@ class Prova(unittest.TestCase):
         o = s["por_omds"][0]
         self.assertEqual(o["teto_total"], 328191.56)
         self.assertEqual(len(o["contratos"]), 1)
-        self.assertIn("sobreposicao_sabesp", {x["motivo"] for x in o["confirmacao_csv"]["pendencias"]})
+        self.assertIn({"contrato": "00040/2026", "motivo": "sobreposicao_sabesp"}, o["confirmacao_csv"]["pendencias"])
 
     def test_duplicado_nao_entra(self):
         self.assertEqual(roda([row(), row()], evidencia())["contingencia_previa"]["adicoes"], 0)

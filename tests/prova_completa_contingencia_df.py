@@ -106,8 +106,13 @@ def main():
             if meta["adicoes"]:
                 assert "CSV público do Contratos.gov.br + PNCP" in texto
                 assert "00003/2026" in texto or "00043/2026" in texto or "00044/2026" in texto or "00040/2025" in texto
+            rio = bloco.locator("details.ctc").filter(has_text="00040/2025")
+            if rio.count():
+                assert rio.count() == 1
+                assert "Prazo indeterminado" in rio.text_content()
+                assert "fora do teto" in rio.text_content()
             if any(q["motivo"] == "sobreposicao_sabesp" for o in meta["resumo_ugs"] for q in o["pendencias"]):
-                assert "Sobreposição em revisão" in texto and "00040/2026" in texto
+                assert "Sobreposição em revisão: 00040/2026" in texto, "aviso de sobreposição sem número canônico"
             ctx.close()
         nav.close()
     ok = all(resultados[ug].get("situacao") == "csv_integro_no_recorte" for ug in indices)

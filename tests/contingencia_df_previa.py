@@ -124,7 +124,7 @@ def montar(base, coletas, resultados, evidencias, hoje, primaria):
                 info["pendencias"].append({"contrato": n, "motivo": "novo_sem_confirmacao_equivalente"})
                 continue
             if e["tratamento"] == "sobreposicao":
-                info["pendencias"].append({"contrato": n, "motivo": "sobreposicao_sabesp"})
+                info["pendencias"].append({"contrato": e["numero"], "motivo": "sobreposicao_sabesp"})
                 continue
             if e["id_pncp"] in usados_pncp or e["id_pncp"] in ids:
                 info["pendencias"].append({"contrato": n, "motivo": "id_pncp_repetido"})
