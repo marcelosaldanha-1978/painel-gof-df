@@ -268,6 +268,56 @@ def manter_anterior(novo, anterior):
     return novo
 
 
+PREFIXO_FORA = "Contratos.gov.br fora do ar"
+
+
+def _br(iso):
+    return "/".join(reversed(str(iso or "").split("-"))) or "data não registrada"
+
+
+def envelhecer(r, hoje):
+    """Coleta velha (API fora do ar, 19/12/2026: as rotas públicas sem token deram 404 desde 10/12) não pode mostrar prazo
+    congelado nem contrato já vencido. Em cada OMDS com coleta anterior a `hoje`: recontam-se os dias e a faixa a partir
+    de hoje, saem os contratos com fim antes de hoje e refazem-se os contadores. `data_coleta` (e a de cada OMDS) fica a
+    da última coleta boa, que o vigia lê; a página ganha a ressalva laranja que abre com PREFIXO_FORA. Nada é inventado:
+    o fim de vigência é o da última coleta (termo aditivo posterior não aparece)."""
+    geral = dt.date.fromisoformat(str(r.get("data_coleta"))[:10])
+    retirados, velha = [], False
+    for x in r.get("por_omds") or []:
+        if x.get("indisponivel"):
+            continue
+        coleta = dt.date.fromisoformat(str(x.get("coleta") or geral)[:10])
+        if coleta >= hoje:
+            continue
+        velha = True
+        fica = []
+        for c in x.get("contratos") or []:
+            dias = (dt.date.fromisoformat(c["vigencia_fim"][:10]) - hoje).days
+            if dias < 0:
+                retirados.append("%s %s (fim %s)" % (x.get("rotulo") or x["omds"], c.get("numero"), _br(c["vigencia_fim"][:10])))
+                continue
+            c["dias_para_vencer"], c["faixa"] = dias, faixa(dias)
+            fica.append(c)
+        x.update(contratos=fica, quantidade=len(fica), teto_total=round(sum(c["valor_global_teto"] for c in fica), 2),
+                 vencem_90=sum(c["dias_para_vencer"] <= 90 for c in fica),
+                 vencem_180=sum(c["dias_para_vencer"] <= 180 for c in fica),
+                 vencem_365=sum(c["dias_para_vencer"] <= 365 for c in fica),
+                 no_limite=sum(bool((c.get("vigencia") or {}).get("acao")) for c in fica))
+    if not velha:
+        return r
+    antes = [t for t in r.get("ressalvas") or [] if t.startswith(PREFIXO_FORA)]
+    ja = antes[0].split("retirado(s): ", 1)[1].split("; ") if antes and "retirado(s): " in antes[0] else []
+    todos = ja + [t for t in retirados if t not in ja]
+    desde = (geral + dt.timedelta(days=1)).isoformat()
+    txt = ("%s desde %s (última coleta boa em %s). Prazos recontados para %s com o fim de vigência daquela coleta; "
+           "termo aditivo posterior não aparece." % (PREFIXO_FORA, _br(desde), _br(geral.isoformat()), _br(hoje.isoformat())))
+    if todos:
+        txt += " Vencidos desde então e retirado(s): " + "; ".join(todos)
+    r["ressalvas"] = [txt] + [t for t in r.get("ressalvas") or [] if not t.startswith(PREFIXO_FORA)]
+    r["recontado_em"] = hoje.isoformat()
+    return r
+
+
 def main(argv=None):
     import argparse
     import json
@@ -288,12 +338,21 @@ def main(argv=None):
         r = montar(hoje)
     except RuntimeError as e:
         print("CONTRATOS: falhou (%s); arquivo vigente mantido" % e)
+        if saida.exists():  # prazos recontados para hoje e vencidos retirados (envelhecer, 19/12/2026)
+            try:
+                v = envelhecer(json.loads(saida.read_text(encoding="utf-8")), hoje)
+                saida.write_text(json.dumps(v, ensure_ascii=False, indent=1), encoding="utf-8")
+                print("CONTRATOS: coleta de %s recontada para %s — %d contrato(s) ainda vigente(s)"
+                      % (v["data_coleta"], hoje.isoformat(), sum(len(x["contratos"]) for x in v["por_omds"])))
+            except (OSError, ValueError, KeyError, TypeError, AttributeError) as e2:
+                print("CONTRATOS: recontagem da coleta anterior falhou (%s); arquivo mantido como estava" % e2)
         return 2
     if saida.exists():  # falha passageira numa OMDS: fica o que a coleta anterior tinha dela
         try:
             r = manter_anterior(r, json.loads(saida.read_text(encoding="utf-8")))
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
             print("CONTRATOS: coleta anterior ilegível (%s); segue só a de hoje" % e)
+        r = envelhecer(r, hoje)  # OMDS mantida da coleta anterior: prazos de hoje, vencidos fora
     saida.parent.mkdir(parents=True, exist_ok=True)
     saida.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
     print("CONTRATOS: %s — %d contrato(s) vigente(s), %d ressalva(s)"

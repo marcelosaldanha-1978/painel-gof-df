@@ -124,3 +124,45 @@ def test_falha_repetida_preserva_a_data_da_ultima_coleta_boa():
     assert x["coleta"] == dia1["data_coleta"] and len(dia3["ressalvas"]) == 1
     volta = C.manter_anterior(_coleta(), dia3)  # a API voltou: some a ressalva e o campo
     assert volta["ressalvas"] == [] and all("coleta" not in o for o in volta["por_omds"])
+
+
+def _coleta_velha():
+    def c(n, fim, dias):
+        return {"numero": n, "vigencia_fim": fim, "dias_para_vencer": dias, "faixa": C.faixa(dias),
+                "valor_global_teto": 10.0, "vigencia": {}}
+    return {"data_coleta": "2026-12-09", "ressalvas": ["outra ressalva"],
+            "por_omds": [{"omds": "AGR", "rotulo": "AGR", "ug": "160285", "indisponivel": False,
+                          "contratos": [c("44/2025", "2026-12-10", 1), c("1/2026", "2027-03-31", 112)]},
+                         {"omds": "DF", "rotulo": "DF", "ug": "160336", "indisponivel": True, "contratos": []}]}
+
+
+def test_envelhecer_reconta_prazos_e_tira_vencidos():
+    r = C.envelhecer(_coleta_velha(), dt.date(2026, 12, 19))
+    agr = r["por_omds"][0]
+    assert [c["numero"] for c in agr["contratos"]] == ["1/2026"]
+    assert agr["contratos"][0]["dias_para_vencer"] == 102 and agr["quantidade"] == 1 and agr["vencem_90"] == 0
+    assert agr["vencem_180"] == 1 and agr["teto_total"] == 10.0
+    assert r["data_coleta"] == "2026-12-09" and r["recontado_em"] == "2026-12-19"  # o vigia segue lendo a coleta boa
+    assert r["ressalvas"][0].startswith("Contratos.gov.br fora do ar desde 10/12/2026 (última coleta boa em 09/12/2026)")
+    assert "AGR 44/2025 (fim 10/12/2026)" in r["ressalvas"][0] and r["ressalvas"][1] == "outra ressalva"
+
+
+def test_envelhecer_guarda_os_retirados_e_nao_repete_a_ressalva():
+    r = C.envelhecer(C.envelhecer(_coleta_velha(), dt.date(2026, 12, 19)), dt.date(2026, 12, 21))
+    fora = [t for t in r["ressalvas"] if t.startswith(C.PREFIXO_FORA)]
+    assert len(fora) == 1 and "AGR 44/2025" in fora[0] and "para 21/12/2026" in fora[0]
+
+
+def test_envelhecer_nao_mexe_em_coleta_do_dia():
+    r = _coleta_velha()
+    r["data_coleta"] = "2026-12-19"
+    assert C.envelhecer(r, dt.date(2026, 12, 19))["por_omds"][0]["contratos"][0]["dias_para_vencer"] == 1
+
+
+def test_main_com_api_fora_reconta_o_arquivo(tmp_path, monkeypatch):
+    f = tmp_path / "contratos.json"
+    f.write_text(json.dumps(_coleta_velha()), encoding="utf-8")
+    monkeypatch.setattr(C, "montar", lambda hoje: (_ for _ in ()).throw(RuntimeError("404")))
+    assert C.main(["--saida", str(f), "--hoje", "2026-12-19"]) == 2
+    r = json.loads(f.read_text(encoding="utf-8"))
+    assert r["por_omds"][0]["quantidade"] == 1 and r["ressalvas"][0].startswith(C.PREFIXO_FORA)

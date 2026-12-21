@@ -26,7 +26,7 @@ var PONTE_TG_CONFIG = {
     JANELA: [5, 13], HORA_COMPLETA: 7, HORA_LIMITE: 7, PRAZO_MONTAGEM_MIN: 25,
     BLOCOS: { emissao: ['execucao_tg', 'liquidacao'], regua_por_ug: ['regua'], rpnp_por_ne: ['rp_por_ano'],
               a_liquidar_natureza: ['vedados_rpnp'] },
-    FONTES: { contratos: 2, portal: 10 }
+    FONTES: { contratos: 1, portal: 10 }  // contratos: 1 dia útil (19/12/2026; a API pública caiu em 10/12 e o painel ficou 9 dias com a coleta velha)
   },
   // Alerta da troca de etiqueta (v1.7; LOG-073 e LOG-200): confere em ordem cada entrega ainda não conferida do «Crédito e
   // empenho por UG PI ND e UGR» contra a anterior (na primeira vez, só as duas mais recentes) e avisa o dono por e-mail
