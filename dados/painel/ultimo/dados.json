@@ -2,7 +2,7 @@
  "meta": {
   "versao_motor": "0.5",
   "base_b1": "liquido",
-  "hoje": "2026-12-20",
+  "hoje": "2026-12-21",
   "fase": "A",
   "fontes": [
    {
@@ -56,19 +56,19 @@
    }
   ],
   "fonte_b1": "tg",
-  "idade_b1_dias_uteis": 0,
+  "idade_b1_dias_uteis": 1,
   "b1_fresco": true,
   "dias_uteis_fresco": 2,
-  "fonte_b1_motivo": "TG fresco (0 dias uteis)",
+  "fonte_b1_motivo": "TG fresco (1 dias uteis)",
   "data_portal": "2026-12-16",
   "data_tg": "2026-12-18",
   "vigia": {
-   "hora": "2026-12-20 13:13",
+   "hora": "2026-12-21 05:13",
    "estado": "FONTE_PARADA",
    "nivel": "AVISO",
    "atrasado": false
   },
-  "commit": "45a7cb463d9f",
+  "commit": "415c4f06e940",
   "rodape": {
    "dado_pessoal": "Favorecido identificado; CPF de pessoa física mascarado.",
    "fontes": [
@@ -119,9 +119,9 @@
     "Crédito em tela e RPNP: TG, assinaturas entregues em 19/12 (dados até 18/12). Vencido = saldo da célula coberto por NC de outra UG com prazo escrito anterior a 19/12; NC de «empenho imediato» conta como vencida; piso e teto porque o TG não dá saldo por NC; ajuste de ND da própria UG não é rastreado à NC de origem (piso conservador). Etiqueta pela Portaria: a UGR recolhe todo o crédito em tela em 26/11; depois disso, saldo sem prazo escrito futuro (ou prorrogação registrada) fica «fora da Portaria»; menos de R$ 10 é resíduo.",
     "Empenho e liquidação: TG, assinatura «PAINEL-DF-CONF-Emissao 5229 x execucao 6229 por NE» (contas 6229201xx), pela «Ponte TG DF»; a liquidar = 622920101 + 622920102; liquidado = 622920103 + 622920104; idade em dias corridos desde a emissão."
    ],
-   "vigia": "Vigia da ponte: última conferência em 20/12/2026 às 13h13 (FONTE_PARADA).",
+   "vigia": "Vigia da ponte: última conferência em 21/12/2026 às 05h13 (FONTE_PARADA).",
    "vigia_atrasado": false,
-   "versao": "Motor v0.5 · código 45a7cb463d9f"
+   "versao": "Motor v0.5 · código 415c4f06e940"
   }
  },
  "b1": {
@@ -235,7 +235,7 @@
     "texto": "Data-limite para a UGE emitir NE (a UGR pode prorrogar, em caráter excepcional) e nomear em BI quem indica RPNP",
     "vencido": true,
     "dias_uteis": 0,
-    "dias_corridos": -25
+    "dias_corridos": -26
    },
    {
     "data": "2026-11-26",
@@ -243,7 +243,7 @@
     "texto": "A UGR recolhe todo o crédito que restar em tela",
     "vencido": true,
     "dias_uteis": 0,
-    "dias_corridos": -24
+    "dias_corridos": -25
    },
    {
     "data": "2026-12-03",
@@ -251,7 +251,7 @@
     "texto": "Data-limite de NE dos créditos remanejados",
     "vencido": true,
     "dias_uteis": 0,
-    "dias_corridos": -17
+    "dias_corridos": -18
    },
    {
     "data": "2026-12-04",
@@ -259,7 +259,7 @@
     "texto": "Última NC do EME ou da UGR",
     "vencido": true,
     "dias_uteis": 0,
-    "dias_corridos": -16
+    "dias_corridos": -17
    },
    {
     "data": "2026-12-15",
@@ -267,23 +267,23 @@
     "texto": "Fase interna das demandas do PCA 2027 concluída",
     "vencido": true,
     "dias_uteis": 0,
-    "dias_corridos": -5
+    "dias_corridos": -6
    },
    {
     "data": "2026-12-23",
     "evento": "ev. 19 e 20",
     "texto": "Fim da indicação no SIAFI das NE a inscrever em RPNP (início em 01/12) e desbloqueio de RPNP de 2024",
     "vencido": false,
-    "dias_uteis": 3,
-    "dias_corridos": 3
+    "dias_uteis": 2,
+    "dias_corridos": 2
    },
    {
     "data": "2026-12-30",
     "evento": "ev. 26, 28 e 32",
     "texto": "Liquidar RPNP inscrito até 2023; ordens bancárias até 14h; anular NE não indicadas",
     "vencido": false,
-    "dias_uteis": 7,
-    "dias_corridos": 10
+    "dias_uteis": 6,
+    "dias_corridos": 9
    }
   ],
   "feriados_considerados": [
@@ -7779,10 +7779,10 @@
        "cod": "FORA",
        "nivel": 5,
        "cor": "red",
-       "rotulo": "Fora da Portaria há 24 dias",
+       "rotulo": "Fora da Portaria há 25 dias",
        "valor": 2580.0,
        "material": false,
-       "dias": 24
+       "dias": 25
       }
      },
      "167336": {
@@ -7830,10 +7830,10 @@
      "cod": "FORA",
      "nivel": 5,
      "cor": "red",
-     "rotulo": "Fora da Portaria há 24 dias",
+     "rotulo": "Fora da Portaria há 25 dias",
      "valor": 2580.0,
      "material": false,
-     "dias": 24,
+     "dias": 25,
      "n_ug": 1,
      "de_ug": 2
     }
@@ -7861,10 +7861,10 @@
        "cod": "FORA",
        "nivel": 5,
        "cor": "red",
-       "rotulo": "Fora da Portaria há 24 dias",
+       "rotulo": "Fora da Portaria há 25 dias",
        "valor": 160.66,
        "material": false,
-       "dias": 24
+       "dias": 25
       }
      },
      "167285": {
@@ -7888,10 +7888,10 @@
        "cod": "FORA",
        "nivel": 5,
        "cor": "red",
-       "rotulo": "Fora da Portaria há 24 dias",
+       "rotulo": "Fora da Portaria há 25 dias",
        "valor": 76.0,
        "material": false,
-       "dias": 24
+       "dias": 25
       }
      }
     },
@@ -7913,10 +7913,10 @@
      "cod": "FORA",
      "nivel": 5,
      "cor": "red",
-     "rotulo": "Fora da Portaria há 24 dias",
+     "rotulo": "Fora da Portaria há 25 dias",
      "valor": 236.66,
      "material": false,
-     "dias": 24,
+     "dias": 25,
      "n_ug": 2,
      "de_ug": 2
     }
@@ -7944,10 +7944,10 @@
        "cod": "FORA",
        "nivel": 5,
        "cor": "red",
-       "rotulo": "Fora da Portaria há 24 dias",
+       "rotulo": "Fora da Portaria há 25 dias",
        "valor": 43.54,
        "material": false,
-       "dias": 24
+       "dias": 25
       }
      },
      "167529": {
@@ -7995,10 +7995,10 @@
      "cod": "FORA",
      "nivel": 5,
      "cor": "red",
-     "rotulo": "Fora da Portaria há 24 dias",
+     "rotulo": "Fora da Portaria há 25 dias",
      "valor": 43.54,
      "material": false,
-     "dias": 24,
+     "dias": 25,
      "n_ug": 1,
      "de_ug": 2
     }
