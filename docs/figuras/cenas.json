@@ -1,0 +1,170 @@
+[
+  [
+    "Fontes",
+    "Do registro ao painel",
+    "Cada fonte tem sua data de referência.",
+    "O Tesouro Gerencial (TG) fornece os dados de execução orçamentária. O Contratos.gov.br fornece contratos, termos e responsáveis. As duas fontes têm datas próprias.",
+    [
+      "Tesouro Gerencial",
+      "Execução orçamentária",
+      "Os relatórios detalham crédito, empenho e liquidação.",
+      "screen"
+    ],
+    [
+      "Contratos.gov.br",
+      "Contratos e termos",
+      "A consulta por unidade reúne prazos e responsáveis.",
+      "files"
+    ],
+    [
+      "Painel GOF-DF",
+      "Consulta integrada",
+      "O painel reúne os dois conjuntos em seções próprias.",
+      "stack"
+    ]
+  ],
+  [
+    "Coleta",
+    "Dos relatórios ao Drive",
+    "A rotina diária começa na nuvem.",
+    "As assinaturas do TG entregam relatórios ao Gmail. A ponte no Google Apps Script organiza os arquivos, mascara o CPF e aciona a montagem. O GitHub Actions lê os arquivos em uma pasta privada do Google Drive.",
+    [
+      "Gmail",
+      "Entrega dos relatórios",
+      "O Gmail recebe os arquivos enviados pelo TG.",
+      "mail"
+    ],
+    [
+      "Google Apps Script",
+      "Ponte do TG",
+      "A ponte trata os dados e mascara o CPF.",
+      "shield"
+    ],
+    [
+      "Google Drive",
+      "Pasta privada",
+      "O acesso à pasta para a montagem é de leitura.",
+      "lock"
+    ]
+  ],
+  [
+    "Conferência",
+    "Conferência dos empenhos",
+    "Total do lote e recálculo por unidade.",
+    "O sistema compara o total do lote com o item 23 do TG. A verificação por UG é feita no recálculo independente.",
+    [
+      "Tesouro Gerencial",
+      "Total de referência",
+      "O item 23 é a referência do lote do TG.",
+      "db"
+    ],
+    [
+      "Extrato de empenhos",
+      "TG · reserva pela CGU",
+      "O Portal da Transparência oferece a via de reserva.",
+      "files"
+    ],
+    [
+      "Motor de cálculo",
+      "Recálculo por UG",
+      "O motor recalcula os totais de cada UG.",
+      "search"
+    ]
+  ],
+  [
+    "Proteção",
+    "Da validação à página",
+    "A publicação passa por controles automáticos.",
+    "O GitHub Actions executa testes, Ruff e zizmor. O motor verifica a configuração, recalcula os totais, confere a integridade dos dados e inspeciona a saída para proteger o CPF. O teste de navegador avalia a página em celular e computador antes da publicação no GitHub Pages.",
+    [
+      "GitHub Actions",
+      "Testes e segurança",
+      "A rotina testa o código e verifica os fluxos de automação.",
+      "gear"
+    ],
+    [
+      "Validação da saída",
+      "Dados e privacidade",
+      "O sistema verifica o CPF mascarado, o cálculo e a integridade.",
+      "shield"
+    ],
+    [
+      "GitHub Pages",
+      "Página e dados",
+      "Depois dos testes no navegador, a nova versão vai ao ar.",
+      "screen"
+    ]
+  ],
+  [
+    "Contratos",
+    "Conferência de contratos",
+    "Uma rotina paralela prepara a análise interna.",
+    "O Cloudflare Workers coleta a tabela pública do Contratos.gov.br por unidade prestadora. O Google Apps Script complementa a coleta e cruza registros com o Portal Nacional de Contratações Públicas (PNCP) e fichas individuais. O resultado é uma prévia interna.",
+    [
+      "Cloudflare Workers",
+      "Tabela de contratos",
+      "A coleta organiza os contratos por unidade prestadora.",
+      "db"
+    ],
+    [
+      "Google Apps Script",
+      "Fichas e PNCP",
+      "A rotina compara identidade, fornecedor, datas e valor.",
+      "search"
+    ],
+    [
+      "Prévia interna",
+      "Contratos por unidade",
+      "A equipe consulta a análise separadamente da página pública.",
+      "files"
+    ]
+  ],
+  [
+    "Salvaguardas",
+    "Versões protegidas",
+    "Cada unidade mantém sua referência.",
+    "O Cloudflare D1 guarda duas versões alternadas da prévia. A rotina lê de volta a versão recém-gravada e confirma sua integridade antes de selecioná-la. O Google Apps Script guarda também uma cópia compactada do modelo e da proposta.",
+    [
+      "Cloudflare D1",
+      "Versões A e B",
+      "A gravação alterna entre duas posições para preservar a versão anterior.",
+      "stack"
+    ],
+    [
+      "Leitura de controle",
+      "Conferência de integridade",
+      "O sistema relê os dados e verifica a integridade do conteúdo.",
+      "search"
+    ],
+    [
+      "Versão validada",
+      "Prévia por unidade",
+      "A rotina seleciona a versão conferida como referência interna.",
+      "shield"
+    ]
+  ],
+  [
+    "Consulta",
+    "O contrato em detalhe",
+    "Da visão por unidade à ficha individual.",
+    "Escolha a Diretoria de Fabricação (DF), o Arsenal de Guerra do Rio (AGR) ou o Arsenal de Guerra de São Paulo (AGSP). As janelas de vencimento são cumulativas. A de 180 dias já inclui a de 90.",
+    [
+      "DF · AGR · AGSP",
+      "Escolha a unidade",
+      "Veja a carteira de contratos da unidade selecionada.",
+      "stack"
+    ],
+    [
+      "Vencimentos",
+      "90, 180 e 365 dias",
+      "Cada janela inclui os vencimentos do período anterior.",
+      "pulse"
+    ],
+    [
+      "Ficha do contrato",
+      "Vigência e fiscalização",
+      "Abra a ficha para consultar prazo, valor e responsáveis.",
+      "files"
+    ]
+  ]
+]
