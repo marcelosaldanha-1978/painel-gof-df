@@ -44,7 +44,7 @@ class Figuras(unittest.TestCase):
             self.chamar(a)
             self.chamar(b)
             referencia = hashes(a)
-            self.assertEqual(len(referencia), 136)
+            self.assertEqual(len(referencia), 204)
             self.assertEqual(referencia, hashes(b))
             self.assertEqual(referencia, hashes(BASE / "docs/img"))
             antes = {f.name: f.stat().st_mtime_ns for f in a.iterdir()}

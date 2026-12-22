@@ -1,10 +1,14 @@
 <p align="center"><picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-escudo-fixo-cel-claro.svg">
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px)" srcset="docs/img/gof-escudo-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-escudo-fixo-cel-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-escudo-fixo-tablet-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px)" srcset="docs/img/gof-escudo-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px)" srcset="docs/img/gof-escudo-fixo-tablet.svg">
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/img/gof-escudo-fixo-claro.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/gof-escudo-fixo.svg">
-  <source media="(max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-escudo-cel-claro.svg">
-  <source media="(max-width: 740px)" srcset="docs/img/gof-escudo-cel.svg">
+  <source media="(max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-escudo-cel-claro.svg">
+  <source media="(max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-escudo-tablet-claro.svg">
+  <source media="(max-width: 599px)" srcset="docs/img/gof-escudo-cel.svg">
+  <source media="(max-width: 1199px)" srcset="docs/img/gof-escudo-tablet.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/img/gof-escudo-claro.svg">
   <img src="docs/img/gof-escudo.svg" alt="Proteção dos dados do GOF-DF. Privacidade, integridade e continuidade da coleta à publicação." width="100%">
 </picture></p>
@@ -20,12 +24,16 @@ O Painel GOF-DF publica dados de gestão orçamentária, financeira e contratual
 > **Para comunicar uma questão de segurança**, use o canal privado acima. Informe a página, a seção e o comportamento observado. Omita dados pessoais, credenciais e qualquer conteúdo que permita acesso a recursos privados.
 
 <p align="center"><picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-protecao-fixo-cel-claro.svg">
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px)" srcset="docs/img/gof-protecao-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-protecao-fixo-cel-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-protecao-fixo-tablet-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px)" srcset="docs/img/gof-protecao-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px)" srcset="docs/img/gof-protecao-fixo-tablet.svg">
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/img/gof-protecao-fixo-claro.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/gof-protecao-fixo.svg">
-  <source media="(max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-protecao-cel-claro.svg">
-  <source media="(max-width: 740px)" srcset="docs/img/gof-protecao-cel.svg">
+  <source media="(max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-protecao-cel-claro.svg">
+  <source media="(max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-protecao-tablet-claro.svg">
+  <source media="(max-width: 599px)" srcset="docs/img/gof-protecao-cel.svg">
+  <source media="(max-width: 1199px)" srcset="docs/img/gof-protecao-tablet.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/img/gof-protecao-claro.svg">
   <img src="docs/img/gof-protecao.svg" alt="Da validação à página. A rotina testa o código e verifica os fluxos de automação. O sistema verifica o CPF mascarado, o cálculo e a integridade. Depois dos testes no navegador, a nova versão vai ao ar." width="100%">
 </picture></p>
@@ -35,12 +43,16 @@ O Painel GOF-DF publica dados de gestão orçamentária, financeira e contratual
 A ponte do Tesouro Gerencial aplica a máscara de CPF antes de gravar os arquivos de trabalho no Google Drive. Durante a montagem, o motor repete o tratamento. Antes da publicação, o verificador inspeciona a página e o arquivo de dados.
 
 <p align="center"><picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-seguranca-fixo-cel-claro.svg">
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px)" srcset="docs/img/gof-seguranca-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-seguranca-fixo-cel-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-seguranca-fixo-tablet-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px)" srcset="docs/img/gof-seguranca-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px)" srcset="docs/img/gof-seguranca-fixo-tablet.svg">
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/img/gof-seguranca-fixo-claro.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/gof-seguranca-fixo.svg">
-  <source media="(max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-seguranca-cel-claro.svg">
-  <source media="(max-width: 740px)" srcset="docs/img/gof-seguranca-cel.svg">
+  <source media="(max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-seguranca-cel-claro.svg">
+  <source media="(max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-seguranca-tablet-claro.svg">
+  <source media="(max-width: 599px)" srcset="docs/img/gof-seguranca-cel.svg">
+  <source media="(max-width: 1199px)" srcset="docs/img/gof-seguranca-tablet.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/img/gof-seguranca-claro.svg">
   <img src="docs/img/gof-seguranca.svg" alt="O CPF passa por mascaramento na ponte e no motor. O verificador examina a página e os dados antes da publicação." width="100%">
 </picture></p>
@@ -61,12 +73,16 @@ A página reúne os dados necessários à consulta no próprio conteúdo publica
 O recebimento dos relatórios, a montagem e a publicação ocorrem em ambientes distintos. A integração entre eles usa permissões específicas para cada tarefa.
 
 <p align="center"><picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-fronteiras-fixo-cel-claro.svg">
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px)" srcset="docs/img/gof-fronteiras-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-fronteiras-fixo-cel-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-fronteiras-fixo-tablet-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px)" srcset="docs/img/gof-fronteiras-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px)" srcset="docs/img/gof-fronteiras-fixo-tablet.svg">
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/img/gof-fronteiras-fixo-claro.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/gof-fronteiras-fixo.svg">
-  <source media="(max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-fronteiras-cel-claro.svg">
-  <source media="(max-width: 740px)" srcset="docs/img/gof-fronteiras-cel.svg">
+  <source media="(max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-fronteiras-cel-claro.svg">
+  <source media="(max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-fronteiras-tablet-claro.svg">
+  <source media="(max-width: 599px)" srcset="docs/img/gof-fronteiras-cel.svg">
+  <source media="(max-width: 1199px)" srcset="docs/img/gof-fronteiras-tablet.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/img/gof-fronteiras-claro.svg">
   <img src="docs/img/gof-fronteiras.svg" alt="Das fontes ao ambiente privado, ao processamento temporário e à página pública. Cada passagem tem permissões próprias." width="100%">
 </picture></p>
@@ -91,12 +107,16 @@ O disparo da ponte usa uma credencial restrita ao repositório da DF. A permiss�
 A configuração da organização é validada antes da publicação. Outros sete controles verificam o código, os dados e a página. A numeração identifica cada controle no processo de montagem.
 
 <p align="center"><picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-portoes-fixo-cel-claro.svg">
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px)" srcset="docs/img/gof-portoes-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-portoes-fixo-cel-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-portoes-fixo-tablet-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px)" srcset="docs/img/gof-portoes-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px)" srcset="docs/img/gof-portoes-fixo-tablet.svg">
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/img/gof-portoes-fixo-claro.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/gof-portoes-fixo.svg">
-  <source media="(max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-portoes-cel-claro.svg">
-  <source media="(max-width: 740px)" srcset="docs/img/gof-portoes-cel.svg">
+  <source media="(max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-portoes-cel-claro.svg">
+  <source media="(max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-portoes-tablet-claro.svg">
+  <source media="(max-width: 599px)" srcset="docs/img/gof-portoes-cel.svg">
+  <source media="(max-width: 1199px)" srcset="docs/img/gof-portoes-tablet.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/img/gof-portoes-claro.svg">
   <img src="docs/img/gof-portoes.svg" alt="A configuração e os sete controles de código, cálculo, privacidade e navegador antecedem a publicação." width="100%">
 </picture></p>
@@ -129,12 +149,16 @@ As Actions são referenciadas pelo identificador completo da revisão do código
 **Conferência interna.** O Cloudflare Workers organiza as entradas da consulta de contratos. A rotina confere data, unidade, quantidade e integridade antes de cruzar os registros. O Google Apps Script coordena a análise e evita gravações simultâneas.
 
 <p align="center"><picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-salvaguardas-fixo-cel-claro.svg">
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px)" srcset="docs/img/gof-salvaguardas-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-salvaguardas-fixo-cel-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-salvaguardas-fixo-tablet-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px)" srcset="docs/img/gof-salvaguardas-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px)" srcset="docs/img/gof-salvaguardas-fixo-tablet.svg">
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/img/gof-salvaguardas-fixo-claro.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/gof-salvaguardas-fixo.svg">
-  <source media="(max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-salvaguardas-cel-claro.svg">
-  <source media="(max-width: 740px)" srcset="docs/img/gof-salvaguardas-cel.svg">
+  <source media="(max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-salvaguardas-cel-claro.svg">
+  <source media="(max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-salvaguardas-tablet-claro.svg">
+  <source media="(max-width: 599px)" srcset="docs/img/gof-salvaguardas-cel.svg">
+  <source media="(max-width: 1199px)" srcset="docs/img/gof-salvaguardas-tablet.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/img/gof-salvaguardas-claro.svg">
   <img src="docs/img/gof-salvaguardas.svg" alt="Versões protegidas. A gravação alterna entre duas posições para preservar a versão anterior. O sistema relê os dados e verifica a integridade do conteúdo. A rotina seleciona a versão conferida como referência interna." width="100%">
 </picture></p>
@@ -144,12 +168,16 @@ O Cloudflare D1 guarda duas versões alternadas da prévia. A rotina recupera a 
 ## Monitoramento
 
 <p align="center"><picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-monitoramento-fixo-cel-claro.svg">
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px)" srcset="docs/img/gof-monitoramento-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-monitoramento-fixo-cel-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-monitoramento-fixo-tablet-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px)" srcset="docs/img/gof-monitoramento-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px)" srcset="docs/img/gof-monitoramento-fixo-tablet.svg">
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/img/gof-monitoramento-fixo-claro.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/gof-monitoramento-fixo.svg">
-  <source media="(max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-monitoramento-cel-claro.svg">
-  <source media="(max-width: 740px)" srcset="docs/img/gof-monitoramento-cel.svg">
+  <source media="(max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-monitoramento-cel-claro.svg">
+  <source media="(max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-monitoramento-tablet-claro.svg">
+  <source media="(max-width: 599px)" srcset="docs/img/gof-monitoramento-cel.svg">
+  <source media="(max-width: 1199px)" srcset="docs/img/gof-monitoramento-tablet.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/img/gof-monitoramento-claro.svg">
   <img src="docs/img/gof-monitoramento.svg" alt="O vigia da ponte informa a hora no rodapé. O HC02 confere o bloco público de contratos. O monitor da prévia privada verifica as entradas e a saída. Cada monitor envia seu próprio sinal ao Healthchecks." width="100%">
 </picture></p>

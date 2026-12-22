@@ -1,10 +1,14 @@
 <p align="center"><picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-hero-fixo-cel-claro.svg">
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px)" srcset="docs/img/gof-hero-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-hero-fixo-cel-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-hero-fixo-tablet-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px)" srcset="docs/img/gof-hero-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px)" srcset="docs/img/gof-hero-fixo-tablet.svg">
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/img/gof-hero-fixo-claro.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/gof-hero-fixo.svg">
-  <source media="(max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-hero-cel-claro.svg">
-  <source media="(max-width: 740px)" srcset="docs/img/gof-hero-cel.svg">
+  <source media="(max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-hero-cel-claro.svg">
+  <source media="(max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-hero-tablet-claro.svg">
+  <source media="(max-width: 599px)" srcset="docs/img/gof-hero-cel.svg">
+  <source media="(max-width: 1199px)" srcset="docs/img/gof-hero-tablet.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/img/gof-hero-claro.svg">
   <img src="docs/img/gof-hero.svg" alt="Painel GOF-DF. Do Tesouro Gerencial ao GitHub Pages, com tratamento de CPF e verificações antes da publicação." width="100%">
 </picture></p>
@@ -32,12 +36,16 @@ No topo do painel, escolha uma unidade ou selecione **As três juntas** para com
 A execução financeira abrange as seis unidades gestoras (UG). Para consultar contratos, a montagem pública usa o código da unidade de compras (UASG) da série 160 de cada organização.
 
 <p align="center"><picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-fontes-fixo-cel-claro.svg">
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px)" srcset="docs/img/gof-fontes-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-fontes-fixo-cel-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-fontes-fixo-tablet-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px)" srcset="docs/img/gof-fontes-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px)" srcset="docs/img/gof-fontes-fixo-tablet.svg">
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/img/gof-fontes-fixo-claro.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/gof-fontes-fixo.svg">
-  <source media="(max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-fontes-cel-claro.svg">
-  <source media="(max-width: 740px)" srcset="docs/img/gof-fontes-cel.svg">
+  <source media="(max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-fontes-cel-claro.svg">
+  <source media="(max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-fontes-tablet-claro.svg">
+  <source media="(max-width: 599px)" srcset="docs/img/gof-fontes-cel.svg">
+  <source media="(max-width: 1199px)" srcset="docs/img/gof-fontes-tablet.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/img/gof-fontes-claro.svg">
   <img src="docs/img/gof-fontes.svg" alt="Do registro ao painel. Os relatórios detalham crédito, empenho e liquidação. A consulta por unidade reúne prazos e responsáveis. O painel reúne os dois conjuntos em seções próprias." width="100%">
 </picture></p>
@@ -47,12 +55,16 @@ A execução financeira abrange as seis unidades gestoras (UG). Para consultar c
 O painel permite acompanhar o caminho do crédito recebido até o pagamento. Para entender em que etapa está o recurso, compare os valores da mesma unidade e da mesma referência.
 
 <p align="center"><picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-dinheiro-fixo-cel-claro.svg">
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px)" srcset="docs/img/gof-dinheiro-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-dinheiro-fixo-cel-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-dinheiro-fixo-tablet-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px)" srcset="docs/img/gof-dinheiro-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px)" srcset="docs/img/gof-dinheiro-fixo-tablet.svg">
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/img/gof-dinheiro-fixo-claro.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/gof-dinheiro-fixo.svg">
-  <source media="(max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-dinheiro-cel-claro.svg">
-  <source media="(max-width: 740px)" srcset="docs/img/gof-dinheiro-cel.svg">
+  <source media="(max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-dinheiro-cel-claro.svg">
+  <source media="(max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-dinheiro-tablet-claro.svg">
+  <source media="(max-width: 599px)" srcset="docs/img/gof-dinheiro-cel.svg">
+  <source media="(max-width: 1199px)" srcset="docs/img/gof-dinheiro-tablet.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/img/gof-dinheiro-claro.svg">
   <img src="docs/img/gof-dinheiro.svg" alt="Exemplo de 27 de novembro de 2026. Do crédito recebido ao empenho, à liquidação e ao pagamento." width="100%">
 </picture></p>
@@ -75,17 +87,21 @@ Em **A liquidar por favorecido**, abra o fornecedor e consulte as notas que comp
 Os avisos combinam saldo, prazo e natureza da despesa. A cada montagem, o painel recalcula quais situações precisam de atenção. A descrição de cada aviso indica o que conferir na unidade.
 
 <p align="center"><picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-avisos-fixo-cel-claro.svg">
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px)" srcset="docs/img/gof-avisos-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-avisos-fixo-cel-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-avisos-fixo-tablet-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px)" srcset="docs/img/gof-avisos-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px)" srcset="docs/img/gof-avisos-fixo-tablet.svg">
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/img/gof-avisos-fixo-claro.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/gof-avisos-fixo.svg">
-  <source media="(max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-avisos-cel-claro.svg">
-  <source media="(max-width: 740px)" srcset="docs/img/gof-avisos-cel.svg">
+  <source media="(max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-avisos-cel-claro.svg">
+  <source media="(max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-avisos-tablet-claro.svg">
+  <source media="(max-width: 599px)" srcset="docs/img/gof-avisos-cel.svg">
+  <source media="(max-width: 1199px)" srcset="docs/img/gof-avisos-tablet.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/img/gof-avisos-claro.svg">
-  <img src="docs/img/gof-avisos.svg" alt="Calendário de 2026. Os oito grupos de avisos mudam de prioridade conforme prazos e saldos." width="100%">
+  <img src="docs/img/gof-avisos.svg" alt="Dezembro de 2026. Indicação para RPNP, liquidação, ordens bancárias e cancelamento." width="100%">
 </picture></p>
 
-*Calendário de encerramento de 2026. A animação percorre datas do exercício e mostra como os avisos mudam de prioridade.*
+*Seleção de quatro prazos do encerramento de dezembro de 2026. O calendário completo de avisos está no painel.*
 
 <details>
 <summary>Consultar os oito grupos de avisos do encerramento</summary>
@@ -108,12 +124,16 @@ O calendário do painel usa a Portaria SEF/C Ex nº 399/2026 e as diretrizes de 
 Escolha a unidade e abra **Ver os contratos**. A lista segue a ordem de vencimento. Selecione um contrato para consultar fornecedor, objeto, valor global, termo vigente, prazo, gestor e fiscais, conforme os registros da fonte.
 
 <p align="center"><picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-consulta-fixo-cel-claro.svg">
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px)" srcset="docs/img/gof-consulta-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-consulta-fixo-cel-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-consulta-fixo-tablet-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px)" srcset="docs/img/gof-consulta-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px)" srcset="docs/img/gof-consulta-fixo-tablet.svg">
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/img/gof-consulta-fixo-claro.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/gof-consulta-fixo.svg">
-  <source media="(max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-consulta-cel-claro.svg">
-  <source media="(max-width: 740px)" srcset="docs/img/gof-consulta-cel.svg">
+  <source media="(max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-consulta-cel-claro.svg">
+  <source media="(max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-consulta-tablet-claro.svg">
+  <source media="(max-width: 599px)" srcset="docs/img/gof-consulta-cel.svg">
+  <source media="(max-width: 1199px)" srcset="docs/img/gof-consulta-tablet.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/img/gof-consulta-claro.svg">
   <img src="docs/img/gof-consulta.svg" alt="O contrato em detalhe. Veja a carteira de contratos da unidade selecionada. Cada janela inclui os vencimentos do período anterior. Abra a ficha para consultar prazo, valor e responsáveis." width="100%">
 </picture></p>
@@ -128,17 +148,21 @@ Escolha a unidade e abra **Ver os contratos**. A lista segue a ordem de vencimen
 <summary>Ver como a natureza do contrato influencia o prazo</summary>
 
 <p align="center"><picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-ciclo-contrato-fixo-cel-claro.svg">
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px)" srcset="docs/img/gof-ciclo-contrato-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-ciclo-contrato-fixo-cel-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-ciclo-contrato-fixo-tablet-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px)" srcset="docs/img/gof-ciclo-contrato-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px)" srcset="docs/img/gof-ciclo-contrato-fixo-tablet.svg">
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/img/gof-ciclo-contrato-fixo-claro.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/gof-ciclo-contrato-fixo.svg">
-  <source media="(max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-ciclo-contrato-cel-claro.svg">
-  <source media="(max-width: 740px)" srcset="docs/img/gof-ciclo-contrato-cel.svg">
+  <source media="(max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-ciclo-contrato-cel-claro.svg">
+  <source media="(max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-ciclo-contrato-tablet-claro.svg">
+  <source media="(max-width: 599px)" srcset="docs/img/gof-ciclo-contrato-cel.svg">
+  <source media="(max-width: 1199px)" srcset="docs/img/gof-ciclo-contrato-tablet.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/img/gof-ciclo-contrato-claro.svg">
   <img src="docs/img/gof-ciclo-contrato.svg" alt="Consulta de termos, classificação do objeto, cálculo da vigência e alertas de vencimento." width="100%">
 </picture></p>
 
-*Exemplo de classificação e vigência em 30/11/2026. A revisão da natureza do objeto cabe ao responsável pela análise.*
+*Da classificação do objeto ao acompanhamento dos prazos. A revisão da natureza do objeto cabe ao responsável pela análise.*
 
 </details>
 
@@ -147,12 +171,16 @@ Escolha a unidade e abra **Ver os contratos**. A lista segue a ordem de vencimen
 As assinaturas do Tesouro Gerencial entregam os relatórios ao Gmail. A ponte, executada no Google Apps Script, verifica as entregas de hora em hora, das 05h às 13h de Brasília. Ela organiza os arquivos e prepara os dados para a montagem.
 
 <p align="center"><picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-coleta-fixo-cel-claro.svg">
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px)" srcset="docs/img/gof-coleta-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-coleta-fixo-cel-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-coleta-fixo-tablet-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px)" srcset="docs/img/gof-coleta-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px)" srcset="docs/img/gof-coleta-fixo-tablet.svg">
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/img/gof-coleta-fixo-claro.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/gof-coleta-fixo.svg">
-  <source media="(max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-coleta-cel-claro.svg">
-  <source media="(max-width: 740px)" srcset="docs/img/gof-coleta-cel.svg">
+  <source media="(max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-coleta-cel-claro.svg">
+  <source media="(max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-coleta-tablet-claro.svg">
+  <source media="(max-width: 599px)" srcset="docs/img/gof-coleta-cel.svg">
+  <source media="(max-width: 1199px)" srcset="docs/img/gof-coleta-tablet.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/img/gof-coleta-claro.svg">
   <img src="docs/img/gof-coleta.svg" alt="Dos relatórios ao Drive. O Gmail recebe os arquivos enviados pelo TG. A ponte trata os dados e mascara o CPF. O acesso à pasta para a montagem é de leitura." width="100%">
 </picture></p>
@@ -164,12 +192,16 @@ Quando a ponte grava arquivos novos, aciona o GitHub Actions conforme as regras 
 Na entrada do Tesouro Gerencial, o motor associa as notas de empenho dos dois arquivos e compara o total líquido do lote com a soma do item 23. Uma segunda rotina recalcula os valores das UG 160 e 167 de cada organização e os confronta com a página.
 
 <p align="center"><picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-conferencia-fixo-cel-claro.svg">
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px)" srcset="docs/img/gof-conferencia-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-conferencia-fixo-cel-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-conferencia-fixo-tablet-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px)" srcset="docs/img/gof-conferencia-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px)" srcset="docs/img/gof-conferencia-fixo-tablet.svg">
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/img/gof-conferencia-fixo-claro.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/gof-conferencia-fixo.svg">
-  <source media="(max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-conferencia-cel-claro.svg">
-  <source media="(max-width: 740px)" srcset="docs/img/gof-conferencia-cel.svg">
+  <source media="(max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-conferencia-cel-claro.svg">
+  <source media="(max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-conferencia-tablet-claro.svg">
+  <source media="(max-width: 599px)" srcset="docs/img/gof-conferencia-cel.svg">
+  <source media="(max-width: 1199px)" srcset="docs/img/gof-conferencia-tablet.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/img/gof-conferencia-claro.svg">
   <img src="docs/img/gof-conferencia.svg" alt="Conferência dos empenhos. O item 23 é a referência do lote do TG. O Portal da Transparência oferece a via de reserva. O motor recalcula os totais de cada UG." width="100%">
 </picture></p>
@@ -191,12 +223,16 @@ Na montagem pública, o sistema trata cada fonte separadamente. Para contratos, 
 ### Como ler as datas do painel
 
 <p align="center"><picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-atualidade-fixo-cel-claro.svg">
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px)" srcset="docs/img/gof-atualidade-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-atualidade-fixo-cel-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-atualidade-fixo-tablet-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px)" srcset="docs/img/gof-atualidade-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px)" srcset="docs/img/gof-atualidade-fixo-tablet.svg">
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/img/gof-atualidade-fixo-claro.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/gof-atualidade-fixo.svg">
-  <source media="(max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-atualidade-cel-claro.svg">
-  <source media="(max-width: 740px)" srcset="docs/img/gof-atualidade-cel.svg">
+  <source media="(max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-atualidade-cel-claro.svg">
+  <source media="(max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-atualidade-tablet-claro.svg">
+  <source media="(max-width: 599px)" srcset="docs/img/gof-atualidade-cel.svg">
+  <source media="(max-width: 1199px)" srcset="docs/img/gof-atualidade-tablet.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/img/gof-atualidade-claro.svg">
   <img src="docs/img/gof-atualidade.svg" alt="Execução indica quando a montagem rodou. Integridade mostra se o bloco de contratos corresponde à referência. Atualidade depende da data da fonte de cada unidade." width="100%">
 </picture></p>
@@ -208,12 +244,16 @@ Uma montagem de hoje pode preservar contratos de uma coleta anterior. Confira a 
 Em paralelo, uma rotina interna na nuvem organiza os registros da tabela pública do Contratos.gov.br por unidade prestadora. O Google Apps Script complementa a coleta e cruza os dados com fichas individuais e com o Portal Nacional de Contratações Públicas (PNCP).
 
 <p align="center"><picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-contratos-fixo-cel-claro.svg">
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px)" srcset="docs/img/gof-contratos-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-contratos-fixo-cel-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-contratos-fixo-tablet-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 599px)" srcset="docs/img/gof-contratos-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px)" srcset="docs/img/gof-contratos-fixo-tablet.svg">
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/img/gof-contratos-fixo-claro.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/gof-contratos-fixo.svg">
-  <source media="(max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-contratos-cel-claro.svg">
-  <source media="(max-width: 740px)" srcset="docs/img/gof-contratos-cel.svg">
+  <source media="(max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-contratos-cel-claro.svg">
+  <source media="(max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-contratos-tablet-claro.svg">
+  <source media="(max-width: 599px)" srcset="docs/img/gof-contratos-cel.svg">
+  <source media="(max-width: 1199px)" srcset="docs/img/gof-contratos-tablet.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/img/gof-contratos-claro.svg">
   <img src="docs/img/gof-contratos.svg" alt="Conferência de contratos. A coleta organiza os contratos por unidade prestadora. A rotina compara identidade, fornecedor, datas e valor. A equipe consulta a análise separadamente da página pública." width="100%">
 </picture></p>

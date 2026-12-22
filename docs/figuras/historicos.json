@@ -1,0 +1,194 @@
+{
+  "dinheiro": [
+    "Do crédito ao pagamento",
+    "TESOURO GERENCIAL · 27/11/2026",
+    "DF, AGR e AGSP · Valores em milhões de reais",
+    [
+      [
+        "Crédito",
+        "R$ 126,67 mi",
+        "Total recebido pelas três unidades",
+        "1"
+      ],
+      [
+        "Empenhado",
+        "R$ 126,52 mi",
+        "99,9% do crédito recebido",
+        "2"
+      ],
+      [
+        "Liquidado",
+        "R$ 12,32 mi",
+        "9,7% do valor empenhado",
+        "3"
+      ],
+      [
+        "Pago",
+        "R$ 12,09 mi",
+        "Pagamentos até a data de referência",
+        "4"
+      ]
+    ]
+  ],
+  "avisos": [
+    "Prazos de dezembro",
+    "ENCERRAMENTO · 2026",
+    "Seleção de marcos do calendário de 2026",
+    [
+      [
+        "Indicação para RPNP",
+        "Indicar as notas no SIAFI até 23/12.",
+        "files",
+        "23"
+      ],
+      [
+        "Liquidação",
+        "Conferir as despesas pendentes.",
+        "search",
+        "29"
+      ],
+      [
+        "Ordens bancárias",
+        "Observar o horário limite das 14h.",
+        "screen",
+        "30"
+      ],
+      [
+        "Cancelamento",
+        "Conferir RPNP até 2023 a liquidar.",
+        "eye",
+        "31"
+      ]
+    ]
+  ],
+  "ciclo-contrato": [
+    "Da coleta ao alerta",
+    "CONTRATOS · VIGÊNCIA",
+    "Janelas cumulativas de 90, 180 e 365 dias",
+    [
+      [
+        "Coleta",
+        "Consultar os termos do contrato.",
+        "files",
+        "1"
+      ],
+      [
+        "Natureza do objeto",
+        "Revisar a classificação presumida.",
+        "search",
+        "2"
+      ],
+      [
+        "Prazo de vigência",
+        "Comparar o termo e o limite legal.",
+        "pulse",
+        "3"
+      ],
+      [
+        "Vencimento",
+        "Ver o prazo na ficha da unidade.",
+        "screen",
+        "4"
+      ]
+    ]
+  ],
+  "seguranca": [
+    "Como o CPF é protegido",
+    "PRIVACIDADE · CINCO CAMADAS",
+    "O verificador examina a página e os dados",
+    [
+      [
+        "Ponte do Tesouro",
+        "Mascarar o CPF antes de gravar.",
+        "shield",
+        "1"
+      ],
+      [
+        "Drive privado",
+        "Ler os arquivos com acesso restrito.",
+        "lock",
+        "2"
+      ],
+      [
+        "Motor de cálculo",
+        "Aplicar a máscara novamente.",
+        "gear",
+        "3"
+      ],
+      [
+        "Validação da saída",
+        "Bloquear a saída com CPF inteiro.",
+        "search",
+        "4"
+      ],
+      [
+        "Monitoramento",
+        "Acompanhar a página publicada.",
+        "eye",
+        "5"
+      ]
+    ]
+  ],
+  "fronteiras": [
+    "Fronteiras de confiança",
+    "ACESSO · QUATRO AMBIENTES",
+    "Cada ambiente tem permissões próprias",
+    [
+      [
+        "Fontes de dados",
+        "TG, Contratos.gov.br e Portal da CGU.",
+        "db",
+        "A"
+      ],
+      [
+        "Ambiente Google",
+        "Ponte e arquivos no Drive privado.",
+        "lock",
+        "B"
+      ],
+      [
+        "GitHub Actions",
+        "Processamento temporário.",
+        "gear",
+        "C"
+      ],
+      [
+        "Acesso público",
+        "Página e histórico do repositório.",
+        "screen",
+        "D"
+      ]
+    ]
+  ],
+  "portoes": [
+    "Antes da publicação",
+    "CONFIGURAÇÃO E SETE CONTROLES",
+    "A atualização depende de todos os controles",
+    [
+      [
+        "Código e testes",
+        "pytest e Ruff verificam o código.",
+        "gear",
+        "1–2"
+      ],
+      [
+        "Cálculo e integridade",
+        "Recalcular totais e conferir o JSON.",
+        "db",
+        "3–4"
+      ],
+      [
+        "Privacidade e navegação",
+        "Validar a saída e testar as telas.",
+        "shield",
+        "5–6"
+      ],
+      [
+        "Fluxos de automação",
+        "zizmor verifica os fluxos do GitHub.",
+        "search",
+        "7"
+      ]
+    ]
+  ]
+}
