@@ -28,7 +28,9 @@ def illustration(kind, cx, cy, m, col, card, ink, j):
     s = f'<g transform="translate({cx} {cy}) scale({scale})" fill="none" stroke-linejoin="round" stroke-linecap="round">'
 
     def path(d, c=col, width=2.4, fill="none", extra=""):
-        return f'<path d="{d}" stroke="{c}" stroke-width="{width}" fill="{fill}" {extra}/>'
+        return (
+            f'<path d="{d}" stroke="{c}" stroke-width="{width}" fill="{fill}" {extra}/>'
+        )
 
     def box(x, y, w, h, r, c=col, fill=card, extra=""):
         return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" stroke="{c}" stroke-width="2.2" fill="{fill}" {extra}/>'
@@ -40,7 +42,9 @@ def illustration(kind, cx, cy, m, col, card, ink, j):
         return f'<g class="{cls}">' + content + "</g>"
 
     def check(x, y):
-        return dot(x, y, 12) + path(f"M{x - 5} {y}l4 4 7-8", card, 3, extra='pathLength="100" class="draw"')
+        return dot(x, y, 12) + path(
+            f"M{x - 5} {y}l4 4 7-8", card, 3, extra='pathLength="100" class="draw"'
+        )
 
     s += dot(0, 0, 39, col, 0.08) + dot(0, 0, 33, col, 0.06)
     if kind in ("screen", "pulse"):
@@ -64,7 +68,9 @@ def illustration(kind, cx, cy, m, col, card, ink, j):
         s += box(-32, -24, 45, 52, 6, extra='opacity=".46"') + box(-22, -30, 46, 58, 6)
         for k, L in enumerate([23, 31, 21, 29]):
             s += path(f"M-14 {-17 + k * 9}h{L}", col, 2.7)
-        s += group(path("M-28 -21H29", col, 3) + dot(29, -21, 3), "scan") + check(24, 19)
+        s += group(path("M-28 -21H29", col, 3) + dot(29, -21, 3), "scan") + check(
+            24, 19
+        )
     elif kind == "search":
         s += box(-42, -27, 46, 52, 6) + box(-3, -22, 44, 51, 6)
         for k in range(3):
@@ -85,7 +91,9 @@ def illustration(kind, cx, cy, m, col, card, ink, j):
     elif kind == "stack":
         for idx, y in enumerate([13, 0, -13]):
             item = path(f"M0 {y - 16}L38 {y}L0 {y + 16}L-38 {y}Z", col, 2.4, card)
-            item += path(f"M0 {y - 11}L26 {y}L0 {y + 11}L-26 {y}Z", col, 0, col, 'opacity=".22"')
+            item += path(
+                f"M0 {y - 11}L26 {y}L0 {y + 11}L-26 {y}Z", col, 0, col, 'opacity=".22"'
+            )
             s += group(item, ["drop", "middle", "float"][idx])
         s += check(32, 13)
     elif kind == "mail":
@@ -94,7 +102,9 @@ def illustration(kind, cx, cy, m, col, card, ink, j):
         s += path("M-34 24L-11 7M34 24L11 7") + check(34, 20)
     elif kind == "shield":
         outline = "M0 -34Q16 -23 31 -23V-5Q31 20 0 35Q-31 20 -31 -5V-23Q-16 -23 0 -34Z"
-        s += path(outline, col, 3, card) + path("M-14 0L-3 11L16 -12", col, 5, extra='class="draw" pathLength="100"')
+        s += path(outline, col, 3, card) + path(
+            "M-14 0L-3 11L16 -12", col, 5, extra='class="draw" pathLength="100"'
+        )
         s += f'<circle r="39" class="orbit" stroke="{col}" stroke-width="2" stroke-dasharray="20 102"/>'
     elif kind == "lock":
         s += group(path("M-17 0V-15A17 17 0 0 1 17 -15V0", col, 5), "drop")
@@ -102,12 +112,16 @@ def illustration(kind, cx, cy, m, col, card, ink, j):
     elif kind == "eye":
         s += path("M-44 0Q0 -49 44 0Q0 49 -44 0Z", col, 3, card)
         s += group(
-            dot(0, 0, 17, col) + dot(0, 0, 10, card) + dot(0, 0, 6, col) + dot(4, -4, 3, card),
+            dot(0, 0, 17, col)
+            + dot(0, 0, 10, card)
+            + dot(0, 0, 6, col)
+            + dot(4, -4, 3, card),
             "lens",
         )
     elif kind == "gear":
         teeth = "".join(
-            f'<path transform="rotate({n * 30})" d="M0 -29v-6" stroke="{col}" stroke-width="6"/>' for n in range(12)
+            f'<path transform="rotate({n * 30})" d="M0 -29v-6" stroke="{col}" stroke-width="6"/>'
+            for n in range(12)
         )
         s += (
             group(teeth, "orbit")
@@ -133,196 +147,6 @@ ANIMATIONS = """
 """
 
 
-def make(i, m, d):
-    """Desenha três operações e anima as legendas em uma linha do tempo de 12 s."""
-    w = 360 if m else 920
-    h = 530 if m else 462
-    ink, dim, bg, card, border, blue, teal, gold, red, violet = (
-        (
-            "#f6f7fc",
-            "#b9c1d5",
-            "#0b0d15",
-            "#191d2b",
-            "#333b51",
-            "#6dbaff",
-            "#56e5c3",
-            "#ffc262",
-            "#ff8185",
-            "#bd9fff",
-        )
-        if d
-        else (
-            "#141925",
-            "#4b566b",
-            "#f0f3fa",
-            "#ffffff",
-            "#d8dfeb",
-            "#005fba",
-            "#006852",
-            "#924800",
-            "#b92d36",
-            "#6544b6",
-        )
-    )
-    accent = [blue, violet, teal][(7 if ids[i] == "consulta" else i) % 3]
-
-    def tx(x, y, t, z=14, c=ink, b=500, a="start", ls=0):
-        return f'<text x="{x}" y="{y}" fill="{c}" font-size="{z}" font-weight="{b}" text-anchor="{a}" letter-spacing="{ls}">{escape(str(t))}</text>'
-
-    def rect(x, y, W, H, fill=card, r=16, op=1, line="none", extra=""):
-        return f'<rect x="{x}" y="{y}" width="{W}" height="{H}" rx="{r}" fill="{fill}" opacity="{op}" stroke="{line}" {extra}/>'
-
-    def band(x, y, W, H, c, t):
-        return rect(x, y, W, H, c, H / 2, 0.12) + tx(x + W / 2, y + H / 2 + 4, t, 11 if m else 13, c, 660, "middle")
-
-    def line(path, c, delay=0):
-        return f'<path d="{path}" stroke="{c}" stroke-width="2" fill="none" opacity=".28"/><path d="{path}" pathLength="100" class="stream" stroke="{c}" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="10 23.333" fill="none" style="animation-delay:-{delay}s"/>'
-
-    def tick(x, y, c):
-        return f'<circle cx="{x}" cy="{y}" r="10" fill="{c}" opacity=".15"/><path d="M{x - 4} {y}l3 3 6-7" stroke="{c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
-
-    def phase(j, s):
-        return f'<g class="state s{j}">' + s + "</g>"
-
-    def pulse(x, y, c):
-        return f'<circle class="pulse" cx="{x}" cy="{y}" r="12" fill="{c}" opacity=".12"/><circle cx="{x}" cy="{y}" r="4" fill="{c}"/>'
-
-    s = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-labelledby="ttl desc"><title id="ttl">GOF DF · {titles[i]}</title><desc id="desc">{titles[i]} do painel da Diretoria de Fabricação</desc>
- <defs><radialGradient id="wash" cx="90%" cy="3%" r="76%"><stop stop-color="{accent}" stop-opacity=".18"/><stop offset="1" stop-color="{accent}" stop-opacity="0"/></radialGradient><linearGradient id="ray"><stop stop-color="{blue}"/><stop offset="1" stop-color="{teal}"/></linearGradient></defs>
- <style>text{{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}}.state{{opacity:0}}.s2{{opacity:1}}
- @media(prefers-reduced-motion:no-preference){{
- .stream{{animation:flow 9s linear infinite}}@keyframes flow{{to{{stroke-dashoffset:-100}}}}
- .pulse{{animation:pulse 8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}}@keyframes pulse{{50%{{opacity:.38;transform:scale(1.4)}}}}
- .state{{opacity:0;animation:phase 12s linear infinite}}.s1{{animation-delay:4s}}.s2{{animation-delay:8s}}
- @keyframes phase{{0%,32.9%{{opacity:1}}33.33%,100%{{opacity:0}}}}
- {ANIMATIONS}
- }}</style>'''
-    for n, hue in enumerate([blue, violet, teal]):
-        s += f'<defs><radialGradient id="tint{n}" cx="{".12" if m else ".5"}" cy=".2" r=".8"><stop stop-color="{hue}" stop-opacity=".19"/><stop offset="1" stop-color="{hue}" stop-opacity="0"/></radialGradient></defs>'
-    x = 18 if m else 34
-    s += rect(0, 0, w, h, bg, 24) + rect(0, 0, w, h, "url(#wash)", 24)
-    s += tx(
-        x,
-        32 if m else 41,
-        "GOF DF    /    " + titles[i].upper(),
-        10 if m else 13,
-        accent,
-        700,
-        "start",
-        0.95,
-    )
-    s += band(
-        w - (148 if m else 219),
-        14 if m else 20,
-        132 if m else 185,
-        26 if m else 32,
-        accent,
-        "ROTINA INTERNA" if i in [4, 5] else "PAINEL PÚBLICO",
-    )
-    s += tx(x, 74 if m else 93, sc[i][1], 23 if m else 39, ink, 700, "start", -0.8)
-    s += tx(x, 100 if m else 124, sc[i][2], 14 if m else 18, dim)
-    rows = sc[i][4:]
-    for j, (title, sub, detail, path) in enumerate(rows):
-        X, Y, W, H = (16, 124 + 95 * j, 328, 77) if m else (30 + 305 * j, 163, 250, 164)
-        col = [blue, violet, teal][j]
-        if i in [0, 2] and j == 0:
-            if m:
-                s += line("M16 162H6V352H16", blue) + line("M54 296V314", violet, 0.6)
-            else:
-                s += line("M155 163V144H765V163", blue) + line("M585 245H640", violet, 0.6)
-        if i not in [0, 2] and j < 2:
-            if m:
-                s += line(f"M{X + 38} {Y + H}v18", accent, j * 0.7)
-            else:
-                s += line(f"M{X + W} {Y + 82}h55", accent, j * 0.7)
-        s += rect(X, Y, W, H, card, 18, 1, border)
-        s += rect(X + 1, Y + 1, W - 2, H - 2, f"url(#tint{j})", 17)
-        cx = X + (38 if m else 125)
-        cy = Y + (38 if m else 49)
-        s += illustration(path, cx, cy, m, col, card, ink, j)
-        s += tx(
-            X + (76 if m else 125),
-            Y + (33 if m else 111),
-            title,
-            16 if m else 19,
-            ink,
-            650,
-            "start" if m else "middle",
-            -0.35,
-        )
-        s += tx(
-            X + (76 if m else 125),
-            Y + (55 if m else 137),
-            sub,
-            14 if m else 16,
-            dim,
-            450,
-            "start" if m else "middle",
-        )
-
-        el = rect(X + 1, Y + 1, W - 2, H - 2, "none", 18, 1, col, 'stroke-width="2.5"') + pulse(X + W - 18, Y + 18, col)
-        el += tx(
-            x,
-            427 if m else 372,
-            "0" + str(j + 1) + "   /   " + title,
-            15 if m else 18,
-            col,
-            650,
-        )
-        for k, t in enumerate(textwrap.wrap(detail, 41 if m else 90)):
-            el += tx(x, (453 if m else 405) + k * 20, t, 14 if m else 19, ink, 500)
-        L = (w - 2 * x - 12) / 3
-        s += rect(x + j * (L + 6), h - 20, L, 4, border, 2)
-        s += phase(j, el + rect(x + j * (L + 6), h - 20, L, 4, col, 2, extra='class="fillbar"'))
-    return s + "</svg>"
-
-
-def cover(m, d):
-    w, h = (360, 224) if m else (920, 250)
-    ink, dim, bg, glow, hi = (
-        ("#f8fafc", "#c2d0e0", "#0b1420", "#62eff2", "#65adff")
-        if d
-        else ("#10283b", "#284660", "#edf6ff", "#00685c", "#0060b2")
-    )
-    X, Y = (284, 81) if m else (745, 123)
-    size = 0.59 if m else 1
-    s = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img"><title>Segurança do painel GOF-DF</title>
- <defs><radialGradient id="fog" cx=".8" cy=".4" r=".7"><stop stop-color="{glow}" stop-opacity=".21"/><stop offset="1" stop-color="{hi}" stop-opacity=".01"/></radialGradient>
- <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{hi}"/><stop offset="1" stop-color="{glow}"/></linearGradient></defs>
- <style>text{{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}}@media(prefers-reduced-motion:no-preference){{
- .orb{{animation:orbit 12s linear infinite}}@keyframes orbit{{to{{stroke-dashoffset:-700}}}}
- .guard{{animation:trace 12s ease-in-out infinite}}@keyframes trace{{0%{{stroke-dashoffset:100}}35%,95%{{stroke-dashoffset:0}}100%{{stroke-dashoffset:-100}}}}
- .check{{animation:valid 12s ease-in-out infinite}}@keyframes valid{{0%,31%{{stroke-dashoffset:100}}47%,95%{{stroke-dashoffset:0}}100%{{stroke-dashoffset:-100}}}}
- .pt{{animation:blink 12s ease-in-out infinite}}@keyframes blink{{0%,32%,100%{{opacity:.22}}10%,24%{{opacity:1}}}}
- }}</style>
- <rect width="100%" height="100%" rx="22" fill="{bg}"/><rect width="100%" height="100%" rx="22" fill="url(#fog)"/>
- <g transform="translate({X} {Y}) scale({size})" stroke="url(#edge)" fill="none">"""
-    for rad in [82, 98, 112]:
-        s += f'<circle r="{rad}" stroke="{hi}" opacity=".19"/><circle r="{rad}" stroke="{glow}" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="{rad // 3} {rad * 2}" class="orb" style="animation-delay:-{rad % 9}s"/>'
-    path = "M0 -64 Q26 -45 53 -43 V-7 Q53 41 0 69 Q-53 41 -53 -7 V-43 Q-26 -45 0 -64Z"
-    s += f'<path d="{path}" fill="{bg}" stroke-width="2" stroke="{hi}" opacity=".7"/><path d="{path}" pathLength="100" class="guard" stroke-dasharray="100" stroke-width="5"/><path d="M-22 0L-6 17L25 -19" pathLength="100" class="check" stroke-dasharray="100" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/></g>'
-    for y, z, v, col in (
-        [
-            (34, 12, "GOF-DF   /   SEGURANÇA", hi),
-            (82, 27, "Proteção de", ink),
-            (114, 27, "dados", ink),
-            (151, 14, "Da coleta à publicação", dim),
-        ]
-        if m
-        else [
-            (52, 16, "GOF-DF    /    SEGURANÇA", hi),
-            (120, 51, "Proteção de dados", ink),
-            (160, 22, "Da coleta à publicação", dim),
-        ]
-    ):
-        s += f'<text x="{20 if m else 42}" y="{y}" fill="{col}" font-size="{z}" font-weight="650">{v}</text>'
-    for j, label in enumerate(["Privacidade", "Integridade", "Continuidade"]):
-        x = 23 + 110 * j if m else 47 + 170 * j
-        y = 190 if m else 208
-        s += f'<circle class="pt" cx="{x}" cy="{y - 5}" r="4" fill="{glow}" style="animation-delay:{j * 4}s"/><text x="{x + 10}" y="{y}" font-size="{12 if m else 16}" fill="{ink}" font-weight="550">{label}</text>'
-    return s + "</svg>"
-
-
 MODELS = (
     "hero",
     "dinheiro",
@@ -332,18 +156,21 @@ MODELS = (
     "portoes",
     "seguranca",
 )
-THEME = re.compile(r"«(#[0-9a-fA-F]{3,8}|[.\d]+)\|(#[0-9a-fA-F]{3,8}|[.\d]+)»")
 MOTION = re.compile(r"@media\s*\(prefers-reduced-motion:\s*no-preference\)\s*\{")
 
 
-def signal_map(m, dark, monitor):
+def signal_map(m, dark, monitor, tablet):
     """Três leituras do painel ou mapa dos sinais por destino."""
     w = 420 if m else 1080
     h = (740 if monitor else 644) if m else (566 if monitor else 494)
     bg, fg, muted, panel = (
-        ("#070e20", "#f8faff", "#bcc9df", "#111d34") if dark else ("#eaf2ff", "#0a1832", "#394e69", "#ffffff")
+        ("#070e20", "#f8faff", "#bcc9df", "#111d34")
+        if dark
+        else ("#eaf2ff", "#0a1832", "#394e69", "#ffffff")
     )
-    blue, mint, purple = ("#57c9ff", "#54f3c3", "#c1a0ff") if dark else ("#0067c5", "#00795e", "#7240c5")
+    blue, mint, purple = (
+        ("#57c9ff", "#54f3c3", "#c1a0ff") if dark else ("#0067c5", "#00795e", "#7240c5")
+    )
     title = "Quem verifica o quê?" if monitor else "Três leituras do painel"
     desc = (
         "A ponte informa a hora no rodapé. Os monitores do bloco público e da prévia privada enviam sinais separados ao Healthchecks."
@@ -365,6 +192,8 @@ def signal_map(m, dark, monitor):
     ]
 
     def text(x, y, t, size, color=fg, weight=600, align="start"):
+        if m and size < 18:
+            size += 1 if tablet else 2
         s.append(
             f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" text-anchor="{align}" fill="{color}">{escape(t)}</text>'
         )
@@ -540,15 +369,440 @@ def still(svg):
     return svg
 
 
-def render(name, mobile, dark):
+stories = json.loads((HERE / "historicos.json").read_text(encoding="utf-8"))
+
+
+def visual(name, mode, dark):
+    """Desenho vetorial em três pranchetas, sem chamadas externas."""
+    mobile = mode == "cel"
+    wide = mode == "amplo"
+
+    def dim(a, b, c=None):
+        return a if mobile else c if wide else b
+
+    w = dim(340, 460, 860)
+    pad = dim(16, 22, 34)
+    bg, ink, sub, glass, blue, mint, violet, amber, pink = (
+        (
+            "#070d1a",
+            "#f5f8ff",
+            "#c3d1e6",
+            "#131f34",
+            "#60caff",
+            "#5cf0c1",
+            "#beabff",
+            "#ffcb73",
+            "#ff99b3",
+        )
+        if dark
+        else (
+            "#f1f6ff",
+            "#091834",
+            "#354762",
+            "#ffffff",
+            "#005bb6",
+            "#006a57",
+            "#6140ad",
+            "#914000",
+            "#aa2855",
+        )
+    )
+    hues = [blue, violet, mint, amber, pink]
+    art = []
+    add = art.append
+
+    def label(x, y, t, z=16, c=ink, b=600, a="start", ls=0):
+        add(
+            f'<text x="{x}" y="{y}" fill="{c}" font-size="{z}" font-weight="{b}" letter-spacing="{ls}" text-anchor="{a}">{escape(t)}</text>'
+        )
+
+    def tile(x, y, width, height, r=18, fill=glass, stroke="none", opacity=1, cl=""):
+        add(
+            f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="{r}" fill="{fill}" stroke="{stroke}" stroke-opacity=".28" opacity="{opacity}" class="{cl}"/>'
+        )
+
+    def line(d, color, z=2, op=1, cl="", dash=""):
+        add(
+            f'<path d="{d}" stroke="{color}" stroke-width="{z}" opacity="{op}" fill="none" stroke-linecap="round" stroke-linejoin="round" class="{cl}" {dash}/>'
+        )
+
+    def stream(d, c, lag=0):
+        line(d, c, 2, 0.32)
+        for z, opacity in [(10, 0.12), (4, 0.94)]:
+            line(
+                d,
+                c,
+                z,
+                opacity,
+                f"beam d{lag}",
+                'pathLength="100" stroke-dasharray="12 88" stroke-dashoffset="-45"',
+            )
+
+    def circle(x, y, r, c, op=1, cl=""):
+        add(
+            f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" opacity="{op}" class="{cl}"/>'
+        )
+
+    def glyph(k, x, y, scale, color):
+        add(f'<g transform="translate({x} {y}) scale({scale})">')
+        add(illustration(k, 0, 0, False, color, glass, ink, 0))
+        add("</g>")
+
+    def header(k, t, c=blue):
+        label(pad, dim(29, 36, 45), k, dim(13, 16, 18), c, 700, ls=0.6)
+        label(pad, dim(66, 84, 99), t, dim(24, 32, 43), ink, 720, ls=-0.65)
+
+    def rail(x, y, span, n):
+        stream(f"M{x} {y}h{span}", "url(#spectrum)")
+        for i in range(n):
+            X = x + span * i / (n - 1)
+            circle(X, y, 10, hues[i], 0.20, f"breathe d{i}")
+            circle(X, y, 5, hues[i])
+
+    def waves(y, amp):
+        for k in range(29):
+            q = (k - 14) / 14
+            pts = f"M-25 {y + amp * q * 0.25:.2f} C{w * 0.35} {y - amp * (0.3 + q):.2f} {w * 0.56} {y + amp * (1.21 - q * 0.4):.2f} {w + 26} {y - amp * (0.98 - q * 0.82):.2f}"
+            line(
+                pts,
+                "url(#spectrum)",
+                1.15,
+                0.20 if dark else 0.15,
+                "swell" if k % 2 else "float",
+            )
+            if k in [1, 8, 17, 26]:
+                stream(pts, "url(#spectrum)", k % 5)
+
+    if name in ["hero", "escudo"]:
+        hero = name == "hero"
+        title = "Painel GOF-DF" if hero else "Proteção de dados"
+        desc = (
+            "A ponte liga o Tesouro Gerencial ao Drive. O GitHub Actions valida a montagem antes da publicação."
+            if hero
+            else "Privacidade, integridade e continuidade da coleta à publicação."
+        )
+        h = dim(406, 452, 412) if hero else dim(348, 392, 348)
+        mid = h - dim(146, 162, 146)
+        waves(
+            mid if hero else dim(127, 148, 245),
+            dim(35, 42, 50) if hero else dim(27, 35, 59),
+        )
+        if hero:
+            # Reutiliza apenas os brasões oficiais do modelo histórico.
+            logos = re.findall(
+                r"data:image/png;base64,[A-Za-z0-9+/=]+",
+                (HERE / "modelos/hero.svg.in").read_text(encoding="utf8"),
+            )
+            if len(logos) != 3:
+                raise ValueError("Esperados três brasões")
+            z = dim(34, 40, 60)
+            for i, logo in enumerate(logos):
+                x = (w - 3 * (z + 14) - 24 if wide else pad) + (z + dim(10, 12, 14)) * i
+                add(
+                    f'<image href="{logo}" x="{x}" y="{dim(19, 24, 40)}" width="{z}" height="{z * 1.35}"/>'
+                )
+            y = dim(96, 114, 54)
+            label(pad, y, "DIRETORIA DE FABRICAÇÃO", dim(14, 17, 19), blue, 700, ls=0.9)
+            label(pad, y + dim(52, 66, 86), title, dim(43, 54, 69), ink, 750, ls=-1.8)
+            label(
+                pad,
+                y + dim(82, 109, 136),
+                "Gestão orçamentária e financeira",
+                dim(17, 22, 27),
+                ink,
+                550,
+                ls=-0.25,
+            )
+            label(
+                pad,
+                y + dim(111, 139, 173),
+                "DF · AGR · AGSP   /   6 unidades gestoras",
+                dim(14, 18, 21),
+                sub,
+                500,
+            )
+            if not wide:
+                label(w - pad, dim(40, 48), "EXÉRCITO", dim(13, 16), sub, 650, "end", 1)
+            if not wide:
+                label(
+                    w - pad, dim(58, 72), "BRASILEIRO", dim(13, 16), sub, 650, "end", 1
+                )
+            if wide:
+                label(w - 35, 158, "EXÉRCITO BRASILEIRO", 16, sub, 650, "end", 1)
+            tile(10, h - 100, w - 20, 90, 20, glass, blue, 0.94)
+            gap = (w - 88) / 4
+            rail(100 if wide else 44, h - 72, w - 200 if wide else w - 88, 5)
+            for i, t in enumerate(
+                ["Tesouro", "Ponte", "Drive", "Testes", "Página"]
+                if not wide
+                else [
+                    "Tesouro Gerencial",
+                    "Ponte TG",
+                    "Drive privado",
+                    "GitHub Actions",
+                    "GitHub Pages",
+                ]
+            ):
+                xpos = 44 + i * gap
+                if wide:
+                    xpos = 100 + i * (w - 200) / 4
+                label(xpos, h - 47, t, dim(13, 16, 17), ink, 650, "middle")
+            label(
+                w / 2,
+                h - 22,
+                "Ponte a cada hora · 05h–13h · Brasília",
+                dim(14, 17, 17),
+                sub,
+                500,
+                "middle",
+            )
+        else:
+            x, y = dim(170, 230, 693), dim(89, 106, 135)
+            z = dim(0.81, 0.98, 1.22)
+            add(f'<g transform="translate({x} {y}) scale({z})">')
+            for i, r in enumerate([64, 77, 89]):
+                add(
+                    f'<circle r="{r}" fill="none" stroke="{hues[i]}" stroke-opacity=".24"/>'
+                )
+                add(
+                    f'<circle r="{r}" fill="none" stroke="{hues[i]}" stroke-width="3" stroke-linecap="round" stroke-dasharray="{r * 0.9} {r * 0.27} 5 {r * 5.035}" class="orbit d{i}"/>'
+                )
+            circle(0, 0, 57, blue, 0.1, "breathe")
+            glyph("shield", 0, 0, 1.23, mint)
+            add("</g>")
+            center = pad if wide else w / 2
+            anchor = "start" if wide else "middle"
+            Y = dim(205, 236, 68)
+            label(
+                center,
+                Y,
+                "GOF-DF    /    SEGURANÇA",
+                dim(14, 17, 20),
+                blue,
+                700,
+                anchor,
+                1,
+            )
+            label(
+                center,
+                Y + dim(43, 52, 73),
+                title,
+                dim(32, 42, 55),
+                ink,
+                720,
+                anchor,
+                -1,
+            )
+            label(
+                center,
+                Y + dim(74, 91, 115),
+                "Da coleta à publicação",
+                dim(18, 21, 26),
+                sub,
+                500,
+                anchor,
+            )
+            tile(10, h - 50, w - 20, 40, 18, glass, blue, 0.96)
+            label(
+                w / 2,
+                h - 24,
+                "Privacidade  ·  Integridade  ·  Continuidade",
+                dim(14, 18, 21),
+                ink,
+                600,
+                "middle",
+                -0.25,
+            )
+    elif name in ids:
+        i = ids.index(name)
+        category, title, desc, _, *rows = sc[i]
+        private = name in ("contratos", "salvaguardas")
+        header(
+            "PRÉVIA INTERNA" if private else "PAINEL PÚBLICO",
+            title,
+            violet if private else blue,
+        )
+        Y = dim(88, 108, 134)
+        step = dim(139, 159, 0)
+        h = Y + (3 * step if not wide else 286) + 12
+        cw = (w - 4 * pad) / 3 if wide else w - 2 * pad
+        ch = 274 if wide else step - 12
+        for j, (a, b, note, k) in enumerate(rows):
+            c = hues[j]
+            x = pad + j * (cw + pad) if wide else pad
+            y = Y + j * step
+            if j < 2:
+                if wide:
+                    stream(f"M{x + cw} {y + ch / 2}h{pad}", c, j)
+                else:
+                    stream(f"M{x + 33} {y + ch}v12", c, j)
+            tile(x, y, cw, ch, 18, glass, c)
+            tile(x, y, cw, ch, 18, c, "none", 0.04, f"focus f{j}")
+            if wide:
+                glyph(k, x + cw / 2, y + 55, 0.92, c)
+                label(x + cw / 2, y + 119, a, 20, ink, 680, "middle", -0.4)
+                label(x + cw / 2, y + 147, b, 17, c, 600, "middle")
+                for row, u in enumerate(textwrap.wrap(note, 24)):
+                    label(x + cw / 2, y + 184 + row * 25, u, 17, sub, 450, "middle")
+            else:
+                glyph(k, x + dim(33, 43, 0), y + 37, dim(0.48, 0.63, 0), c)
+                tx = x + dim(64, 87, 0)
+                label(tx, y + 30, a, dim(18, 21, 0), ink, 680, ls=-0.3)
+                label(tx, y + dim(53, 58, 0), b, dim(15, 18, 0), c, 550)
+                for row, u in enumerate(textwrap.wrap(note, 36 if mobile else 41)):
+                    label(
+                        x + 14,
+                        y + dim(78, 85, 0) + row * dim(19, 22, 0),
+                        u,
+                        dim(15, 17, 0),
+                        sub,
+                        450,
+                    )
+    else:
+        title, category, desc, rows = stories[name]
+        header(category, title, amber if name == "avisos" else blue)
+        n = len(rows)
+        Y = dim(88, 110, 134)
+        step = dim(82, 91, 82) if name != "dinheiro" else dim(93, 102, 93)
+        h = Y + step * n + dim(36, 44, 52)
+        x = dim(32, 47, 68)
+        stream(f"M{x} {Y + step * 0.43}v{step * (n - 1)}", "url(#vertical)")
+        for j, (a, b, k, tag) in enumerate(rows):
+            c = hues[j]
+            y = Y + step * j
+            mid = y + (step - 10) / 2
+            left = dim(58, 78, 112)
+            tile(left, y, w - pad - left, step - 10, 16, glass, c)
+            tile(left, y, w - pad - left, step - 10, 16, c, "none", 0.05, f"focus f{j}")
+            circle(x, mid, dim(17, 22, 28), glass)
+            circle(x, mid, dim(17, 22, 28), c, 0.15, f"breathe d{j}")
+            tx = left + dim(12, 16, 80)
+            if wide:
+                glyph("screen" if name == "dinheiro" else k, left + 41, mid, 0.55, c)
+            if name == "avisos":
+                tile(x - 17, mid - 18, 34, 36, 8, glass, c)
+                tile(x - 16, mid - 17, 32, 7, 3, c)
+            label(
+                x,
+                mid + (4 if name == "avisos" else 0) + dim(5, 6, 8),
+                tag,
+                dim(14, 16, 17) if name == "avisos" else dim(14, 16, 20),
+                c,
+                700,
+                "middle",
+            )
+            if wide and name != "dinheiro":
+                pos = w - pad - 105
+                if name == "seguranca":
+                    label(
+                        pos,
+                        mid + 6,
+                        [
+                            "***.•••.•••-**",
+                            "Somente leitura",
+                            "Máscara de CPF",
+                            "HTML e JSON",
+                            "Página pública",
+                        ][j],
+                        16,
+                        c,
+                        650,
+                        "middle",
+                    )
+                    if j == 0:
+                        stream(f"M{pos - 55} {mid + 15}h110", c)
+                if name == "avisos":
+                    label(pos, mid + 7, tag + " DEZ", 20, c, 700, "middle")
+                    stream(f"M{pos - 58} {mid + 16}h116", c, j)
+                if name == "fronteiras":
+                    label(
+                        pos,
+                        mid + 5,
+                        ["Origem", "Privado", "Temporário", "Público"][j],
+                        17,
+                        c,
+                        650,
+                        "middle",
+                    )
+                    for delta in [-73, 73]:
+                        circle(pos + delta, mid, 5, c, 0.9, f"breathe d{j}")
+                if name == "portoes":
+                    for t in range(1 if j == 3 else 2):
+                        px = pos - 20 + 40 * t if j != 3 else pos
+                        circle(px, mid, 15, c, 0.15)
+                        line(
+                            f"M{px - 7} {mid}l5 5 10 -11",
+                            c,
+                            3,
+                            1,
+                            "draw",
+                            'pathLength="100"',
+                        )
+                if name == "ciclo-contrato":
+                    label(
+                        pos,
+                        mid + 5,
+                        [
+                            "Termos",
+                            "Classificação",
+                            "Limite legal",
+                            "90 · 180 · 365 dias",
+                        ][j],
+                        17,
+                        c,
+                        650,
+                        "middle",
+                    )
+                    if j == 3:
+                        stream(f"M{pos - 72} {mid + 15}h144", c)
+            if name == "dinheiro":
+                label(tx, y + 29, a, dim(16, 19, 23), ink, 650)
+                label(w - pad - 12, y + 29, b, dim(16, 20, 23), c, 700, "end")
+                length = w - pad - 14 - tx
+                tile(tx, y + 43, length, 9, 4, c, "none", 0.14)
+                amount = length * float(b.split()[1].replace(",", ".")) / 126.67
+                tile(tx, y + 43, round(amount, 2), 9, 4, c)
+                circle(tx + round(amount, 2), y + 47.5, 6, c, 0.5, f"breathe d{j}")
+                label(tx, y + 73, k, dim(14, 17, 18), sub, 500)
+            else:
+                label(tx, y + dim(27, 31, 31), a, dim(17, 20, 23), ink, 650, ls=-0.26)
+                label(tx, y + dim(52, 60, 58), b, dim(14, 17, 19), sub, 480, ls=-0.16)
+        label(w / 2, h - 17, desc, dim(13, 16, 19), sub, 550, "middle")
+    css = """
+    .beam{animation:pass 4s linear infinite}
+    @keyframes pass{from{stroke-dashoffset:12}to{stroke-dashoffset:-88}}
+    .swell{animation:drift 8s ease-in-out infinite}
+    @keyframes drift{50%{transform:translateY(-9px)}}
+    .orbit{animation:orbit 8s linear infinite}
+    @keyframes orbit{to{transform:rotate(360deg)}}
+    .breathe{animation:light 4s ease-in-out infinite}
+    @keyframes light{50%{opacity:.48}}
+    .focus{animation:focus 12s ease-in-out infinite}
+    @keyframes focus{0%,100%{opacity:.035}9%{opacity:.18}20%,90%{opacity:.035}}
+    .d1{animation-delay:-1s}.d2{animation-delay:-2s}.d3{animation-delay:-3s}.d4{animation-delay:-3.6s}
+    """
+    count = 3 if name in ids or name in ["hero", "escudo"] else n
+    css += "".join(
+        f".f{i}{{animation-delay:{round(12 * i / count, 2)}s}}" for i in range(count)
+    )
+    gradient = f'<stop stop-color="{blue}"/><stop offset=".52" stop-color="{violet}"/><stop offset="1" stop-color="{mint}"/>'
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-labelledby="title desc">
+    <title id="title">{escape(title)}</title><desc id="desc">{escape(desc)}</desc>
+    <defs><linearGradient id="spectrum" gradientUnits="userSpaceOnUse" x1="0" x2="{w}">{gradient}</linearGradient>
+    <linearGradient id="vertical" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="{h}">{gradient}</linearGradient>
+    <radialGradient id="glow" cx=".85" cy=".12" r=".85"><stop stop-color="{violet}" stop-opacity=".17"/><stop offset="1" stop-color="{violet}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="aqua" cx=".05" cy=".9" r=".78"><stop stop-color="{blue}" stop-opacity=".14"/><stop offset="1" stop-color="{blue}" stop-opacity="0"/></radialGradient>
+    <clipPath id="edge"><rect width="{w}" height="{h}" rx="24"/></clipPath></defs>
+    <style>text{{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}}@media(prefers-reduced-motion:no-preference){{{ANIMATIONS}{css}}}</style>
+    <g clip-path="url(#edge)"><rect width="{w}" height="{h}" fill="{bg}"/><rect width="{w}" height="{h}" fill="url(#glow)"/><rect width="{w}" height="{h}" fill="url(#aqua)"/>{"".join(art)}</g></svg>"""
+
+
+def render(name, mode, dark):
     if name in ("monitoramento", "atualidade"):
-        return signal_map(mobile, dark, name == "monitoramento")
-    if name in ids:
-        return make(ids.index(name), mobile, dark)
-    if name == "escudo":
-        return cover(mobile, dark)
-    model = HERE / "modelos" / (name + ("-cel" if mobile else "") + ".svg.in")
-    return THEME.sub(lambda m: m[1 if dark else 2], model.read_text(encoding="utf-8"))
+        return signal_map(
+            mode != "amplo", dark, name == "monitoramento", mode == "tablet"
+        )
+    return visual(name, mode, dark)
 
 
 def validate(svg, fixed):
@@ -569,7 +823,8 @@ def validate(svg, fixed):
         for key, value in el.attrib.items():
             attr = key.split("}")[-1]
             if attr.startswith("on") or (
-                attr in ("href", "src") and not value.startswith(("#", "data:image/png;base64,"))
+                attr in ("href", "src")
+                and not value.startswith(("#", "data:image/png;base64,"))
             ):
                 raise ValueError("Referência fora do modelo permitido")
     if re.search(r"url\(#([^)]+)\)", svg):
@@ -582,9 +837,9 @@ def validate(svg, fixed):
 def build():
     out = {}
     for name in [*ids, *MODELS, "escudo", "monitoramento", "atualidade"]:
-        for mobile in (False, True):
+        for mode in ("amplo", "tablet", "cel"):
             for dark in (False, True):
-                raw = render(name, mobile, dark)
+                raw = render(name, mode, dark)
                 for fixed in (False, True):
                     result = still(raw) if fixed else raw
                     validate(result, fixed)
@@ -592,21 +847,26 @@ def build():
                         "gof-"
                         + name
                         + ("-fixo" if fixed else "")
-                        + ("-cel" if mobile else "")
+                        + ("-" + mode if mode != "amplo" else "")
                         + ("" if dark else "-claro")
                         + ".svg"
                     )
-                    out[filename] = ("\n".join(line.rstrip() for line in result.rstrip().splitlines()) + "\n").encode(
-                        "utf-8"
-                    )
-    if len(out) != 136:
-        raise ValueError("Esperadas 17 figuras com 8 variantes cada")
+                    out[filename] = (
+                        "\n".join(
+                            line.rstrip() for line in result.rstrip().splitlines()
+                        )
+                        + "\n"
+                    ).encode("utf-8")
+    if len(out) != 204:
+        raise ValueError("Esperadas 17 figuras com 12 variantes cada")
     return out
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("saida", type=Path, help="Pasta das figuras, por exemplo docs/img")
+    parser.add_argument(
+        "saida", type=Path, help="Pasta das figuras, por exemplo docs/img"
+    )
     parser.add_argument(
         "--conferir",
         action="store_true",
@@ -625,7 +885,9 @@ def main(argv=None):
             md = (args.documentos / doc).read_text(encoding="utf-8")
             names.extend(re.findall(r'(?:src|srcset)="docs/img/(gof-[^"]+\.svg)"', md))
         if sorted(names) != sorted(out):
-            parser.error("Os dois documentos devem referenciar cada variante exatamente uma vez.")
+            parser.error(
+                "Os dois documentos devem referenciar cada variante exatamente uma vez."
+            )
     if not args.conferir:
         args.saida.mkdir(exist_ok=True, parents=True)
     changed = []
@@ -639,7 +901,9 @@ def main(argv=None):
         if not args.conferir:
             path.write_bytes(content)
     if args.conferir:
-        changed.extend(sorted(x.name for x in args.saida.glob("gof-*.svg") if x.name not in out))
+        changed.extend(
+            sorted(x.name for x in args.saida.glob("gof-*.svg") if x.name not in out)
+        )
         if changed:
             parser.error("Ausentes, extras ou divergentes: " + ", ".join(changed))
     print(f"{len(out)} variantes verificadas. {len(changed)} arquivos gravados.")
