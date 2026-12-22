@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """gerar3.py (v3, 30/11/2026): as figuras animadas do README e do SECURITY do painel-gof-df.
 
-Uso: python3 gerar3.py <repo-df> <saida>
+Uso histórico: python gerar.py <repo-df> <saida>
+Edição institucional: python gerar.py --institucional <saida> [--conferir] [--documentos <repo-df>]
 
 Para cada figura saem dois arquivos: <nome>.svg (paleta escura, a padrão) e <nome>-claro.svg (o mesmo desenho na
 paleta clara), para o README usar <picture> com prefers-color-scheme.
@@ -24,6 +25,12 @@ import re
 import sys
 import xml.dom.minidom
 from xml.sax.saxutils import escape as E
+
+# O modo institucional não precisa das bases financeiras do gerador histórico.
+if __name__ == "__main__" and sys.argv[1:2] == ["--institucional"]:
+    from institucional import main as gerar_institucional
+    gerar_institucional(sys.argv[2:])
+    raise SystemExit(0)
 
 REPO, OUT = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 OUT.mkdir(parents=True, exist_ok=True)

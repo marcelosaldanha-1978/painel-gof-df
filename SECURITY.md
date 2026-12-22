@@ -1,269 +1,171 @@
-# 🔐 Segurança do painel GOF-DF
-
-<p align="center">
-  <img alt="Segredos" src="https://img.shields.io/badge/segredos-2%20de%20leitura%20%2B%201%20token%20de%20disparo-ff9f0a">
-  <img alt="Actions" src="https://img.shields.io/badge/actions-12%20usos%20fixados%20por%20SHA-0a84ff">
-  <img alt="Permissões" src="https://img.shields.io/badge/permiss%C3%B5es-contents%3A%20read%20no%20topo%20(4%2F4)-6e6e73">
-  <img alt="Varredura de segredos" src="https://img.shields.io/badge/varredura%20de%20segredos-ligada%20com%20bloqueio%20no%20push-30d158">
-  <img alt="Relato privado" src="https://img.shields.io/badge/relato%20privado%20e%20Dependabot-ligados-30d158">
-  <img alt="CPF" src="https://img.shields.io/badge/CPF-sempre%20mascarado-30d158">
-</p>
-
-> [!IMPORTANT]
-> Este repositório e a página são **públicos por desenho**. A proteção não depende de esconder o código. Depende de três coisas: **o CPF nunca chegar inteiro aqui**, **cada dado pessoal ficar só onde o config autoriza** e **nada ser publicado sem passar pelos portões**.
-
-<p align="center"><sub>
-<a href="#-o-que-se-protege">O que se protege</a> ·
-<a href="#-modelo-de-ameaças">Modelo de ameaças</a> ·
-<a href="#️-defesa-em-camadas">Camadas</a> ·
-<a href="#-credenciais">Credenciais</a> ·
-<a href="#️-workflows-e-cadeia-de-suprimentos">Workflows</a> ·
-<a href="#-conexões-de-saída">Conexões</a> ·
-<a href="#️-riscos-aceitos-e-fora-do-escopo">Riscos aceitos</a> ·
-<a href="#-pontos-em-aberto">Em aberto</a> ·
-<a href="#-se-algo-der-errado">Incidente</a> ·
-<a href="#-reportar-um-problema">Reportar</a>
-</sub></p>
-
----
-
-## 🎯 O que se protege
-
-| Ativo | Por que importa | Proteção principal |
-|---|---|---|
-| **CPF de pessoa física** | dado pessoal; o que for publicado fica no histórico público do git | mascarado duas vezes (ponte e motor) na hora de gravar; o verificador barra CPF inteiro na página e no `dados.json` antes de publicar |
-| **Favorecido** (nome e CNPJ), gestor e fiscais | dado de gestão que a DF decidiu mostrar | só nos detalhes que o config autoriza; gestor e fiscais só com nome e BI |
-| **Integridade dos números** | a página orienta decisões do encerramento e das contratações | recálculo independente e travas ao centavo contra o Tesouro Gerencial; limite de vigência dos contratos pela natureza da tabela, conferida contrato a contrato |
-| **Credenciais** | dão acesso ao Drive privado e ao repositório | duas chaves só de leitura no GitHub; o token de disparo fora dele |
-| **Disponibilidade** | a página é consultada no celular, antes do expediente | página anterior fica no ar se algo falhar; agenda de reserva; vigia |
-
-### Diferença em relação ao painel da BaApLog
-
-O código é o mesmo nos dois painéis (este repositório é o padrão; o [painel GOF-BaApLog](https://github.com/marcelosaldanha-1978/painel-gof-baaplog) é espelho), mas a política de dado pessoal é configurada por OM. Na DF vale a regra dos painéis (dados como vêm do TG, só com o CPF mascarado); a BaApLog mantém o corte do favorecido como exceção declarada:
-
-| | BaApLog | DF |
-|---|---|---|
-| Favorecido (nome e CNPJ) | cortado na origem; zero dado pessoal | **mostrado** nos detalhes por NE e nos contratos, como no Portal da Transparência |
-| CPF de pessoa física | cortado | **sempre mascarado** (`***.ddd.ddd-**`); o modo «completo» é recusado pelo código |
-| Gestor e fiscais de contrato | não coletados | **nome e BI**, sem CPF |
-| Cadeia | conta de serviço, pasta, assuntos e token próprios | idem, **isolada**. A ponte (Apps Script) recusa rodar com a pasta, a conta de serviço, o repositório ou o prefixo dos assuntos do painel da BaApLog. No repositório, o portão 0 reprova prefixo que se confunda com o da referência e a pasta padrão. As duas pontes rodam na mesma conta Google do responsável |
-
----
-
-## 🧭 Modelo de ameaças
-
 <p align="center"><picture>
-  <source media="(prefers-color-scheme: light)" srcset="docs/img/fronteiras-claro.svg">
-  <img src="docs/img/fronteiras.svg" alt="Figura animada: quatro zonas de confiança (fontes externas, conta Google, GitHub Actions e público), o dado atravessando cinco fronteiras numeradas e ataques simulados barrados" width="100%">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-escudo-fixo-cel-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px)" srcset="docs/img/gof-escudo-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/img/gof-escudo-fixo-claro.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/gof-escudo-fixo.svg">
+  <source media="(max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-escudo-cel-claro.svg">
+  <source media="(max-width: 740px)" srcset="docs/img/gof-escudo-cel.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/img/gof-escudo-claro.svg">
+  <img src="docs/img/gof-escudo.svg" alt="Proteção dos dados do GOF-DF. Privacidade, integridade e continuidade da coleta à publicação." width="100%">
 </picture></p>
 
-### Zonas de confiança
+# Política de segurança
 
-| Zona | Quem controla | O que guarda |
-|---|---|---|
-| **Ⓐ Fontes externas** | STN (Tesouro Gerencial), Contratos.gov.br, Portal da Transparência | o dado de origem: CPF inteiro no CSV do TG; na API de contratos, o CPF do responsável já vem mascarado, antes do nome; o documento do fornecedor pessoa física o motor mascara de qualquer forma |
-| **Ⓑ Conta Google do responsável** | o responsável pelo painel | o Gmail com os CSV, a ponte (Apps Script) com o token de disparo e o Drive privado |
-| **Ⓒ GitHub Actions** | o GitHub, por workflow deste repositório | uma máquina nova a cada montagem, apagada no fim; os dois segredos de leitura ficam guardados no repositório e só são entregues ao job da montagem, durante a execução |
-| **Ⓓ Público** | qualquer pessoa | a página, o `dados.json`, o código e o histórico do git |
+**[Relatar uma vulnerabilidade em privado](https://github.com/marcelosaldanha-1978/painel-gof-df/security/advisories/new)　·　[Voltar ao Painel GOF-DF](README.md)**
 
-**O que é vulnerabilidade aqui:** dado pessoal (CPF inteiro, favorecido fora do lugar autorizado) no repositório ou na página; segredo exposto; um caminho para alterar o código, a montagem ou a página sem a conta do responsável; um workflow que dê escrita ou segredo a quem não deveria ter. **O que não é:** valor errado que veio assim da fonte oficial (TG, Contratos.gov.br, Portal); dado velho com a data à vista; o favorecido autorizado, que é publicado por decisão do responsável.
+O Painel GOF-DF publica dados de gestão orçamentária, financeira e contratual. Os controles acompanham o percurso dos dados desde o recebimento dos relatórios até a página disponível para consulta.
 
-### As cinco travessias
+[Privacidade](#privacidade) · [Acessos](#acessos) · [Integridade](#integridade) · [Continuidade](#continuidade) · [Monitoramento](#monitoramento) · [Comunicação](#comunicação)
 
-| # | De → para | Controle |
-|---|---|---|
-| **1** | TG → ponte | a ponte busca só e-mails do remetente do Tesouro Gerencial, com o assunto `PAINEL-DF-CONF-`, anexo e até 4 dias; mascara o CPF dos arquivos com favorecido antes de gravar no Drive privado |
-| **2** | ponte → montagem | o token de disparo alcança só este repositório; sem ele, a agenda roda a montagem |
-| **3** | Drive → montagem | a conta de serviço é só **Leitor** da pasta e não tem papel no projeto Google Cloud; o token pede só `drive.readonly` |
-| **4** | Contratos.gov.br → montagem | do responsável, gravam-se só o nome e o BI; a parte do cadastro com o CPF é descartada (`gof_contratos.nome_sem_cpf()`); o documento do fornecedor pessoa física é mascarado pelo motor (`gof_contratos.fornecedor()`) |
-| **5** | montagem → público | só publica com o config conferido e os sete portões verdes; a página não faz nenhum pedido externo |
-
-### Ameaças por categoria (STRIDE)
-
-| Categoria | Exemplo | Controle | Risco que sobra |
-|---|---|---|---|
-| **Falsificação** | e-mail forjado com o assunto das assinaturas; disparo da montagem por terceiro | filtro de remetente, assunto e anexo na ponte; travas ao centavo cruzam arquivos diferentes do TG (B1 com o item 23, RPNP com o item 43, aviso 8 com o item 24); disparo só com o token | um conjunto forjado e coerente entre si passaria pelas travas: depende da conta Google do responsável |
-| **Adulteração** | action trocada num workflow; force push na `main`; número alterado | actions por SHA de 40 caracteres e zizmor (portão 7); ruleset 28172897; recálculo independente (portão 3) | quem tiver o token de disparo pode alterar o código e, com ele, a montagem (ver «Token de disparo») |
-| **Repúdio** | não saber quem publicou o quê | cada montagem que muda dados grava um commit do bot com o id da execução; `SHA256SUMS` por dia em `dados/painel/<data>/`; resumo da execução no Actions | os commits não são assinados; o `SHA256SUMS` prova integridade, não autoria, porque fica no mesmo repositório; o resumo some com a retenção dos logs |
-| **Vazamento** | CPF inteiro na página; segredo no código; chave lida por código malicioso | máscara na ponte e no motor; `verificar_saida.py` (portão 5); varredura de segredos do GitHub com bloqueio no push | o favorecido autorizado fica no histórico público, por decisão do responsável; dependência comprometida no job da montagem (ver «Riscos aceitos») |
-| **Indisponibilidade** | TG, Drive, Contratos.gov.br ou GitHub fora do ar | fonte que falha mantém o arquivo anterior; portão reprovado mantém a página anterior; agenda de reserva; vigia dentro da ponte do Apps Script (de hora em hora, 05h às 13h), fora do GitHub, avisa por e-mail na mudança de estado, e a página mostra no rodapé a hora da última conferência do vigia | a agenda do GitHub atrasa horas (o vigia de segunda, 30/11/2026, marcado para 08:41, rodou às 21h19; o caminho do alerta foi provado à mão nesse dia); a página pode ficar com dado de dias atrás, sempre com a data à vista |
-| **Elevação de privilégio** | workflow ganhando escrita que não precisa | `contents: read` no topo dos 3 workflows; escrita só nos jobs que gravam; `persist-credentials: false`; a CI não recebe os segredos do repositório | o job que grava também instala as dependências e roda os portões (ver «Pontos em aberto») |
-
----
-
-## 🛡️ Defesa em camadas
+> **Para comunicar uma questão de segurança**, use o canal privado acima. Informe a página, a seção e o comportamento observado. Omita dados pessoais, credenciais e qualquer conteúdo que permita acesso a recursos privados.
 
 <p align="center"><picture>
-  <source media="(prefers-color-scheme: light)" srcset="docs/img/seguranca-claro.svg">
-  <img src="docs/img/seguranca.svg" alt="Figura animada: uma ficha com favorecido, CPF e texto livre passa pelas cinco camadas e sai mascarada; uma segunda ficha, com CPF só em dígitos, é barrada na camada 4 e nada é publicado" width="100%">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-protecao-fixo-cel-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px)" srcset="docs/img/gof-protecao-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/img/gof-protecao-fixo-claro.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/gof-protecao-fixo.svg">
+  <source media="(max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-protecao-cel-claro.svg">
+  <source media="(max-width: 740px)" srcset="docs/img/gof-protecao-cel.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/img/gof-protecao-claro.svg">
+  <img src="docs/img/gof-protecao.svg" alt="Da validação à página. A rotina testa o código e verifica os fluxos de automação. O sistema verifica o CPF mascarado, o cálculo e a integridade. Depois dos testes no navegador, a nova versão vai ao ar." width="100%">
 </picture></p>
 
-| Camada | Onde | O que faz |
-|---|---|---|
-| **1 · Origem** | Apps Script «Ponte TG DF» | mascara o CPF nos arquivos com favorecido, tira as colunas de favorecido da emissão usada no B1, grava o favorecido por NE em arquivo à parte |
-| **2 · Passagem** | Drive privado `PONTE_TG_SEM_PESSOA_DF` | compartilhado com a conta de serviço `painel-df-leitura`, papel Leitor |
-| **3 · Runner** | GitHub Actions | lê o Drive só com leitura; o motor mascara o CPF de novo e só publica o favorecido nos detalhes autorizados |
-| **4 · Antes de publicar** | portões | recálculo ao centavo, `verificar_saida.py` na página e no `dados.json` (CPF inteiro; CPF só em dígitos nos campos de pessoa e de texto; favorecido fora do lugar) e navegador headless |
-| **5 · Depois** | guardas | `main` sem force push e sem exclusão; vigia da cadeia |
+## Privacidade
 
-**Onde o CPF é mascarado:** duas vezes. Primeiro na ponte, dentro da conta Google do responsável, antes de gravar no Drive privado (`ponteTGMascararCpf_`, em `ponte/PonteTG.gs`). Depois no motor (`gof_config.mascarar_cpf`), com a mesma regra, na hora de gravar cada JSON. O CNPJ não é tocado.
-
-**O que vai sem pessoa:** a emissão usada no B1 perde as colunas de favorecido. O arquivo do aviso 8 (a liquidar por natureza) é gravado sem o favorecido, e o motor o recusa se a coluna aparecer (trava P-VD-2). O texto livre de NE e de NC fica no Drive privado: o motor o lê no runner, mas ele não vai ao repositório nem à página.
-
-### Dado pessoal: o que barra o quê
-
-| Trava | Onde | O que impede |
-|---|---|---|
-| Máscara de CPF | ponte (`ponte/PonteTG.gs` com `ponte/config/df.gs`) e motor (`gof_config.mascarar_cpf`) | CPF inteiro nos arquivos com favorecido, nos JSON de `dados/` e na página |
-| Modo «completo» bloqueado | `verificar_config.py`, `gof_config.py` e ponte | ligar o CPF inteiro |
-| Arquivo sem pessoa | `gof_vedados_rpnp.py` (P-VD-2) | o arquivo do aviso 8 ser lido com coluna de favorecido |
-| Responsáveis sem CPF | `gof_contratos.nome_sem_cpf()` | a parte do cadastro com o CPF do gestor ou do fiscal ser gravada |
-| Verificador | `motor/verificar_saida.py` | na página e no `dados.json`: CPF inteiro com separador, CPF só em dígitos nos campos de pessoa e de texto, e a chave `favorecido` fora dos detalhes autorizados |
-| Escopo do favorecido | `config/om.json` (`dados_pessoais`) | a regra (dados como vêm do TG, CPF mascarado) vale para toda OM que copiar o padrão; só `"favorecido": false` no config da OM desliga |
-
-> [!WARNING]
-> **O que for publicado fica no histórico do git.** Por isso a máscara é feita na origem e de novo na gravação, e o verificador roda antes de cada publicação, não depois. O verificador lê a página e o `dados.json`; os demais JSON de `dados/` que o commit da montagem grava dependem da máscara feita na gravação.
-
-<details>
-<summary><b>Pontos de atenção da ponte e do Drive</b></summary>
-
-- O corte do favorecido da emissão do B1 é pelo nome do cabeçalho («NE CCor - Favorecido» e a coluna companheira sem rótulo), nunca pela posição; linha com largura diferente da do cabeçalho faz a ponte recusar o arquivo. Se o Tesouro Gerencial mudar o rótulo da coluna, revisar a ponte. O verificador de saída continua barrando CPF inteiro na página.
-- O Drive privado guarda mais do que a página mostra. A informação complementar da NE (com o texto livre) e os arquivos de crédito vão sem máscara e não saem do Drive. O arquivo inteiro de favorecidos também fica lá; para o repositório vai só o favorecido das NE com saldo a liquidar e dos RPNP, com o CPF mascarado.
-- Todos os arquivos datados da pasta vão para a lixeira depois de 15 dias, a cada gravação de um par novo de empenho.
-- **O favorecido publicado fica no histórico público do git** (`dados/liquidacao/`, `dados/encerramento/rp_por_ano.json`, `dados/contratos/contratos.json`, com fornecedor e documento, e cada `dados/painel/<data>/dados.json`), por decisão do responsável.
-- O código da ponte (Apps Script) não está neste repositório: o que se diz dela aqui vem do projeto do Apps Script, não de arquivo versionado.
-
-</details>
-
----
-
-## 🔑 Credenciais
+A ponte do Tesouro Gerencial aplica a máscara de CPF antes de gravar os arquivos de trabalho no Google Drive. Durante a montagem, o motor repete o tratamento. Antes da publicação, o verificador inspeciona a página e o arquivo de dados.
 
 <p align="center"><picture>
-  <source media="(prefers-color-scheme: light)" srcset="docs/img/credenciais-claro.svg">
-  <img src="docs/img/credenciais.svg" alt="Figura animada: cada uma das três credenciais alcança um recurso só, e as tentativas fora do alcance são recusadas; abaixo, as guardas do repositório, com o Dependabot e o relato privado" width="100%">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-seguranca-fixo-cel-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px)" srcset="docs/img/gof-seguranca-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/img/gof-seguranca-fixo-claro.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/gof-seguranca-fixo.svg">
+  <source media="(max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-seguranca-cel-claro.svg">
+  <source media="(max-width: 740px)" srcset="docs/img/gof-seguranca-cel.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/img/gof-seguranca-claro.svg">
+  <img src="docs/img/gof-seguranca.svg" alt="O CPF passa por mascaramento na ponte e no motor. O verificador examina a página e os dados antes da publicação." width="100%">
 </picture></p>
 
-| Segredo (GitHub) | O que é | Alcance | Usado em |
-|---|---|---|---|
-| `GOOGLE_SA_JSON` | chave da conta de serviço `painel-df-leitura` (projeto Google Cloud `painel-df`) | **Leitor** da pasta `PONTE_TG_SEM_PESSOA_DF`; sem papel no projeto; o token pede só o escopo `drive.readonly` | `montagem.yml` (4 passos) |
-| `PORTAL_TRANSPARENCIA_API_KEY` | chave da API do Portal da Transparência | consulta pública (reserva do B1) | `montagem.yml` (1 passo) |
+*Exemplo ilustrativo das cinco camadas de proteção, do tratamento na origem à supervisão da página publicada.*
 
-**Nunca aqui:** token pessoal do GitHub, conta de serviço com escrita ou a chave de qualquer recurso da BaApLog. A API do Contratos.gov.br é pública e não usa credencial. A CI (`ci.yml`) e o diagnóstico não recebem os segredos do repositório; usam só o `GITHUB_TOKEN` do próprio workflow.
-
-### ⚠️ Token de disparo (26/11/2026, decisão do responsável)
-
-| | |
+| Informação | Tratamento na página |
 |---|---|
-| **O quê** | token *fine-grained* do GitHub, próprio da DF (`painel-gof-df-disparo`) |
-| **Onde fica** | **fora do GitHub**: na propriedade `GITHUB_DISPATCH_TOKEN` do Apps Script «Ponte TG DF»; nunca no código nem no git (o histórico foi varrido em 30/11/2026, sem ocorrência) |
-| **Alcance** | só este repositório; *Contents: read and write* (o `repository_dispatch` exige essa permissão) |
-| **Para quê** | a ponte aciona a montagem (`repository_dispatch`, tipo `csv-chegou`) assim que grava arquivo novo, em vez de esperar a agenda do GitHub, que atrasa horas |
-| **Validade** | **sem data de expiração**, por decisão do responsável; revogar à mão ao deixar a função |
-| **Risco aceito, com o alcance real** | quem obtiver o token pode alterar o código deste repositório (menos os workflows) e disparar a montagem. A montagem roda esse código com a chave da conta de serviço e a do Portal: o token vazado chega, por ela, a **todo o Drive privado da ponte**, inclusive o texto livre e os arquivos de crédito que não saem de lá, e à página. Também pode mover ou apagar a tag `v1.0`. Mitigação: o token fica só na conta Google do responsável |
-| **Sem o token** | nada quebra: a montagem sai pela agenda |
+| Nome do favorecido e CNPJ | Aparecem nos detalhes de gestão previstos para as notas e os contratos. |
+| CPF de pessoa física | Aparece mascarado, inclusive quando incorporado ao nome de um fornecedor individual. |
+| Gestor e fiscais | A ficha apresenta nome e referência ao boletim interno (BI), quando disponíveis, sem CPF. |
+| Arquivos de trabalho | Permanecem separados da página e do arquivo público de dados. |
 
-### Ciclo de vida
+A página reúne os dados necessários à consulta no próprio conteúdo publicado. O navegador do visitante não precisa de credenciais das fontes para exibir os indicadores.
 
-| Quando | O quê |
-|---|---|
-| **26/11/2026** | repositório, conta de serviço `painel-df-leitura` e pasta privada da ponte; token de disparo próprio da DF no Apps Script (sem validade); `main` protegida por ruleset |
-| **30/11/2026** | TLS da coleta de contratos ajustado, sem credencial nova; o token Google deixou de pedir o escopo de planilhas (fica só `drive.readonly`); Dependabot mensal das actions, alertas do Dependabot e relato privado de vulnerabilidade ligados |
-| **Todo ano, em outubro** | o vigia da ponte (num e-mail de lembrete, uma vez por dia útil do mês) alerta para recadastrar as assinaturas `PAINEL-DF-CONF-` no TG, que a STN cancela em 31/10 |
-| **Ao deixar a função** | revogar o token de disparo, a chave da conta de serviço e a chave do Portal da Transparência; cancelar as assinaturas `PAINEL-DF-CONF-` no TG; desligar o GitHub Pages, porque arquivar o repositório não tira a página do ar; arquivar o repositório. A cadeia da BaApLog não é tocada |
+## Acessos
 
----
-
-## ⚙️ Workflows e cadeia de suprimentos
-
-| Regra | Estado conferido em 30/11/2026 |
-|---|---|
-| Actions fixadas por SHA de 40 caracteres | **10 usos de 6 actions**, todos fixados (ci 3, diag 2, montagem 5) |
-| Atualização das actions | mensal, pelo Dependabot (`.github/dependabot.yml`): um pedido só, agrupado, com versões publicadas há pelo menos 7 dias; a CI e o zizmor rodam no pedido antes do merge. O primeiro (setup-python 7.0.0 → 7.1.0) entrou em 30/11/2026 |
-| `permissions: contents: read` no topo | **3 de 3** workflows |
-| Permissões além da leitura | `contents: write` no job da montagem, que grava o histórico; `pages: write` e `id-token: write` (OIDC do deploy) só na publicação. O job da montagem com `contents: write` também instala as dependências, roda os portões e chama as APIs externas |
-| `persist-credentials: false` no checkout | **3 de 3** checkouts |
-| `zizmor` na CI (push na `main` e pull request) e de novo na montagem, com severidade e confiança mínimas «low» | portão 7: zizmor reprovado **impede a publicação**. Em 30/11 reprovou o novo `diag-contratos.yml`, que foi corrigido no mesmo dia (`persist-credentials: false`) |
-| Regra da `main` (ruleset 28172897) | **bloqueia force push e exclusão** da branch, sem exceção; não exige pull request nem status check, para não travar os commits do bot da montagem. As tags não têm regra |
-| Varredura de segredos do GitHub | **ligada**, com bloqueio no push (*push protection*) |
-| Publicação | GitHub Pages por workflow, só HTTPS, pelo ambiente `github-pages` |
-| Tempo e concorrência | todo job tem `timeout-minutes`; a montagem não roda em paralelo consigo mesma (`concurrency`): a nova espera a anterior e, se já houver outra na fila, a mais nova a substitui; na CI, um push novo no mesmo ramo cancela a execução anterior |
-
-A CI roda, em ordem, zizmor, ruff, pytest e a montagem de prova (portões 0, 3, 4 e 5, e o navegador). Um achado deixa a CI vermelha. A montagem não depende da CI: ela roda os portões de novo antes de publicar.
-
-> [!NOTE]
-> **Dependências Python:** o `requirements.txt` fixa uma faixa só para o `ruff` (regra nova não pode barrar a montagem sem revisão). As demais, inclusive o `zizmor`, têm só versão mínima, sem hash: o runner instala a versão mais nova a cada montagem. Os portões protegem a **página**, porque rodam com o que foi instalado; não protegem os **segredos** de um pacote comprometido (ver «Riscos aceitos»). Desde 30/11/2026, os **alertas do Dependabot** avisam o responsável quando uma dependência declarada tem falha conhecida (só o aviso, sem pull request automático).
-
----
-
-## 🌐 Conexões de saída
-
-| Destino | Para quê | Observação |
-|---|---|---|
-| `oauth2.googleapis.com` e `www.googleapis.com/drive/v3` | trocar a chave da conta de serviço por um token de 1 hora e ler a pasta privada da ponte | só leitura |
-| `contratos.comprasnet.gov.br` | contratos vigentes, histórico de termos e responsáveis | API pública; sem a troca de chaves pós-quântica, que o servidor derruba (`contexto_tls()` em `motor/gof_http.py`): no runner, que não tem `set_groups`, só P-256; a verificação do certificado continua ligada |
-| `api.portaldatransparencia.gov.br` | reserva do B1 | chave de API de consulta |
-| `github.com` e `api.github.com` | checkout, `git pull` e `git push` do commit da montagem; zizmor; envio do artefato da página e da prova ao armazenamento do Actions; o disparo da montagem | no runner, com o `GITHUB_TOKEN` do próprio workflow; o disparo sai do Apps Script, com o token de disparo |
-| PyPI, download do Python, do Playwright e repositórios `apt` do Ubuntu | instalar as dependências e o navegador dos portões (`playwright install --with-deps`) | nos jobs que rodam os portões: a CI e o job de montagem |
-
-A página publicada **não faz nenhum pedido externo**: o portão 6 reprova se o navegador registrar qualquer um.
-
----
-
-## ⚖️ Riscos aceitos e fora do escopo
-
-| Risco aceito | Por quê | Onde está a decisão |
-|---|---|---|
-| Token de disparo sem validade e com *Contents: write* | a montagem por evento publica em minutos; a agenda atrasa horas | tabela do token, acima |
-| Dependências sem hash no job que recebe os segredos | um pacote comprometido no PyPI, mesmo indireto, poderia ler a chave da conta de serviço e o `GITHUB_TOKEN`; hoje o risco é aceito pela simplicidade, e a correção está em «Pontos em aberto» | nota de dependências, acima |
-| Favorecido no histórico público do git | transparência igual à do Portal da Transparência | «Pontos de atenção», acima |
-| Natureza do contrato (contínuo ou escopo) classificada fora da API | o Contratos.gov.br não a informa, e um erro na tabela muda o limite mostrado; a tabela foi conferida por auditor independente, os casos de dúvida trazem «Conferir» no cartão, e o contrato novo sai com natureza presumida pelo objeto, marcada em laranja, até a rotina semanal propor a confirmação | `config/contratos_natureza.json`; README, «Contratos» |
-| Corte do favorecido da emissão do B1 pelo nome do cabeçalho | segue o rótulo atual da coluna; se o TG o mudar, revisar a ponte; o verificador ainda barra CPF inteiro na página | «Pontos de atenção», acima |
-
-**Fora do escopo deste modelo:** o comprometimento da conta Google ou da conta GitHub do responsável; a segurança do Tesouro Gerencial, do SIAFI e das APIs públicas; a indisponibilidade prolongada do GitHub. Nesses casos vale a resposta a incidente abaixo.
-
----
-
-## 🧩 Pontos em aberto
-
-Lacunas conhecidas, levantadas na auditoria independente de 30/11/2026 (a prova manual do vigia, também levantada ali, foi feita no mesmo dia). As demais ainda **não foram decididas** pelo responsável; ficam aqui para o leitor saber o que existe e o que não existe.
-
-| Lacuna | O que mudaria | Custo | Benefício |
-|---|---|---|---|
-| Dependências sem hash e job único com escrita e segredos | `requirements.lock` com hash e `pip install --require-hashes`; separar «coletar e conferir» (com segredos, só leitura) de «gravar» (só git, com escrita) | médio | alto: fecha o caminho mais provável de vazamento da chave |
-| Token de disparo com *Contents: write* | disparar por `workflow_dispatch` com um token só de *Actions*, com validade de 1 ano | baixo | alto: o token vazado deixa de alterar código e de chegar aos segredos |
-| Chave JSON da conta de serviço | federação de identidade (OIDC) do GitHub com o Google Cloud, presa a este repositório e à `main` | médio | médio a alto: um vazamento rende um token de 1 hora, não uma chave permanente |
-| Análise de código | CodeQL na configuração padrão (gratuito em repositório público) | quase nenhum | médio |
-| Proveniência e marcos | atestação do que se publica (`actions/attest`), regra para as tags | baixo | médio, para o Repúdio |
-| Política de conteúdo da página | `Content-Security-Policy` por `<meta>`, com o hash do script | baixo | médio: «sem pedido externo» vira regra do navegador |
-| Verificador só na página e no `dados.json` | rodar a busca de CPF inteiro em tudo o que o commit da montagem grava | baixo | médio |
-
----
-
-## 🚨 Se algo der errado
+O recebimento dos relatórios, a montagem e a publicação ocorrem em ambientes distintos. A integração entre eles usa permissões específicas para cada tarefa.
 
 <p align="center"><picture>
-  <source media="(prefers-color-scheme: light)" srcset="docs/img/incidente-claro.svg">
-  <img src="docs/img/incidente.svg" alt="Figura animada: cinco passos de resposta a incidente, detectar, conter, corrigir, decidir e registrar, contados com o caso real de 30/11 em que o zizmor reprovou um workflow novo, com a volta da trava nova para o começo" width="100%">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-fronteiras-fixo-cel-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px)" srcset="docs/img/gof-fronteiras-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/img/gof-fronteiras-fixo-claro.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/gof-fronteiras-fixo.svg">
+  <source media="(max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-fronteiras-cel-claro.svg">
+  <source media="(max-width: 740px)" srcset="docs/img/gof-fronteiras-cel.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/img/gof-fronteiras-claro.svg">
+  <img src="docs/img/gof-fronteiras.svg" alt="Das fontes ao ambiente privado, ao processamento temporário e à página pública. Cada passagem tem permissões próprias." width="100%">
 </picture></p>
 
-1. **Detectar.** Um portão reprova na CI ou na montagem, o vigia da ponte manda e-mail ou o rodapé mostra a conferência atrasada, ou alguém avisa pelo relato privado ou por issue.
-2. **Conter.** A página anterior continua no ar enquanto a montagem não passa. Se uma credencial vazou, revogar na hora: o token de disparo no GitHub, a chave da conta de serviço no Google Cloud e a chave do Portal da Transparência.
-3. **Corrigir.** Tirar o problema da saída e montar de novo, com todos os portões verdes.
-4. **Decidir.** Se dado pessoal chegou a ser publicado, avaliar com o responsável a reescrita do histórico, porque o histórico é público.
-5. **Registrar.** Anotar no LOG do projeto a causa, o efeito e a trava nova, que vira teste ou portão.
-
----
-
-## 📣 Reportar um problema
-
-1. **Falha de segurança** (credencial exposta, dado pessoal na página, brecha num workflow): use o **relato privado** do GitHub, em [Security › Report a vulnerability](https://github.com/marcelosaldanha-1978/painel-gof-df/security/advisories/new). Só o responsável pelo painel vê o relato. Ligado em 30/11/2026. O painel é mantido por uma pessoa: não há prazo formal de resposta.
-2. **Outros problemas** (número errado, página fora do ar, texto confuso): abra uma **issue** dizendo **onde** está (arquivo, linha, URL), sem colar o dado sensível, nem em print.
-3. Se for CPF inteiro ou dado pessoal fora do lugar na página, a correção é tirar da saída **e** avaliar a reescrita do histórico com o responsável, porque o histórico é público.
-
-| Versão | Recebe correção |
+| Serviço | Função e limite de acesso |
 |---|---|
-| branch `main` e a página no ar | ✅ |
-| tag `v1.0` e qualquer outro ponto do histórico | ⛔ é um marco, não uma versão mantida à parte |
+| Gmail e Google Apps Script | Identificam as entregas do Tesouro Gerencial, tratam os arquivos e solicitam a montagem. |
+| Google Drive | A conta usada pela montagem tem acesso de leitura à pasta de entrada. |
+| Portal da Transparência | Consulta de reserva do extrato de empenhos durante a montagem. |
+| Contratos.gov.br e PNCP | Consultas aos registros públicos conforme o fluxo descrito no [README](README.md#contratos). |
+| GitHub Actions | Executa a montagem em ambiente temporário e grava o histórico pelo trabalho autorizado. |
+| GitHub Pages | Distribui a página e os dados conferidos. |
 
-<sub>As figuras são SVG animados só por CSS, sem script, com variante clara e escura; quem pede menos movimento no sistema operacional vê cada uma parada no estado final. Normas de referência: Lei nº 13.709/2018 (LGPD) para o tratamento de dado pessoal; Lei nº 12.527/2011 (LAI) para a publicidade dos dados de gestão; Decreto nº 11.246/2022 para a designação de gestor e fiscais.</sub>
+### Credenciais e responsabilidades
+
+Os segredos de integração ficam nas áreas próprias de configuração dos serviços, separados do código, das figuras e dos dados públicos. O acesso de leitura do Drive é independente da permissão de gravação do histórico.
+
+O disparo da ponte usa uma credencial restrita ao repositório da DF. A permissão de conteúdo associada ao disparo inclui escrita nesse repositório. A publicação no GitHub Pages usa autorização própria no trabalho de implantação.
+
+## Integridade
+
+A configuração da organização é validada antes da publicação. Outros sete controles verificam o código, os dados e a página. A numeração identifica cada controle no processo de montagem.
+
+<p align="center"><picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-portoes-fixo-cel-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px)" srcset="docs/img/gof-portoes-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/img/gof-portoes-fixo-claro.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/gof-portoes-fixo.svg">
+  <source media="(max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-portoes-cel-claro.svg">
+  <source media="(max-width: 740px)" srcset="docs/img/gof-portoes-cel.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/img/gof-portoes-claro.svg">
+  <img src="docs/img/gof-portoes.svg" alt="A configuração e os sete controles de código, cálculo, privacidade e navegador antecedem a publicação." width="100%">
+</picture></p>
+
+| Controle | O que verifica |
+|---|---|
+| 0 · Configuração | Coerência das unidades, das opções de exibição e do tratamento de dados pessoais. |
+| 1 · pytest | Comportamento esperado das regras do painel. |
+| 2 · Ruff | Consistência do código Python. |
+| 3 · Recálculo | Totais financeiros, liquidação, restos a pagar e contagem de contratos. |
+| 4 · Dados | Correspondência entre o JSON da página, o arquivo publicado e o resumo de integridade. |
+| 5 · Privacidade | Máscara de CPF e exibição do favorecido apenas nos campos autorizados. |
+| 6 · Navegador | Renderização em celular e computador, erros de JavaScript e requisições externas durante a carga. |
+| 7 · zizmor | Configuração de segurança dos fluxos do GitHub Actions. |
+
+A nova versão segue para publicação quando os controles obrigatórios são aprovados. A versão publicada permanece disponível durante a preparação da próxima montagem.
+
+### Código e dependências
+
+Os fluxos definem leitura de conteúdo como permissão geral. O trabalho que mantém o histórico recebe escrita de conteúdo. O trabalho de publicação usa as permissões do Pages e a identidade temporária do GitHub via OpenID Connect (OIDC).
+
+As Actions são referenciadas pelo identificador completo da revisão do código. O checkout dispensa a persistência das credenciais. O Dependabot agrupa propostas de atualização das Actions para revisão e testes.
+
+[Ver fluxos de automação](https://github.com/marcelosaldanha-1978/painel-gof-df/tree/main/.github/workflows) · [Ver validação da saída](https://github.com/marcelosaldanha-1978/painel-gof-df/blob/main/motor/verificar_saida.py) · [Ver histórico diário](https://github.com/marcelosaldanha-1978/painel-gof-df/tree/main/dados/painel)
+
+## Continuidade
+
+**Painel público.** O sistema registra a data de cada fonte e preserva a referência anterior conforme as regras do bloco. Nos contratos, a preservação pode ocorrer por unidade. Se a coleta não retornar dados válidos para nenhuma das três unidades por indisponibilidade da fonte, a rotina conserva o arquivo anterior. O histórico diário e os manifestos permitem comparar versões.
+
+**Conferência interna.** O Cloudflare Workers organiza as entradas da consulta de contratos. A rotina confere data, unidade, quantidade e integridade antes de cruzar os registros. O Google Apps Script coordena a análise e evita gravações simultâneas.
+
+<p align="center"><picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-salvaguardas-fixo-cel-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px)" srcset="docs/img/gof-salvaguardas-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/img/gof-salvaguardas-fixo-claro.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/gof-salvaguardas-fixo.svg">
+  <source media="(max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-salvaguardas-cel-claro.svg">
+  <source media="(max-width: 740px)" srcset="docs/img/gof-salvaguardas-cel.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/img/gof-salvaguardas-claro.svg">
+  <img src="docs/img/gof-salvaguardas.svg" alt="Versões protegidas. A gravação alterna entre duas posições para preservar a versão anterior. O sistema relê os dados e verifica a integridade do conteúdo. A rotina seleciona a versão conferida como referência interna." width="100%">
+</picture></p>
+
+O Cloudflare D1 guarda duas versões alternadas da prévia. A rotina recupera a versão de referência, grava na outra posição e confere a releitura antes da troca. O Google Apps Script também conserva uma cópia compactada do modelo e da proposta. Essa alternância protege a passagem entre versões. O histórico público diário segue um fluxo separado.
+
+## Monitoramento
+
+<p align="center"><picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-monitoramento-fixo-cel-claro.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 740px)" srcset="docs/img/gof-monitoramento-fixo-cel.svg">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/img/gof-monitoramento-fixo-claro.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/gof-monitoramento-fixo.svg">
+  <source media="(max-width: 740px) and (prefers-color-scheme: light)" srcset="docs/img/gof-monitoramento-cel-claro.svg">
+  <source media="(max-width: 740px)" srcset="docs/img/gof-monitoramento-cel.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/img/gof-monitoramento-claro.svg">
+  <img src="docs/img/gof-monitoramento.svg" alt="O vigia da ponte informa a hora no rodapé. O HC02 confere o bloco público de contratos. O monitor da prévia privada verifica as entradas e a saída. Cada monitor envia seu próprio sinal ao Healthchecks." width="100%">
+</picture></p>
+
+O vigia da ponte acompanha as entregas no Gmail, a gravação no Drive e a página publicada. O rodapé mostra a hora da última conferência.
+
+O monitor independente HC02 compara o bloco de contratos da página pública com a referência de integridade. Para saber de quando são os contratos, consulte a data da coleta de cada unidade.
+
+Na prévia privada, outro Worker confere os registros de entrada e a integridade da saída. O Healthchecks acompanha os sinais dos dois monitores separadamente e envia alertas por e-mail quando o sinal esperado não chega dentro da tolerância.
+
+## Comunicação
+
+**Segurança e privacidade.** Use o [relato privado do GitHub](https://github.com/marcelosaldanha-1978/painel-gof-df/security/advisories/new). Indique onde observou o comportamento, como reproduzi-lo com um exemplo fictício e qual informação pode ser afetada. Evite enviar relatórios brutos, documentos pessoais ou capturas sem ocultação.
+
+**Correções de conteúdo e navegação.** Para comunicar um texto impreciso ou um problema de exibição, [abra uma issue](https://github.com/marcelosaldanha-1978/painel-gof-df/issues/new). Informe a seção, o navegador e a data de referência, sem incluir conteúdo sensível.
+
+A análise de segurança abrange a identificação do alcance, a proteção dos acessos envolvidos, a correção e a verificação da nova saída. Quando necessário, o responsável avalia também o histórico publicado e incorpora o caso aos testes.
+
+[Voltar ao guia do painel](README.md) · [Consultar o painel](https://marcelosaldanha-1978.github.io/painel-gof-df/)
