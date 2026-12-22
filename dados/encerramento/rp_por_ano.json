@@ -39,14 +39,14 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 133112192.12,
-   "liquidado": 21261425.74,
+   "liquidado": 22073735.53,
    "cancelado": 0.0,
-   "a_liquidar": 111850766.38,
+   "a_liquidar": 111038456.59,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 15.97
+   "indice": 16.58
   },
   {
    "omds": "AGR",
@@ -55,14 +55,14 @@
    "bloqueio": "2026-06-30",
    "cancelamento": "2027-12-31",
    "inscrito": 13149568.44,
-   "liquidado": 12136501.34,
+   "liquidado": 12341701.34,
    "cancelado": 14886.96,
-   "a_liquidar": 998180.14,
+   "a_liquidar": 792980.14,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 92.41
+   "indice": 93.97
   },
   {
    "omds": "AGR",
@@ -119,14 +119,14 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 15082524.24,
-   "liquidado": 9672536.34,
+   "liquidado": 9757638.34,
    "cancelado": 0.0,
-   "a_liquidar": 5409987.9,
+   "a_liquidar": 5324885.9,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 64.13
+   "indice": 64.69
   },
   {
    "omds": "AGSP",
@@ -233,28 +233,28 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 133112192.12,
-   "liquidado": 21261425.74,
+   "liquidado": 22073735.53,
    "cancelado": 0.0,
-   "a_liquidar": 111850766.38,
+   "a_liquidar": 111038456.59,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 15.97
+   "indice": 16.58
   },
   {
    "omds": "DF",
    "rotulo": "DF",
    "ano": "total",
    "inscrito": 221303455.84,
-   "liquidado": 90218438.89,
+   "liquidado": 91030748.68,
    "cancelado": 0.0,
-   "a_liquidar": 131085016.95,
+   "a_liquidar": 130272707.16,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 40.77
+   "indice": 41.13
   },
   {
    "omds": "AGR",
@@ -279,14 +279,14 @@
    "bloqueio": "2026-06-30",
    "cancelamento": "2027-12-31",
    "inscrito": 13998227.44,
-   "liquidado": 12853160.34,
+   "liquidado": 13058360.34,
    "cancelado": 14886.96,
-   "a_liquidar": 1130180.14,
+   "a_liquidar": 924980.14,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 91.93
+   "indice": 93.39
   },
   {
    "omds": "AGR",
@@ -295,28 +295,28 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 19179744.96,
-   "liquidado": 13271248.98,
+   "liquidado": 13356350.98,
    "cancelado": 17961.4,
-   "a_liquidar": 5890534.58,
+   "a_liquidar": 5805432.58,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 69.29
+   "indice": 69.73
   },
   {
    "omds": "AGR",
    "rotulo": "AGR",
    "ano": "total",
    "inscrito": 34639889.49,
-   "liquidado": 27260922.64,
+   "liquidado": 27551224.64,
    "cancelado": 357718.36,
-   "a_liquidar": 7021248.49,
+   "a_liquidar": 6730946.49,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 79.73
+   "indice": 80.57
   },
   {
    "omds": "AGSP",
@@ -444,22 +444,6 @@
   {
    "omds": "DF",
    "ug": "160336",
-   "ne": "160336000012025NE000426",
-   "ano": 2025,
-   "favorecido": "IVG BRASIL LTDA",
-   "a_liquidar": 3510272.87,
-   "inscrito": 4487093.11,
-   "liquidado": 976820.24,
-   "cancelado": 0.0,
-   "bloqueado": 0.0,
-   "em_liquidacao": 0.0,
-   "objeto": "33.90.39.05 SERVICOS TECNICOS PROFISSIONAIS. CONTRATACAO DE SUPORTE LOGISTICO INICIAL PARA AS VBMT-LSR 4X4. REF CONTRATO Nº 04/2023-DF. CONF DIEX SIMPLIFICADO Nº 1549 DO/SUBDIR/DF/DIRECAO, DE 30OUT25. 2025NC403950 DCT, DE 29OUT25.",
-   "chave": "16033607000042023 - UASG MINUTA: 160336",
-   "modalidade": "07 · INEXIGIBILIDADE"
-  },
-  {
-   "omds": "DF",
-   "ug": "160336",
    "ne": "160336000012025NE000485",
    "ano": 2025,
    "favorecido": "IVG BRASIL LTDA",
@@ -472,6 +456,22 @@
    "objeto": "44.90.52.53 - CARRO DE COMBATE - 01 (UMA) VIATURA BLINDADA MULTITAREFA - LEVE SOBRE RODAS (VBMT - LSR) 4X4 PARC MAT 4 ENTREG (15) CTT Nº 05/2024-DF. VBMT-LSR 4X4 GUAICURUS. DFD Nº 147/2024 (PCA 2025) . CONF SOL DIEX SIMPL Nº 1828-SGC/DO/SUBDIR/DF DE 10DEZ25. 2025NC002036 , DE 09DEZ25 DO EME (160507).",
    "chave": "16033606000052024 - UASG MINUTA: 160336",
    "modalidade": "06 · DISPENSA DE LICITACAO"
+  },
+  {
+   "omds": "DF",
+   "ug": "160336",
+   "ne": "160336000012025NE000426",
+   "ano": 2025,
+   "favorecido": "IVG BRASIL LTDA",
+   "a_liquidar": 2697963.08,
+   "inscrito": 4487093.11,
+   "liquidado": 1789130.03,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "33.90.39.05 SERVICOS TECNICOS PROFISSIONAIS. CONTRATACAO DE SUPORTE LOGISTICO INICIAL PARA AS VBMT-LSR 4X4. REF CONTRATO Nº 04/2023-DF. CONF DIEX SIMPLIFICADO Nº 1549 DO/SUBDIR/DF/DIRECAO, DE 30OUT25. 2025NC403950 DCT, DE 29OUT25.",
+   "chave": "16033607000042023 - UASG MINUTA: 160336",
+   "modalidade": "07 · INEXIGIBILIDADE"
   },
   {
    "omds": "DF",
@@ -607,9 +607,9 @@
    "ne": "160285000012024NE000350",
    "ano": 2024,
    "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
-   "a_liquidar": 808100.0,
+   "a_liquidar": 780740.0,
    "inscrito": 837060.0,
-   "liquidado": 28960.0,
+   "liquidado": 56320.0,
    "cancelado": 0.0,
    "bloqueado": 0.0,
    "em_liquidacao": 0.0,
@@ -639,9 +639,9 @@
    "ne": "167285000012025NE000041",
    "ano": 2025,
    "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
-   "a_liquidar": 608190.0,
+   "a_liquidar": 578154.0,
    "inscrito": 1602480.0,
-   "liquidado": 994290.0,
+   "liquidado": 1024326.0,
    "cancelado": 0.0,
    "bloqueado": 0.0,
    "em_liquidacao": 0.0,
@@ -716,22 +716,6 @@
   {
    "omds": "AGR",
    "ug": "160285",
-   "ne": "160285000012024NE000359",
-   "ano": 2024,
-   "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
-   "a_liquidar": 187008.0,
-   "inscrito": 452038.0,
-   "liquidado": 265030.0,
-   "cancelado": 0.0,
-   "bloqueado": 0.0,
-   "em_liquidacao": 0.0,
-   "objeto": "2024NC002266 DE 28NOV24/EME 30/FINALIDADE: AQUISICAO DE MATERIAL PARA FABRICACAO E APOIO A FABRICACAO DE MRT 81 MM.ATENDE DIEX Nº 1620-PRG EE F BLD/EPEX/EME, DE 27 NOV 24.SI 37:SOBRESSALENTES DE ARMAMENTO.PREGAO Nº 90005/2024-AGR.DIEX REQ Nº 36-DI/SUBDIR/DIR DE 28 DE NOVEMBRO DE 2024.PDR CONF NR NE DE NOVEMBRO DE 2024.",
-   "chave": "16028505900052024 - UASG MINUTA: 160285",
-   "modalidade": "12 · PREGAO"
-  },
-  {
-   "omds": "AGR",
-   "ug": "160285",
    "ne": "160285000012025NE000179",
    "ano": 2025,
    "favorecido": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
@@ -775,22 +759,6 @@
    "em_liquidacao": 0.0,
    "objeto": "2025NC404918 DE 08AGO25/160502-DEC 30.B6MNTCLVI-ENG COMPONENTES E ACESSSORIOS PARA EQUIPAGENS DE PORTADA TATICA LEVE E PASSADEIRA DE ALUMINIO. NC EME 2025NC002906 SI 33: MATERIAL P/ PRODUCAO INDUSTRIAL /REQUISICAO NR 206-GERENCIA DE PROJETOS/SPE/DI 64004.006869/2025-77 DE 23DEZ25. PREGAO NR 90009/2025 PDR CONF NR NE DEZ25.",
    "chave": "16028505900092025 - UASG MINUTA: 160285",
-   "modalidade": "12 · PREGAO"
-  },
-  {
-   "omds": "AGR",
-   "ug": "167285",
-   "ne": "167285000012025NE000142",
-   "ano": 2025,
-   "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
-   "a_liquidar": 126698.0,
-   "inscrito": 244546.0,
-   "liquidado": 117848.0,
-   "cancelado": 0.0,
-   "bloqueado": 0.0,
-   "em_liquidacao": 0.0,
-   "objeto": "2025NC000201 DE 29NOV25/EME 30/ - FINALIDADE: (PDT 1.1) AQUISICAO DE INSUMOS P/ FABRICACAO DE MORTEIRO 81MM -ADIANTAMENTO DO PDR 2026.SI 37:SOBRESSALENTES DE ARMAMENTO.PREGAO Nº 90012/2024-AGR.REQUISICAO Nº 135-GERENCIA DE PROJETOS/SPE/DI DE 27 DE NOVEMBRO DE 2025.NUP:64004.006340/2025-53.PDR CONF NR NE NOVEMBRO DE 2025.",
-   "chave": "16028505900122024 - UASG MINUTA: 160285",
    "modalidade": "12 · PREGAO"
   },
   {
@@ -888,6 +856,22 @@
    "objeto": "33.90.39.05 SERVICOS TECNICOS PROFISSIONAIS. INTEGRACAO DE 03 TORRES SARC UT30BR2 A VBTP-MSR 6X6. REFERENTE AO ITEM Nº 5 DO CONTRATO Nº 01/2023-DF (ATUALIZACAO TECNOLOGICA DE 08 SISTEMAS DE ARMAS REMOTAMENTE CONTROLADOS UT30BR PARA UT30BR2), INEXIGIBILIDADE DE LICITACAO Nº 01/2023-DF. DIEX Nº 1498-PRG EE F BLD/EPEX/EME, DE 27AGO24. DIEX SIMPLIFICADO Nº 1723 - SEGER/6 SCH/EME DE 27AGO24. CONF DIEX Nº 165 SGC/DO/SUBDIR/DF, DE 3SET24. 2024NC403096 DCT, DE 29AGO24.",
    "chave": "16033607000012023 - UASG MINUTA: 160336",
    "modalidade": "07 · INEXIGIBILIDADE"
+  },
+  {
+   "omds": "AGR",
+   "ug": "167285",
+   "ne": "167285000012025NE000142",
+   "ano": 2025,
+   "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
+   "a_liquidar": 71632.0,
+   "inscrito": 244546.0,
+   "liquidado": 172914.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2025NC000201 DE 29NOV25/EME 30/ - FINALIDADE: (PDT 1.1) AQUISICAO DE INSUMOS P/ FABRICACAO DE MORTEIRO 81MM -ADIANTAMENTO DO PDR 2026.SI 37:SOBRESSALENTES DE ARMAMENTO.PREGAO Nº 90012/2024-AGR.REQUISICAO Nº 135-GERENCIA DE PROJETOS/SPE/DI DE 27 DE NOVEMBRO DE 2025.NUP:64004.006340/2025-53.PDR CONF NR NE NOVEMBRO DE 2025.",
+   "chave": "16028505900122024 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "AGR",
@@ -1080,6 +1064,22 @@
    "objeto": "44.90.52.18 -  COLECOES E MATERIAIS BIBLIOGRAFICOS.  MANUAIS DE OPERACAO, MANUTENCAO (1º E 2º ESCALAO) E CATALOGO DE PECAS DO SARCUT30BR2.  CTT 01/2023-DF. INEX Nº 01/2023-DF. DIEX Nº 1548 SGC/DO/SUBDIR/DF, DE 30OUT25. 2025NC403954 DCT, DE 29OUT25.",
    "chave": "16033607000012023 - UASG MINUTA: 160336",
    "modalidade": "07 · INEXIGIBILIDADE"
+  },
+  {
+   "omds": "AGR",
+   "ug": "160285",
+   "ne": "160285000012024NE000359",
+   "ano": 2024,
+   "favorecido": "VENTRALIS TECNICA COMERCIAL LTDA",
+   "a_liquidar": 9168.0,
+   "inscrito": 452038.0,
+   "liquidado": 442870.0,
+   "cancelado": 0.0,
+   "bloqueado": 0.0,
+   "em_liquidacao": 0.0,
+   "objeto": "2024NC002266 DE 28NOV24/EME 30/FINALIDADE: AQUISICAO DE MATERIAL PARA FABRICACAO E APOIO A FABRICACAO DE MRT 81 MM.ATENDE DIEX Nº 1620-PRG EE F BLD/EPEX/EME, DE 27 NOV 24.SI 37:SOBRESSALENTES DE ARMAMENTO.PREGAO Nº 90005/2024-AGR.DIEX REQ Nº 36-DI/SUBDIR/DIR DE 28 DE NOVEMBRO DE 2024.PDR CONF NR NE DE NOVEMBRO DE 2024.",
+   "chave": "16028505900052024 - UASG MINUTA: 160285",
+   "modalidade": "12 · PREGAO"
   },
   {
    "omds": "DF",
@@ -1370,10 +1370,10 @@
    "modalidade": "12 · PREGAO"
   }
  ],
- "data_dado": "2026-12-18",
+ "data_dado": "2026-12-21",
  "avisos": {},
  "nes": 515,
  "conferencia": "Σ 631100000 por NE = item 43 da régua em todas as UG; Σ531 = Σ631 em cada NE",
  "criterio_indice": "(liquidado + cancelado) ÷ (inscrito + reinscrito), Diretriz 26-27",
- "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-19_rpnp_por_ne.csv (assinatura do TG via ponte))"
+ "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-22_rpnp_por_ne.csv (assinatura do TG via ponte))"
 }
