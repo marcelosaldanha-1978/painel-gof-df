@@ -183,14 +183,14 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 1224782.21,
-   "liquidado": 1133071.81,
+   "liquidado": 1218850.74,
    "cancelado": 4421.87,
-   "a_liquidar": 87288.53,
+   "a_liquidar": 1509.6,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 92.87
+   "indice": 99.88
   }
  ],
  "por_omds": [
@@ -341,28 +341,28 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 7330865.16,
-   "liquidado": 6972134.16,
+   "liquidado": 7057913.09,
    "cancelado": 47137.06,
-   "a_liquidar": 311593.94,
+   "a_liquidar": 225815.01,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 95.75
+   "indice": 96.92
   },
   {
    "omds": "AGSP",
    "rotulo": "AGSP",
    "ano": "total",
    "inscrito": 7356483.0,
-   "liquidado": 6997752.0,
+   "liquidado": 7083530.93,
    "cancelado": 47137.06,
-   "a_liquidar": 311593.94,
+   "a_liquidar": 225815.01,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 95.76
+   "indice": 96.93
   }
  ],
  "alertas": [
@@ -810,22 +810,6 @@
    "modalidade": "07 · INEXIGIBILIDADE"
   },
   {
-   "omds": "AGSP",
-   "ug": "167529",
-   "ne": "167529000012025NE000009",
-   "ano": 2025,
-   "favorecido": "SUPER FINISHING DO BRASIL COMERCIAL LTDA.",
-   "a_liquidar": 84479.33,
-   "inscrito": 84479.33,
-   "liquidado": 0.0,
-   "cancelado": 0.0,
-   "bloqueado": 0.0,
-   "em_liquidacao": 0.0,
-   "objeto": "CONTRATACAO DE SERVICOS PARA REVITALIZACAO DE OBUSEIRO LG L118  - CONF DIEX REQ N°  01 - SUPRIMENTO - 2025NC400002 DE 29JAN2025 - PE 90025/2024 - UG 160529",
-   "chave": "16052905900252024 - UASG MINUTA: 160529",
-   "modalidade": "12 · PREGAO"
-  },
-  {
    "omds": "AGR",
    "ug": "167285",
    "ne": "167285000012025NE000126",
@@ -1151,9 +1135,9 @@
    "ne": "167529000012025NE000404",
    "ano": 2025,
    "favorecido": "BIGI LAVANDERIA LTDA",
-   "a_liquidar": 2809.2,
+   "a_liquidar": 1509.6,
    "inscrito": 11844.0,
-   "liquidado": 9034.8,
+   "liquidado": 10334.4,
    "cancelado": 0.0,
    "bloqueado": 0.0,
    "em_liquidacao": 0.0,
@@ -1370,10 +1354,10 @@
    "modalidade": "12 · PREGAO"
   }
  ],
- "data_dado": "2026-12-21",
+ "data_dado": "2026-12-22",
  "avisos": {},
  "nes": 515,
  "conferencia": "Σ 631100000 por NE = item 43 da régua em todas as UG; Σ531 = Σ631 em cada NE",
  "criterio_indice": "(liquidado + cancelado) ÷ (inscrito + reinscrito), Diretriz 26-27",
- "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-22_rpnp_por_ne.csv (assinatura do TG via ponte))"
+ "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-23_rpnp_por_ne.csv (assinatura do TG via ponte))"
 }
