@@ -27,3 +27,11 @@ def sem_favorecido(tmp_path, monkeypatch):
     p.write_text(json.dumps(om, ensure_ascii=False), encoding="utf-8")
     monkeypatch.setenv("GOF_CONFIG", str(p))
     return p
+
+
+@pytest.fixture(autouse=True)
+def repescagem_sem_espera(monkeypatch):
+    """A segunda leitura da unidade que falhou espera 30 s na montagem de verdade; nos testes, não."""
+    import gof_contratos  # depois de o GOF_CONFIG acima estar posto
+
+    monkeypatch.setattr(gof_contratos, "ESPERA_REPESCAGEM", 0)

@@ -68,8 +68,9 @@ def montar(regs=(), compras=None, termos=None, fichas=None, origem=None, hoje=HO
 
     def ficha(id_):
         return _ou_erro((fichas or {}).get(id_, RuntimeError("sem resposta")))
-    fontes = C.Fontes(lista=lambda ug: _ou_erro(regs) if isinstance(regs, Exception) or ug == "160285" else [],
-                      ficha=ficha, compras=lambda a, b, h: _ou_erro(compras) if isinstance(compras, Exception) or a == "160285" else [],
+    fontes = C.Fontes(lista=lambda ug: _ou_erro(regs) if isinstance(regs, Exception) or ug == "160285" else [reg(int(ug), ug=ug)],
+                      ficha=ficha, compras=lambda a, b, h: _ou_erro(compras) if isinstance(compras, Exception) or a == "160285" else [
+                          linha("%d/2026" % int(a), ug=a)],
                       pncp=lambda: C.Pncp(termos=ler_termos, origem=lambda c, q: _ou_erro(origem or (None, ""))))
     return C.montar(hoje, anterior, fontes, guardado=k.pop("guardado", VAZIO), **k)
 

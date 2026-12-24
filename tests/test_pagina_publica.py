@@ -1,5 +1,12 @@
 # -*- coding: utf-8 -*-
 """Leitura da página pública do Contratos.gov.br (motor/gof_pagina_publica.py) com HTML FICTÍCIO no formato medido em 24/12/2026."""
+import datetime as dt
+import email.message
+import email.utils
+import io
+import urllib.error
+
+import gof_mudancas as mud
 import gof_pagina_publica as P
 import pytest
 
@@ -128,3 +135,84 @@ def test_lista_pela_metade_nunca_passa_por_boa(monkeypatch, paginas):
 def test_pagina_fora_do_ar_vira_erro_de_rede(monkeypatch):
     with pytest.raises(RuntimeError, match="Transparência"):
         fonte(monkeypatch, [OSError("503")])[0].lista("160285")
+
+
+# ---------------------------------------------------------------- recusa, espera pedida e prazo total (24/12/2026)
+def http(codigo, espera=None):
+    h = email.message.Message()
+    if espera is not None:
+        h["Retry-After"] = espera
+    return urllib.error.HTTPError("https://exemplo.invalid", codigo, "x", h, None)
+
+
+@pytest.mark.parametrize("codigo", [401, 403])
+def test_recusa_do_site_encerra_na_primeira(monkeypatch, codigo):
+    t, pedidos = fonte(monkeypatch, [http(codigo)])
+    with pytest.raises(P.Recusada) as e:
+        t.lista("160285")
+    assert len(pedidos) == 1 and mud.motivo(e.value) == "recusa"
+
+
+def test_429_espera_o_tempo_pedido_e_longo_demais_vira_recusa(monkeypatch):
+    t, pedidos = fonte(monkeypatch, [http(429, "7"), {"recordsFiltered": 1, "data": [linha(1)]}])
+    esperas = []
+    monkeypatch.setattr(P.time, "sleep", esperas.append)
+    assert len(t.lista("160285")) == 1 and esperas == [7]
+    for pedido in ("3600", email.utils.format_datetime(dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=1))):
+        t, pedidos = fonte(monkeypatch, [http(429, pedido)])
+        with pytest.raises(P.Recusada):
+            t.lista("160285")
+        assert len(pedidos) == 1
+
+
+def test_429_sem_tempo_pedido_espera_quinze_segundos(monkeypatch):
+    t, _ = fonte(monkeypatch, [http(429), {"recordsFiltered": 1, "data": [linha(1)]}])
+    esperas = []
+    monkeypatch.setattr(P.time, "sleep", esperas.append)
+    assert len(t.lista("160285")) == 1 and esperas == [15]
+
+
+def test_defeito_do_servidor_repete_e_e_de_rede(monkeypatch):
+    t, pedidos = fonte(monkeypatch, [http(503)])
+    with pytest.raises(RuntimeError) as e:
+        t.lista("160285")
+    assert len(pedidos) == 2 and mud.motivo(e.value) == "rede"
+
+
+def test_pagina_que_mudou_e_formato_nao_rede(monkeypatch):
+    with pytest.raises(RuntimeError) as e:
+        fonte(monkeypatch, [ValueError("a página mudou")])[0].lista("160285")
+    assert mud.motivo(e.value) == "formato"
+
+
+def test_prazo_total_interrompe_a_repeticao_e_a_resposta_lenta(monkeypatch):
+    relogio = [0.0]
+    monkeypatch.setattr(P.time, "monotonic", lambda: relogio[0])
+    t = P.Transparencia(ate=100)
+    assert t._resta() == P.LIMITE
+    relogio[0] = 70
+    assert t._resta() == 30
+
+    class Gota(io.BytesIO):
+        def read1(self, n=-1):
+            relogio[0] += 10
+            return b"x"
+    with pytest.raises(P.SemTempo):
+        t._repetir(lambda: t._corpo(Gota()))
+    assert relogio[0] <= 100
+    relogio[0], chamadas = 99.5, []
+
+    def cai():
+        chamadas.append(1)
+        raise OSError("caiu")
+    with pytest.raises(P.SemTempo) as e:
+        t._repetir(cai)
+    assert len(chamadas) == 1 and mud.motivo(e.value) == "tempo"
+
+
+def test_conexao_que_cai_no_meio_e_defeito_de_rede():
+    class Meio(io.BytesIO):
+        length = 5
+    with pytest.raises(OSError, match="interrompida"):
+        P.Transparencia()._corpo(Meio(b"abc"))
+    assert P.Transparencia()._corpo(io.BytesIO("ação".encode())) == "ação"

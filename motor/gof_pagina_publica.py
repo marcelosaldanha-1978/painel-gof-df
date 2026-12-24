@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-gof_pagina_publica.py (v1.0, 24dez2026) — leitura da página pública de Transparência do Contratos.gov.br, sem login.
+gof_pagina_publica.py (v1.1, 24dez2026) — leitura da página pública de Transparência do Contratos.gov.br, sem login.
 
 É a consulta que qualquer cidadão faz em contratos.comprasnet.gov.br/transparencia/contratos; não é a API desativada em
 dezembro de 2026 (chamado 66265181). Uma pesquisa por UG gestora traz todos os contratos com situação «Ativo», inclusive os de
@@ -12,8 +12,11 @@ Cuidados medidos em 24/12/2026:
   - a data do «Termo de Encerramento» do histórico é a do dia da consulta, não a do ato;
   - prazo pode vir «Indeterminado»; o amparo traz só a lei, sem o artigo.
 Coluna faltando, total que não fecha, contrato repetido ou de outra UG -> ValueError: leitura pela metade nunca passa por boa.
+Recusa do site (401, 403, ou 429 com espera longa) encerra a leitura na hora: não se insiste nem se contorna. Em 429, espera-se o
+tempo pedido. `ate` é o prazo total (time.monotonic) das leituras da montagem; vale também para resposta que chega aos poucos.
 """
 import datetime as dt
+import email.utils
 import http.cookiejar
 import json
 import re
@@ -35,6 +38,27 @@ CAMPOS = ("Unidade da Prestação do Serviço", "Unidade Gestora Origem do Contr
           "Vig. Início", "Vig. Fim", "Situação", "Valor Global", "Histórico", "Empenhos", "Garantias", "Itens", "Responsáveis",
           "Processo")
 OPCIONAIS = ("PNCP", "Processo")  # a ficha de contrato fora do PNCP não traz a linha
+
+
+class Recusada(RuntimeError):
+    """O site recusou o acesso."""
+    classe = "recusa"
+
+
+class SemTempo(RuntimeError):
+    """O prazo total das leituras acabou."""
+    classe = "tempo"
+
+
+def espera_pedida(e):
+    """Retry-After (segundos ou data) da resposta 429 -> segundos; sem ele, None."""
+    v = str((e.headers or {}).get("Retry-After") or "").strip()
+    if v.isdigit():
+        return int(v)
+    try:
+        return max(0.0, (email.utils.parsedate_to_datetime(v) - dt.datetime.now(dt.timezone.utc)).total_seconds())
+    except (TypeError, ValueError):
+        return None
 
 
 def limpo(s):
@@ -179,26 +203,48 @@ def registro(id_, cel):
 class Transparencia:
     """Sessão na página pública: uma abertura (cookie e chave do formulário) e uma pesquisa por UG."""
 
-    def __init__(self, limite=LIMITE, tentativas=TENTATIVAS):
+    def __init__(self, limite=LIMITE, tentativas=TENTATIVAS, ate=None):
         self.limite, self.tentativas, self.sessao = limite, tentativas, None
+        self.ate = float("inf") if ate is None else ate
+
+    def _resta(self):
+        """Segundos para a próxima espera de rede; prazo esgotado -> SemTempo."""
+        resta = self.ate - time.monotonic()
+        if resta <= 1:
+            raise SemTempo("Transparência do Contratos.gov.br: prazo das leituras esgotado")
+        return min(self.limite, resta)
+
+    def _corpo(self, r):
+        return cap.corpo(r, self._resta).decode("utf-8")
 
     def _repetir(self, f):
         for i in range(self.tentativas):
             try:
                 return f()
+            except SemTempo:
+                raise
             except Exception as e:  # noqa: BLE001 (rede pública instável; repete com espera)
                 self.sessao = None
-                if i == self.tentativas - 1:
+                codigo, espera = getattr(e, "code", None), 2 * (i + 1)
+                if codigo == 429:
+                    pedida = espera_pedida(e)
+                    espera = 15 * (i + 1) if pedida is None else pedida
+                ultima = i == self.tentativas - 1
+                if codigo in (401, 403) or codigo == 429 and (ultima or espera > cap.ESPERA_MAXIMA):
+                    raise Recusada("Transparência do Contratos.gov.br recusou o acesso (HTTP %s)" % codigo) from e
+                if ultima:
                     raise RuntimeError("Transparência do Contratos.gov.br: %s" % str(e)[-160:]) from e
-                time.sleep(2 * (i + 1))
+                if time.monotonic() + espera >= self.ate:
+                    raise SemTempo("Transparência do Contratos.gov.br: prazo das leituras esgotado") from e
+                time.sleep(espera)
 
     def _abrir(self):
         jarro = http.cookiejar.CookieJar()
         op = urllib.request.build_opener(urllib.request.HTTPSHandler(context=cap.TLS),
                                          urllib.request.HTTPCookieProcessor(jarro))
         op.addheaders = [("User-Agent", AGENTE)]
-        with op.open(PAGINA, timeout=self.limite) as r:
-            html = r.read().decode("utf-8")
+        with op.open(PAGINA, timeout=self._resta()) as r:
+            html = self._corpo(r)
         chave = re.search(r'name="csrf-token"\s+content="([^"]+)"', html)
         colunas = [limpo(x) for x in re.findall(r"<th[^>]*data-orderable[^>]*>\s*([^<]*)", html)]
         if not chave or not set(CAMPOS) - {"Processo"} <= set(colunas):
@@ -217,8 +263,8 @@ class Transparencia:
                                      data=urllib.parse.urlencode(corpo).encode(),
                                      headers={"X-CSRF-TOKEN": chave, "X-Requested-With": "XMLHttpRequest",
                                               "Accept": "application/json"})
-        with op.open(req, timeout=self.limite) as r:
-            return json.loads(r.read().decode("utf-8")), colunas
+        with op.open(req, timeout=self._resta()) as r:
+            return json.loads(self._corpo(r)), colunas
 
     def lista(self, ug):
         """Contratos «Ativo» da UG gestora, conferidos: total que fecha, sem repetição, todos da UG pedida."""
@@ -248,8 +294,8 @@ class Transparencia:
         """Ficha de um contrato, qualquer que seja a situação."""
         def buscar():
             req = urllib.request.Request("%s/%d" % (PAGINA, int(id_)), headers={"User-Agent": AGENTE})
-            with urllib.request.urlopen(req, timeout=self.limite, context=cap.TLS) as r:
-                return r.read().decode("utf-8")
+            with urllib.request.urlopen(req, timeout=self._resta(), context=cap.TLS) as r:
+                return self._corpo(r)
         return ler_ficha(id_, self._repetir(buscar))
 
 
