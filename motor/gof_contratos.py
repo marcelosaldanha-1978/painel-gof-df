@@ -40,10 +40,13 @@ A data da coleta é a da leitura mais antiga da Transparência entre as OMDS, pa
 Nenhuma OMDS lida na Transparência -> arquivo gravado do mesmo modo e código de saída 2.
 """
 import datetime as dt
+import http.client
 import json
 import re
 import sys as _sys
 import time
+import urllib.error
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path as _Path
 
@@ -817,12 +820,13 @@ class Pncp:
 class Fontes:
     """As quatro leituras de uma montagem. Cada uma pode falhar sozinha; os testes trocam o que precisam."""
 
-    def __init__(self, lista=None, ficha=None, compras=None, pncp=None, inicio=None):
+    def __init__(self, lista=None, ficha=None, compras=None, pncp=None, inicio=None, outra_via=None):
         t, self.inicio = transp.Transparencia, time.monotonic() if inicio is None else inicio
         ate = self.inicio + TEMPO_PAGINA
         self.lista = lista or (lambda ug: t(ate=ate).lista(ug))
         self.ficha = ficha or (lambda id_: t(limite=30, tentativas=2, ate=ate).ficha(id_))
         self.compras = compras or ler_compras
+        self.outra_via = outra_via or (lambda: None)  # chamada antes de reler o que a rede não deixou ler
         self.pncp = pncp or (lambda: Pncp(segundos=min(TEMPO_TERMOS, self.inicio + TEMPO_PNCP - time.monotonic())))
 
     def ha_tempo(self):
@@ -1109,7 +1113,8 @@ def montar(hoje, anterior=None, fontes=None, config=None, guardado=None, dou=Non
         p = uma_omds(o, a if a.get("ug") == o["ug160"] else {}, anterior.get("data_coleta"), fs, dict(ctx, falhas_pncp=falhas), hoje)
         x = {"em": dt.datetime.now(FUSO).isoformat(timespec="minutes"), "ug": o["ug160"], "omds": o["rotulo"],
              "resultado": "lida" if p[1]["transparencia"] and not p[1]["motivo"] else "não lida", "motivo": p[1]["motivo"],
-             "contratos": p[1]["contratos"], "segundos": round(time.monotonic() - t0), "repescagem": repescagem}
+             "via": "segunda" if cap.VIA else "direta", "contratos": p[1]["contratos"],
+             "segundos": round(time.monotonic() - t0), "repescagem": repescagem}
         registro.append(x)
         return (*p, sum(falhas))
     with ThreadPoolExecutor(3) as ex:
@@ -1117,6 +1122,8 @@ def montar(hoje, anterior=None, fontes=None, config=None, guardado=None, dou=Non
     faltam = [i for i, p in enumerate(partes) if p[1]["motivo"] and p[1]["motivo"] != "recusa"]
     if faltam and fontes.ha_tempo():
         time.sleep(ESPERA_REPESCAGEM)
+        if any(partes[i][1]["motivo"] == "rede" for i in faltam):
+            fontes.outra_via()
         with ThreadPoolExecutor(3) as ex:
             for i, p in zip(faltam, ex.map(lambda i: uma(omds[i], True), faltam), strict=True):
                 if p[1]["transparencia"] and not p[1]["motivo"]:
@@ -1164,6 +1171,53 @@ def recontar(d, hoje):
     return dict(d, por_omds=por, contado_em=hoje.isoformat())
 
 
+def alcanca(limite=20, tentativas=2):
+    """Este servidor chega ao site? Qualquer resposta HTTP, até recusa, vale como sim: o que se mede é a rede daqui."""
+    for _ in range(tentativas):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(transp.PAGINA, headers={"user-agent": transp.AGENTE}),
+                                        timeout=limite, context=cap.TLS):
+                return True
+        except urllib.error.HTTPError:
+            return True
+        except (OSError, http.client.HTTPException):
+            continue
+    return False
+
+
+def ligar_via(base):
+    """Liga a segunda via se houver uma no config e a rede daqui não chegar ao site. Recusa do site não a liga."""
+    if not base or cap.VIA or alcanca():
+        return
+    via = cap.Via(base)
+    try:
+        via.comprovante()
+    except OSError as e:
+        print("CONTRATOS: %s" % e)
+        return
+    cap.VIA = via
+    print("CONTRATOS: este servidor não alcança o Contratos.gov.br; leitura pela segunda via")
+
+
+def provar_via(base):
+    """Montagem que leu direto faz um pedido só pela segunda via: o acesso fica provado antes do dia em que fizer falta.
+    Diz no log se respondeu; nunca muda a leitura já feita."""
+    if not base or cap.VIA:
+        return None
+    try:
+        url, mais = cap.Via(base).rota(transp.PAGINA)
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"user-agent": transp.AGENTE, **mais}),
+                                    timeout=20, context=cap.TLS) as r:
+            ok = r.headers.get("x-via") == "site" and b"csrf-token" in cap.corpo(r, lambda: 20)
+        motivo = "" if ok else "resposta fora do formato"
+    except urllib.error.HTTPError as e:
+        ok, motivo = False, "HTTP %s, %s" % (e.code, str((e.headers or {}).get("x-via"))[:30])
+    except Exception as e:  # noqa: BLE001 (prova da reserva: a carteira já foi lida)
+        ok, motivo = False, type(e).__name__
+    print("CONTRATOS: segunda via pronta" if ok else "::warning::contratos: a segunda via não respondeu (%s)" % motivo)
+    return ok
+
+
 def main(argv=None):
     import argparse
 
@@ -1189,8 +1243,10 @@ def main(argv=None):
 
     def fechada(ug):
         raise RuntimeError("ensaio sem a Transparência")
-    cap.PRAZO = inicio + TEMPO_TOTAL
-    r = montar(hoje, anterior, Fontes(lista=fechada if o.sem_transparencia else None, inicio=inicio),
+    cap.PRAZO, cap.VIA, via = inicio + TEMPO_TOTAL, None, "" if o.sem_transparencia else c.get("contratos_via")
+    ligar_via(via)
+    r = montar(hoje, anterior, Fontes(lista=fechada if o.sem_transparencia else None, inicio=inicio,
+                                      outra_via=lambda: ligar_via(via)),
                tg=valores_tg(), dou=gof_dou.ler(o.dou or c.get("dou_leitura"), hoje),
                resp=ler_json(c.get("responsaveis_leitura"), "leitura de responsáveis", lambda d: d["lido_em"] <= hoje.isoformat()),
                boletim=ler_json(c.get("designacoes_boletim"), "designações do boletim interno", lambda d: d["lido_em"] <= hoje.isoformat()),
@@ -1215,8 +1271,9 @@ def main(argv=None):
             dias = mud.precisa_segunda_via(mud.registrar(saida.parent / "leituras.json", leituras, hoje), hoje)
         except OSError as e:  # a carteira já está gravada: o registro não derruba o passo
             print("CONTRATOS: registro das leituras não gravado (%s)" % type(e).__name__)
+        provar_via(via)
         if dias:
-            print("::warning::contratos: unidade sem leitura por defeito de rede em %s; avaliar a segunda via" % ", ".join(map(br, dias)))
+            print("::warning::contratos: unidade sem leitura por defeito de rede em %s, mesmo com a segunda via" % ", ".join(map(br, dias)))
     if not lidas:
         print("CONTRATOS: página pública não lida em nenhuma OMDS; carteira sustentada pela reserva")
         return 2

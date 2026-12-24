@@ -9,12 +9,14 @@ import hashlib
 import json
 import os
 import ssl
+import threading
 import time
 import urllib.error
 import urllib.request
 
 ESPERA_MAXIMA = 60  # segundos: um Retry-After longo não prende a montagem
 PRAZO = None  # time.monotonic() em que toda leitura tem de ter acabado (opcional): protege o tempo do passo da montagem
+VIA = None  # segunda via (Via), ligada só quando a rede deste servidor não chega aos sites
 CACHE = None  # pasta de cache (opcional): cada URL respondida uma vez por coleta
 
 
@@ -33,6 +35,51 @@ def contexto_tls():
 
 
 TLS = contexto_tls()
+
+
+class Via:
+    """Segunda via das leituras públicas de contratos: o serviço gof-df-via-contratos, na Cloudflare, faz o mesmo pedido de lá
+    e devolve a resposta como veio. Serve à falha de rede deste servidor, nunca à recusa do site. O acesso é pelo comprovante que
+    o GitHub emite para a execução (OIDC, vale minutos); GOF_VIA_ENSAIO o substitui em ensaio local."""
+    CASAS = (("https://contratos.comprasnet.gov.br/transparencia/", "/transparencia/"),
+             ("https://dadosabertos.compras.gov.br/", "/compras/"), ("https://pncp.gov.br/", "/pncp/"))
+    PUBLICO, VALE = "gof-df-via-contratos", 120  # segundos de uso de cada comprovante
+
+    def __init__(self, base):
+        self.base, self._texto, self._ate, self._trava = base.rstrip("/"), "", 0.0, threading.Lock()
+
+    def comprovante(self):
+        with self._trava:
+            if time.monotonic() >= self._ate:
+                self._texto, self._ate = os.environ.get("GOF_VIA_ENSAIO") or self._pedir(), time.monotonic() + self.VALE
+            return self._texto
+
+    def _pedir(self):
+        url, chave = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL"), os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN")
+        if not url or not chave:
+            raise OSError("segunda via: execução sem comprovante")
+        req = urllib.request.Request("%s&audience=%s" % (url, self.PUBLICO), headers={"Authorization": "Bearer " + chave})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return json.loads(r.read().decode("utf-8"))["value"]
+        except (OSError, ValueError, KeyError) as e:
+            raise OSError("segunda via: comprovante não emitido (%s)" % type(e).__name__) from None
+
+    def rota(self, url):
+        for origem, casa in self.CASAS:
+            if url.startswith(origem):
+                return self.base + casa + url[len(origem):], {"x-via-comprovante": self.comprovante()}
+        return url, {}
+
+
+def rota(url):
+    """-> (endereço, cabeçalhos) por onde ler: o próprio site ou, se ligada, a segunda via."""
+    return VIA.rota(url) if VIA else (url, {})
+
+
+def erro_do_site(e):
+    """A resposta de erro é do site? Pela segunda via, só a que traz x-via: site; as demais são defeito do caminho."""
+    return VIA is None or (getattr(e, "headers", None) or {}).get("x-via") == "site"
 
 
 def _resta(limite):
@@ -63,7 +110,8 @@ def http(url, tentativas=8, limite=120):
             return json.load(open(arq, encoding="utf-8"))
     for i in range(tentativas):
         try:
-            req = urllib.request.Request(url, headers={"accept": "application/json", "user-agent": "leitor-de-dados-publicos"})
+            onde, mais = rota(url)
+            req = urllib.request.Request(onde, headers={"accept": "application/json", "user-agent": "leitor-de-dados-publicos", **mais})
             with urllib.request.urlopen(req, timeout=_resta(limite), context=TLS) as r:
                 if r.status == 204:  # sem conteúdo (PNCP: contrato sem termo): resposta boa, não é falha
                     return None

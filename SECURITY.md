@@ -136,7 +136,7 @@ A nova versão segue para publicação quando os controles obrigatórios são ap
 
 ### Código e dependências
 
-Os fluxos definem leitura de conteúdo como permissão geral. O trabalho que mantém o histórico recebe escrita de conteúdo. O trabalho de publicação usa as permissões do Pages e a identidade temporária do GitHub via OpenID Connect (OIDC).
+Os fluxos definem leitura de conteúdo como permissão geral. O trabalho que mantém o histórico recebe escrita de conteúdo. O trabalho de publicação usa as permissões do Pages e a identidade temporária do GitHub via OpenID Connect (OIDC). A mesma identidade temporária abre a segunda via de leitura dos contratos: o serviço só atende a montagem deste repositório, só repassa consultas públicas previstas e não guarda conteúdo.
 
 As Actions são referenciadas pelo identificador completo da revisão do código. O checkout dispensa a persistência das credenciais. O Dependabot agrupa propostas de atualização das Actions para revisão e testes.
 

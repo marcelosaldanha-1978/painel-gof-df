@@ -35,3 +35,13 @@ def repescagem_sem_espera(monkeypatch):
     import gof_contratos  # depois de o GOF_CONFIG acima estar posto
 
     monkeypatch.setattr(gof_contratos, "ESPERA_REPESCAGEM", 0)
+
+
+@pytest.fixture(autouse=True)
+def segunda_via_fora_dos_testes(monkeypatch):
+    """O config traz a segunda via dos contratos; nenhum teste vai a ela nem mede a rede de verdade."""
+    import gof_contratos
+
+    monkeypatch.setattr(gof_contratos.cap, "VIA", None)
+    monkeypatch.setattr(gof_contratos, "alcanca", lambda *a, **k: True)
+    monkeypatch.setattr(gof_contratos, "provar_via", lambda base: None)

@@ -38,6 +38,7 @@ jobs:
       GOF_RECALCULAR: ${{ inputs.recalcular == 'true' && '1' || '' }}
     permissions:
       contents: write  # grava dados/painel no main (historico das montagens)
+      id-token: write  # comprovante da execucao para a segunda via dos contratos (config: contratos_via)
     outputs:
       publicar: ${{ steps.portao.outputs.publicar }}
     steps:
