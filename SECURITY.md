@@ -92,7 +92,7 @@ O recebimento dos relatórios, a montagem e a publicação ocorrem em ambientes 
 | Gmail e Google Apps Script | Identificam as entregas do Tesouro Gerencial, tratam os arquivos e solicitam a montagem. |
 | Google Drive | A conta usada pela montagem tem acesso de leitura à pasta de entrada. |
 | Portal da Transparência | Consulta de reserva do extrato de empenhos durante a montagem. |
-| Compras.gov.br e PNCP | Consultas aos registros públicos conforme o fluxo descrito no [README](README.md#contratos). |
+| Contratos.gov.br, Compras.gov.br e PNCP | Consultas sem login aos registros públicos conforme o fluxo descrito no [README](README.md#contratos). |
 | GitHub Actions | Executa a montagem em ambiente temporário e grava o histórico pelo trabalho autorizado. |
 | GitHub Pages | Distribui a página e os dados conferidos. |
 
@@ -144,7 +144,7 @@ As Actions são referenciadas pelo identificador completo da revisão do código
 
 ## Continuidade
 
-**Painel público.** O sistema registra a data de cada fonte e preserva a referência anterior conforme as regras do bloco. Nos contratos, a preservação pode ocorrer por unidade. Se a coleta não retornar dados válidos para nenhuma das três unidades por indisponibilidade da fonte, a rotina conserva o arquivo anterior. O histórico diário e os manifestos permitem comparar versões.
+**Painel público.** O sistema registra a data de cada fonte e preserva a referência anterior conforme as regras do bloco. Nos contratos, a preservação pode ocorrer por unidade. Sem a página pública do Contratos.gov.br, a rotina parte da última leitura, confere prazos e contratos novos no Compras.gov.br e no PNCP e avisa na página. Lista incompleta ou que encolha pela metade é recusada. O histórico diário e os manifestos permitem comparar versões.
 
 **Conferência interna.** O Cloudflare Workers organiza as entradas da consulta de contratos. A rotina confere data, unidade, quantidade e integridade antes de cruzar os registros. O Google Apps Script coordena a análise e evita gravações simultâneas.
 
@@ -184,7 +184,7 @@ O Cloudflare D1 guarda duas versões alternadas da prévia. A rotina recupera a 
 
 O vigia da ponte acompanha as entregas no Gmail, a gravação no Drive e a página publicada. O rodapé mostra a hora da última conferência.
 
-O monitor independente HC02 compara o bloco de contratos da página pública com a referência de integridade. Para saber de quando são os contratos, consulte a data da coleta de cada unidade.
+O monitor independente HC02 confere se a página no ar é a mesma do manifesto da montagem, se as contagens e os totais dos contratos fecham e se a montagem e a coleta são recentes. Para saber de quando são os contratos, consulte a data da coleta de cada unidade.
 
 Na prévia privada, outro Worker confere os registros de entrada e a integridade da saída. O Healthchecks acompanha os sinais dos dois monitores separadamente e envia alertas por e-mail quando o sinal esperado não chega dentro da tolerância.
 

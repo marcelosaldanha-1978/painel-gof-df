@@ -102,7 +102,7 @@ jobs:
           cd motor
           set -o pipefail
           python gof_batimento.py --saida ../dados/vigia/estado.json 2>&1 | tee -a ../resumo_etapas.log
-      - name: Contratos vigentes (bloco contratos; dados abertos do Compras.gov.br e termos do PNCP); falha mantem o anterior
+      - name: Contratos vigentes (bloco contratos; pagina publica do Contratos.gov.br, conferida no Compras.gov.br e no PNCP); falha mantem o anterior
         timeout-minutes: 15
         continue-on-error: true  # falha do bloco nunca impede a publicacao (segue o arquivo anterior)
         run: |
