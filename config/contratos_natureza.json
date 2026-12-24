@@ -1,5 +1,5 @@
 {
- "versao": "v1.6 (08dez2026)",
+ "versao": "v1.7 (24dez2026)",
  "fonte": "leitura do objeto, do amparo e dos aditivos de cada contrato no Contratos.gov.br, conferida por auditor independente; o Contratos.gov.br não informa se o objeto é contínuo ou de escopo",
  "valores": {
   "continuo": "serviço ou fornecimento contínuo",
@@ -189,6 +189,11 @@
    "contratos": [
     "00014/2024"
    ]
+  }
+ },
+ "fora_conferido": {
+  "160529": {
+   "00016/2022": "ficha pública do Contratos.gov.br com situação Inativo, lida em 24/12/2026; o Compras.gov.br ainda o traz em vigor até 21/07/2027"
   }
  }
 }

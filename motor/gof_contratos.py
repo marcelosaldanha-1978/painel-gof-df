@@ -1,34 +1,73 @@
 # -*- coding: utf-8 -*-
 """
-gof_contratos.py (v0.1, 24nov2026) — CONTRATOS VIGENTES por OMDS (bloco `contratos`).
+gof_contratos.py (v2.0, 24dez2026) — CONTRATOS VIGENTES por OMDS (bloco `contratos`), só com fontes públicas.
 
-Fonte: API pública do Contratos.gov.br, `/contrato/ug/{ug}` (sem login), pela UG 160 de cada OMDS do config.
-Usa `http()` (repetição e espera em HTTP 429, cache opcional, TLS ajustado) e `num()` de gof_http.py.
+As consultas públicas sem senha da API do Contratos.gov.br foram desativadas pelo gestor em dezembro de 2026 (chamado
+66265181). Ordem do usuário de 24/12/2026: substituir a rotina antiga de uma vez, sem a API antiga. Cada dado vem de:
+  - LISTA, SITUAÇÃO, PRAZO, VALOR, ADITIVOS, GARANTIAS E VÍNCULO COM EMPENHO: página pública de Transparência do
+    Contratos.gov.br (gof_pagina_publica.py), lida a cada montagem;
+  - CONFERÊNCIA E RESERVA: dados abertos do Compras.gov.br e termos do contrato no PNCP. Divergência vira nota no contrato;
+    se a Transparência não responder, as duas fontes atualizam a última leitura boa e trazem os contratos novos;
+  - PUBLICAÇÃO: Diário Oficial, por gof_dou.py, quando a leitura estiver ligada no config (`dou_leitura`);
+  - GESTOR E FISCAIS: leitura com situação e portaria, feita na sessão do usuário e gravada no arquivo apontado pelo config
+    (`responsaveis_leitura`), com data própria; contrato que ela não cobre fica com a última leitura pública da API, de
+    09/12/2026, congelada em `dados/contratos/leitura_09dez2026.json` com o artigo do amparo;
+  - VALORES DE EMPENHO: sempre do Tesouro Gerencial; daqui sai só o número da NE vinculada.
 
-Regras (especificação P-003 do PAINEL GOF DF):
-  - vigente = `vigencia_fim` >= hoje (não `situacao == "Ativo"`: «ativo» não é «vigente»);
-  - só despesa; campos exibidos: número, tipo, objeto (200 car.), vigência, dias para vencer, faixa, valor global
-    «como teto» (o valor do instrumento, não o que foi executado);
+Regras:
+  - vigente = situação «Ativo» e fim da vigência hoje ou depois; só despesa; valor global «como teto»;
+  - prazo vencido NÃO é prova de encerramento: o contrato sai das contagens e vai para «a conferir», assim como o de prazo
+    indeterminado e o de rescisão registrada no PNCP ou no DOU. Quem deixa a lista pública tem a ficha lida: encerrado sai
+    com a situação da ficha; sem resposta, vai para «a conferir»;
+  - vale a Transparência; prazo MAIOR em outra fonte vira «prazo a conferir»; menor no Compras (que atrasa) vira nota;
+  - valor desmentido pelo extrato do DOU, pelas NE do Tesouro Gerencial, pelo preço do item nos outros contratos da mesma
+    licitação ou pelo próprio histórico vira «valor a conferir» e sai do teto: Transparência, PNCP e Compras repetem o mesmo
+    cadastro e não servem de prova entre si. Volta com `valor_conferido` em config/contratos_natureza.json;
+  - dois serviços contínuos do mesmo fornecedor com períodos sobrepostos: conta o que tem empenho mais recente (no empate, o
+    mais antigo); o outro vai para «a conferir» até a conferência em `sobreposicao_conferida` da mesma tabela;
+  - contrato com valor ou prazo ilegível na página fica em «a conferir» com a última leitura boa;
+  - contrato em vigor no Compras e ausente da lista pública vira aviso, sem contar (`so_no_compras`);
+  - a página pública mistura designações antigas e atuais de gestor e fiscal: nome que só ela traz sai com essa ressalva;
   - fornecedor e CNPJ só com o favorecido liberado no config (na DF, liberado; CPF de pessoa física mascarado); sem a
-    liberação, CPF/CNPJ no texto do objeto é apagado e, se o contratado for pessoa física, o objeto inteiro é omitido;
-  - o empenhado que a API informa NÃO é exibido (indício; diverge do TG). Contratos × execução virá do TG.
-Falha da API numa OMDS -> ficam os contratos da coleta anterior dela, com ressalva e a data (`manter_anterior`); sem
-coleta anterior, a OMDS sai com `indisponivel` e ressalva. As demais seguem. Falha em todas -> nada escrito.
+    liberação, CPF/CNPJ no texto do objeto é apagado e, se o contratado for pessoa física, o objeto inteiro é omitido.
+A data da coleta é a da leitura mais antiga da Transparência entre as OMDS, para o vigia da ponte acusar falha parcial.
+Nenhuma OMDS lida na Transparência -> arquivo gravado do mesmo modo e código de saída 2.
 """
 import datetime as dt
+import json
 import re
 import sys as _sys
+import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path as _Path
 
 _sys.path.insert(0, str(_Path(__file__).resolve().parent))
 import gof_config as cfg  # noqa: E402
+import gof_dou  # noqa: E402  (conferência de publicação no DOU)
 import gof_http as cap  # noqa: E402  (http com 429 e num pt-BR)
+import gof_pagina_publica as transp  # noqa: E402  (página pública do Contratos.gov.br)
 import gof_vigencia as vig  # noqa: E402  (lei, limite de vigência e termo vigente, 30/11/2026)
 
 # CPF e CNPJ, com ou sem máscara, que apareçam no texto do objeto (dado de pessoa não vai à página)
 RE_DOC = re.compile(r"\b\d{2}\.?\d{3}\.?\d{3}/?\d{4}-?\d{2}\b|\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b")
 OBJETO_PF = "(objeto omitido: contratado pessoa física)"
-TENTATIVAS = 3  # a API pública cai; menos tentativas para não estourar o tempo da montagem
+RAIZ = _Path(__file__).resolve().parents[1]
+GUARDADO = RAIZ / "dados" / "contratos" / "leitura_09dez2026.json"
+COMPRAS = "https://dadosabertos.compras.gov.br/modulo-contratos/1.2_consultarContratos_FimVigencia"
+PNCP = "https://pncp.gov.br/api"
+ORGAO = "52121"          # Comando do Exército: com o 52904 as UG 167 voltam vazias
+ANOS_ATRAS, FIM_JANELA = 3, "2100-01-01"   # fim de vigência no Compras: há contrato cadastrado até 2099
+PAGINA = 500
+REDE_COMPRAS = {"tentativas": 2, "limite": 45}
+REDE_PNCP = {"tentativas": 2, "limite": 25}   # o PNCP às vezes prende a conexão: desiste cedo e segue
+TEMPO_TERMOS = 180       # segundos por OMDS para as consultas ao PNCP; o que não couber fica para a próxima montagem
+JANELA_TERMOS = 45       # dias: a Transparência já traz os aditivos; o PNCP confere quem venceu ou está para vencer
+JANELA_RESERVA = 120     # dias: sem a Transparência, o PNCP passa a ser a fonte dos aditivos
+SAIDOS_MAXIMO = 0.5      # mais que isto da carteira anterior fora da lista = leitura estranha, não é baixa de contrato
+DIAS_NOVO = 15             # por quanto tempo o contrato novo leva a marca
+DIAS_FORA = 60           # por quanto tempo o encerrado continua relacionado
+VALIDADE_RESERVA = 2     # dias: idade máxima da cópia usada no lugar da leitura direta (`contratos_reserva`)
+ERROS = (RuntimeError, OSError, ValueError, TypeError, AttributeError, KeyError, IndexError)
 FUSO = dt.timezone(dt.timedelta(hours=-3))  # America/Sao_Paulo (sem horário de verão desde 2019)
 
 FAIXAS = ((90, "até 90 dias"), (180, "91 a 180 dias"), (365, "181 a 365 dias"))
@@ -138,166 +177,854 @@ def responsaveis(lista):
     return linhas, alertas
 
 
-def vigentes(lista, hoje, pessoais=None):
-    """Registros da API -> contratos de despesa vigentes em `hoje`, só com os campos publicados, por fim de vigência."""
-    if not isinstance(lista, list):
-        raise ValueError("resposta da API fora do formato (esperada lista de contratos)")
-    pessoais = pessoais or {"favorecido": False, "cpf": "mascarado"}
-    out = []
-    for c in lista:
-        if not isinstance(c, dict) or c.get("receita_despesa") != "Despesa":
-            continue
-        try:
-            fim = dt.date.fromisoformat((c.get("vigencia_fim") or "")[:10])
-        except ValueError:
-            continue  # sem data de fim legível: não se afirma vigência
-        if fim < hoje:
-            continue
-        dias = (fim - hoje).days
-        if pessoais["favorecido"]:
-            objeto = cfg.mascarar_cpf((c.get("objeto") or "").strip(), pessoais["cpf"])[:200]
+# ---------------------------------------------------------------- leitura das fontes de conferência
+def ler_compras(ug160, ug167, hoje):
+    """Contratos do Compras.gov.br da OMDS, pelo fim da vigência: a unidade 160 como gestora e as duas como origem.
+    -> lista sem repetição. Resposta fora do formato, página faltando ou total que não fecha -> ValueError."""
+    ini, fim = hoje.replace(year=hoje.year - ANOS_ATRAS, day=1), FIM_JANELA
+    vistos, out = set(), []
+    for campo, ug in (("codigoUnidadeGestora", ug160), ("codigoUnidadeGestoraOrigemContrato", ug160),
+                      ("codigoUnidadeGestoraOrigemContrato", ug167)):
+        pagina, paginas, lidos, total = 1, 1, 0, 0
+        while pagina <= paginas:
+            d = cap.http("%s?pagina=%d&tamanhoPagina=%d&codigoOrgao=%s&%s=%s&dataVigenciaFinalMin=%s&dataVigenciaFinalMax=%s"
+                         % (COMPRAS, pagina, PAGINA, ORGAO, campo, ug, ini, fim), **REDE_COMPRAS)
+            if not isinstance(d, dict) or not isinstance(d.get("resultado"), list):
+                raise ValueError("resposta do Compras fora do formato")
+            total, paginas = int(d.get("totalRegistros") or 0), int(d.get("totalPaginas") or 0)
+            lidos += len(d["resultado"])
+            for r in d["resultado"]:
+                k = json.dumps(r, sort_keys=True)
+                if k not in vistos:
+                    vistos.add(k)
+                    out.append(r)
+            pagina += 1
+        if lidos != total:
+            raise ValueError("Compras informou %d registro(s) e entregou %d" % (total, lidos))
+    return out
+
+
+def _controle(numero, tipo):
+    """'00394452000103-2-010552/2026' -> ('00394452000103', '2026', 10552); None se não for do tipo pedido."""
+    m = re.fullmatch(r"(\d{14})-%d-(\d+)/(\d{4})" % tipo, str(numero or ""))
+    return (m.group(1), m.group(3), int(m.group(2))) if m else None
+
+
+def ler_termos(controle):
+    """Termos (aditivos, apostilas, rescisões) do contrato no PNCP; [] quando não há."""
+    k = _controle(controle, 2)
+    d = cap.http("%s/pncp/v1/orgaos/%s/contratos/%s/%d/termos" % ((PNCP,) + k), **REDE_PNCP) if k else None
+    return [t for t in d or [] if isinstance(t, dict)]
+
+
+def ler_origem(controle, controle_compra):
+    """Contrato novo: -> (data de assinatura, amparo legal) do PNCP, no formato que gof_vigencia lê."""
+    k = _controle(controle, 2)
+    c = cap.http("%s/pncp/v1/orgaos/%s/contratos/%s/%d" % ((PNCP,) + k), **REDE_PNCP) if k else None
+    q = _controle(controle_compra or (c or {}).get("numeroControlePncpCompra"), 1)  # o Compras às vezes não traz a compra
+    p = cap.http("%s/consulta/v1/orgaos/%s/compras/%s/%d" % ((PNCP,) + q), **REDE_PNCP) if q else None
+    return (c or {}).get("dataAssinatura"), amparo_pncp(((p or {}).get("amparoLegal") or {}).get("nome"))
+
+
+def amparo_pncp(nome):
+    """'Lei 14.133/2021, Art. 75, IV, f' -> 'LEI 14.133/2021 - Artigo: 75 - Inciso: IV - Alinea: F'."""
+    partes = [p.strip() for p in str(nome or "").split(",") if p.strip()]
+    if not partes:
+        return ""
+    out = [partes[0].upper()]
+    for p in partes[1:]:
+        art = re.match(r"(?i)art\.?\s*(\d+)", p)
+        if art:
+            out.append("Artigo: " + art.group(1))
+        elif re.fullmatch(r"[IVXLC]+", p):
+            out.append("Inciso: " + p)
+        elif re.fullmatch(r"(?i)(al[ií]nea\s+)?[\"'“]?[a-z][\"'”]?", p):
+            out.append("Alinea: " + re.sub(r"(?i)al[ií]nea|\W", "", p).upper())
+    return " - ".join(out)
+
+
+# ---------------------------------------------------------------- regras
+def br(iso):
+    return "/".join(reversed(str(iso or "")[:10].split("-")))
+
+
+def documento(ni):
+    """Documento do Compras (só dígitos) no formato da página: CNPJ com pontuação; CPF fica para a máscara do config."""
+    n = re.sub(r"\D", "", str(ni or ""))
+    return "%s.%s.%s/%s-%s" % (n[:2], n[2:5], n[5:8], n[8:12], n[12:]) if len(n) == 14 else str(ni or "").strip()
+
+
+def mesmo_documento(a, b):
+    """Compara documentos já mascarados: na base o CPF está como ***.ddd.ddd-**."""
+    return re.sub(r"\D", "", cfg.mascarar_cpf(documento(a))) == re.sub(r"\D", "", cfg.mascarar_cpf(documento(b)))
+
+
+def chave(numero, doc):
+    """Número e fornecedor (documento já mascarado): identifica o contrato entre fontes que não têm o mesmo id."""
+    return str(numero), re.sub(r"\D", "", cfg.mascarar_cpf(documento(doc)))
+
+
+def dia(v):
+    try:
+        return dt.date.fromisoformat(str(v or "")[:10])
+    except ValueError:
+        return None
+
+
+def por_numero(linhas, ug160):
+    """Linhas do Compras da própria OMDS, de despesa -> {número: [linhas]}. Outra gestora com origem nossa fica de fora."""
+    out = {}
+    for r in linhas:
+        if isinstance(r, dict) and str(r.get("codigoUnidadeGestora")) == str(ug160) and r.get("receitaDespesa") == "D":
+            out.setdefault(str(r.get("numeroContrato") or ""), []).append(r)
+    return out
+
+
+def melhor(linhas):
+    """Entre as linhas repetidas do mesmo contrato (origem 160 e 167): a não excluída de prazo mais longo."""
+    validas = [r for r in linhas if not r.get("contratoExcluido")]
+    return max(validas, key=lambda r: (str(r.get("dataVigenciaFinal") or ""), str(r.get("dataHoraInclusao") or "")),
+               default=None)
+
+
+def prazo_do_termo(termos):
+    """Termo do PNCP com o fim de vigência mais distante -> (fim, 'TA 00001/2026, de 23/12/2026') ou None."""
+    ts = [t for t in termos if dia(t.get("dataVigenciaFim")) and t.get("tipoTermoContratoNome") in vig.TIPOS_TERMO]
+    if not ts:
+        return None
+    # o primeiro termo que alcançou esse fim é o que prorrogou; apostila posterior só o repete
+    fim = max(str(t["dataVigenciaFim"])[:10] for t in ts)
+    t = min((t for t in ts if str(t["dataVigenciaFim"])[:10] == fim), key=lambda t: str(t.get("dataAssinatura") or ""))
+    rot = "TA" if t["tipoTermoContratoNome"] == "Termo Aditivo" else "Apostila"
+    return fim, "%s %s, de %s" % (rot, t.get("numeroTermoContrato") or "s/n", br(t.get("dataAssinatura")))
+
+
+def rescisao(termos):
+    return next((t for t in termos if "rescis" in str(t.get("tipoTermoContratoNome") or "").lower()), None)
+
+
+def reais(v):
+    return f"{v:,.2f}".replace(",", "#").replace(".", ",").replace("#", ".")
+
+
+def artigo_do_amparo(texto):
+    """'LEI 14.133/2021 - Artigo: 74 - Inciso: I' -> ' - Artigo: 74 - Inciso: I' (a página pública só traz a lei)."""
+    m = re.search(r" - Artigo:.*", str(texto or ""))
+    return m.group(0) if m else ""
+
+
+def montar_registro(r, o, hoje, ctx, antes, artigo):
+    """Registro da Transparência -> contrato publicado, já enquadrado."""
+    pessoais, ug, n = ctx["pessoais"], str(o["ug160"]), r["numero"]
+    if pessoais["favorecido"]:
+        objeto = cfg.mascarar_cpf(" ".join(str(r.get("objeto") or "").split()), pessoais["cpf"])[:200]
+    else:
+        objeto = objeto_publico(r)
+    c = {"numero": n, "tipo": r["tipo"], "objeto": objeto, "vigencia_inicio": r["vigencia_inicio"],
+         "vigencia_fim": r["vigencia_fim"], "valor_global_teto": r["valor_global"], "situacao_api": r["situacao"],
+         "id_api": r["id"], "processo": r.get("processo"), "fim_lido": r["vigencia_fim"],
+         "controle_pncp": r["controle_pncp"], "notas": [], "marcas": [],
+         "empenhos": [{"ug": e["ug"], "ne": e["ne"]} for e in r["empenhos"]
+                      if re.fullmatch(r"\d{6}", str(e.get("ug"))) and re.fullmatch(r"\d{4}NE\d{6}", str(e.get("ne")))],
+         "garantias": [g for g in r["garantias"] if g.get("fim")], "artigo": artigo}
+    c["fornecedor"], c["documento"] = fornecedor(r, pessoais["cpf"])
+    # do DOU e do PNCP: valem até a próxima leitura da mesma fonte; valor a conferir: até o cadastro mudar ou ser confirmado
+    for k in ("trava", "dou", "valor_dou", "valor_conferir", "valor_conferir_de", "valor_conferir_ano"):
+        if (antes or {}).get(k):
+            c[k] = antes[k]
+    if n in ((ctx["tab"].get("sobreposicao_conferida") or {}).get(ug) or {}):
+        c["sobreposicao_ok"] = True
+    ok = ((ctx["tab"].get("valor_conferido") or {}).get(ug) or {}).get(n)
+    if isinstance(ok, dict) and ok.get("valor"):  # a conferência vale para o valor que foi conferido, não para o que o cadastro trouxer depois
+        c["valor_ok"] = float(ok["valor"])
+    hist = r["historico"]
+    c["indicios_valor"] = indicios_do_historico(hist, r["valor_global"])
+    ult = [h for h in hist if h.get("valor_global")][-1:]
+    if r["valor_global"] and ult and not c["indicios_valor"] and abs(ult[0]["valor_global"] - r["valor_global"]) > 0.01:
+        c["notas"].append("O último registro do histórico traz valor global de R$ %s." % reais(ult[0]["valor_global"]))
+    # a página data o termo de encerramento com o dia da consulta, e há assinatura digitada no futuro: não servem de referência
+    ts = [h for h in hist if h.get("data_assinatura") and h["data_assinatura"] <= hoje.isoformat()
+          and "encerramento" not in str(h.get("tipo") or "").lower()]
+    t = max(ts, key=lambda h: h["data_assinatura"], default=None)
+    c["ultimo_termo"], c["ultimo_ato"] = (t["data_assinatura"], [t["tipo"], t["numero"]]) if t else (None, None)
+    orig = next((h for h in hist if h["tipo"] == r["tipo"] and h["numero"] == n), None)
+    api = dict(r, objeto=objeto, amparo_legal=str(r.get("amparo_legal") or "") + artigo,
+               data_assinatura=(orig or {}).get("data_assinatura"))
+    if r["vigencia_inicio"] and r["vigencia_fim"]:
+        tab = ctx["tab"]
+        c["vigencia"] = vig.enquadrar(api, hist, hoje, (tab.get("por_ug") or {}).get(ug, {}).get(n),
+                                      (tab.get("conferir") or {}).get("%s:%s" % (ug, n)),
+                                      (tab.get("regime_conferido") or {}).get(vig.chave_regime(ug, api)))
+    if any("rescis" in str(h["tipo"]).lower() for h in hist):
+        c["trava"] = {"fonte": "Transparência", "texto": "termo de rescisão no histórico, com situação ainda «Ativo»"}
+    elif (c.get("trava") or {}).get("fonte") == "Transparência":
+        c.pop("trava")
+    return c
+
+
+def recente(c, hoje):
+    """Contrato com vigência iniciada há pouco e que entrou na lista nos últimos dias."""
+    entrou, inicio = dia(c.get("entrou_em")), dia(c.get("vigencia_inicio"))
+    return bool(entrou and inicio and (hoje - entrou).days <= DIAS_NOVO and (entrou - inicio).days <= 45)
+
+
+def por_gestores(c, r, ctx, hoje):
+    """Gestor e fiscais: leitura com situação (quando houver), a de 09/12 ou, no contrato novo, os nomes da página pública."""
+    chave, lidos, guardado = str(c["id_api"]), ctx["resp"], ctx["guardado"]["contratos"]
+    if lidos and chave in lidos["contratos"]:
+        lista = lidos["contratos"][chave]
+        passadas = [x for x in lista if x.get("data_fim") and str(x["data_fim"])[:10] < hoje.isoformat()]
+        c["responsaveis"], c["alertas_resp"] = responsaveis([x for x in lista if x not in passadas])
+        c["resp_data"] = lidos["lido_em"]
+        if passadas:  # «Ativo» no cadastro com data de fim já passada: não conta como designação vigente
+            c["resp_nota"] = "A conferir: designação com fim já vencido no cadastro: %s." % "; ".join(
+                "%s (%s), até %s" % (nome_sem_cpf(x.get("usuario")), str(x.get("funcao_id")).lower(), br(x["data_fim"]))
+                for x in passadas)
+        return
+    pagina = [x for x in (r or {}).get("responsaveis") or [] if papel(x.get("funcao_id"))]
+    if chave in guardado:
+        g = guardado[chave]
+        c["responsaveis"], c["alertas_resp"], c["resp_data"] = g["responsaveis"], g["alertas_resp"], ctx["guardado"]["lido_em"]
+        if c["alertas_resp"] and pagina:
+            vistos = {n for x in g["responsaveis"] for n in [x.get("nome")] + list(x.get("subst") or []) if n}
+            extra = ["%s (%s)" % (nome_sem_cpf(x["usuario"]), str(x["funcao_id"]).lower()) for x in pagina
+                     if nome_sem_cpf(x["usuario"]) and nome_sem_cpf(x["usuario"]) not in vistos]
+            if extra:
+                c["resp_nota"] = ("A página pública lista também %s, sem dizer se a designação está ativa."
+                                  % ", ".join(dict.fromkeys(extra)))
+    elif r is not None:
+        c["responsaveis"], c["alertas_resp"] = responsaveis([dict(x, situacao="Ativo") for x in pagina])
+        c["resp_data"] = hoje.isoformat()
+        if pagina:
+            c["resp_nota"] = "Nomes da página pública, que não diz quais designações estão ativas."
+    else:
+        c["resp_nota"] = "ainda sem leitura pública para este contrato"
+
+
+def valor_compras(linha):
+    """Valor global do Compras; nulo ou ilegível -> None (nulo não é zero)."""
+    try:
+        return round(float(linha["valorGlobal"]), 2)
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def do_fornecedor(linhas, c):
+    return [x for x in linhas if mesmo_documento(x.get("niFornecedor"), c.get("documento"))]
+
+
+def conferir(c, linhas, termos, hoje):
+    """Contrato lido na Transparência contra o Compras (`linhas` do mesmo número; None = não lido) e o PNCP."""
+    fim = c["vigencia_fim"]
+    maiores = []
+    if linhas is not None:
+        do_forn = do_fornecedor(linhas, c)
+        x = melhor(do_forn)
+        if do_forn and x is None:
+            c["notas"].append("Registro excluído no Compras.gov.br; a página pública mantém o contrato ativo.")
+        elif x is None:
+            c["notas"].append("Não localizado no Compras.gov.br%s." % (" com este fornecedor" if linhas else ""))
         else:
-            objeto = objeto_publico(c)
-        reg = {
-            "numero": c.get("numero"), "tipo": c.get("tipo"), "objeto": objeto,
-            "vigencia_inicio": (c.get("vigencia_inicio") or "")[:10] or None, "vigencia_fim": fim.isoformat(),
-            "dias_para_vencer": dias, "faixa": faixa(dias), "valor_global_teto": round(cap.num(c.get("valor_global")), 2),
-            "situacao_api": c.get("situacao"), "id_api": c.get("id"),
-        }
-        if pessoais["favorecido"]:
-            reg["fornecedor"], reg["documento"] = fornecedor(c, pessoais["cpf"])
-        # campos da API que o enquadramento usa; saem antes de gravar (montar)
-        reg["_api"] = {k: c.get(k) for k in ("tipo", "numero", "amparo_legal", "data_assinatura", "vigencia_inicio",
-                                              "vigencia_fim", "categoria", "modalidade", "licitacao_numero")}
-        reg["_api"]["objeto"] = objeto  # o texto já sem CPF/CNPJ: a presunção só lê as palavras do objeto
-        out.append(reg)
-    return sorted(out, key=lambda x: (x["vigencia_fim"], x["numero"] or ""))
+            cf, valor = str(x.get("dataVigenciaFinal") or "")[:10], valor_compras(x)
+            if fim and dia(cf) and cf > fim:
+                maiores.append(("o Compras.gov.br", cf, ""))
+            elif fim and dia(cf) and cf < fim:
+                c["notas"].append("O Compras.gov.br ainda registra fim em %s." % br(cf))
+            if valor is not None and abs(valor - c["valor_global_teto"]) > 0.01:
+                c["notas"].append("O Compras.gov.br registra valor global de R$ %s." % reais(valor))
+    t = prazo_do_termo(termos or [])
+    if fim and t and t[0] > fim:
+        maiores.append(("o PNCP", t[0], " (%s)" % t[1]))
+    for fonte, f, ato in maiores:
+        c["notas"].append("Prazo a conferir: %s registra fim em %s%s." % (fonte, br(f), ato))
+    if maiores:
+        c["marcas"].append(["prazo a conferir", "orange"])
+    travar(c, termos)
 
 
-def coletar(ug):
-    return cap.http(cap.CTR + "/contrato/ug/%s" % ug, tentativas=TENTATIVAS)
+def travar(c, termos):
+    """Rescisão registrada no PNCP fica guardada: a falha do PNCP no dia seguinte não devolve o contrato aos vigentes."""
+    if termos is None:
+        return
+    x = rescisao(termos)
+    if x:
+        c["trava"] = {"fonte": "PNCP", "texto": "termo de rescisão de %s no PNCP" % br(x.get("dataAssinatura"))}
+    elif (c.get("trava") or {}).get("fonte") == "PNCP":
+        c.pop("trava")
 
 
-def coletar_resp(id_api):
-    return cap.http(cap.CTR + "/contrato/%s/responsaveis" % id_api, tentativas=TENTATIVAS)
+def sustentar(c, linhas, termos, coleta):
+    """Sem a Transparência: última leitura boa atualizada pelo Compras e pelo PNCP. Só aceita prazo MAIOR."""
+    c = dict(c, notas=[], marcas=[], situacao_api=None)  # sem a página pública, a situação de hoje não é conhecida
+    c.setdefault("fim_lido", c.get("vigencia_fim"))
+    fim, opcoes = c.get("vigencia_fim"), []
+    x = melhor(do_fornecedor(linhas or [], c))
+    if x is not None:
+        cf, valor = str(x.get("dataVigenciaFinal") or "")[:10], valor_compras(x)
+        if dia(cf):
+            opcoes.append((cf, 0, "Compras.gov.br", "prazo do Compras.gov.br, sem o número do termo"))
+        if valor is not None and abs(valor - c["valor_global_teto"]) > 0.01:
+            c["notas"].append("O Compras.gov.br registra valor global de R$ %s; mantido o lido em %s." % (reais(valor), br(coleta)))
+    t = prazo_do_termo(termos or [])
+    if t:
+        opcoes.append((t[0], 1, "PNCP", t[1]))
+    if fim and opcoes and max(opcoes)[0] > fim:
+        novo, _, fonte, ato = max(opcoes)
+        c["vigencia_fim"] = novo
+        c["prazo_nota"] = "Prazo atualizado pelo %s: de %s para %s." % (fonte, br(c["fim_lido"]), br(novo))
+        if c.get("vigencia"):
+            c["vigencia"] = dict(c["vigencia"], termo=ato)
+    if c.get("prazo_nota"):
+        c["notas"].insert(0, c["prazo_nota"])
+        c["marcas"].append(["prazo atualizado", ""])
+    travar(c, termos)
+    return c
 
 
-def coletar_hist(id_api):
-    return cap.http(cap.CTR + "/contrato/%s/historico" % id_api, tentativas=TENTATIVAS)
+def do_compras(x):
+    """Contrato que só o Compras traz (sem a Transparência) -> registro no mesmo formato, com o que ele informa."""
+    compra = str(x.get("idCompra") or "")
+    valor = valor_compras(x)
+    return {"id": None, "numero": x.get("numeroContrato"), "tipo": x.get("nomeTipo"), "objeto": x.get("objeto"),
+            "situacao": None, "categoria": x.get("nomeCategoria"), "modalidade": x.get("nomeModalidadeCompra"),
+            "licitacao_numero": "%s/%s" % (compra[-9:-4], compra[-4:]) if len(compra) >= 9 else "", "amparo_legal": "",
+            "fornecedor": {"nome": x.get("nomeRazaoSocialFornecedor"), "cnpj_cpf_idgener": documento(x.get("niFornecedor"))},
+            "vigencia_inicio": (dia(x.get("dataVigenciaInicial")) or "") and str(x["dataVigenciaInicial"])[:10],
+            "vigencia_fim": (dia(x.get("dataVigenciaFinal")) or "") and str(x["dataVigenciaFinal"])[:10],
+            "valor_global": valor if valor is not None else 0.0,
+            "ilegivel": "" if valor is not None else "valor não informado no Compras.gov.br", "controle_pncp": x.get("numeroControlePncpContrato"),
+            "historico": [], "garantias": [], "empenhos": [], "responsaveis": []}
 
 
-def montar(hoje, ler=coletar, config=None, ler_resp=None, ler_hist=None):
-    """-> dict de contratos.json; `ler(ug)` devolve a lista da API (trocável nos testes).
-    Responsáveis (gestor e fiscais, sem CPF) só com o favorecido liberado no config; `ler_resp(id)` trocável nos testes."""
-    if ler_resp is None and ler is coletar:
-        ler_resp = coletar_resp
-    if ler_hist is None and ler is coletar:
-        ler_hist = coletar_hist
-    tab = vig.tabela()
-    if not cfg.dados_pessoais(config)["favorecido"]:
-        ler_resp = None
-    por_omds, ressalvas = [], []
-    for o in cfg.omds(config):
-        base = {"omds": o["chave"], "rotulo": o["rotulo"], "ug": o["ug160"]}
+def valores_tg(raiz=None):
+    """{NE: valor} do Tesouro Gerencial: empenhos do exercício (último extrato) e restos a pagar inscritos."""
+    pasta, out = _Path(raiz or RAIZ / "dados"), {}
+    try:
+        for x in json.loads((pasta / "encerramento" / "rp_por_ano.json").read_text(encoding="utf-8"))["por_ne"]:
+            out[x["ne"]] = out.get(x["ne"], 0.0) + float(x["inscrito"])
+    except ERROS as e:
+        print("CONTRATOS: restos a pagar do TG não lidos (%s)" % str(e)[-80:])
+    try:
+        ext = json.loads((pasta / "execucao" / "ultimo.json").read_text(encoding="utf-8"))
+        out.update({x["documento"]: float(x["valor"]) for x in ext["ne"]})
+    except ERROS as e:
+        print("CONTRATOS: extrato do TG não lido (%s)" % str(e)[-80:])
+    return out
+
+
+def indicios_do_historico(hist, valor):
+    """Valor global que o próprio histórico desmente. Casos que motivaram (24/12/2026, AGSP): aditivo de acréscimo gravado com
+    o valor do acréscimo no lugar do global, e global menor que o acréscimo declarado no termo."""
+    termos = [h for h in hist if h.get("valor_global")]
+    out = []
+    if len(termos) > 1 and termos[-1]["valor_global"] < 0.5 * termos[-2]["valor_global"]:
+        out.append("no histórico, o valor global caiu de R$ %s para R$ %s no último termo" % (
+            reais(termos[-2]["valor_global"]), reais(termos[-1]["valor_global"])))
+    maior = max((h.get("acrescimo") or 0 for h in hist), default=0)
+    if valor is not None and maior > valor:
+        out.append("um aditivo declara acréscimo de R$ %s, maior que o valor global" % reais(maior))
+    return out
+
+
+def conferir_valor(c, tg, hoje):
+    """Valor do cadastro contra o que não o copia: extrato do DOU, NE do Tesouro Gerencial, preço do item e histórico. O caso que
+    motivou a regra (24/12/2026): R$ 844.020.000,00 no cadastro e no PNCP, R$ 844.020,00 no DOU e na NE. Divergiu -> «valor a
+    conferir», fora do teto, e assim fica se a prova faltar no dia seguinte (a NE sai do TG na virada do exercício): só sai
+    quando o cadastro muda, quando o DOU ou a NE repete o valor (o DOU só com as NE à vista, se a prova veio delas), ou com
+    registro em `valor_conferido` da tabela de naturezas.
+
+    A NE pode ser parcial, e NE de 10% do valor é comum: acusa casas decimais exatas a partir de 100 vezes, ou empenhos de um
+    só ano que passem do valor global em mais de um quarto. Diferença menor para cima vira nota."""
+    v, provas = c["valor_global_teto"], list(c.get("indicios_valor") or [])
+    antes, de, ano_antes = (c.pop(k, None) for k in ("valor_conferir", "valor_conferir_de", "valor_conferir_ano"))
+    d = c.get("valor_dou")
+    if d and (c.get("ultimo_termo") or "") > (d.get("data") or ""):
+        d = None  # termo posterior ao extrato pode ter mudado o valor
+    if d and abs(d["valor"] - v) > 0.01:
+        provas.insert(0, "%s traz R$ %s" % (d["texto"][0].upper() + d["texto"][1:], reais(d["valor"])))
+    por_ano = {}
+    for e in c.get("empenhos") or []:
+        x = tg.get("%s00001%s" % (e["ug"], e["ne"])) or 0
+        if x > 0:
+            por_ano.setdefault(e["ne"][:4], []).append(x)
+    nes = [x for xs in por_ano.values() for x in xs]
+    soma, igual = sum(nes), any(abs(x - v) <= 0.01 for x in [sum(nes), *nes, *map(sum, por_ano.values())] if x)
+    c["valor_provado"] = "DOU" if d and abs(d["valor"] - v) <= 0.01 else "NE" if igual else "NE parcial" if nes else None
+    ano, maior = max(((a, sum(xs)) for a, xs in por_ano.items()), key=lambda z: z[1], default=(None, 0))
+    if soma > 0 and any(abs(v / soma / z - 1) < 0.001 for z in (100, 1000, 10000, 0.1, 0.01, 0.001)):
+        provas.append("as NE vinculadas somam R$ %s no Tesouro Gerencial" % reais(soma))
+        c["valor_conferir_ano"] = ano
+    elif maior > 1.25 * v:
+        provas.append("as NE de %s vinculadas somam R$ %s no Tesouro Gerencial, mais que o valor global" % (ano, reais(maior)))
+        c["valor_conferir_ano"] = ano
+    elif maior > 1.02 * v:
+        c["notas"] = [x for x in c.get("notas") or [] if not x.startswith("As NE de ")] + [
+            "As NE de %s vinculadas somam R$ %s, acima do valor global." % (ano, reais(maior))]
+    if c.get("valor_ok") is not None and abs(c["valor_ok"] - v) <= 0.01:
+        c.pop("valor_conferir_ano", None)
+        return
+    if provas:
+        c["valor_conferir"] = "Valor a conferir, fora do teto: o cadastro traz R$ %s; %s." % (reais(v), "; ".join(provas))
+        c["valor_conferir_de"] = v
+    # o DOU igual não apaga prova que veio das NE de um ano enquanto elas não forem relidas: o extrato nasce do mesmo cadastro
+    elif antes and de == v and not (igual or (c["valor_provado"] == "DOU" and (not ano_antes or ano_antes in por_ano))):
+        c["valor_conferir"], c["valor_conferir_de"] = antes, v
+        if ano_antes:
+            c["valor_conferir_ano"] = ano_antes
+
+
+def recontar_contrato(c, hoje):
+    """Dias, faixa e enquadramento contados de hoje; prazo indeterminado fica sem dias."""
+    fim = dia(c.get("vigencia_fim"))
+    c["dias_para_vencer"] = (fim - hoje).days if fim else None
+    c["faixa"] = faixa(c["dias_para_vencer"]) if fim else "prazo indeterminado"
+    if fim and c.get("vigencia"):
+        c["vigencia"] = vig.atualizar(c["vigencia"], fim, hoje)
+    return c
+
+
+def ano_ne(c):
+    return max((e["ne"][:4] for e in c.get("empenhos") or []), default="")
+
+
+def sobrepostos(vigentes):
+    """Dois serviços contínuos do mesmo fornecedor com períodos em comum: um pode ter substituído o outro, e somar os dois contaria
+    o mesmo serviço duas vezes (água e esgoto do AGSP, 24/12/2026). Conta o que tem o empenho de ano mais recente; no empate, o
+    mais antigo. -> [(o que sai, o que fica)]"""
+    def corrente(x):
+        return str((x.get("vigencia") or {}).get("natureza") or "").startswith(("serviço contínuo", "serviço público em monopólio"))
+    cs = sorted((c for c in vigentes if corrente(c) and c.get("documento") and not c.get("sobreposicao_ok")),
+                key=lambda c: c.get("vigencia_inicio") or "")
+    saem = {}
+    for i, a in enumerate(cs):
+        for b in cs[i + 1:]:
+            if a["documento"] == b["documento"] and (b.get("vigencia_inicio") or "") < (a.get("vigencia_fim") or "") \
+                    and id(a) not in saem and id(b) not in saem:
+                sai, fica = (a, b) if ano_ne(b) > ano_ne(a) else (b, a)
+                saem[id(sai)] = sai, fica
+    def final(c):
+        return final(saem[id(c)][1]) if id(c) in saem else c
+    return [(sai, final(fica)) for sai, fica in saem.values()]
+
+
+def precos_fora(regs):
+    """{id: aviso} do contrato cujo item tem preço unitário 10, 100 ou 1000 vezes o dos outros contratos do mesmo fornecedor na
+    mesma licitação. Caso que motivou (24/12/2026): R$ 7,96 num contrato do AGSP e R$ 0,796 nos demais, com o total mil vezes
+    maior. O preço tem de se repetir em pelo menos dois outros contratos para servir de referência."""
+    grupos, out = {}, {}
+    for r in regs:
+        for i in r.get("itens") or []:
+            if i["unitario"]:
+                k = r["fornecedor"]["cnpj_cpf_idgener"], r["licitacao_numero"], r["modalidade"], i["item"]
+                grupos.setdefault(k, {}).setdefault(i["unitario"], set()).add(r["id"])
+    for precos in grupos.values():
+        for u, ids in precos.items():
+            ref = [(w, n) for w, n in ((w, len(outros - ids)) for w, outros in precos.items()) if n >= 2
+                   and any(abs(u / w / z - 1) < 0.001 for z in (10, 100, 1000, 0.1, 0.01, 0.001))]
+            if len(ids) == 1 and ref:
+                w, n = max(ref, key=lambda x: x[1])
+                out[next(iter(ids))] = ("o item tem preço unitário de R$ %s, e em %d outros contratos do mesmo fornecedor na mesma "
+                                        "licitação ele é de R$ %s" % (unitario(u), n, unitario(w)))
+    return out
+
+
+def unitario(v):
+    """7.96 -> '7,96'; 0.796 -> '0,796'."""
+    return (("%.4f" % v).rstrip("0").rstrip(".") if round(v, 2) != v else "%.2f" % v).replace(".", ",")
+
+
+def fechar(ident, contratos, fora, hoje, pessoais, dou=None, tg=None):
+    """Entrada da OMDS com as contagens. Vai para «a conferir», sem baixa: prazo vencido ou indeterminado, rescisão, e
+    contrato que saiu da lista pública sem a ficha responder. `dou`: None = desligado; False = recontagem, não mexe no DOU."""
+    contratos, sem_contrato = gof_dou.conferir(ident["ug"], contratos, fora, dou, hoje)
+    vigentes, a_conferir = [], []
+    for c in contratos:
+        recontar_contrato(c, hoje)
+        c.pop("motivo", None)
+        if dou is not False:
+            conferir_valor(c, tg or {}, hoje)
+        if c.get("trava"):
+            c["motivo"] = c["trava"]["texto"]
+        elif c.get("saiu") or c.get("ilegivel"):
+            c["motivo"] = c.get("saiu") or c["ilegivel"]
+        elif c["dias_para_vencer"] is None:
+            c["motivo"] = "prazo indeterminado no cadastro (só admitido em serviço público em monopólio)"
+        elif c["dias_para_vencer"] < 0:
+            c["motivo"] = ("prazo vencido em %s e situação ainda «Ativo», sem prorrogação localizada" if c.get("situacao_api")
+                           else "prazo vencido em %s, sem prorrogação nem encerramento localizados") % br(c["vigencia_fim"])
+        (a_conferir if c.get("motivo") else vigentes).append(c)
+    for c, fica in sobrepostos(vigentes):
+        c["motivo"] = ("possível sobreposição com o contrato %s, do mesmo fornecedor: os dois constam «Ativo» para serviço contínuo; "
+                       "só %s entra nas contagens%s" % (
+                           fica["numero"], "o que tem empenho mais recente" if ano_ne(fica) > ano_ne(c) else "o mais antigo",
+                           ", e o valor dele também está a conferir, fora do teto" if fica.get("valor_conferir") else ""))
+    a_conferir += [c for c in vigentes if c.get("motivo")]
+    vigentes = [c for c in vigentes if not c.get("motivo")]
+    for c in vigentes + a_conferir:
+        if not pessoais["favorecido"]:
+            for k in ("fornecedor", "documento", "responsaveis", "alertas_resp", "resp_data", "resp_nota"):
+                c.pop(k, None)
+
+    def ordem(c):
+        return c.get("vigencia_fim") or "9999", c["numero"] or "", c.get("id_api") or 0
+    cs = sorted(vigentes, key=ordem)
+    return dict(ident, indisponivel=False, contratos=cs, a_conferir=sorted(a_conferir, key=ordem),
+                fora=sorted(fora, key=lambda x: x["numero"]), dou_sem_contrato=sem_contrato, quantidade=len(cs),
+                teto_total=round(sum(c["valor_global_teto"] for c in cs if not c.get("valor_conferir")), 2),
+                valor_a_conferir=sum(bool(c.get("valor_conferir")) for c in cs),
+                vencem_90=sum(c["dias_para_vencer"] <= 90 for c in cs),
+                vencem_180=sum(c["dias_para_vencer"] <= 180 for c in cs),
+                vencem_365=sum(c["dias_para_vencer"] <= 365 for c in cs),
+                resp_data=min((c["resp_data"] for c in cs if c.get("resp_data")), default=None),
+                no_limite=sum(bool((c.get("vigencia") or {}).get("acao")) for c in cs))
+
+
+class Pncp:
+    """Consultas ao PNCP com prazo total: ele é lento, e a montagem não pode esperar por ele."""
+
+    def __init__(self, termos=ler_termos, origem=ler_origem, segundos=TEMPO_TERMOS):
+        self.termos, self.origem, self.fim, self.falhas = termos, origem, time.monotonic() + segundos, 0
+
+    def _um(self, f, args):
+        if time.monotonic() > self.fim:
+            return None
         try:
-            cs = vigentes(ler(o["ug160"]), hoje, pessoais=cfg.dados_pessoais(config))
-        except (RuntimeError, OSError, ValueError, TypeError, AttributeError) as e:
-            por_omds.append(dict(base, indisponivel=True, contratos=[]))
-            ressalvas.append("%s: API do Contratos.gov.br não respondeu (%s)" % (o["rotulo"], str(e)[-80:]))
-            continue
-        if ler_resp:
-            falhas = 0
-            for c in cs:
-                try:
-                    c["responsaveis"], c["alertas_resp"] = responsaveis(ler_resp(c["id_api"]))
-                except (RuntimeError, OSError, ValueError, TypeError, AttributeError):
-                    falhas += 1
-            if falhas:
-                ressalvas.append("%s: responsáveis de %d contrato(s) não lidos" % (o["rotulo"], falhas))
-        falhas = 0
-        for c in cs:
-            api = c.pop("_api")
-            hist = []
-            if ler_hist:
-                try:
-                    hist = ler_hist(c["id_api"])
-                except (RuntimeError, OSError, ValueError, TypeError, AttributeError):
-                    falhas += 1
-            try:
-                c["vigencia"] = vig.enquadrar(api, hist, hoje,
-                                              (tab.get("por_ug") or {}).get(str(o["ug160"]), {}).get(c["numero"]),
-                                              (tab.get("conferir") or {}).get("%s:%s" % (o["ug160"], c["numero"])),
-                                              (tab.get("regime_conferido") or {}).get(vig.chave_regime(o["ug160"], api)))
-            except (ValueError, TypeError) as e:
-                ressalvas.append("%s: enquadramento do contrato %s falhou (%s)" % (o["rotulo"], c["numero"], str(e)[-60:]))
-        if falhas:
-            ressalvas.append("%s: histórico de %d contrato(s) não lido (termo vigente pode faltar)" % (o["rotulo"], falhas))
-        por_omds.append(dict(base, indisponivel=False, contratos=cs, quantidade=len(cs),
-                             teto_total=round(sum(c["valor_global_teto"] for c in cs), 2),
-                             vencem_90=sum(c["dias_para_vencer"] <= 90 for c in cs),
-                             vencem_180=sum(c["dias_para_vencer"] <= 180 for c in cs),
-                             vencem_365=sum(c["dias_para_vencer"] <= 365 for c in cs),
-                             no_limite=sum(bool((c.get("vigencia") or {}).get("acao")) for c in cs)))
-    if por_omds and all(x["indisponivel"] for x in por_omds):
-        raise RuntimeError("API do Contratos.gov.br indisponível para todas as OMDS: " + " | ".join(ressalvas))
-    return {"data_coleta": hoje.isoformat(), "por_omds": por_omds, "ressalvas": ressalvas,
-            "fonte": "API pública do Contratos.gov.br (/contrato/ug/{ug}), UG 160 de cada OMDS",
-            "regra": "vigente = fim da vigência na data da coleta ou depois; valor global como teto do instrumento; "
-                     + ("com fornecedor e documento (CPF %s); " % cfg.dados_pessoais(config)["cpf"]
-                        if cfg.dados_pessoais(config)["favorecido"] else "sem fornecedor nem CNPJ; ")
-                     + "empenhado da API não exibido (a execução vem do TG)"}
+            return f(*args)
+        except (RuntimeError, OSError, ValueError, TypeError, AttributeError):
+            return None
+
+    def varios(self, f, pedidos):
+        """{chave: argumentos} -> {chave: resposta}; a que falhou não entra e conta em `falhas`."""
+        with ThreadPoolExecutor(4) as ex:
+            rs = dict(zip(pedidos, ex.map(lambda a: self._um(f, a), pedidos.values()), strict=True))
+        self.falhas += sum(r is None for r in rs.values())
+        return {k: r for k, r in rs.items() if r is not None}
 
 
-def manter_anterior(novo, anterior):
-    """Falha passageira da API numa OMDS não apaga da página os contratos que ela já tinha (02/12/2026: um HTTP 500
-    na UG da DF tirou 17 contratos do ar até a montagem seguinte). A OMDS que veio `indisponivel` recebe de volta a
-    entrada inteira da coleta anterior (mesma UG), com o campo `coleta` (a data em que foi lida) e uma ressalva na
-    página; os prazos ficam contados naquela data. Sem coleta anterior boa da OMDS, segue «indisponível»."""
-    bons = {x.get("omds"): x for x in (anterior or {}).get("por_omds") or [] if not x.get("indisponivel")}
-    for i, x in enumerate(novo["por_omds"]):
-        a = bons.get(x["omds"])
-        if not (x.get("indisponivel") and a and a.get("ug") == x.get("ug")):
+class Fontes:
+    """As quatro leituras de uma montagem. Cada uma pode falhar sozinha; os testes trocam o que precisam."""
+
+    def __init__(self, lista=None, ficha=None, compras=None, pncp=None):
+        t = transp.Transparencia
+        self.lista = lista or (lambda ug: t().lista(ug))
+        self.ficha = ficha or (lambda id_: t(limite=30, tentativas=2).ficha(id_))
+        self.compras = compras or ler_compras
+        self.pncp = pncp or Pncp
+
+
+# ---------------------------------------------------------------- carteira de cada OMDS
+def saidos(o, regs, antes, fontes, hoje):
+    """Quem estava na carteira e não está mais na lista pública. -> (registros ainda ativos, sem resposta, encerrados)."""
+    na_lista, pares = {r["id"] for r in regs}, {chave(r["numero"], fornecedor(r, "mascarado")[1]) for r in regs}
+    ids = {c["id_api"]: c for c in antes if c.get("id_api") and c["id_api"] not in na_lista}
+
+    def um(id_):
+        try:
+            return fontes.ficha(id_)
+        except ERROS:
+            return None
+
+    def ler(quais):
+        with ThreadPoolExecutor(3) as ex:
+            return dict(zip(quais, ex.map(um, quais), strict=True))
+    # lista que encolheu demais só vale se as fichas explicarem as saídas; amostra primeiro, para não esperar por um site fora do ar
+    muitos, ordem = len(ids) > SAIDOS_MAXIMO * len([c for c in antes if c.get("id_api")]), list(ids)
+    fichas = ler(ordem[:6])
+    if not (muitos and not any(fichas.values())):
+        fichas.update(ler(ordem[6:]))
+    if muitos and sum(fichas.get(i) is None for i in ordem) > SAIDOS_MAXIMO * len(ordem):
+        raise ValueError("lista pública sem %d dos %d contratos da leitura anterior, e as fichas não explicam" % (len(ids), len(antes)))
+    ativos, mudos, fora = [], [], []
+    for c in antes:  # entrou pelo Compras, sem o id do cadastro: tem de aparecer na lista, com o mesmo número e fornecedor
+        if not c.get("id_api") and chave(c["numero"], c.get("documento")) not in pares:
+            mudos.append(dict(c, saiu="lido no Compras.gov.br e não localizado na página pública"))
+    for id_, c in ids.items():
+        f = fichas[id_]
+        if f is None:
+            mudos.append(dict(c, saiu="saiu da lista pública e a ficha não respondeu na leitura de %s" % br(hoje.isoformat())))
+        elif f["situacao"] == "Ativo" and f["ug"] == str(o["ug160"]):
+            ativos.append(f)
+        else:
+            resc = next((h["data_assinatura"] for h in f["historico"] if "rescis" in str(h["tipo"]).lower()), None)
+            prova = "transferido para a UG %s" % f["ug"] if f["ug"] != str(o["ug160"]) else (
+                "situação «%s» na ficha pública%s" % (f["situacao"], ", com rescisão de %s" % br(resc) if resc else ""))
+            fora.append({"numero": c["numero"], "id_api": id_, "prova": prova, "visto_em": hoje.isoformat()})
+    return ativos, mudos, fora
+
+
+def sem_leitura(r, antes, o, hoje, ctx, artigo):
+    """Contrato com valor ou prazo ilegível na página: fica em «a conferir», com a última leitura boa quando ela existe."""
+    if antes:
+        return dict({k: v for k, v in antes.items() if k != "saiu"}, situacao_api=r["situacao"], notas=[], marcas=[], ilegivel="%s ilegível na página pública; valem os dados "
+                    "da leitura anterior" % r["ilegivel"])
+    c = montar_registro(dict(r, valor_global=r["valor_global"] or 0.0), o, hoje, ctx, None, artigo)
+    c["ilegivel"] = "%s ilegível na página pública" % r["ilegivel"]
+    por_gestores(c, r, ctx, hoje)
+    return c
+
+
+def so_no_compras(entrada, compras, tab, hoje):
+    """Contratos em vigor pelo Compras.gov.br que a lista pública não traz: ela só mostra os ativos, e a baixa pode não ter
+    chegado ao Compras. Aviso, sem contar. Baixa já conferida na ficha: `fora_conferido` da tabela de naturezas."""
+    nossos = {chave(c["numero"], c.get("documento")) for c in entrada["contratos"] + entrada["a_conferir"]}
+    baixados = {x["numero"] for x in entrada["fora"]} | set((tab.get("fora_conferido") or {}).get(str(entrada["ug"])) or {})
+    out = []
+    for n, xs in sorted(por_numero(compras, entrada["ug"]).items()):
+        for x in {chave(n, y.get("niFornecedor")): y for y in xs if not y.get("contratoExcluido")}.values():
+            fim = str(x.get("dataVigenciaFinal") or "")[:10]
+            if dia(fim) and fim >= hoje.isoformat() and n not in baixados \
+                    and chave(n, x.get("niFornecedor")) not in nossos and (n, "") not in nossos:
+                out.append({"numero": n, "fim": fim})
+    return out
+
+
+def avisos_em_vigor(entrada, hoje):
+    """Sem o Compras: ficam os avisos da última leitura dele, até o fim de cada contrato."""
+    return [x for x in entrada.get("so_no_compras") or [] if x["fim"] >= hoje.isoformat()]
+
+
+def termos_de(contratos, pncp, hoje, janela):
+    """Termos do PNCP de quem venceu, está para vencer ou tem rescisão guardada de lá -> {posição: termos}."""
+    limite = (hoje + dt.timedelta(days=janela)).isoformat()
+    return pncp.varios(pncp.termos, {i: (c["controle_pncp"],) for i, c in enumerate(contratos)
+                                     if _controle(c.get("controle_pncp"), 2) and c.get("vigencia_fim")
+                                     and (c["vigencia_fim"] <= limite or (c.get("trava") or {}).get("fonte") == "PNCP")})
+
+
+def pela_transparencia(o, regs, anterior, compras, fontes, ctx, hoje):
+    """Caminho principal: a lista pública manda; as outras fontes conferem. -> (contratos, fora)."""
+    antes = (anterior.get("contratos") or []) + (anterior.get("a_conferir") or [])
+    regs = [r for r in regs if r["receita_despesa"] == "Despesa"]
+    ativos, mudos, fora = saidos(o, regs, antes, fontes, hoje)
+    regs = regs + ativos
+    por_id = {c["id_api"]: c for c in antes if c.get("id_api")}
+    sem_id = {chave(c["numero"], c.get("documento")): c for c in antes if not c.get("id_api")}
+    for r in regs:  # o mesmo contrato, que tinha entrado pelo Compras
+        x = sem_id.get(chave(r["numero"], fornecedor(r, "mascarado")[1]))
+        if x and r["id"] not in por_id:
+            por_id[r["id"]] = x
+    guardado, pncp = ctx["guardado"]["contratos"], fontes.pncp()
+    artigos = {r["id"]: (guardado.get(str(r["id"])) or {}).get("artigo") or (por_id.get(r["id"]) or {}).get("artigo") or ""
+               for r in regs}
+    # artigo do amparo: a página só traz a lei; o de contrato novo vem da compra no PNCP e fica guardado
+    sem = [r for r in regs if not artigos[r["id"]] and str(r["id"]) not in guardado and _controle(r["controle_pncp"], 2)]
+    for id_, (_, amparo) in pncp.varios(pncp.origem, {r["id"]: (r["controle_pncp"], None) for r in sem}).items():
+        artigos[id_] = artigo_do_amparo(amparo)
+    contratos, fora_do_preco = [], precos_fora(regs)
+    for r in regs:
+        if r.get("ilegivel"):
+            contratos.append(sem_leitura(r, por_id.get(r["id"]), o, hoje, ctx, artigos[r["id"]]))
             continue
-        coleta = a.get("coleta") or (anterior or {}).get("data_coleta")
-        novo["por_omds"][i] = dict(a, coleta=coleta)
-        rot = x.get("rotulo") or x["omds"]
-        novo["ressalvas"] = [r for r in novo["ressalvas"] if not r.startswith("%s: API do Contratos.gov.br não respondeu" % rot)]
-        d = "/".join(reversed(str(coleta or "").split("-"))) or "data não registrada"
-        novo["ressalvas"].append("%s: a API do Contratos.gov.br não respondeu nesta coleta; mantidos os %d contrato(s) "
-                                 "da coleta de %s (prazos contados naquela data)" % (rot, len(a.get("contratos") or []), d))
-    return novo
+        c = montar_registro(r, o, hoje, ctx, por_id.get(r["id"]), artigos[r["id"]])
+        c["entrou_em"] = (por_id.get(r["id"]) or {}).get("entrou_em") or (
+            hoje.isoformat() if anterior and r["id"] not in por_id else None)
+        if recente(c, hoje):
+            c["marcas"].append(["novo", ""])
+        if r["id"] in fora_do_preco:
+            c["indicios_valor"].append(fora_do_preco[r["id"]])
+        por_gestores(c, r, ctx, hoje)
+        contratos.append(c)
+    linhas = por_numero(compras, o["ug160"]) if compras is not None else None
+    termos = termos_de(contratos, pncp, hoje, JANELA_TERMOS)
+    for i, c in enumerate(contratos):
+        conferir(c, linhas.get(c["numero"], []) if linhas is not None else None, termos.get(i), hoje)
+    ctx["falhas_pncp"].append(pncp.falhas)
+    corte = (hoje - dt.timedelta(days=DIAS_FORA)).isoformat()
+    vivos = {r["id"] for r in regs} | {x["id_api"] for x in fora}
+    fora += [x for x in anterior.get("fora") or [] if x.get("id_api") not in vivos and (x.get("visto_em") or "") >= corte]
+    return contratos + mudos, fora
+
+
+def pela_reserva(o, anterior, coleta, compras, fontes, ctx, hoje):
+    """Sem a Transparência: última leitura boa, com prazo maior e contratos novos do Compras e do PNCP."""
+    antes = [dict(c) for c in (anterior.get("contratos") or []) + (anterior.get("a_conferir") or [])]
+    fora, pncp = list(anterior.get("fora") or []), fontes.pncp()
+    linhas = por_numero(compras, o["ug160"]) if compras is not None else {}
+    ficha = {chave(c["numero"], c.get("documento")) for c in antes} | {(x["numero"], "") for x in fora}
+    for c in antes:
+        if not c.get("controle_pncp"):
+            c["controle_pncp"] = (melhor(do_fornecedor(linhas.get(c["numero"], []), c)) or {}).get("numeroControlePncpContrato")
+    termos = termos_de(antes, pncp, hoje, JANELA_RESERVA)
+    contratos = [sustentar(c, linhas.get(c["numero"]), termos.get(i), coleta) for i, c in enumerate(antes)]
+    ficha |= {(c["numero"], "") for c in antes if not c.get("documento")}
+    por_chave = {}  # o mesmo número pode ser de dois fornecedores: um contrato para cada
+    for n, xs in sorted(linhas.items()):
+        for y in xs:
+            if chave(n, y.get("niFornecedor")) not in ficha and (n, "") not in ficha:
+                por_chave.setdefault(chave(n, y.get("niFornecedor")), []).append(y)
+    novos = [(k, do_compras(x)) for k, x in ((k, melhor(ys)) for k, ys in por_chave.items())
+             if x and str(x.get("dataHoraInclusao") or "")[:10] >= (coleta or "")
+             and (dia(x.get("dataVigenciaFinal")) or hoje) >= hoje]
+    origem = pncp.varios(pncp.origem, {k: (r["controle_pncp"], None) for k, r in novos if _controle(r["controle_pncp"], 2)})
+    for k, r in novos:
+        assinatura, amparo = origem.get(k, (None, ""))
+        r["amparo_legal"] = re.sub(r" - Artigo:.*", "", amparo or "")
+        r["historico"] = [{"tipo": r["tipo"], "numero": r["numero"], "data_assinatura": str(assinatura or "")[:10] or None,
+                           "vigencia_fim": r["vigencia_fim"]}]
+        c = montar_registro(r, o, hoje, ctx, None, artigo_do_amparo(amparo))
+        c["notas"], c["marcas"] = ["Contrato novo, lido no Compras.gov.br."], [["novo", ""]]
+        if r["ilegivel"]:
+            c["ilegivel"] = r["ilegivel"]
+        por_gestores(c, None, ctx, hoje)
+        contratos.append(c)
+    ctx["falhas_pncp"].append(pncp.falhas)
+    return contratos, fora
+
+
+def uma_omds(o, anterior, data_anterior, fontes, ctx, hoje):
+    """-> (entrada da OMDS, leituras {transparencia, compras}, avisos)."""
+    ident, pessoais, avisos = {"omds": o["chave"], "rotulo": o["rotulo"], "ug": o["ug160"]}, ctx["pessoais"], []
+    coleta = anterior.get("coleta") or data_anterior
+    try:
+        compras = fontes.compras(o["ug160"], o["ug167"], hoje)
+    except ERROS as e:
+        print("CONTRATOS: %s sem leitura do Compras (%s)" % (o["rotulo"], str(e)[-120:]))
+        compras = None
+    leituras = {"transparencia": False, "compras": compras is not None}
+    regs, lido_em, situacao = None, hoje.isoformat(), "não foi lida nesta montagem"
+    try:
+        regs = fontes.lista(o["ug160"])
+    except ERROS as e:
+        print("CONTRATOS: %s sem leitura da Transparência (%s)" % (o["rotulo"], str(e)[-120:]))
+        copia = ctx["reserva"]
+        if copia and str(o["ug160"]) in copia["contratos"] and copia["lido_em"] >= (coleta or ""):
+            regs, lido_em = copia["contratos"][str(o["ug160"])], copia["lido_em"]
+            avisos.append("página pública lida pela cópia de reserva, de %s." % br(lido_em))
+    if regs is not None:
+        try:
+            cs, fora = pela_transparencia(o, regs, anterior, compras, fontes, ctx, hoje)
+            leituras["transparencia"] = True
+            entrada = dict(fechar(ident, cs, fora, hoje, pessoais, ctx["dou"], ctx["tg"]), coleta=lido_em)
+            entrada["so_no_compras"] = (so_no_compras(entrada, compras, ctx["tab"], hoje) if compras is not None
+                                        else avisos_em_vigor(anterior, hoje))
+            return entrada, leituras, avisos
+        except ERROS as e:
+            print("CONTRATOS: %s: leitura da Transparência recusada (%s)" % (o["rotulo"], str(e)[-120:]))
+            situacao = "respondeu com a lista incompleta, que foi recusada"
+    if not (anterior.get("contratos") or anterior.get("a_conferir") or compras):
+        return dict(ident, indisponivel=True, contratos=[]), leituras, ["nenhuma fonte de contratos respondeu."]
+    cs, fora = pela_reserva(o, anterior, coleta, compras, fontes, ctx, hoje)
+    avisos = ["a página pública do Contratos.gov.br %s; %s." % (situacao,
+        "valem os dados de %s, com prazos e contratos novos conferidos no Compras.gov.br e no PNCP" % br(coleta)
+        if compras is not None else "o Compras.gov.br também não respondeu; valem os dados de %s, com os dias recontados" % br(coleta))]
+    entrada = dict(fechar(ident, cs, fora, hoje, pessoais, ctx["dou"], ctx["tg"]), coleta=coleta)
+    entrada["so_no_compras"] = so_no_compras(entrada, compras, ctx["tab"], hoje) if compras is not None else avisos_em_vigor(anterior, hoje)
+    return entrada, leituras, avisos
+
+
+def ler_json(origem, rotulo, valida):
+    """Leitura opcional ligada no config (https ou arquivo): vazia, ausente ou fora do formato -> None, sem derrubar nada."""
+    if not origem:
+        return None
+    try:
+        d = cap.http(origem, tentativas=2, limite=40) if str(origem).startswith("https://") else json.loads(
+            (RAIZ / origem).read_text(encoding="utf-8"))  # caminho relativo parte da raiz do repositório
+        if d.get("versao") != 1 or not isinstance(d["contratos"], dict) or not dia(d["lido_em"]) or not valida(d):
+            raise ValueError("fora do formato ou da validade")
+        return d
+    except ERROS as e:
+        print("CONTRATOS: %s não usado (%s)" % (rotulo, str(e)[-120:]))
+        return None
+
+
+def montar(hoje, anterior=None, fontes=None, config=None, guardado=None, dou=None, resp=None, reserva=None, tg=None):
+    """-> dict de contratos.json. `anterior`: o contratos.json vigente; `guardado`: artigo do amparo e responsáveis de
+    09/12/2026; `dou`: leitura do Diário Oficial; `resp`: gestor e fiscais com situação; `reserva`: cópia da página pública;
+    `tg`: {NE: valor} do Tesouro Gerencial."""
+    fontes, anterior = fontes or Fontes(), anterior or {}
+    ctx = {"pessoais": cfg.dados_pessoais(config), "tab": vig.tabela(), "dou": dou, "resp": resp, "reserva": reserva, "tg": tg,
+           "guardado": guardado or json.loads(GUARDADO.read_text(encoding="utf-8")), "falhas_pncp": []}
+    antes = {x["omds"]: x for x in anterior.get("por_omds") or [] if not x.get("indisponivel")}
+    omds = list(cfg.omds(config))
+
+    def uma(o):
+        a = antes.get(o["chave"]) or {}
+        return uma_omds(o, a if a.get("ug") == o["ug160"] else {}, anterior.get("data_coleta"), fontes, ctx, hoje)
+    with ThreadPoolExecutor(3) as ex:
+        partes = list(ex.map(uma, omds))
+    por_omds = [p[0] for p in partes]
+    por_texto = {}
+    for o, p in zip(omds, partes, strict=True):
+        for a in p[2]:
+            por_texto.setdefault(a, []).append(o["rotulo"])
+    ressalvas = ["%s: %s" % (", ".join(rs), a) for a, rs in por_texto.items()]
+    sem_compras = [o["rotulo"] for o, p in zip(omds, partes, strict=True) if p[1]["transparencia"] and not p[1]["compras"]]
+    if sem_compras:
+        ressalvas.append("Compras.gov.br não respondeu (%s): prazos e valores sem a segunda conferência hoje." % ", ".join(sem_compras))
+    if sum(ctx["falhas_pncp"]):
+        ressalvas.append("PNCP: %d consulta(s) sem resposta nesta montagem." % sum(ctx["falhas_pncp"]))
+    datas = [x["coleta"] for x in por_omds if x.get("coleta")]
+    pessoais = ctx["pessoais"]
+    r = {"data_coleta": min(datas, default=anterior.get("data_coleta") or hoje.isoformat()), "contado_em": hoje.isoformat(),
+         "por_omds": por_omds, "ressalvas": ressalvas,
+         "lidas": sum(p[1]["transparencia"] for p in partes),
+         "fonte": "página pública de Transparência do Contratos.gov.br; conferência no Compras.gov.br e no PNCP",
+         "regra": "vigente = situação «Ativo» e fim da vigência hoje ou depois; prazo vencido ou indeterminado fica em «a "
+                  "conferir», sem baixa; valor global como teto do instrumento; "
+                  + ("com fornecedor e documento (CPF %s); " % pessoais["cpf"] if pessoais["favorecido"]
+                     else "sem fornecedor nem CNPJ; ")
+                  + "valor de empenho não exibido (a execução vem do TG)"}
+    if dou:
+        r["dou"] = {k: v for k, v in dou.items() if k not in ("extratos", "a_ler")}
+    return cfg.mascarar_cpf_json(r)  # última barreira: nenhum texto de fora leva CPF inteiro à página nem derruba o portão
+
+
+def recontar(d, hoje):
+    """Arquivo de outro dia (o passo da coleta caiu): dias, faixas e contagens refeitos para hoje, sem mudar os dados."""
+    if not isinstance(d, dict) or d.get("ausente") or d.get("contado_em") == hoje.isoformat():
+        return d
+    favorecido = {"favorecido": True, "cpf": "mascarado"}  # o que o config veta já saiu quando o arquivo foi gravado
+    por = []
+    for x in d.get("por_omds") or []:
+        if not x.get("indisponivel"):
+            cs = [dict(c) for c in (x.get("contratos") or []) + (x.get("a_conferir") or [])]
+            ident = {k: x[k] for k in ("omds", "rotulo", "ug", "coleta") if k in x}
+            x = dict(fechar(ident, cs, x.get("fora") or [], hoje, favorecido, dou=False), dou_sem_contrato=x.get("dou_sem_contrato") or [],
+                     so_no_compras=avisos_em_vigor(x, hoje))
+        por.append(x)
+    return dict(d, por_omds=por, contado_em=hoje.isoformat())
 
 
 def main(argv=None):
     import argparse
-    import json
-    from pathlib import Path
 
-    ap = argparse.ArgumentParser(description="bloco contratos (mínimo): contratos vigentes por OMDS")
+    ap = argparse.ArgumentParser(description="bloco contratos: contratos vigentes por OMDS, só com fontes públicas")
     ap.add_argument("--saida", default="../dados/contratos/contratos.json")
+    ap.add_argument("--dou", default=None, help="JSON da leitura do DOU (https ou arquivo); padrão: dou_leitura do config")
     ap.add_argument("--cache", default=None)
     ap.add_argument("--hoje", default=None, help="AAAA-MM-DD (padrão: hoje)")
+    ap.add_argument("--sem-transparencia", action="store_true", help="ensaio: monta como se a página pública estivesse fora")
     o = ap.parse_args(argv)
     if not cfg.bloco_ligado("contratos"):
         print("CONTRATOS: bloco desligado no config; nada a fazer")
         return 0
     cap.CACHE = o.cache
     hoje = dt.date.fromisoformat(o.hoje) if o.hoje else dt.datetime.now(FUSO).date()
-    saida = Path(o.saida)
-    try:
-        r = montar(hoje)
-    except RuntimeError as e:
-        print("CONTRATOS: falhou (%s); arquivo vigente mantido" % e)
-        return 2
-    if saida.exists():  # falha passageira numa OMDS: fica o que a coleta anterior tinha dela
+    saida, c = _Path(o.saida), cfg.carregar()
+    anterior = None
+    if saida.exists():
         try:
-            r = manter_anterior(r, json.loads(saida.read_text(encoding="utf-8")))
-        except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
-            print("CONTRATOS: coleta anterior ilegível (%s); segue só a de hoje" % e)
+            anterior = json.loads(saida.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            print("CONTRATOS: coleta anterior ilegível (%s)" % e)
+
+    def fechada(ug):
+        raise RuntimeError("ensaio sem a Transparência")
+    r = montar(hoje, anterior, Fontes(lista=fechada) if o.sem_transparencia else None,
+               tg=valores_tg(), dou=gof_dou.ler(o.dou or c.get("dou_leitura"), hoje),
+               resp=ler_json(c.get("responsaveis_leitura"), "leitura de responsáveis", lambda d: d["lido_em"] <= hoje.isoformat()),
+               reserva=ler_json(c.get("contratos_reserva"), "cópia de reserva",
+                                lambda d: 0 <= (hoje - dia(d["lido_em"])).days <= VALIDADE_RESERVA))
+    lidas = r.pop("lidas")
     saida.parent.mkdir(parents=True, exist_ok=True)
     saida.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
-    print("CONTRATOS: %s — %d contrato(s) vigente(s), %d ressalva(s)"
-          % (r["data_coleta"], sum(len(x["contratos"]) for x in r["por_omds"]), len(r["ressalvas"])))
+    print("CONTRATOS: %s — %d vigente(s), %d a conferir, %d fora, %d ressalva(s)" % (
+        r["data_coleta"], sum(len(x["contratos"]) for x in r["por_omds"]),
+        sum(len(x.get("a_conferir") or []) for x in r["por_omds"]), sum(len(x.get("fora") or []) for x in r["por_omds"]),
+        len(r["ressalvas"])))
+    if not lidas:
+        print("CONTRATOS: página pública não lida em nenhuma OMDS; carteira sustentada pela reserva")
+        return 2
     return 0
 
 

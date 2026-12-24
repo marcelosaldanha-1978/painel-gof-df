@@ -67,6 +67,9 @@
       "info_complementar": "NE Informacao Complementar"
     }
   },
+  "dou_leitura": "https://teste-inlabs-dou-241226.marcelofsaldanha.workers.dev/troca.json",
+  "responsaveis_leitura": "dados/contratos/responsaveis.json",
+  "contratos_reserva": "",
   "dados_pessoais": {
     "favorecido": true,
     "cpf": "mascarado"

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""gof_http.py — cliente HTTP das APIs públicas que a montagem lê (hoje, o Contratos.gov.br).
+"""gof_http.py — cliente HTTP das APIs públicas que a montagem lê (Compras.gov.br e PNCP).
 
 Repete com espera crescente (e respeita o Retry-After em HTTP 429), cache opcional por URL e TLS sem a troca de chaves
-pós-quântica, que o servidor do Contratos.gov.br derruba. `num()` lê número pt-BR. Saiu do antigo gof_capacidade.py
+pós-quântica, que o servidor do Contratos.gov.br derrubava em 30/11/2026. `num()` lê número pt-BR. Saiu do antigo gof_capacidade.py
 (painel-mãe) em 30/11/2026, com o mesmo código, para o painel da DF não carregar a coleta de atas.
 """
 import hashlib
@@ -12,16 +12,16 @@ import ssl
 import time
 import urllib.request
 
-CTR = "https://contratos.comprasnet.gov.br/api"
+ESPERA_MAXIMA = 60  # segundos: um Retry-After longo não prende a montagem
 CACHE = None  # pasta de cache (opcional): cada URL respondida uma vez por coleta
 
 
 def contexto_tls():
     """TLS sem a troca de chaves pós-quântica (X25519MLKEM768), padrão do OpenSSL 3.5 do Python 3.14 do GitHub Actions.
-    Medido em 30/11/2026 (diag-contratos.yml): com ela, o servidor do Contratos.gov.br derruba a conexão
+    Medido em 30/11/2026: com ela, o servidor do Contratos.gov.br derrubava a conexão
     («Connection reset by peer»; curl --curves X25519MLKEM768 = 000); sem ela, 200. Do PC (OpenSSL 3.0) nunca falhou.
-    Onde o Python tem set_groups, os grupos ficam X25519, P-256 e P-384; sem ele (Python 3.14 do runner, medido no
-    diag-contratos de 30/11/2026), set_ecdh_curve deixa só P-256. A verificação do certificado segue ligada."""
+    Onde o Python tem set_groups, os grupos ficam X25519, P-256 e P-384; sem ele (Python 3.14 do runner, medido em
+    30/11/2026), set_ecdh_curve deixa só P-256. A verificação do certificado segue ligada."""
     ctx = ssl.create_default_context()
     if hasattr(ctx, "set_groups"):
         ctx.set_groups("X25519:P-256:P-384")
@@ -33,15 +33,17 @@ def contexto_tls():
 TLS = contexto_tls()
 
 
-def http(url, tentativas=8):
+def http(url, tentativas=8, limite=120):
     if CACHE:
         arq = os.path.join(CACHE, hashlib.sha256(url.encode()).hexdigest() + ".json")
         if os.path.exists(arq):
             return json.load(open(arq, encoding="utf-8"))
     for i in range(tentativas):
         try:
-            req = urllib.request.Request(url, headers={"accept": "application/json", "user-agent": "painel-gof-df"})
-            with urllib.request.urlopen(req, timeout=120, context=TLS) as r:
+            req = urllib.request.Request(url, headers={"accept": "application/json", "user-agent": "leitor-de-dados-publicos"})
+            with urllib.request.urlopen(req, timeout=limite, context=TLS) as r:
+                if r.status == 204:  # sem conteúdo (PNCP: contrato sem termo): resposta boa, não é falha
+                    return None
                 d = json.loads(r.read().decode("utf-8"))
             if CACHE:
                 with open(arq, "w", encoding="utf-8") as fo:
@@ -53,7 +55,7 @@ def http(url, tentativas=8):
             espera = 2 * (i + 1)
             if getattr(e, "code", None) == 429:  # limite de taxa da API: respeita Retry-After ou espera crescente
                 ra = (getattr(e, "headers", None) or {}).get("Retry-After")
-                espera = int(ra) if ra and str(ra).isdigit() else 15 * (i + 1)
+                espera = min(int(ra), ESPERA_MAXIMA) if ra and str(ra).isdigit() else 15 * (i + 1)
             time.sleep(espera)
 
 

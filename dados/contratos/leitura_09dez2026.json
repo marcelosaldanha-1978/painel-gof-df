@@ -1,0 +1,4116 @@
+{
+ "versao": 1,
+ "lido_em": "2026-12-09",
+ "fonte": "última leitura pública da API do Contratos.gov.br, antes da desativação (chamado 66265181)",
+ "contratos": {
+  "219272": {
+   "artigo": " - Artigo: 74",
+   "responsaveis": [
+    {
+     "nome": "Alessandro Cardoso Brites",
+     "bi": "BI NR 78 DE 11/10/2023 DA DF.",
+     "papel": "Gestor",
+     "subst": []
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "sem titular",
+     "subst": [
+      "Iasmin Camargo Mathias"
+     ],
+     "bi": "BI NR 47, DE 30/06/2026"
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Fiscal só substituto, sem titular"
+   ]
+  },
+  "192861": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "sem titular",
+     "subst": [
+      "Matheus Ferreira Quintão"
+     ],
+     "bi": "BI NR 80 DE 21/10/2025"
+    },
+    {
+     "nome": "Rodrigo Verissimo Moura",
+     "bi": "BI NR 60, DE 03 DE MAIO DE 2023",
+     "papel": "Fiscal (tipo não informado)",
+     "subst": []
+    },
+    {
+     "nome": "Matheus Ferreira Quintão",
+     "bi": "BI NR 80 DE 21/10/2025",
+     "papel": "Fiscal (tipo não informado)",
+     "subst": []
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Gestor só substituto, sem titular"
+   ]
+  },
+  "192873": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "sem titular",
+     "subst": [
+      "Matheus Ferreira Quintão"
+     ],
+     "bi": "BI NR 80 DE 21/10/2025"
+    },
+    {
+     "nome": "Matheus Ferreira Quintão",
+     "bi": "BI NR 80",
+     "papel": "Fiscal (tipo não informado)",
+     "subst": []
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Gestor só substituto, sem titular"
+   ]
+  },
+  "561708": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "313391": {
+   "artigo": " - Artigo: 28 - Inciso: I",
+   "responsaveis": [
+    {
+     "nome": "Nildo Duarte da Silva",
+     "bi": "BI NR 66, DE 27/08/2024.",
+     "papel": "Gestor",
+     "subst": [
+      "Fernando Augusto dos Santos Mota"
+     ]
+    },
+    {
+     "nome": "Fernando Augusto dos Santos Mota",
+     "bi": "BI NR 66, DE 27/08/2024.",
+     "papel": "Fiscal (tipo não informado)",
+     "subst": [
+      "Nildo Duarte da Silva"
+     ]
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": []
+  },
+  "1025141": {
+   "artigo": " - Artigo: 74 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "sem titular",
+     "subst": [
+      "Cinthia da Silva Goncalves Henrique"
+     ],
+     "bi": "BI NR 79, DE 22/10/2026"
+    },
+    {
+     "nome": "Cinthia da Silva Goncalves Henrique",
+     "bi": "BI NR  79, DE 22/10/2026.",
+     "papel": "Fiscal (tipo não informado)",
+     "subst": []
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Gestor só substituto, sem titular"
+   ]
+  },
+  "74063": {
+   "artigo": " - Artigo: 25 - Inciso: II",
+   "responsaveis": [
+    {
+     "nome": "Raquel Fernandesfickelscherer Gaio",
+     "bi": "ADITAMNETO 1/2022 AO BI 4 DE 27 DE JANEIRO DE 2022 DA DIRETORIA DE FABRICAÇÃO",
+     "papel": "Gestor",
+     "subst": [
+      "Gustavo de Oliveira Menezes"
+     ]
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "sem titular",
+     "subst": [
+      "Raquel Fernandesfickelscherer Gaio"
+     ],
+     "bi": "BI 43 DE 30 DE JUNHO DE 2022 DA DIRETORIA DE FABRICAÇÃO"
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Fiscal só substituto, sem titular"
+   ]
+  },
+  "175960": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "nome": "Jose Giseldo Florencio Lins",
+     "bi": "ADT 01 AO BI NR 029 DE 11/04/2024",
+     "papel": "Gestor",
+     "subst": []
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem fiscal ativo"
+   ]
+  },
+  "191003": {
+   "artigo": " - Artigo: 74",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "74243": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "sem titular",
+     "subst": [
+      "Raquel Fernandesfickelscherer Gaio"
+     ],
+     "bi": "BI NR 47, DE 30/06/2026"
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Gestor só substituto, sem titular",
+    "Sem fiscal ativo"
+   ]
+  },
+  "150584": {
+   "artigo": " - Artigo: 23 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "sem titular",
+     "subst": [
+      "Gustavo de Oliveira Menezes"
+     ],
+     "bi": "BI NR 47, DE 30/06/2026"
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor ativo",
+    "Fiscal só substituto, sem titular"
+   ]
+  },
+  "74340": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "nome": "Rodolfo Romualdo da Silva",
+     "bi": "BI NR 26, DE 04/04/2023, DA DIRETORIA DE FABRICAÇÃO",
+     "papel": "Gestor",
+     "subst": []
+    },
+    {
+     "nome": "Gustavo Carpejani Raimundo",
+     "bi": "BI NR 47, DE 30/06/2026",
+     "papel": "Fiscal técnico",
+     "subst": [
+      "Rodolfo Romualdo da Silva"
+     ]
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": []
+  },
+  "357841": {
+   "artigo": " - Artigo: 75 - Inciso: IX",
+   "responsaveis": [
+    {
+     "nome": "Thiago Novaes dos Santos",
+     "bi": "BI 41 DF DE 03/06/2025",
+     "papel": "Gestor",
+     "subst": [
+      "Sabrina Alba Ribeiro da Silva"
+     ]
+    },
+    {
+     "nome": "Sabrina Alba Ribeiro da Silva",
+     "bi": "BI NR 09 DE 30/01/2025",
+     "papel": "Fiscal (tipo não informado)",
+     "subst": []
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": []
+  },
+  "843928": {
+   "artigo": " - Artigo: 74",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "508498": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "nome": "Fernando Augusto dos Santos Mota",
+     "bi": "BI NR 35 DE 13/05/2025",
+     "papel": "Gestor",
+     "subst": [
+      "Lorrana de Sousa Cardoso"
+     ]
+    },
+    {
+     "nome": "Lorrana de Sousa Cardoso",
+     "bi": "BI NR 33 DE 06/05/2025",
+     "papel": "Fiscal (tipo não informado)",
+     "subst": [
+      "Fernando Augusto dos Santos Mota"
+     ]
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": []
+  },
+  "275136": {
+   "artigo": " - Artigo: 74 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "sem titular",
+     "subst": [
+      "Alexandre Lyrioviana de Melo"
+     ],
+     "bi": "BI NR 78 DE 08/10/2024 DA DF."
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Gestor só substituto, sem titular",
+    "Sem fiscal ativo"
+   ]
+  },
+  "287727": {
+   "artigo": " - Artigo: 75 - Inciso: IV - Alinea: f",
+   "responsaveis": [
+    {
+     "nome": "Marcio Nascimento de Souza Leao",
+     "bi": "BI NR 53, DE 11/07/2024.",
+     "papel": "Gestor",
+     "subst": []
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem fiscal ativo"
+   ]
+  },
+  "754189": {
+   "artigo": " - Artigo: 28 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal (tipo não informado)",
+     "nome": null,
+     "falta": "red",
+     "motivo": "sem titular",
+     "subst": [
+      "Thallyo Yuri Caetano Pereira"
+     ],
+     "bi": "BI Nº 201 DE 04/11/2025"
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor ativo",
+    "Fiscal só substituto, sem titular"
+   ]
+  },
+  "854988": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "767025": {
+   "artigo": " - Artigo: 28 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "787993": {
+   "artigo": " - Artigo: 28 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "828098": {
+   "artigo": " - Artigo: 25 - Inciso: III",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "831216": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "767469": {
+   "artigo": " - Artigo: 25 - Inciso: III",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "242157": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "nome": "Jones Arraes de Almeida Junior",
+     "bi": "BI Nº 07 DE 10/01/2024",
+     "papel": "Fiscal técnico",
+     "subst": []
+    },
+    {
+     "nome": "Gilson Naime B. de Araújo",
+     "bi": "BI Nº 07 DE 10/01/2024",
+     "papel": "Fiscal (tipo não informado)",
+     "subst": [
+      "Hamilton Ferreira de Araújo Junior"
+     ]
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor ativo"
+   ]
+  },
+  "502004": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal (tipo não informado)",
+     "nome": null,
+     "falta": "red",
+     "motivo": "sem titular",
+     "subst": [
+      "Elson Luiz Barbosa Filho"
+     ],
+     "bi": "BI NR 156, DE 01/09/2025"
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor ativo",
+    "Fiscal só substituto, sem titular"
+   ]
+  },
+  "770651": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "501937": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "nome": "Ana Carolina Accioly Monteiro",
+     "bi": "BI Nº 54 DE 25/03/2025",
+     "papel": "Fiscal (tipo não informado)",
+     "subst": [
+      "Lucas Frota Grangeiro"
+     ]
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor ativo"
+   ]
+  },
+  "855044": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "576744": {
+   "artigo": " - Artigo: 28 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal (tipo não informado)",
+     "nome": null,
+     "falta": "red",
+     "motivo": "sem titular",
+     "subst": [
+      "Ana Carolina Accioly Monteiro"
+     ],
+     "bi": "BI Nº 71 DE 24/04/2025"
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor ativo",
+    "Fiscal só substituto, sem titular"
+   ]
+  },
+  "679448": {
+   "artigo": " - Artigo: 28 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "234812": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "nome": "Francisco dos Santos Gama de Araújo Junior",
+     "bi": "BI Nº 220 DE 13/12/2023",
+     "papel": "Fiscal (tipo não informado)",
+     "subst": [
+      "Renato Martins Abreu"
+     ]
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor ativo"
+   ]
+  },
+  "908631": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "908650": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "272937": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "sem titular",
+     "subst": [
+      "Alan Garcia Mavignier"
+     ],
+     "bi": "BI Nº 85 DE 14/05/2024"
+    },
+    {
+     "nome": "Guilherme Orsi Sant' Anna",
+     "bi": "BI Nº 89 DE 20/05/2024",
+     "papel": "Fiscal (tipo não informado)",
+     "subst": [
+      "Thallyo Yuri Caetano Pereira"
+     ]
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Gestor só substituto, sem titular"
+   ]
+  },
+  "667910": {
+   "artigo": " - Artigo: 74 - Inciso: III - Alinea: f",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "nome": "Ana Carolina Accioly Monteiro",
+     "bi": "BI NR 175, DE 29/09/2025,",
+     "papel": "Fiscal (tipo não informado)",
+     "subst": [
+      "Daniel Neri Nogueira do Nascimento"
+     ]
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor ativo"
+   ]
+  },
+  "801937": {
+   "artigo": " - Artigo: 28 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "787999": {
+   "artigo": " - Artigo: 28 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "801047": {
+   "artigo": " - Artigo: 28 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "766951": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "840321": {
+   "artigo": " - Artigo: 28 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "244618": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "nome": "Maycon Ferreira Mendes",
+     "bi": "BI Nº 22 DE 31/01/2024",
+     "papel": "Fiscal (tipo não informado)",
+     "subst": []
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor ativo"
+   ]
+  },
+  "792112": {
+   "artigo": " - Artigo: 74 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "792178": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "794902": {
+   "artigo": " - Artigo: 28 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "801042": {
+   "artigo": " - Artigo: 28 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "754278": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal (tipo não informado)",
+     "nome": null,
+     "falta": "red",
+     "motivo": "sem titular",
+     "subst": [
+      "Rafael Guimaraes Ribeiro"
+     ],
+     "bi": "BI Nº 199 DE 31/10/2025"
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor ativo",
+    "Fiscal só substituto, sem titular"
+   ]
+  },
+  "507760": {
+   "artigo": " - Artigo: 74 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "nome": "Jones Arraes de Almeida Junior",
+     "bi": "BI Nº 52 DE 21/03/2025",
+     "papel": "Fiscal (tipo não informado)",
+     "subst": [
+      "Isaac Marins Sidaco"
+     ]
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor ativo"
+   ]
+  },
+  "950003": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "1023493": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "1023482": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "702240": {
+   "artigo": " - Artigo: 28 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "nome": "Jose Jordival de Matos Júnior",
+     "bi": "BI NR 176, DE 30/09/2025",
+     "papel": "Fiscal (tipo não informado)",
+     "subst": [
+      "Roberto Hudson Varanda da Silva"
+     ]
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor ativo"
+   ]
+  },
+  "828171": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "225479": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "nome": "Gabriel Correia Barbieri dos Santos",
+     "bi": "BI Nº 196 DE 06/11/2023",
+     "papel": "Fiscal (tipo não informado)",
+     "subst": []
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor ativo"
+   ]
+  },
+  "707885": {
+   "artigo": " - Artigo: 28 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "nome": "Victor Hugo Lima de Oliveira",
+     "bi": "BI Nº 103 DE 11/06/2025",
+     "papel": "Fiscal (tipo não informado)",
+     "subst": [
+      "Douglas Gabry Filho"
+     ]
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor ativo"
+   ]
+  },
+  "545287": {
+   "artigo": " - Artigo: 28 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "nome": "Ana Carolina Accioly Monteiro",
+     "bi": "BI Nº 71 DE 24/04/2025",
+     "papel": "Fiscal (tipo não informado)",
+     "subst": [
+      "Jose Jordival de Matos Júnior"
+     ]
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor ativo"
+   ]
+  },
+  "855234": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "855124": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "855194": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "904116": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "1020278": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "1032250": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "855146": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "200177": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "1072386": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "928279": {
+   "artigo": " - Artigo: 74 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "nome": "Jonatha Tavares Goncalves",
+     "bi": "BI NR 9, DE 14/01/2026, DO AGR",
+     "papel": "Fiscal (tipo não informado)",
+     "subst": []
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor ativo"
+   ]
+  },
+  "988007": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "201616": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "985491": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "968833": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "962449": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "nome": "Jones Arraes de Almeida Junior",
+     "bi": "BI NR 132, DE 27/07/2026 DO AGR",
+     "papel": "Fiscal (tipo não informado)",
+     "subst": []
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor ativo"
+   ]
+  },
+  "330135": {
+   "artigo": " - Artigo: 74 - Inciso: I",
+   "responsaveis": [
+    {
+     "nome": "Yan Surigue Uzeda Ferreira",
+     "bi": "BI DO AGR",
+     "papel": "Gestor",
+     "subst": [
+      "Raoni de Aguiar Francischelli"
+     ]
+    },
+    {
+     "nome": "Jorge Luis de Santanna Tirre",
+     "bi": "BI DO AGR",
+     "papel": "Fiscal (tipo não informado)",
+     "subst": []
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": []
+  },
+  "794254": {
+   "artigo": " - Artigo: 28 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "671686": {
+   "artigo": " - Artigo: 74 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "nome": "Isaac Marins Sidaco",
+     "bi": "BI Nº 166 DE 15/09/2025",
+     "papel": "Fiscal (tipo não informado)",
+     "subst": []
+    },
+    {
+     "nome": "Jorge Luis de Santanna Tirre",
+     "bi": "BI Nº 166 DE 15/09/2025",
+     "papel": "Fiscal (tipo não informado)",
+     "subst": []
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor ativo"
+   ]
+  },
+  "801087": {
+   "artigo": " - Artigo: 74 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "74186": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "811776": {
+   "artigo": " - Artigo: 75 - Inciso: II",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "813754": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "811830": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "814128": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "159818": {
+   "artigo": " - Artigo: 25",
+   "responsaveis": [
+    {
+     "nome": "Daniel Guedelha da Silveira",
+     "bi": "BI Nº 82/2023 AGSP",
+     "papel": "Gestor",
+     "subst": []
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem fiscal ativo"
+   ]
+  },
+  "147910": {
+   "artigo": " - Artigo: 25",
+   "responsaveis": [
+    {
+     "nome": "Daniel Guedelha da Silveira",
+     "bi": "BI Nº 82/2023 AGSP",
+     "papel": "Gestor",
+     "subst": []
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem fiscal ativo"
+   ]
+  },
+  "811765": {
+   "artigo": " - Artigo: 75 - Inciso: II",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "814295": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "820795": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "853749": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "136489": {
+   "artigo": " - Artigo: 25",
+   "responsaveis": [
+    {
+     "nome": "Daniel Guedelha da Silveira",
+     "bi": "BI NR 82/2023 AGSP",
+     "papel": "Gestor",
+     "subst": []
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem fiscal ativo"
+   ]
+  },
+  "814092": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "820864": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "822329": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "811756": {
+   "artigo": " - Artigo: 74 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "811821": {
+   "artigo": " - Artigo: 74 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "822672": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "102500": {
+   "artigo": " - Artigo: 25",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "814175": {
+   "artigo": " - Artigo: 75 - Inciso: II",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "850687": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "nome": "Renato Sanatana Cordeiro",
+     "bi": "NBI N° 41 - FISC ADM 3, DE 10 MAR 26",
+     "papel": "Fiscal (tipo não informado)",
+     "subst": []
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor ativo"
+   ]
+  },
+  "854686": {
+   "artigo": " - Artigo: 74 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "850493": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "855149": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "855349": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "854986": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "727734": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "868093": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "868780": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "277330": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "909909": {
+   "artigo": " - Artigo: 75 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "909860": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "277835": {
+   "artigo": " - Artigo: 28 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "150092": {
+   "artigo": " - Artigo: 25",
+   "responsaveis": [
+    {
+     "nome": "Daniel Guedelha da Silveira",
+     "bi": "BI NR 82/2023 AGSP",
+     "papel": "Gestor",
+     "subst": []
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "sem titular",
+     "subst": [
+      "Rodrigo Pires da Silva"
+     ],
+     "bi": "BI NR 82/2023 AGSP"
+    }
+   ],
+   "alertas_resp": [
+    "Fiscal só substituto, sem titular"
+   ]
+  },
+  "150082": {
+   "artigo": " - Artigo: 25",
+   "responsaveis": [
+    {
+     "nome": "Daniel Guedelha da Silveira",
+     "bi": "BI Nº 82/2023 AGSP",
+     "papel": "Gestor",
+     "subst": []
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem fiscal ativo"
+   ]
+  },
+  "150090": {
+   "artigo": " - Artigo: 25",
+   "responsaveis": [
+    {
+     "nome": "Daniel Guedelha da Silveira",
+     "bi": "BI Nº 82/2023 AGSP",
+     "papel": "Gestor",
+     "subst": []
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem fiscal ativo"
+   ]
+  },
+  "152788": {
+   "artigo": " - Artigo: 25",
+   "responsaveis": [
+    {
+     "nome": "Daniel Guedelha da Silveira",
+     "bi": "BI Nº 82/2023 AGSP",
+     "papel": "Gestor",
+     "subst": []
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "nome": "Igor Vechiato Betoni",
+     "bi": "82/2023",
+     "papel": "Fiscal administrativo",
+     "subst": []
+    }
+   ],
+   "alertas_resp": []
+  },
+  "954676": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "954729": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "156653": {
+   "artigo": " - Artigo: 25",
+   "responsaveis": [
+    {
+     "nome": "Daniel Guedelha da Silveira",
+     "bi": "BI Nº 82/2023 AGSP",
+     "papel": "Gestor",
+     "subst": []
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem fiscal ativo"
+   ]
+  },
+  "1017499": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "1012712": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "160199": {
+   "artigo": " - Artigo: 25",
+   "responsaveis": [
+    {
+     "nome": "Daniel Guedelha da Silveira",
+     "bi": "BI Nº 82/2023 AGSP",
+     "papel": "Gestor",
+     "subst": []
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem fiscal ativo"
+   ]
+  },
+  "1034807": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "167818": {
+   "artigo": " - Artigo: 25",
+   "responsaveis": [
+    {
+     "nome": "Daniel Guedelha da Silveira",
+     "bi": "BI Nº 82/2023 AGSP",
+     "papel": "Gestor",
+     "subst": []
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem fiscal ativo"
+   ]
+  },
+  "168050": {
+   "artigo": " - Artigo: 25",
+   "responsaveis": [
+    {
+     "nome": "Daniel Guedelha da Silveira",
+     "bi": "BI Nº 82/2023 AGSP",
+     "papel": "Gestor",
+     "subst": []
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem fiscal ativo"
+   ]
+  },
+  "1085594": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "136187": {
+   "artigo": " - Artigo: 25",
+   "responsaveis": [
+    {
+     "nome": "Daniel Guedelha da Silveira",
+     "bi": "BI Nº 82/2023 AGSP",
+     "papel": "Gestor",
+     "subst": []
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem fiscal ativo"
+   ]
+  },
+  "144710": {
+   "artigo": " - Artigo: 25",
+   "responsaveis": [
+    {
+     "nome": "Daniel Guedelha da Silveira",
+     "bi": "B.I./AGSP 82, DE 08/05/2023",
+     "papel": "Gestor",
+     "subst": []
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem fiscal ativo"
+   ]
+  },
+  "148844": {
+   "artigo": " - Artigo: 25",
+   "responsaveis": [
+    {
+     "nome": "Daniel Guedelha da Silveira",
+     "bi": "BI Nº 82/2023 AGSP",
+     "papel": "Gestor",
+     "subst": []
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem fiscal ativo"
+   ]
+  },
+  "329470": {
+   "artigo": " - Artigo: 25",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "283985": {
+   "artigo": " - Artigo: 25 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "584111": {
+   "artigo": " - Artigo: 74 - Inciso: I",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  },
+  "672226": {
+   "artigo": "",
+   "responsaveis": [
+    {
+     "papel": "Gestor",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal técnico",
+     "nome": null,
+     "falta": "red",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    },
+    {
+     "papel": "Fiscal administrativo",
+     "nome": null,
+     "falta": "grey",
+     "motivo": "não cadastrado",
+     "subst": [],
+     "bi": ""
+    }
+   ],
+   "alertas_resp": [
+    "Sem gestor nem fiscal cadastrado"
+   ]
+  }
+ }
+}

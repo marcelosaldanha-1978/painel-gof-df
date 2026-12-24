@@ -1,13 +1,10 @@
 """Responsáveis do contrato (gestor e fiscais), opção C de 30/11/2026: função, nome sem CPF e BI, em ordem decrescente."""
-import datetime as dt
 import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "motor"))
 import gof_contratos as C  # noqa: E402
-
-HOJE = dt.date(2026, 11, 30)
 
 
 def r(funcao, usuario, situacao="Ativo", portaria="BI NR 1, DE 01/01/2026"):
@@ -50,20 +47,3 @@ def test_linhas_fixas_fiscal_sem_tipo_ocupa_a_linha_do_tecnico():
     L, _ = C.responsaveis([r("Fiscal Técnico", "x - A B"), r("Fiscal", "x - E F"), r("Fiscal Setorial", "x - G H")])
     assert [x["papel"] for x in L] == ["Gestor", "Fiscal técnico", "Fiscal (tipo não informado)",
                                        "Fiscal administrativo", "Fiscal setorial"]
-
-
-def test_montar_com_ler_resp_e_sem_favorecido_nao_le():
-    def ler(ug):
-        return [{"id": 7, "numero": "1/2026", "receita_despesa": "Despesa", "vigencia_fim": "2027-01-31",
-                 "valor_global": "1.000,00", "objeto": "SERVICO", "fornecedor": {"nome": "EMPRESA", "cnpj_cpf_idgener": "00.000.000/0001-00"}}]
-    lidos = []
-
-    def ler_resp(i):
-        lidos.append(i)
-        return [r("Gestor", "x - A B")]
-    base = C.cfg.carregar()
-    out = C.montar(HOJE, ler=ler, ler_resp=ler_resp, config=dict(base, dados_pessoais={"favorecido": False}))
-    assert lidos == [] and all("responsaveis" not in c for o in out["por_omds"] for c in o["contratos"])
-    out = C.montar(HOJE, ler=ler, ler_resp=ler_resp, config=dict(base, dados_pessoais={"favorecido": True}))
-    c = out["por_omds"][0]["contratos"][0]
-    assert lidos and c["responsaveis"][0]["papel"] == "Gestor" and c["alertas_resp"] == ["Sem fiscal ativo"]

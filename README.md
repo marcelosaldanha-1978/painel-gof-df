@@ -17,7 +17,7 @@
 
 **[Abrir o painel](https://marcelosaldanha-1978.github.io/painel-gof-df/)　·　[Consultar os dados](https://marcelosaldanha-1978.github.io/painel-gof-df/dados.json)　·　[Segurança](SECURITY.md)**
 
-A Diretoria de Fabricação acompanha a execução orçamentária e financeira da DF e dos Arsenais de Guerra do Rio e de São Paulo em uma única página. A rotina diária reúne relatórios do Tesouro Gerencial e registros do Contratos.gov.br na nuvem.
+A Diretoria de Fabricação acompanha a execução orçamentária e financeira da DF e dos Arsenais de Guerra do Rio e de São Paulo em uma única página. A rotina diária reúne relatórios do Tesouro Gerencial e registros públicos de contratos do Contratos.gov.br, do Compras.gov.br e do PNCP na nuvem.
 
 [Unidades](#unidades) · [Execução](#execução) · [Avisos](#avisos) · [Contratos](#contratos) · [Automação](#automação) · [Conferências](#conferências) · [Salvaguardas](#salvaguardas) · [Histórico](#histórico)
 
@@ -33,7 +33,7 @@ No topo do painel, escolha uma unidade ou selecione **As três juntas** para com
 | AGR · Arsenal de Guerra do Rio | 160285 | 167285 |
 | AGSP · Arsenal de Guerra de São Paulo | 160529 | 167529 |
 
-A execução financeira abrange as seis unidades gestoras (UG). Para consultar contratos, a montagem pública usa o código da unidade de compras (UASG) da série 160 de cada organização.
+A execução financeira abrange as seis unidades gestoras (UG). Nos contratos, a pesquisa pela unidade da série 160 de cada organização traz também os de origem na série 167.
 
 <p align="center"><picture>
   <source media="(prefers-reduced-motion: reduce) and (max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-fontes-fixo-cel-claro.svg">
@@ -123,6 +123,13 @@ O calendário do painel usa a Portaria SEF/C Ex nº 399/2026 e as diretrizes de 
 
 Escolha a unidade e abra **Ver os contratos**. A lista segue a ordem de vencimento. Selecione um contrato para consultar fornecedor, objeto, valor global, termo vigente, prazo, gestor e fiscais, conforme os registros da fonte.
 
+A fonte principal é a [página pública de Transparência do Contratos.gov.br](https://contratos.comprasnet.gov.br/transparencia/contratos), aberta a qualquer cidadão, sem login. Cada contrato é conferido nos dados abertos do Compras.gov.br e, perto do vencimento, nos termos do Portal Nacional de Contratações Públicas (PNCP). Se a página pública não responder, essas duas fontes sustentam a lista, com aviso e com a data da última leitura.
+
+- **A conferir, fora das contagens:** prazo vencido com situação ainda «Ativo», prazo indeterminado, rescisão publicada, serviço contínuo do mesmo fornecedor com período sobreposto ao de outro contrato, cadastro com prazo ou valor ilegível, contrato que saiu da lista sem que a ficha explicasse.
+- **Valor a conferir, fora do total:** o valor do cadastro é desmentido pelo extrato do Diário Oficial da União (DOU), pelas notas de empenho do Tesouro Gerencial, pelo preço do mesmo item nos demais contratos da licitação ou pelo próprio histórico de termos. Quando a leitura do DOU não está disponível, a página diz «não lido». O contrato continua na lista, com o valor divergente à vista.
+- **Garantias:** as que ainda valem, com valor e vencimento, ou a última, se todas venceram no cadastro. Há aviso nos 90 dias finais, salvo se outra garantia de valor igual ou maior já cobre o período seguinte.
+- **Gestor e fiscais:** nome e função, com a data da leitura, que pode ser anterior à dos contratos.
+
 <p align="center"><picture>
   <source media="(prefers-reduced-motion: reduce) and (max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-consulta-fixo-cel-claro.svg">
   <source media="(prefers-reduced-motion: reduce) and (max-width: 1199px) and (prefers-color-scheme: light)" srcset="docs/img/gof-consulta-fixo-tablet-claro.svg">
@@ -142,7 +149,7 @@ Escolha a unidade e abra **Ver os contratos**. A lista segue a ordem de vencimen
 
 **Como interpretar o valor.** O valor global representa o teto contratual. Os blocos de empenho, liquidação e pagamento apresentam a execução financeira por unidade e nota de empenho. O teto, por si só, não demonstra execução por contrato.
 
-**Como interpretar a ficha.** A análise de prazo considera a legislação, a natureza do objeto e o termo registrado. A ficha distingue a classificação conferida da classificação presumida. Os responsáveis aparecem conforme as designações ativas da fonte. O alerta sobre gestor ou fiscal titular orienta a conferência do cadastro.
+**Como interpretar a ficha.** A análise de prazo considera a legislação, a natureza do objeto e o termo registrado. A ficha distingue a classificação conferida da classificação presumida. Gestor e fiscais vêm da leitura mais recente das designações, com a data ao lado; em contrato que ela não cobre, o nome sai com a ressalva de que a fonte não informa quais designações estão ativas. O alerta sobre gestor ou fiscal titular orienta a conferência do cadastro.
 
 <details>
 <summary>Ver como a natureza do contrato influencia o prazo</summary>
@@ -213,12 +220,12 @@ Na entrada do Tesouro Gerencial, o motor associa as notas de empenho dos dois ar
 | Empenho líquido | Comparação dos totais do lote do TG com tolerância de R$ 0,01. |
 | RPNP por ano | Comparação com o item 43 por UG para referências do mesmo dia e conferência por nota de empenho. |
 | Liquidação | Recálculo independente dos valores usados na página. |
-| Contratos | Conferência da contagem e identificação da referência da coleta. |
+| Contratos | Recálculo de contagens, dias e totais; prazo e valor comparados entre fontes; data da coleta por unidade. |
 | Página e arquivo de dados | Correspondência entre o conteúdo incorporado à página e o arquivo `dados.json`. |
 
 ## Salvaguardas
 
-Na montagem pública, o sistema trata cada fonte separadamente. Para contratos, pode conservar o último extrato válido de uma unidade com a respectiva data enquanto atualiza as demais. A publicação passa por verificações de configuração, cálculo, integridade, privacidade e navegação.
+Na montagem pública, o sistema trata cada fonte separadamente. Para contratos, pode conservar a última leitura válida de uma unidade, com a respectiva data, enquanto atualiza as demais. A publicação passa por verificações de configuração, cálculo, integridade, privacidade e navegação.
 
 ### Como ler as datas do painel
 
