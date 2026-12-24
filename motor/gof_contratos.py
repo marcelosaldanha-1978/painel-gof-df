@@ -340,14 +340,11 @@ def montar_registro(r, o, hoje, ctx, antes, artigo):
          "garantias": [g for g in r["garantias"] if g.get("fim")], "artigo": artigo}
     c["fornecedor"], c["documento"] = fornecedor(r, pessoais["cpf"])
     # do DOU e do PNCP: valem até a próxima leitura da mesma fonte; valor a conferir: até o cadastro mudar ou ser confirmado
-    for k in ("trava", "dou", "valor_dou", "valor_conferir", "valor_conferir_de", "valor_conferir_ano"):
+    for k in ("trava", "dou", "valor_dou", "valor_conferir", "valor_conferir_de", "valor_conferir_ano", "ne_maior_ano"):
         if (antes or {}).get(k):
             c[k] = antes[k]
     if n in ((ctx["tab"].get("sobreposicao_conferida") or {}).get(ug) or {}):
         c["sobreposicao_ok"] = True
-    ok = ((ctx["tab"].get("valor_conferido") or {}).get(ug) or {}).get(n)
-    if isinstance(ok, dict) and ok.get("valor"):  # a conferência vale para o valor que foi conferido, não para o que o cadastro trouxer depois
-        c["valor_ok"] = float(ok["valor"])
     hist = r["historico"]
     c["indicios_valor"] = indicios_do_historico(hist, r["valor_global"])
     ult = [h for h in hist if h.get("valor_global")][-1:]
@@ -547,7 +544,7 @@ def conferir_valor(c, tg, hoje):
     motivou a regra (24/12/2026): R$ 844.020.000,00 no cadastro e no PNCP, R$ 844.020,00 no DOU e na NE. Divergiu -> «valor a
     conferir», fora do teto, e assim fica se a prova faltar no dia seguinte (a NE sai do TG na virada do exercício): só sai
     quando o cadastro muda, quando o DOU ou a NE repete o valor (o DOU só com as NE à vista, se a prova veio delas), ou com
-    registro em `valor_conferido` da tabela de naturezas.
+    registro em `valor_conferido` da tabela de naturezas (aplicar_valor).
 
     A NE pode ser parcial, e NE de 10% do valor é comum: acusa casas decimais exatas a partir de 100 vezes, ou empenhos de um
     só ano que passem do valor global em mais de um quarto. Diferença menor para cima vira nota."""
@@ -567,6 +564,8 @@ def conferir_valor(c, tg, hoje):
     soma, igual = sum(nes), any(abs(x - v) <= 0.01 for x in [sum(nes), *nes, *map(sum, por_ano.values())] if x)
     c["valor_provado"] = "DOU" if d and abs(d["valor"] - v) <= 0.01 else "NE" if igual else "NE parcial" if nes else None
     ano, maior = max(((a, sum(xs)) for a, xs in por_ano.items()), key=lambda z: z[1], default=(None, 0))
+    if maior > 0:
+        c["ne_maior_ano"] = [ano, round(maior, 2)]
     if soma > 0 and any(abs(v / soma / z - 1) < 0.001 for z in (100, 1000, 10000, 0.1, 0.01, 0.001)):
         provas.append("as NE vinculadas somam R$ %s no Tesouro Gerencial" % reais(soma))
         c["valor_conferir_ano"] = ano
@@ -576,9 +575,6 @@ def conferir_valor(c, tg, hoje):
     elif maior > 1.02 * v:
         c["notas"] = [x for x in c.get("notas") or [] if not x.startswith("As NE de ")] + [
             "As NE de %s vinculadas somam R$ %s, acima do valor global." % (ano, reais(maior))]
-    if c.get("valor_ok") is not None and abs(c["valor_ok"] - v) <= 0.01:
-        c.pop("valor_conferir_ano", None)
-        return
     if provas:
         c["valor_conferir"] = "Valor a conferir, fora do teto: o cadastro traz R$ %s; %s." % (reais(v), "; ".join(provas))
         c["valor_conferir_de"] = v
@@ -587,6 +583,68 @@ def conferir_valor(c, tg, hoje):
         c["valor_conferir"], c["valor_conferir_de"] = antes, v
         if ano_antes:
             c["valor_conferir_ano"] = ano_antes
+
+
+def do_cadastro(c):
+    """Desfaz o que a conferência pôs no contrato: as regras e a comparação do dia partem sempre do valor do cadastro."""
+    c = dict(c)
+    if "valor_cadastro" in c:
+        c["valor_global_teto"] = c.pop("valor_cadastro")
+    for k in ("valor_base", "conferido", "prazo_texto", "ne_acima"):
+        c.pop(k, None)
+    return c
+
+
+def conferencia(tab, campo, ug, c):
+    """Registro da tabela de naturezas para este contrato -> (registro, o que mudou no cadastro desde então); (None, "") sem ele."""
+    x = ((tab.get(campo) or {}).get(str(ug)) or {}).get(c["numero"])
+    if not x or x["id"] != c.get("id_api"):  # o número pode repetir entre instrumentos
+        return None, ""
+    mudou = []
+    if "cadastro" in x and abs(x["cadastro"] - c["valor_global_teto"]) > 0.01:
+        mudou.append("o valor, de R$ %s para R$ %s" % (reais(x["cadastro"]), reais(c["valor_global_teto"])))
+    fim = c.get("vigencia_fim") or None  # sem a página pública, o Compras e o PNCP podem ter trazido prazo maior
+    if fim != x["fim"]:
+        mudou.append("o fim do prazo, de %s para %s" % tuple(br(f) if f else "indeterminado" for f in (x["fim"], fim)))
+    if (c.get("ultimo_termo") or "") != x["termo"]:
+        mudou.append("o último termo, agora de %s" % (br(c.get("ultimo_termo")) or "data não informada"))
+    return x, "; ".join(mudou)
+
+
+def aplicar_valor(c, ug, tab):
+    """Valor provado no contrato assinado (tabela `valor_conferido`) no lugar do valor do cadastro, que continua escrito no
+    cartão. Vale só enquanto o cadastro for o que foi conferido: mudou o valor, o prazo ou o termo, ou saiu no DOU extrato
+    posterior com outro valor -> volta a «valor a conferir», com o valor novo à vista. Empenho acima do valor provado não o
+    desmente, mas é avisado. `valor` nulo: sem prova, fora do teto."""
+    x, mudou = conferencia(tab, "valor_conferido", ug, c)
+    if not x:
+        return
+    v, provado, d = c["valor_global_teto"], x["valor"], c.get("valor_dou") or {}
+    novo_dou = d.get("data", "") > x["em"] and (provado is None or abs(d["valor"] - provado) > 0.01)
+    if novo_dou:
+        mudou = "; ".join(filter(None, [mudou, "%s traz R$ %s" % (d["texto"], reais(d["valor"]))]))
+    if mudou and (provado is None or abs(v - provado) > 0.01 or novo_dou):
+        c.setdefault("valor_conferir", "Valor a conferir, fora do teto: o cadastro traz R$ %s." % reais(v))
+        c["conferido"].append("Mudou depois da conferência de %s: %s. Conferir de novo%s." % (
+            br(x["em"]), mudou, "" if provado is None else "; o valor provado até então era de R$ %s" % reais(provado)))
+        return
+    for k in ("valor_conferir", "valor_conferir_de", "valor_conferir_ano"):
+        c.pop(k, None)
+    if provado is None:
+        c["valor_conferir"] = "Valor fora do teto: o cadastro traz R$ %s; %s" % (reais(v), x["texto"])
+        return
+    igual = abs(v - provado) <= 0.01
+    if not igual:
+        c["valor_cadastro"], c["valor_global_teto"] = v, provado
+    if x.get("base"):
+        c["valor_base"] = x["base"]
+    c["conferido"].append("Valor conferido em %s: %s%s" % (
+        br(x["em"]), "" if igual else "o cadastro traz R$ %s; " % reais(v), x["texto"]))
+    ano, maior = c.get("ne_maior_ano") or (None, 0)
+    if maior > 1.02 * provado:
+        c["ne_acima"] = True
+        c["notas"] = [n for n in c.get("notas") or [] if not n.startswith("As NE de ")]
+        c["conferido"].append("As NE de %s vinculadas somam R$ %s, acima do valor conferido." % (ano, reais(maior)))
 
 
 def recontar_contrato(c, hoje):
@@ -651,25 +709,42 @@ def unitario(v):
 
 def fechar(ident, contratos, fora, hoje, pessoais, dou=None, tg=None):
     """Entrada da OMDS com as contagens. Vai para «a conferir», sem baixa: prazo vencido ou indeterminado, rescisão, e
-    contrato que saiu da lista pública sem a ficha responder. `dou`: None = desligado; False = recontagem, não mexe no DOU."""
-    contratos, sem_contrato = gof_dou.conferir(ident["ug"], contratos, fora, dou, hoje)
-    vigentes, a_conferir = [], []
+    contrato que saiu da lista pública sem a ficha responder. A tabela `situacao_conferida` diz o que o contrato assinado
+    prova: em vigor (volta às contagens, sem dias a vencer quando o prazo não tem data) ou o motivo certo de ficar fora.
+    `dou`: None = desligado; False = recontagem, não mexe no DOU."""
+    tab = vig.tabela()
+    contratos, sem_contrato = gof_dou.conferir(ident["ug"], [do_cadastro(c) for c in contratos], fora, dou, hoje)
+    vigentes, a_conferir, provados = [], [], set()
     for c in contratos:
         recontar_contrato(c, hoje)
         c.pop("motivo", None)
         if dou is not False:
             conferir_valor(c, tg or {}, hoje)
+        c["conferido"] = []
+        aplicar_valor(c, ident["ug"], tab)
+        s, mudou = conferencia(tab, "situacao_conferida", ident["ug"], c)
+        if s and (mudou or hoje.isoformat() > s.get("ate", "9999")):
+            c["conferido"].append("Situação a conferir de novo: a leitura de %s %s." % (
+                br(s["em"]), "não vale mais, porque mudou no cadastro %s" % mudou if mudou else "valia até %s" % br(s["ate"])))
+            s = None
         if c.get("trava"):
             c["motivo"] = c["trava"]["texto"]
         elif c.get("saiu") or c.get("ilegivel"):
             c["motivo"] = c.get("saiu") or c["ilegivel"]
+        elif s and not s["em_vigor"]:
+            c["motivo"] = "%s (conferido em %s)" % (s["texto"], br(s["em"]))
+        elif s and (s.get("prazo") or c["dias_para_vencer"] is not None and c["dias_para_vencer"] >= 0):
+            provados.add(id(c))
+            c["conferido"].append("Em vigor, conferido em %s: %s" % (br(s["em"]), s["texto"]))
+            if s.get("prazo"):  # sem data de fim que valha: não entra nos vencimentos
+                c["prazo_texto"], c["dias_para_vencer"], c["faixa"] = s["prazo"], None, s["prazo"]
         elif c["dias_para_vencer"] is None:
             c["motivo"] = "prazo indeterminado no cadastro (só admitido em serviço público em monopólio)"
         elif c["dias_para_vencer"] < 0:
             c["motivo"] = ("prazo vencido em %s e situação ainda «Ativo», sem prorrogação localizada" if c.get("situacao_api")
                            else "prazo vencido em %s, sem prorrogação nem encerramento localizados") % br(c["vigencia_fim"])
         (a_conferir if c.get("motivo") else vigentes).append(c)
-    for c, fica in sobrepostos(vigentes):
+    for c, fica in sobrepostos([c for c in vigentes if id(c) not in provados]):
         c["motivo"] = ("possível sobreposição com o contrato %s, do mesmo fornecedor: os dois constam «Ativo» para serviço contínuo; "
                        "só %s entra nas contagens%s" % (
                            fica["numero"], "o que tem empenho mais recente" if ano_ne(fica) > ano_ne(c) else "o mais antigo",
@@ -677,6 +752,8 @@ def fechar(ident, contratos, fora, hoje, pessoais, dou=None, tg=None):
     a_conferir += [c for c in vigentes if c.get("motivo")]
     vigentes = [c for c in vigentes if not c.get("motivo")]
     for c in vigentes + a_conferir:
+        if not c["conferido"]:
+            c.pop("conferido")
         if not pessoais["favorecido"]:
             for k in ("fornecedor", "documento", "responsaveis", "alertas_resp", "resp_data", "resp_nota"):
                 c.pop(k, None)
@@ -684,13 +761,14 @@ def fechar(ident, contratos, fora, hoje, pessoais, dou=None, tg=None):
     def ordem(c):
         return c.get("vigencia_fim") or "9999", c["numero"] or "", c.get("id_api") or 0
     cs = sorted(vigentes, key=ordem)
+    dias = [c["dias_para_vencer"] for c in cs if c["dias_para_vencer"] is not None]
     return dict(ident, indisponivel=False, contratos=cs, a_conferir=sorted(a_conferir, key=ordem),
                 fora=sorted(fora, key=lambda x: x["numero"]), dou_sem_contrato=sem_contrato, quantidade=len(cs),
                 teto_total=round(sum(c["valor_global_teto"] for c in cs if not c.get("valor_conferir")), 2),
                 valor_a_conferir=sum(bool(c.get("valor_conferir")) for c in cs),
-                vencem_90=sum(c["dias_para_vencer"] <= 90 for c in cs),
-                vencem_180=sum(c["dias_para_vencer"] <= 180 for c in cs),
-                vencem_365=sum(c["dias_para_vencer"] <= 365 for c in cs),
+                vencem_90=sum(d <= 90 for d in dias),
+                vencem_180=sum(d <= 180 for d in dias),
+                vencem_365=sum(d <= 365 for d in dias),
                 resp_data=min((c["resp_data"] for c in cs if c.get("resp_data")), default=None),
                 no_limite=sum(bool((c.get("vigencia") or {}).get("acao")) for c in cs))
 
@@ -952,7 +1030,8 @@ def montar(hoje, anterior=None, fontes=None, config=None, guardado=None, dou=Non
     ctx = {"pessoais": cfg.dados_pessoais(config), "tab": vig.tabela(), "dou": dou, "resp": resp, "reserva": reserva, "tg": tg,
            "boletim": boletim,
            "guardado": guardado or json.loads(GUARDADO.read_text(encoding="utf-8")), "falhas_pncp": []}
-    antes = {x["omds"]: x for x in anterior.get("por_omds") or [] if not x.get("indisponivel")}
+    antes = {x["omds"]: dict(x, **{k: [do_cadastro(c) for c in x.get(k) or []] for k in ("contratos", "a_conferir")})
+             for x in anterior.get("por_omds") or [] if not x.get("indisponivel")}
     omds = list(cfg.omds(config))
 
     def uma(o):
@@ -978,7 +1057,7 @@ def montar(hoje, anterior=None, fontes=None, config=None, guardado=None, dou=Non
          "lidas": sum(p[1]["transparencia"] for p in partes),
          "fonte": "página pública de Transparência do Contratos.gov.br; conferência no Compras.gov.br e no PNCP",
          "regra": "vigente = situação «Ativo» e fim da vigência hoje ou depois; prazo vencido ou indeterminado fica em «a "
-                  "conferir», sem baixa; valor global como teto do instrumento; "
+                  "conferir», sem baixa, salvo se o contrato assinado provar que está em vigor; valor global como teto do instrumento; "
                   + ("com fornecedor e documento (CPF %s); " % pessoais["cpf"] if pessoais["favorecido"]
                      else "sem fornecedor nem CNPJ; ")
                   + "valor de empenho não exibido (a execução vem do TG)"}

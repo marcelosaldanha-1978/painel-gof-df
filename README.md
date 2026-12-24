@@ -127,6 +127,7 @@ A fonte principal é a [página pública de Transparência do Contratos.gov.br](
 
 - **A conferir, fora das contagens:** prazo vencido com situação ainda «Ativo», prazo indeterminado, rescisão publicada, serviço contínuo do mesmo fornecedor com período sobreposto ao de outro contrato, cadastro com prazo ou valor ilegível, contrato que saiu da lista sem que a ficha explicasse.
 - **Valor a conferir, fora do total:** o valor do cadastro é desmentido pelo extrato do Diário Oficial da União (DOU), pelas notas de empenho do Tesouro Gerencial, pelo preço do mesmo item nos demais contratos da licitação ou pelo próprio histórico de termos. Quando a leitura do DOU não está disponível, a página diz «não lido». O contrato continua na lista, com o valor divergente à vista.
+- **Conferido no contrato assinado:** quando o contrato publicado prova outro valor, ou prova que o prazo continua, a página usa o que está provado e mantém escrito o que o cadastro traz. Se o cadastro mudar depois, a conferência deixa de valer e o contrato volta a «a conferir».
 - **Garantias:** as que ainda valem, com valor e vencimento, ou a última, se todas venceram no cadastro. Há aviso nos 90 dias finais, salvo se outra garantia de valor igual ou maior já cobre o período seguinte.
 - **Gestor e fiscais:** nome e função, com a data da leitura, que pode ser anterior à dos contratos.
 

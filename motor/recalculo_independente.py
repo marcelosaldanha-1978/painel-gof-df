@@ -111,22 +111,27 @@ def conferir_v24(D):
             if o.get("indisponivel"):
                 continue
             cs, ac = o["contratos"], o.get("a_conferir") or []
-            if any(c["dias_para_vencer"] is None or c["dias_para_vencer"] < 0 for c in cs):
+            if any((c["dias_para_vencer"] is None) != bool(c.get("prazo_texto")) or (c["dias_para_vencer"] or 0) < 0 for c in cs):
                 falhas.append("Contratos %s: prazo vencido ou sem data na lista de vigentes" % o["omds"])
+            # sem data de fim ou com valor diferente do cadastro, só com a conferência escrita no cartão (24/12/2026)
+            if any((c.get("prazo_texto") or "valor_cadastro" in c) and not c.get("conferido") for c in cs + ac):
+                falhas.append("Contratos %s: valor ou prazo trocado sem a conferência no cartão" % o["omds"])
             if ct.get("contado_em"):  # dias contados do dia da montagem, não do dia da coleta
                 dia = dt.date.fromisoformat(D["meta"]["hoje"])
-                if any((dt.date.fromisoformat(c["vigencia_fim"]) - dia).days != c["dias_para_vencer"] for c in cs):
+                if any((dt.date.fromisoformat(c["vigencia_fim"]) - dia).days != c["dias_para_vencer"] for c in cs
+                       if not c.get("prazo_texto")):
                     falhas.append("Contratos %s: dias para vencer não conferem com a data da montagem" % o["omds"])
             # o id do cadastro identifica o contrato; sem ele, número e fornecedor: o número pode repetir entre instrumentos
             ids = [str(c.get("id_api") or (c["numero"], c.get("documento"))) for c in cs + ac + (o.get("fora") or [])]
             if len(ids) != len(set(ids)) or any(not c.get("motivo") for c in ac):
                 falhas.append("Contratos %s: a conferir repetido entre os vigentes ou sem motivo" % o["omds"])
+            dias = [c["dias_para_vencer"] for c in cs if c["dias_para_vencer"] is not None]
             for nome, esp, pub in (("quantidade", len(cs), o["quantidade"]),
                                    ("teto", round(sum(c["valor_global_teto"] for c in cs if not c.get("valor_conferir")), 2),
                                     o["teto_total"]),
-                                   ("vencem_90", sum(c["dias_para_vencer"] <= 90 for c in cs), o["vencem_90"]),
-                                   ("vencem_180", sum(c["dias_para_vencer"] <= 180 for c in cs), o["vencem_180"]),
-                                   ("vencem_365", sum(c["dias_para_vencer"] <= 365 for c in cs), o["vencem_365"])):
+                                   ("vencem_90", sum(d <= 90 for d in dias), o["vencem_90"]),
+                                   ("vencem_180", sum(d <= 180 for d in dias), o["vencem_180"]),
+                                   ("vencem_365", sum(d <= 365 for d in dias), o["vencem_365"])):
                 if not igual(esp, pub):
                     falhas.append("Contratos %s %s: recalculado %s, publicado %s" % (o["omds"], nome, esp, pub))
             dp = cfg.dados_pessoais()

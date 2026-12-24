@@ -42,6 +42,14 @@ def test_valor_a_conferir_aparece_no_contrato_e_na_contagem():
     assert "1 com valor a conferir, fora do teto" in h and '<span class="vl red">' in h
 
 
+def test_conferencia_no_contrato_assinado_aparece_com_a_base_e_o_prazo():
+    x = '<img src=x onerror="a">'
+    h = tela({"contratos": [ctr(valor_global_teto=250263.6, valor_cadastro=45527.54, valor_base="por ano", conferido=["Valor " + x]),
+                            ctr(numero="00002/2026", dias_para_vencer=None, prazo_texto="prazo prorrogado " + x, conferido=["Em vigor"])]})
+    assert re.search(r'<span class="vl">R\$ 250\.263,60</span>', h) and '<span class="">valor corrigido por ano</span>' in h
+    assert "Valor &lt;img" in h and "prazo prorrogado &lt;img" in h and "<img" not in h and "vence em null" not in h
+
+
 def test_ressalvas_notas_e_motivo_aparecem_com_escape():
     x = '<img src=x onerror="a">'
     h = tela({"contratos": [ctr(notas=["Nota " + x], objeto=x, fornecedor=x)], "a_conferir": [ctr(motivo="prazo " + x)],

@@ -234,13 +234,6 @@ def test_extrato_guardado_nao_vale_depois_de_termo_mais_novo():
         assert ("valor_conferir" in c) == acusa and c["valor_provado"] is None
 
 
-def test_valor_conferido_na_tabela_volta_ao_teto(monkeypatch):
-    tab = dict(C.vig.tabela(), valor_conferido={"160285": {"00001/2026": {"valor": 1000.0, "prova": "contrato assinado"}}})
-    monkeypatch.setattr(C.vig, "tabela", lambda: tab)
-    for v, teto in ((1000.0, 1000.0), (1000000.0, 0)):  # vale para o valor conferido, não para o que vier depois
-        assert agr(montar([reg(valor=v, empenhos=_ne(2026))], tg={"160285000012026NE000001": v * 5}))["teto_total"] == teto
-
-
 def test_historico_que_desmente_o_valor_global():
     h = [termo_h("2027-03-01", tipo="Contrato", valor=45767.36), termo_h("2027-03-01", valor=15835.49)]
     c = um(montar([reg(valor=15835.49, historico=h)]))
