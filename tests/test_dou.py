@@ -68,6 +68,32 @@ def test_extrato_sem_contrato_na_lista_e_de_outra_ug(tmp_path):
     assert next(o for o in r["por_omds"] if o["ug"] == "160336")["dou_sem_contrato"][0]["numero"] == "00001/2026"
 
 
+def test_aviso_de_extrato_sem_contrato_sai_depois_de_sessenta_dias(tmp_path):
+    x = ext("46/2026", "contrato", fim="2028-01-01", data_dou="2026-10-01")
+    velho = {"ug": "160285", "data_dou": "2026-10-01", "pagina": "9"}
+    assert agr(rodar(tmp_path, troca([x], a_ler=[velho])))["dou_sem_contrato"] == []
+    novo = dict(velho, data_dou="2026-12-01")
+    assert agr(rodar(tmp_path, troca([dict(x, data_dou="2026-12-01")], a_ler=[novo])))["dou_sem_contrato"][1]["texto"] == "DOU de 01/12/2026, p. 9"
+
+
+def test_numero_repetido_nao_trava_os_dois_contratos(tmp_path):
+    r = rodar(tmp_path, troca([ext(ato="rescisao", fim=None)]), contratos=("00001/2026", "00001/2026"))
+    assert agr(r)["quantidade"] == 2 and all("mais de um contrato" in c["dou"]["texto"] for c in agr(r)["contratos"])
+
+
+def test_leitura_parada_nao_passa_por_lida(tmp_path):
+    r = rodar(tmp_path, troca(edicoes=[{"data": "2026-12-21", "estado": "lido"}]))
+    assert r["dou"]["estado"] == "lido" and r["dou"]["nao_lidas"] == ["2026-12-22", "2026-12-23"]
+    assert rodar(tmp_path, troca(edicoes=[{"data": "2026-12-10", "estado": "lido"}]))["dou"]["estado"] == "nao_lido"
+
+
+def test_valor_do_extrato_antigo_nao_vale_contra_termo_posterior(tmp_path):
+    d1 = rodar(tmp_path, troca([ext(valor=1000.0)]))
+    x = reg(1, valor=1500.0)
+    x["historico"].append(dict(x["historico"][0], tipo="Termo Aditivo", data_assinatura="2026-12-26", valor_global=1500.0))
+    assert "valor_conferir" not in agr(montar([x], anterior=d1))["contratos"][0]
+
+
 def test_dia_nao_lido_e_dito(tmp_path):
     r = rodar(tmp_path, troca(edicoes=[{"data": "2026-12-23", "estado": "nao_lido"}, {"data": "2026-12-24", "estado": "lido"}]))
     assert r["dou"]["estado"] == "lido" and r["dou"]["nao_lidas"] == ["2026-12-23"] and "extratos" not in r["dou"]

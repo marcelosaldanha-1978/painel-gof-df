@@ -753,6 +753,43 @@
     "data_fim": null
    }
   ],
-  "74186": []
+  "74186": [],
+  "1108223": [],
+  "1108415": [],
+  "1096787": [],
+  "1096765": [],
+  "992229": [
+   {
+    "funcao_id": "Fiscal Titular",
+    "usuario": "VICTOR HUGO LIMA DE OLIVEIRA",
+    "situacao": "Ativo",
+    "portaria": "BI NR 148, DE 18/08/2025, DO AGR",
+    "data_inicio": "2025-08-18",
+    "data_fim": null
+   }
+  ],
+  "926013": [],
+  "609265": [],
+  "129994": [],
+  "133470": [
+   {
+    "funcao_id": "Fiscal Titular",
+    "usuario": "MAYCON FERREIRA MENDES",
+    "situacao": "Ativo",
+    "portaria": "BI AGR",
+    "data_inicio": "2021-10-20",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Fiscal Substituto",
+    "usuario": "ROBERTO NASCIMENTO ANDRADE",
+    "situacao": "Ativo",
+    "portaria": "BI AGR",
+    "data_inicio": "2021-10-20",
+    "data_fim": null
+   }
+  ],
+  "1106575": [],
+  "1097331": []
  }
 }

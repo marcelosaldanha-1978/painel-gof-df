@@ -182,9 +182,70 @@ def test_valor_com_casas_decimais_a_mais_que_as_ne_sai_do_teto():
 
 
 def test_empenho_parcial_ou_maior_nao_acusa_o_valor():
-    for ne in (100.0, 400.0, 1000.0, 2500.0):
+    for ne, prova, nota in ((100.0, "NE parcial", 0), (400.0, "NE parcial", 0), (1000.0, "NE", 0), (1200.0, "NE parcial", 1)):
         c = um(montar([reg(empenhos=[{"ug": "160285", "ne": "2026NE000001"}])], tg={"160285000012026NE000001": ne}))
-        assert "valor_conferir" not in c and c["valor_provado"] == "NE"
+        assert "valor_conferir" not in c and c["valor_provado"] == prova and len(c["notas"]) == nota, ne
+
+
+def _ne(*anos):
+    return [{"ug": "160285", "ne": "%dNE%06d" % (a, i)} for i, a in enumerate(anos, 1)]
+
+
+def test_empenhos_de_um_ano_acima_do_valor_global_saem_do_teto_e_de_varios_anos_nao():
+    tg = {"160285000012026NE000001": 900.0, "160285000012026NE000002": 700.0, "160285000012025NE000003": 900.0}
+    c = um(montar([reg(empenhos=_ne(2026, 2026))], tg=tg))
+    assert "as NE de 2026 vinculadas somam R$ 1.600,00 no Tesouro Gerencial, mais que o valor global" in c["valor_conferir"]
+    assert "valor_conferir" not in um(montar([reg(empenhos=[*_ne(2026), {"ug": "160285", "ne": "2025NE000003"}])], tg=tg))
+
+
+def test_valor_a_conferir_fica_quando_a_prova_some_e_sai_quando_o_cadastro_muda_ou_e_confirmado():
+    def x(v=844020000.0):
+        return [reg(valor=v, empenhos=_ne(2026)), reg(2)]
+
+    def c1(r):
+        return next(c for c in agr(r)["contratos"] if c["numero"] == "00001/2026")
+    d1 = montar(x(), tg={"160285000012026NE000001": 844020.0})
+    d2 = montar(x(), tg={}, anterior=d1, hoje=dt.date(2027, 1, 4))  # a NE do exercício saiu do TG
+    d3 = montar(FORA, [linha("00001/2026", valor=844020000.0), linha("00002/2026")], tg={}, anterior=d2, hoje=dt.date(2027, 1, 5))
+    for r in (d1, d2, d3):
+        assert c1(r)["valor_conferir"] == c1(d1)["valor_conferir"] and agr(r)["teto_total"] == 1000.0
+    assert "valor_conferir" not in c1(montar(x(844020.0), tg={}, anterior=d3)) \
+        and "valor_conferir" not in c1(montar(x(), tg={"160285000012026NE000001": 844020000.0}, anterior=d3))
+
+
+def test_dou_igual_nao_apaga_a_prova_das_ne_que_sairam_do_tg():
+    def c(tg, antes, doc=1000.0):
+        x = {"valor_global_teto": 1000.0, "empenhos": _ne(2026), "valor_dou": {"valor": doc, "texto": "DOU", "data": "2026-12-23"}}
+        C.conferir_valor(x := dict(x, **antes), tg, HOJE)
+        return x
+    d1 = c({"160285000012026NE000001": 2500.0}, {})
+    antes = {k: d1[k] for k in ("valor_conferir", "valor_conferir_de")}
+    assert "as NE de 2026" in c({}, antes)["valor_conferir"]
+    assert "valor_conferir" not in c({"160285000012026NE000001": 500.0}, antes)
+
+
+def test_valor_conferido_na_tabela_volta_ao_teto(monkeypatch):
+    tab = dict(C.vig.tabela(), valor_conferido={"160285": {"00001/2026": "contrato assinado"}})
+    monkeypatch.setattr(C.vig, "tabela", lambda: tab)
+    assert agr(montar([reg(empenhos=_ne(2026))], tg={"160285000012026NE000001": 5000.0}))["teto_total"] == 1000.0
+
+
+def test_historico_que_desmente_o_valor_global():
+    h = [termo_h("2027-03-01", tipo="Contrato", valor=45767.36), termo_h("2027-03-01", valor=15835.49)]
+    c = um(montar([reg(valor=15835.49, historico=h)]))
+    assert "caiu de R$ 45.767,36 para R$ 15.835,49 no último termo" in c["valor_conferir"]
+    h = [termo_h("2027-03-01", tipo="Contrato", valor=1300.0), dict(termo_h("2027-03-01", valor=1325.67), acrescimo=1904.29)]
+    assert "acréscimo de R$ 1.904,29, maior que o valor global" in um(montar([reg(valor=1325.67, historico=h)]))["valor_conferir"]
+    h = [termo_h("2027-03-01", tipo="Contrato", valor=1000.0), dict(termo_h("2027-03-01", valor=800.0), acrescimo=None)]
+    assert "valor_conferir" not in um(montar([reg(valor=800.0, historico=h)]))
+
+
+def test_valores_tg_soma_exercicio_e_restos_a_pagar(tmp_path):
+    for p, d in (("encerramento/rp_por_ano.json", {"por_ne": [{"ne": "A", "inscrito": 5}, {"ne": "A", "inscrito": 2}]}),
+                 ("execucao/ultimo.json", {"ne": [{"documento": "B", "valor": 3}]})):
+        (tmp_path / p).parent.mkdir()
+        (tmp_path / p).write_text(json.dumps(d), encoding="utf-8")
+    assert C.valores_tg(tmp_path) == {"A": 7.0, "B": 3.0} and C.valores_tg(tmp_path / "nada") == {}
 
 
 def _item(id_, preco, valor=1000.0, **k):
@@ -210,6 +271,15 @@ def test_preco_so_compara_com_o_mesmo_fornecedor_licitacao_e_repeticao():
 # ---------------------------------------------------------------- sobreposição
 def _agua(id_, inicio, fim, **k):
     return reg(id_, fim=fim, vigencia_inicio=inicio, objeto="SERVICO CONTINUADO DE AGUA E ESGOTO", categoria="Serviços", **k)
+
+
+def test_sobreposicao_conta_o_que_tem_empenho_mais_recente():
+    a = _agua(1, "2017-12-11", "2099-12-31", empenhos=_ne(2024, 2025))
+    b = _agua(2, "2025-11-06", "2030-11-06", empenhos=_ne(2025, 2026))
+    o = agr(montar([a, b]))
+    assert [c["numero"] for c in o["contratos"]] == ["00002/2026"] and "empenho mais recente" in o["a_conferir"][0]["motivo"]
+    a["empenhos"], b["empenhos"] = _ne(2024, 2026), _ne(2025)
+    assert [c["numero"] for c in agr(montar([a, b]))["contratos"]] == ["00001/2026"]
 
 
 def test_servico_continuo_sobreposto_conta_so_o_mais_antigo():
@@ -254,7 +324,31 @@ def test_ficha_sem_resposta_vai_para_a_conferir_e_ativa_continua():
 
 def test_lista_que_encolhe_demais_e_recusada_e_a_carteira_fica():
     r = montar([reg(1)], anterior=_dia1(), hoje=dt.date(2026, 12, 25))
-    assert agr(r)["quantidade"] == 4 and agr(r)["coleta"] == "2026-12-24" and "não foi lida" in r["ressalvas"][0]
+    assert agr(r)["quantidade"] == 4 and agr(r)["coleta"] == "2026-12-24" and "lista incompleta, que foi recusada" in r["ressalvas"][0]
+
+
+def test_encerramento_em_massa_provado_pelas_fichas_e_aceito():
+    fichas = {i: reg(i, situacao="Encerrado") for i in range(1, 9)}
+    o = agr(montar([reg(9)], fichas=fichas, anterior=_dia1(9), hoje=dt.date(2026, 12, 25)))
+    assert o["quantidade"] == 1 and len(o["fora"]) == 8 and o["coleta"] == "2026-12-25"
+
+
+def test_contrato_com_valor_ou_prazo_ilegivel_nao_derruba_a_lista():
+    ruim = reg(1, valor=None, ilegivel="valor")
+    o = agr(montar([ruim, reg(2)], [linha("00002/2026")], anterior=_dia1(2)))
+    assert o["quantidade"] == 1 and o["a_conferir"][0]["valor_global_teto"] == 1000.0
+    assert "valem os dados da leitura anterior" in o["a_conferir"][0]["motivo"]
+    r = montar([ruim, reg(2)], [linha("00002/2026")])
+    assert agr(r)["a_conferir"][0]["motivo"] == "valor ilegível na página pública" and confere(r) == []
+    assert agr(montar([reg(1), reg(2)], anterior=r))["quantidade"] == 2
+
+
+def test_contrato_so_no_compras_vira_aviso(monkeypatch):
+    li = [linha(), linha("00065/2025", "2027-02-10"), linha("00066/2025", "2026-12-01"), linha("00067/2025", contratoExcluido=True)]
+    assert agr(montar([reg()], li))["so_no_compras"] == [{"numero": "00065/2025", "fim": "2027-02-10"}]
+    tab = dict(C.vig.tabela(), fora_conferido={"160285": {"00065/2025": "ficha Inativo"}})
+    monkeypatch.setattr(C.vig, "tabela", lambda: tab)
+    assert agr(montar([reg()], li))["so_no_compras"] == []
 
 
 # ---------------------------------------------------------------- contrato novo
@@ -330,6 +424,56 @@ def test_reserva_nao_traz_excluido_vencido_receita_outra_ug_nem_antigo():
 def test_reserva_nao_usa_o_prazo_de_outro_fornecedor_com_o_mesmo_numero():
     r = montar(FORA, [linha(fim="2029-01-01", ni="11111111000111", dataHoraInclusao="2025-01-01T00:00:00")], anterior=montar([reg(1)]))
     assert um(r)["vigencia_fim"] == "2027-03-01" and um(r)["notas"] == []
+
+
+def test_contrato_que_entrou_pelo_compras_nao_some_quando_a_pagina_volta_sem_ele():
+    novo = linha("00008/2026", "2027-06-01")
+    d1 = montar(FORA, [linha(), novo], anterior=montar([reg(1)]))
+    assert agr(d1)["quantidade"] == 2
+    d2 = montar([reg(1)], [linha(), novo], anterior=d1)
+    assert "não localizado na página pública" in agr(d2)["a_conferir"][0]["motivo"] and agr(d2)["so_no_compras"] == []
+    d3 = montar([reg(1), reg(8, fim="2027-06-01")], anterior=d2)
+    assert agr(d3)["quantidade"] == 2 and agr(d3)["a_conferir"] == []
+
+
+def test_reserva_traz_contrato_novo_com_numero_repetido_de_outro_fornecedor():
+    r = montar(FORA, [linha(), linha(ni="11111111000111", fim="2028-01-01")], anterior=montar([reg(1)]))
+    assert agr(r)["quantidade"] == 2
+
+
+def test_omds_so_com_contratos_a_conferir_nao_vira_indisponivel():
+    o = agr(montar(FORA, FORA, anterior=montar([reg(1, fim="2026-12-01")])))
+    assert not o["indisponivel"] and len(o["a_conferir"]) == 1
+
+
+def test_trava_do_pncp_e_relida_mesmo_longe_do_vencimento():
+    x = [reg(fim="2028-01-05", controle_pncp=CTL)]
+    d1 = montar(FORA, [linha(fim="2028-01-05")], anterior=montar(x))
+    agr(d1)["contratos"][0]["trava"] = {"fonte": "PNCP", "texto": "termo de rescisão"}
+    assert agr(montar(x, termos={CTL: []}, anterior=d1))["quantidade"] == 1
+
+
+def test_data_da_coleta_e_a_mais_antiga_entre_as_omds():
+    d = montar([reg(1)])
+    d["por_omds"][0].update(contratos=agr(d)["contratos"], coleta="2026-12-20")
+
+    def lista(ug):
+        if ug == "160336":
+            raise RuntimeError("fora")
+        return [reg(1)] if ug == "160285" else []
+    f = C.Fontes(lista=lista, ficha=None, compras=lambda a, b, h: [], pncp=lambda: C.Pncp(termos=lambda c: [], origem=None))
+    assert C.montar(HOJE, d, f, guardado=VAZIO)["data_coleta"] == "2026-12-20"
+
+
+def test_copia_de_reserva_vale_dois_dias(tmp_path, monkeypatch):
+    s, vistos = tmp_path / "c.json", []
+    monkeypatch.setattr(C, "montar", lambda *a, **k: vistos.append(k["reserva"]) or {"lidas": 1, "data_coleta": "", "por_omds": [], "ressalvas": []})
+    for dia_, ok in (("2026-12-22", True), ("2026-12-21", False)):
+        (tmp_path / "r.json").write_text(json.dumps({"versao": 1, "lido_em": dia_, "contratos": {}}), encoding="utf-8")
+        monkeypatch.setattr(C.cfg, "carregar", lambda: {"contratos_reserva": str(tmp_path / "r.json"), "blocos": {"contratos": True}})
+        monkeypatch.setattr(C.cfg, "bloco_ligado", lambda b: True)
+        C.main(["--saida", str(s), "--hoje", "2026-12-24"])
+        assert (vistos.pop() is not None) == ok
 
 
 def test_tudo_fora_mantem_a_carteira_com_os_dias_recontados_e_a_data_antiga():
@@ -434,6 +578,21 @@ def test_sem_favorecido_nada_de_pessoa_nem_de_fornecedor(sem_favorecido):
     s = json.dumps(r, ensure_ascii=False)
     assert "EMPRESA FICTICIA" not in s and "PESSOA FICTICIA" not in s and "0001-" not in s and "Fulano" not in s
     assert confere(r) == []
+
+
+def test_cpf_valido_com_separador_estranho_nao_passa_e_nao_derruba_o_portao():
+    for x in ("529.982.247 - 25", "529-982-247-25", "529.982.247-25"):
+        r = montar([reg(1, objeto="SERVICO DE " + x, garantias=[{"tipo": x, "fim": "2027-01-01", "valor": 1.0}])])
+        assert not cfg.tem_cpf_inteiro(json.dumps(r)) and "982.247" in um(r)["objeto"], x
+
+
+def test_recalculo_acusa_dias_e_cpf_em_a_conferir():
+    r = montar([reg(1), reg(2, fim="2026-12-20")])
+    agr(r)["contratos"][0]["dias_para_vencer"] += 1
+    assert any("dias para vencer" in f for f in confere(r))
+    r = montar([reg(1), reg(2, fim="2026-12-20")])
+    agr(r)["a_conferir"][0]["objeto"] = "SERVICO DE 529.982.247-25"
+    assert any("CPF" in f for f in confere(r))
 
 
 def test_recalculo_acusa_vencido_repetido_e_teto_com_valor_a_conferir():

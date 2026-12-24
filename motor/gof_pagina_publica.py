@@ -29,6 +29,7 @@ AGENTE = "Mozilla/5.0 (compatible; leitor-de-dados-publicos)"
 LOTE = 100
 LIMITE = 60       # segundos por resposta
 TENTATIVAS = 3
+ILEGIVEIS_MAXIMO = 0.1
 CAMPOS = ("Unidade da Prestação do Serviço", "Unidade Gestora Origem do Contrato", "Receita / Despesa", "Número Contrato",
           "PNCP", "Número da Compra", "Modalidade da Compra", "Amparo Legal", "Tipo", "Categoria", "Fornecedor", "Objeto",
           "Vig. Início", "Vig. Fim", "Situação", "Valor Global", "Histórico", "Empenhos", "Garantias", "Itens", "Responsáveis")
@@ -118,9 +119,9 @@ def data(v):
 
 
 def dinheiro(v):
-    """'R$ 1.234,56' ou '1234.56' -> 1234.56; ilegível -> None (nulo não é zero)."""
+    """'R$ 1.234,56' ou '1234.56' -> 1234.56; ilegível ou ambíguo ('844.020') -> None (nulo não é zero)."""
     v = limpo(v).replace("R$", "").strip()
-    if not re.fullmatch(r"-?[\d.,]+", v):
+    if not re.fullmatch(r"-?[\d.,]+", v) or re.fullmatch(r"-?\d{1,3}(\.\d{3})+", v):
         return None
     return round(cap.num(v) if "," in v else float(v), 2)
 
@@ -131,13 +132,20 @@ def decimal(v):
     return float(v) if re.fullmatch(r"\d+(\.\d+)?", v) else None
 
 
+def acrescimo(texto):
+    """'... O ACRÉSCIMO NO VALOR DE R$ 1.904,29 (...)' -> 1904.29. Só o número sai do texto livre do termo."""
+    m = re.search(r"ACR[ÉE]SCIMO\s+(?:NO|DO|DE)\s+(?:VALOR\s+)?(?:DE\s+)?R\$\s*([\d.]+,\d{2})", str(texto or "").upper())
+    return dinheiro(m.group(1)) if m else None
+
+
 def _ug(v):
     m = re.match(r"\d{6}\b", v)
     return m.group(0) if m else ""
 
 
 def registro(id_, cel):
-    """Células por rótulo -> contrato no formato que a rotina usa. Prazo, situação e valor são obrigatórios."""
+    """Células por rótulo -> contrato no formato que a rotina usa. Número, situação e UG são obrigatórios; prazo ou valor
+    ilegível marca só este contrato (`ilegivel`), para não derrubar a lista inteira."""
     t = {k: _texto(cel[k]) for k in CAMPOS if k in cel}
     doc, _, nome = t["Fornecedor"].partition(" - ")
     m = re.search(r"/contratos/(\d{14})/(\d{4})/(\d+)", str((cel.get("PNCP") or {}).get("link") or ""))
@@ -151,15 +159,15 @@ def registro(id_, cel):
          "controle_pncp": "%s-2-%06d/%s" % (m.group(1), int(m.group(3)), m.group(2)) if m else None,
          "historico": [{"tipo": h.get("Tipo"), "numero": h.get("Número"), "data_assinatura": data(h.get("Data Assinatura")),
                         "vigencia_inicio": data(h.get("Data Início")), "vigencia_fim": data(h.get("Data Fim")),
-                        "valor_global": dinheiro(h.get("Vlr. Global"))} for h in _sub(cel["Histórico"])],
+                        "valor_global": dinheiro(h.get("Vlr. Global")), "acrescimo": acrescimo(h.get("Observação"))} for h in _sub(cel["Histórico"])],
          "garantias": [{"tipo": g.get("Tipo"), "fim": data(g.get("Vencimento")), "valor": dinheiro(g.get("Valor"))}
                        for g in _sub(cel["Garantias"])],
          "empenhos": [{"ug": e.get("UG"), "ne": e.get("Número")} for e in _sub(cel["Empenhos"])],
          "itens": [{"item": i.get("Item"), "unitario": decimal(i.get("Valor Unitário"))} for i in _sub(cel["Itens"])],
          "responsaveis": [{"funcao_id": x.get("Tipo"), "usuario": x.get("Nome")} for x in _sub(cel["Responsáveis"])]}
-    if not r["numero"] or not r["situacao"] or not r["ug"] or r["valor_global"] is None \
-            or not (r["vigencia_fim"] or r["indeterminado"]):
-        raise ValueError("contrato %s sem número, situação, prazo ou valor legível" % id_)
+    if not r["numero"] or not r["situacao"] or not r["ug"]:
+        raise ValueError("contrato %s sem número, situação ou UG legível" % id_)
+    r["ilegivel"] = " e ".join(["valor"] * (r["valor_global"] is None) + ["prazo"] * (not (r["vigencia_fim"] or r["indeterminado"])))
     return r
 
 
@@ -226,6 +234,9 @@ class Transparencia:
                 raise ValueError("Transparência informou %d contrato(s) e entregou %d" % (total, inicio))
         if len(out) != total:
             raise ValueError("Transparência informou %d contrato(s) e entregou %d" % (total, len(out)))
+        ruins = sum(bool(r["ilegivel"]) for r in out.values())
+        if ruins > max(2, ILEGIVEIS_MAXIMO * total):  # não é um cadastro ruim: a página mudou
+            raise ValueError("%d de %d contratos sem prazo ou valor legível" % (ruins, total))
         return list(out.values())
 
     def ficha(self, id_):

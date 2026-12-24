@@ -22,6 +22,7 @@ from pathlib import Path
 import gof_http as cap
 
 VALIDADE = 5  # dias: cobre fim de semana com feriado encostado; mais velho que isso = não lido
+DIAS_AVISO = 60  # extrato sem contrato na lista, ou sem número legível, deixa de ser avisado depois disso
 ATOS = {"contrato": "contrato", "aditivo": "termo aditivo", "apostilamento": "apostila", "rescisao": "rescisão"}
 RE_NUM = re.compile(r"\d{1,6}/\d{4}")
 ESTADOS = ("lido", "nao_lido", "sem_edicao")
@@ -75,6 +76,14 @@ def ler(origem, hoje):
         edicoes = {_data(e["data"]): e["estado"] for e in d["edicoes"]}
         if not edicoes or None in edicoes or any(e not in ESTADOS for e in edicoes.values()):
             raise ValueError("edições fora do formato")
+        # a leitura pode ter parado sem o arquivo dizer: dia útil depois da última edição informada também é «não lido»
+        ultima = dt.date.fromisoformat(max(edicoes))
+        if (hoje - ultima).days > VALIDADE:
+            raise ValueError("última edição informada é de %s" % ultima)
+        for i in range(1, (hoje - ultima).days):
+            d_i = ultima + dt.timedelta(days=i)
+            if d_i.weekday() < 5:
+                edicoes[d_i.isoformat()] = "nao_lido"
         lidas = sorted(k for k, e in edicoes.items() if e == "lido")
         return {"estado": "lido" if lidas else "nao_lido", "de": min(edicoes), "ate": max(edicoes),
                 "ultima_lida": lidas[-1] if lidas else None,
@@ -110,7 +119,7 @@ def conferir(ug, contratos, fora, dou, hoje):
     for x in sorted(dou["extratos"], key=lambda x: x["data"]):
         if x["ug"] == str(ug):
             por.setdefault(x["numero"], []).append(x)
-    vistos = set()
+    vistos, numeros = set(), [c["numero"] for c in contratos]
     for c in contratos:
         xs = por.get(c["numero"], [])
         vistos.add(c["numero"])
@@ -119,9 +128,12 @@ def conferir(ug, contratos, fora, dou, hoje):
         c.pop("valor_dou", None)
         if not xs:
             continue
+        if numeros.count(c["numero"]) > 1:  # o extrato só traz o número: não dá para saber de qual dos contratos ele é
+            c["dou"] = {"texto": "%s; há mais de um contrato com este número" % _rotulo(xs[-1]).capitalize(), "conferir": True}
+            continue
         x = next((x for x in reversed(xs) if x["valor"] is not None), None)
         if x and x["data"] >= (c.get("ultimo_termo") or ""):  # extrato do último termo: tem de repetir o valor do cadastro
-            c["valor_dou"] = {"valor": round(float(x["valor"]), 2), "texto": "DOU de %s%s" % (
+            c["valor_dou"] = {"valor": round(float(x["valor"]), 2), "data": x["data"], "texto": "DOU de %s%s" % (
                 _br(x["data"]), ", p. %s" % x["pagina"] if x["pagina"] else "")}
         resc = next((x for x in xs if x["ato"] == "rescisao"), None)
         com_fim = [x for x in xs if x["fim"]]
@@ -138,9 +150,10 @@ def conferir(ug, contratos, fora, dou, hoje):
         else:
             c["dou"] = {"texto": "Publicado: %s, sem fim de vigência no extrato" % _rotulo(xs[-1]), "conferir": False}
     vistos |= {f["numero"] for f in fora}
+    corte = (hoje - dt.timedelta(days=DIAS_AVISO)).isoformat()
     avisos = [{"numero": n, "texto": _rotulo(xs[-1])} for n, xs in sorted(por.items())
-              if n not in vistos and (xs[-1]["fim"] or "9999") >= hoje.isoformat()]  # vencido e fora da lista: já encerrado
+              if n not in vistos and xs[-1]["data"] >= corte and (xs[-1]["fim"] or "9999") >= hoje.isoformat()]  # vencido e fora da lista: já encerrado
     avisos += [{"numero": "extrato sem número legível", "texto": "DOU de %s%s" % (_br(x["data"]), ", p. %s" % x["pagina"]
                                                                               if x["pagina"] else "")}
-               for x in dou.get("a_ler") or [] if x["ug"] == str(ug)]
+               for x in dou.get("a_ler") or [] if x["ug"] == str(ug) and x["data"] >= corte]
     return contratos, avisos

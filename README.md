@@ -125,8 +125,9 @@ Escolha a unidade e abra **Ver os contratos**. A lista segue a ordem de vencimen
 
 A fonte principal é a [página pública de Transparência do Contratos.gov.br](https://contratos.comprasnet.gov.br/transparencia/contratos), aberta a qualquer cidadão, sem login. Cada contrato é conferido nos dados abertos do Compras.gov.br e, perto do vencimento, nos termos do Portal Nacional de Contratações Públicas (PNCP). Se a página pública não responder, essas duas fontes sustentam a lista, com aviso e com a data da última leitura.
 
-- **A conferir, fora das contagens:** prazo vencido com situação ainda «Ativo», prazo indeterminado, rescisão publicada e serviço contínuo do mesmo fornecedor com período sobreposto ao de contrato anterior.
-- **Valor a conferir, fora do total:** o valor do cadastro diverge do extrato do Diário Oficial da União (DOU), das notas de empenho do Tesouro Gerencial ou do preço do mesmo item nos demais contratos da licitação. O contrato continua na lista, com o valor divergente à vista.
+- **A conferir, fora das contagens:** prazo vencido com situação ainda «Ativo», prazo indeterminado, rescisão publicada e serviço contínuo do mesmo fornecedor com período sobreposto ao de outro contrato e cadastro com prazo ou valor ilegível.
+- **Valor a conferir, fora do total:** o valor do cadastro é desmentido pelo extrato do Diário Oficial da União (DOU), pelas notas de empenho do Tesouro Gerencial, pelo preço do mesmo item nos demais contratos da licitação ou pelo próprio histórico de termos. Quando a leitura do DOU não está disponível, a página diz «não lido». O contrato continua na lista, com o valor divergente à vista.
+- **Garantias:** as que ainda valem, com valor e vencimento, e aviso nos 90 dias finais.
 - **Gestor e fiscais:** nome e função, com a data da leitura, que pode ser anterior à dos contratos.
 
 <p align="center"><picture>

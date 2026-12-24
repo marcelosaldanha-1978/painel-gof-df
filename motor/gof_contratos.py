@@ -20,11 +20,13 @@ Regras:
     indeterminado e o de rescisão registrada no PNCP ou no DOU. Quem deixa a lista pública tem a ficha lida: encerrado sai
     com a situação da ficha; sem resposta, vai para «a conferir»;
   - vale a Transparência; prazo MAIOR em outra fonte vira «prazo a conferir»; menor no Compras (que atrasa) vira nota;
-  - valor que diverge do extrato do DOU ou, em casas decimais exatas, das NE do Tesouro Gerencial ou do preço do item nos
-    outros contratos da mesma licitação vira «valor a conferir» e sai do teto: Transparência, PNCP e Compras repetem o mesmo
-    cadastro e não servem de prova entre si;
-  - dois serviços contínuos do mesmo fornecedor com períodos sobrepostos: só o mais antigo conta; o outro vai para «a
-    conferir» até alguém registrar a conferência em `sobreposicao_conferida` de config/contratos_natureza.json;
+  - valor desmentido pelo extrato do DOU, pelas NE do Tesouro Gerencial, pelo preço do item nos outros contratos da mesma
+    licitação ou pelo próprio histórico vira «valor a conferir» e sai do teto: Transparência, PNCP e Compras repetem o mesmo
+    cadastro e não servem de prova entre si. Volta com `valor_conferido` em config/contratos_natureza.json;
+  - dois serviços contínuos do mesmo fornecedor com períodos sobrepostos: conta o que tem empenho mais recente (no empate, o
+    mais antigo); o outro vai para «a conferir» até a conferência em `sobreposicao_conferida` da mesma tabela;
+  - contrato com valor ou prazo ilegível na página fica em «a conferir» com a última leitura boa;
+  - contrato em vigor no Compras e ausente da lista pública vira aviso, sem contar (`so_no_compras`);
   - a página pública mistura designações antigas e atuais de gestor e fiscal: nome que só ela traz sai com essa ressalva;
   - fornecedor e CNPJ só com o favorecido liberado no config (na DF, liberado; CPF de pessoa física mascarado); sem a
     liberação, CPF/CNPJ no texto do objeto é apagado e, se o contratado for pessoa física, o objeto inteiro é omitido.
@@ -257,6 +259,11 @@ def mesmo_documento(a, b):
     return re.sub(r"\D", "", cfg.mascarar_cpf(documento(a))) == re.sub(r"\D", "", cfg.mascarar_cpf(documento(b)))
 
 
+def chave(numero, doc):
+    """Número e fornecedor (documento já mascarado): identifica o contrato entre fontes que não têm o mesmo id."""
+    return str(numero), re.sub(r"\D", "", cfg.mascarar_cpf(documento(doc)))
+
+
 def dia(v):
     try:
         return dt.date.fromisoformat(str(v or "")[:10])
@@ -320,12 +327,16 @@ def montar_registro(r, o, hoje, ctx, antes, artigo):
                       if re.fullmatch(r"\d{6}", str(e.get("ug"))) and re.fullmatch(r"\d{4}NE\d{6}", str(e.get("ne")))],
          "garantias": [g for g in r["garantias"] if g.get("fim")], "artigo": artigo}
     c["fornecedor"], c["documento"] = fornecedor(r, pessoais["cpf"])
-    for k in ("trava", "valor_dou"):  # do DOU e do PNCP: valem até a próxima leitura da mesma fonte
+    # do DOU e do PNCP: valem até a próxima leitura da mesma fonte; valor a conferir: até o cadastro mudar ou ser confirmado
+    for k in ("trava", "valor_dou", "valor_conferir", "valor_conferir_de"):
         if (antes or {}).get(k):
             c[k] = antes[k]
     if n in ((ctx["tab"].get("sobreposicao_conferida") or {}).get(ug) or {}):
         c["sobreposicao_ok"] = True
+    if n in ((ctx["tab"].get("valor_conferido") or {}).get(ug) or {}):
+        c["valor_ok"] = True
     hist = r["historico"]
+    c["indicios_valor"] = indicios_do_historico(hist, r["valor_global"])
     c["ultimo_termo"] = max((h["data_assinatura"] for h in hist if h.get("data_assinatura")), default=None)
     orig = next((h for h in hist if h["tipo"] == r["tipo"] and h["numero"] == n), None)
     api = dict(r, objeto=objeto, amparo_legal=str(r.get("amparo_legal") or "") + artigo,
@@ -491,25 +502,60 @@ def valores_tg(raiz=None):
     return out
 
 
-def conferir_valor(c, tg):
-    """Valor do cadastro contra fontes que não o copiam: o extrato do DOU e as NE do Tesouro Gerencial. O caso que motivou
-    a regra (24/12/2026): R$ 844.020.000,00 no cadastro e no PNCP, R$ 844.020,00 no DOU e na NE. Divergiu -> «valor a
-    conferir», fora do teto. A NE pode ser parcial: só acusa diferença de casas decimais exatas, e NE de 10% do valor, que é
-    empenho parcial comum, não acusa."""
-    c.pop("valor_conferir", None)
-    v, provas = c["valor_global_teto"], []
+def indicios_do_historico(hist, valor):
+    """Valor global que o próprio histórico desmente. Casos que motivaram (24/12/2026, AGSP): aditivo de acréscimo gravado com
+    o valor do acréscimo no lugar do global, e global menor que o acréscimo declarado no termo."""
+    termos = [h for h in hist if h.get("valor_global")]
+    out = []
+    if len(termos) > 1 and termos[-1]["valor_global"] < 0.5 * termos[-2]["valor_global"]:
+        out.append("no histórico, o valor global caiu de R$ %s para R$ %s no último termo" % (
+            reais(termos[-2]["valor_global"]), reais(termos[-1]["valor_global"])))
+    maior = max((h.get("acrescimo") or 0 for h in hist), default=0)
+    if valor is not None and maior > valor:
+        out.append("um aditivo declara acréscimo de R$ %s, maior que o valor global" % reais(maior))
+    return out
+
+
+def conferir_valor(c, tg, hoje):
+    """Valor do cadastro contra o que não o copia: extrato do DOU, NE do Tesouro Gerencial, preço do item e histórico. O caso que
+    motivou a regra (24/12/2026): R$ 844.020.000,00 no cadastro e no PNCP, R$ 844.020,00 no DOU e na NE. Divergiu -> «valor a
+    conferir», fora do teto, e assim fica se a prova faltar no dia seguinte (a NE sai do TG na virada do exercício): só sai
+    quando o cadastro muda, quando o DOU ou a NE repete o valor (o DOU só com as NE à vista, se a prova veio delas), ou com
+    registro em `valor_conferido` da tabela de naturezas.
+
+    A NE pode ser parcial, e NE de 10% do valor é comum: acusa casas decimais exatas a partir de 100 vezes, ou empenhos de um
+    só ano que passem do valor global em mais de um quarto. Diferença menor para cima vira nota."""
+    v, provas = c["valor_global_teto"], list(c.get("indicios_valor") or [])
+    antes, de = c.pop("valor_conferir", None), c.pop("valor_conferir_de", None)
     d = c.get("valor_dou")
+    if d and (c.get("ultimo_termo") or "") > (d.get("data") or ""):
+        d = None  # termo posterior ao extrato pode ter mudado o valor
     if d and abs(d["valor"] - v) > 0.01:
-        provas.append("%s traz R$ %s" % (d["texto"][0].upper() + d["texto"][1:], reais(d["valor"])))
-    nes = [tg[k] for e in c.get("empenhos") or [] for k in ["%s00001%s" % (e["ug"], e["ne"])] if k in tg]
-    c["valor_provado"] = "DOU" if d else ("NE" if sum(nes) > 0 else None)
-    soma = sum(nes)
+        provas.insert(0, "%s traz R$ %s" % (d["texto"][0].upper() + d["texto"][1:], reais(d["valor"])))
+    por_ano = {}
+    for e in c.get("empenhos") or []:
+        x = tg.get("%s00001%s" % (e["ug"], e["ne"])) or 0
+        if x > 0:
+            por_ano.setdefault(e["ne"][:4], []).append(x)
+    nes = [x for xs in por_ano.values() for x in xs]
+    soma, igual = sum(nes), any(abs(x - v) <= 0.01 for x in [sum(nes), *nes, *map(sum, por_ano.values())] if x)
+    c["valor_provado"] = "DOU" if d and abs(d["valor"] - v) <= 0.01 else "NE" if igual else "NE parcial" if nes else None
+    ano, maior = max(((a, sum(xs)) for a, xs in por_ano.items()), key=lambda z: z[1], default=(None, 0))
     if soma > 0 and any(abs(v / soma / z - 1) < 0.001 for z in (100, 1000, 10000, 0.1, 0.01, 0.001)):
         provas.append("as NE vinculadas somam R$ %s no Tesouro Gerencial" % reais(soma))
-    if c.get("preco_fora"):
-        provas.append(c["preco_fora"])
+    elif maior > 1.25 * v:
+        provas.append("as NE de %s vinculadas somam R$ %s no Tesouro Gerencial, mais que o valor global" % (ano, reais(maior)))
+    elif maior > 1.02 * v:
+        c["notas"] = [x for x in c.get("notas") or [] if not x.startswith("As NE de ")] + [
+            "As NE de %s vinculadas somam R$ %s, acima do valor global." % (ano, reais(maior))]
+    if c.get("valor_ok"):
+        return
     if provas:
         c["valor_conferir"] = "Valor a conferir, fora do teto: o cadastro traz R$ %s; %s." % (reais(v), "; ".join(provas))
+        c["valor_conferir_de"] = v
+    # o DOU igual não apaga prova que veio das NE enquanto elas não forem relidas: o extrato nasce do mesmo cadastro
+    elif antes and de == v and not (igual or (c["valor_provado"] == "DOU" and (nes or "as NE" not in antes))):
+        c["valor_conferir"], c["valor_conferir_de"] = antes, v
 
 
 def recontar_contrato(c, hoje):
@@ -522,14 +568,26 @@ def recontar_contrato(c, hoje):
     return c
 
 
-def sobreposto(c, outros):
-    """Contrato mais antigo, do mesmo fornecedor e também de serviço contínuo, ainda em vigor quando este começou: pode ser o
-    que este substituiu, e somar os dois contaria o mesmo serviço duas vezes (água e esgoto do AGSP, 24/12/2026)."""
+def ano_ne(c):
+    return max((e["ne"][:4] for e in c.get("empenhos") or []), default="")
+
+
+def sobrepostos(vigentes):
+    """Dois serviços contínuos do mesmo fornecedor com períodos em comum: um pode ter substituído o outro, e somar os dois contaria
+    o mesmo serviço duas vezes (água e esgoto do AGSP, 24/12/2026). Conta o que tem o empenho de ano mais recente; no empate, o
+    mais antigo. -> [(o que sai, o que fica)]"""
     def corrente(x):
         return str((x.get("vigencia") or {}).get("natureza") or "").startswith(("serviço contínuo", "serviço público em monopólio"))
-    ini = c.get("vigencia_inicio") or ""
-    return next((x for x in outros if corrente(c) and corrente(x) and x.get("documento") == c["documento"]
-                 and (x.get("vigencia_inicio") or "") < ini < (x.get("vigencia_fim") or "")), None)
+    cs = sorted((c for c in vigentes if corrente(c) and c.get("documento") and not c.get("sobreposicao_ok")),
+                key=lambda c: c.get("vigencia_inicio") or "")
+    saem = {}
+    for i, a in enumerate(cs):
+        for b in cs[i + 1:]:
+            if a["documento"] == b["documento"] and (b.get("vigencia_inicio") or "") < (a.get("vigencia_fim") or "") \
+                    and id(a) not in saem and id(b) not in saem:
+                sai, fica = (a, b) if ano_ne(b) > ano_ne(a) else (b, a)
+                saem[id(sai)] = sai, fica
+    return list(saem.values())
 
 
 def precos_fora(regs):
@@ -567,22 +625,21 @@ def fechar(ident, contratos, fora, hoje, pessoais, dou=None, tg=None):
         recontar_contrato(c, hoje)
         c.pop("motivo", None)
         if dou is not False:
-            conferir_valor(c, tg or {})
+            conferir_valor(c, tg or {}, hoje)
         if c.get("trava"):
             c["motivo"] = c["trava"]["texto"]
-        elif c.get("saiu"):
-            c["motivo"] = c["saiu"]
+        elif c.get("saiu") or c.get("ilegivel"):
+            c["motivo"] = c.get("saiu") or c["ilegivel"]
         elif c["dias_para_vencer"] is None:
             c["motivo"] = "prazo indeterminado no cadastro (só admitido em serviço público em monopólio)"
         elif c["dias_para_vencer"] < 0:
             c["motivo"] = ("prazo vencido em %s e situação ainda «Ativo», sem prorrogação localizada" if c.get("situacao_api")
                            else "prazo vencido em %s, sem prorrogação nem encerramento localizados") % br(c["vigencia_fim"])
         (a_conferir if c.get("motivo") else vigentes).append(c)
-    for c in [c for c in vigentes if c.get("documento") and not c.get("sobreposicao_ok")]:
-        antes = sobreposto(c, vigentes)
-        if antes:
-            c["motivo"] = ("possível sobreposição com o contrato %s, do mesmo fornecedor: os dois constam «Ativo» para serviço "
-                           "contínuo; só o mais antigo entra nas contagens" % antes["numero"])
+    for c, fica in sobrepostos(vigentes):
+        c["motivo"] = ("possível sobreposição com o contrato %s, do mesmo fornecedor: os dois constam «Ativo» para serviço contínuo; "
+                       "só %s entra nas contagens" % (fica["numero"], "o que tem empenho mais recente" if ano_ne(fica) > ano_ne(c)
+                                                      else "o mais antigo"))
     a_conferir += [c for c in vigentes if c.get("motivo")]
     vigentes = [c for c in vigentes if not c.get("motivo")]
     for c in vigentes + a_conferir:
@@ -640,19 +697,29 @@ class Fontes:
 # ---------------------------------------------------------------- carteira de cada OMDS
 def saidos(o, regs, antes, fontes, hoje):
     """Quem estava na carteira e não está mais na lista pública. -> (registros ainda ativos, sem resposta, encerrados)."""
-    na_lista = {r["id"] for r in regs}
+    na_lista, pares = {r["id"] for r in regs}, {chave(r["numero"], fornecedor(r, "mascarado")[1]) for r in regs}
     ids = {c["id_api"]: c for c in antes if c.get("id_api") and c["id_api"] not in na_lista}
-    if ids and len(ids) > SAIDOS_MAXIMO * len([c for c in antes if c.get("id_api")]):
-        raise ValueError("lista pública sem %d dos %d contratos da leitura anterior" % (len(ids), len(antes)))
 
     def um(id_):
         try:
             return fontes.ficha(id_)
         except ERROS:
             return None
-    with ThreadPoolExecutor(3) as ex:
-        fichas = dict(zip(ids, ex.map(um, ids), strict=True))
+
+    def ler(quais):
+        with ThreadPoolExecutor(3) as ex:
+            return dict(zip(quais, ex.map(um, quais), strict=True))
+    # lista que encolheu demais só vale se as fichas explicarem as saídas; amostra primeiro, para não esperar por um site fora do ar
+    muitos, ordem = len(ids) > SAIDOS_MAXIMO * len([c for c in antes if c.get("id_api")]), list(ids)
+    fichas = ler(ordem[:6])
+    if not (muitos and not any(fichas.values())):
+        fichas.update(ler(ordem[6:]))
+    if muitos and sum(fichas.get(i) is None for i in ordem) > SAIDOS_MAXIMO * len(ordem):
+        raise ValueError("lista pública sem %d dos %d contratos da leitura anterior, e as fichas não explicam" % (len(ids), len(antes)))
     ativos, mudos, fora = [], [], []
+    for c in antes:  # entrou pelo Compras, sem o id do cadastro: tem de aparecer na lista, com o mesmo número e fornecedor
+        if not c.get("id_api") and chave(c["numero"], c.get("documento")) not in pares:
+            mudos.append(dict(c, saiu="lido no Compras.gov.br e não localizado na página pública"))
     for id_, c in ids.items():
         f = fichas[id_]
         if f is None:
@@ -667,12 +734,38 @@ def saidos(o, regs, antes, fontes, hoje):
     return ativos, mudos, fora
 
 
-def termos_de(contratos, pncp, hoje, janela, extra=()):
-    """Termos do PNCP de quem venceu, está para vencer ou divergiu -> {posição: termos}."""
+def sem_leitura(r, antes, o, hoje, ctx, artigo):
+    """Contrato com valor ou prazo ilegível na página: fica em «a conferir», com a última leitura boa quando ela existe."""
+    if antes:
+        return dict(antes, situacao_api=r["situacao"], notas=[], marcas=[], ilegivel="%s ilegível na página pública; valem os dados "
+                    "da leitura anterior" % r["ilegivel"])
+    c = montar_registro(dict(r, valor_global=r["valor_global"] or 0.0), o, hoje, ctx, None, artigo)
+    c["ilegivel"] = "%s ilegível na página pública" % r["ilegivel"]
+    por_gestores(c, r, ctx, hoje)
+    return c
+
+
+def so_no_compras(entrada, compras, tab, hoje):
+    """Contratos em vigor pelo Compras.gov.br que a lista pública não traz: ela só mostra os ativos, e a baixa pode não ter
+    chegado ao Compras. Aviso, sem contar. Baixa já conferida na ficha: `fora_conferido` da tabela de naturezas."""
+    nossos = {chave(c["numero"], c.get("documento")) for c in entrada["contratos"] + entrada["a_conferir"]}
+    baixados = {x["numero"] for x in entrada["fora"]} | set((tab.get("fora_conferido") or {}).get(str(entrada["ug"])) or {})
+    out = []
+    for n, xs in sorted(por_numero(compras, entrada["ug"]).items()):
+        for x in {chave(n, y.get("niFornecedor")): y for y in xs if not y.get("contratoExcluido")}.values():
+            fim = str(x.get("dataVigenciaFinal") or "")[:10]
+            if dia(fim) and fim >= hoje.isoformat() and n not in baixados \
+                    and chave(n, x.get("niFornecedor")) not in nossos and (n, "") not in nossos:
+                out.append({"numero": n, "fim": fim})
+    return out
+
+
+def termos_de(contratos, pncp, hoje, janela):
+    """Termos do PNCP de quem venceu, está para vencer ou tem rescisão guardada de lá -> {posição: termos}."""
     limite = (hoje + dt.timedelta(days=janela)).isoformat()
     return pncp.varios(pncp.termos, {i: (c["controle_pncp"],) for i, c in enumerate(contratos)
                                      if _controle(c.get("controle_pncp"), 2) and c.get("vigencia_fim")
-                                     and (c["vigencia_fim"] <= limite or i in extra)})
+                                     and (c["vigencia_fim"] <= limite or (c.get("trava") or {}).get("fonte") == "PNCP")})
 
 
 def pela_transparencia(o, regs, anterior, compras, fontes, ctx, hoje):
@@ -682,6 +775,11 @@ def pela_transparencia(o, regs, anterior, compras, fontes, ctx, hoje):
     ativos, mudos, fora = saidos(o, regs, antes, fontes, hoje)
     regs = regs + ativos
     por_id = {c["id_api"]: c for c in antes if c.get("id_api")}
+    sem_id = {chave(c["numero"], c.get("documento")): c for c in antes if not c.get("id_api")}
+    for r in regs:  # o mesmo contrato, que tinha entrado pelo Compras
+        x = sem_id.get(chave(r["numero"], fornecedor(r, "mascarado")[1]))
+        if x and r["id"] not in por_id:
+            por_id[r["id"]] = x
     guardado, pncp = ctx["guardado"]["contratos"], fontes.pncp()
     artigos = {r["id"]: (guardado.get(str(r["id"])) or {}).get("artigo") or (por_id.get(r["id"]) or {}).get("artigo") or ""
                for r in regs}
@@ -691,13 +789,16 @@ def pela_transparencia(o, regs, anterior, compras, fontes, ctx, hoje):
         artigos[id_] = artigo_do_amparo(amparo)
     contratos, fora_do_preco = [], precos_fora(regs)
     for r in regs:
+        if r.get("ilegivel"):
+            contratos.append(sem_leitura(r, por_id.get(r["id"]), o, hoje, ctx, artigos[r["id"]]))
+            continue
         c = montar_registro(r, o, hoje, ctx, por_id.get(r["id"]), artigos[r["id"]])
         c["entrou_em"] = (por_id.get(r["id"]) or {}).get("entrou_em") or (
             hoje.isoformat() if anterior and r["id"] not in por_id else None)
         if recente(c, hoje):
             c["marcas"].append(["novo", ""])
         if r["id"] in fora_do_preco:
-            c["preco_fora"] = fora_do_preco[r["id"]]
+            c["indicios_valor"].append(fora_do_preco[r["id"]])
         por_gestores(c, r, ctx, hoje)
         contratos.append(c)
     linhas = por_numero(compras, o["ug160"]) if compras is not None else None
@@ -716,14 +817,16 @@ def pela_reserva(o, anterior, coleta, compras, fontes, ctx, hoje):
     antes = [dict(c) for c in (anterior.get("contratos") or []) + (anterior.get("a_conferir") or [])]
     fora, pncp = list(anterior.get("fora") or []), fontes.pncp()
     linhas = por_numero(compras, o["ug160"]) if compras is not None else {}
-    ficha = {"%s" % c["numero"] for c in antes} | {x["numero"] for x in fora}
+    ficha = {chave(c["numero"], c.get("documento")) for c in antes} | {(x["numero"], "") for x in fora}
     for c in antes:
         if not c.get("controle_pncp"):
             c["controle_pncp"] = (melhor(do_fornecedor(linhas.get(c["numero"], []), c)) or {}).get("numeroControlePncpContrato")
     termos = termos_de(antes, pncp, hoje, JANELA_RESERVA)
     contratos = [sustentar(c, linhas.get(c["numero"]), termos.get(i), coleta) for i, c in enumerate(antes)]
-    novos = [do_compras(x) for n, xs in sorted(linhas.items()) for x in [melhor(xs)]
-             if n not in ficha and x and str(x.get("dataHoraInclusao") or "")[:10] >= (coleta or "")
+    ficha |= {(c["numero"], "") for c in antes if not c.get("documento")}
+    novos = [do_compras(x) for n, xs in sorted(linhas.items())
+             for x in [melhor([y for y in xs if chave(n, y.get("niFornecedor")) not in ficha and (n, "") not in ficha])]
+             if x and str(x.get("dataHoraInclusao") or "")[:10] >= (coleta or "")
              and (dia(x.get("dataVigenciaFinal")) or hoje) >= hoje]
     origem = pncp.varios(pncp.origem, {r["numero"]: (r["controle_pncp"], None) for r in novos if _controle(r["controle_pncp"], 2)})
     for r in novos:
@@ -749,7 +852,7 @@ def uma_omds(o, anterior, data_anterior, fontes, ctx, hoje):
         print("CONTRATOS: %s sem leitura do Compras (%s)" % (o["rotulo"], str(e)[-120:]))
         compras = None
     leituras = {"transparencia": False, "compras": compras is not None}
-    regs, lido_em = None, hoje.isoformat()
+    regs, lido_em, situacao = None, hoje.isoformat(), "não foi lida nesta montagem"
     try:
         regs = fontes.lista(o["ug160"])
     except ERROS as e:
@@ -762,13 +865,16 @@ def uma_omds(o, anterior, data_anterior, fontes, ctx, hoje):
         try:
             cs, fora = pela_transparencia(o, regs, anterior, compras, fontes, ctx, hoje)
             leituras["transparencia"] = True
-            return dict(fechar(ident, cs, fora, hoje, pessoais, ctx["dou"], ctx["tg"]), coleta=lido_em), leituras, avisos
+            entrada = dict(fechar(ident, cs, fora, hoje, pessoais, ctx["dou"], ctx["tg"]), coleta=lido_em)
+            entrada["so_no_compras"] = so_no_compras(entrada, compras, ctx["tab"], hoje) if compras is not None else []
+            return entrada, leituras, avisos
         except ERROS as e:
             print("CONTRATOS: %s: leitura da Transparência recusada (%s)" % (o["rotulo"], str(e)[-120:]))
-    if not (anterior.get("contratos") or compras):
+            situacao = "respondeu com a lista incompleta, que foi recusada"
+    if not (anterior.get("contratos") or anterior.get("a_conferir") or compras):
         return dict(ident, indisponivel=True, contratos=[]), leituras, ["nenhuma fonte de contratos respondeu."]
     cs, fora = pela_reserva(o, anterior, coleta, compras, fontes, ctx, hoje)
-    avisos = ["a página pública do Contratos.gov.br não foi lida nesta montagem; %s." % (
+    avisos = ["a página pública do Contratos.gov.br %s; %s." % (situacao,
         "valem os dados de %s, com prazos e contratos novos conferidos no Compras.gov.br e no PNCP" % br(coleta)
         if compras is not None else "o Compras.gov.br também não respondeu; valem os dados de %s, com os dias recontados" % br(coleta))]
     return dict(fechar(ident, cs, fora, hoje, pessoais, ctx["dou"], ctx["tg"]), coleta=coleta), leituras, avisos
@@ -828,7 +934,7 @@ def montar(hoje, anterior=None, fontes=None, config=None, guardado=None, dou=Non
                   + "valor de empenho não exibido (a execução vem do TG)"}
     if dou:
         r["dou"] = {k: v for k, v in dou.items() if k not in ("extratos", "a_ler")}
-    return r
+    return cfg.mascarar_cpf_json(r)  # última barreira: nenhum texto de fora leva CPF inteiro à página nem derruba o portão
 
 
 def recontar(d, hoje):
