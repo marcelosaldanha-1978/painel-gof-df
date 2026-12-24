@@ -1,5 +1,5 @@
 {
- "versao": "v1.7 (24dez2026)",
+ "versao": "v1.8 (24dez2026)",
  "fonte": "leitura do objeto, do amparo e dos aditivos de cada contrato no Contratos.gov.br, conferida por auditor independente; o Contratos.gov.br não informa se o objeto é contínuo ou de escopo",
  "valores": {
   "continuo": "serviço ou fornecimento contínuo",
@@ -194,6 +194,248 @@
  "fora_conferido": {
   "160529": {
    "00016/2022": "ficha pública do Contratos.gov.br com situação Inativo, lida em 24/12/2026; o Compras.gov.br ainda o traz em vigor até 21/07/2027"
+  }
+ },
+ "valor_conferido": {
+  "160285": {
+   "00035/2026": {
+    "id": 1020278,
+    "em": "2026-12-24",
+    "cadastro": 844020000.0,
+    "fim": "2027-05-11",
+    "termo": "2026-09-28",
+    "valor": 844020.0,
+    "texto": "contrato assinado no PNCP, cláusula 5.1 (18 x R$ 46.890,00), DOU de 29/09/2026, p. 21, e NE 2026NE000023."
+   },
+   "00036/2025": {
+    "id": 671686,
+    "em": "2026-12-24",
+    "cadastro": 1118.61,
+    "fim": "2030-10-01",
+    "termo": "2025-10-01",
+    "valor": null,
+    "texto": "o contrato assinado não está publicado. Estimativa do processo no PNCP: R$ 14.889,60 por ano, R$ 74.448,00 em cinco anos."
+   },
+   "00037/2025": {
+    "id": 801087,
+    "em": "2026-12-24",
+    "cadastro": 62999.99,
+    "fim": "2030-11-06",
+    "termo": "2025-11-06",
+    "valor": null,
+    "texto": "o contrato assinado não está publicado. Estimativa da compra no PNCP: R$ 219.729,72 por ano (12 x R$ 18.310,81)."
+   },
+   "00039/2025": {
+    "id": 794254,
+    "em": "2026-12-24",
+    "cadastro": 110111.44,
+    "fim": "2030-01-01",
+    "termo": "2026-10-28",
+    "valor": 778747.2,
+    "texto": "contrato assinado no PNCP, cláusula 5.1, sem o reajuste de 4,14285% de 2026; o máximo, pela flexibilidade de consumo, é R$ 1.557.494,40. Pela cláusula 2.1, os 60 meses contam de 01/01/2026 e vão até o fim de 2030; o cadastro diz 01/01/2030.",
+    "base": "em 60 meses"
+   },
+   "00040/2025": {
+    "id": 992229,
+    "em": "2026-12-24",
+    "cadastro": 1.0,
+    "fim": null,
+    "termo": "2026-07-02",
+    "valor": null,
+    "texto": "o contrato assinado cobra pela tarifa e não fixa valor. Estimativa do processo no PNCP: R$ 643.158,40 por ano."
+   },
+   "00046/2026": {
+    "id": 1108415,
+    "em": "2026-12-24",
+    "cadastro": 298.71,
+    "fim": "2027-12-19",
+    "termo": "2026-12-18",
+    "valor": 298.71,
+    "base": "por mês",
+    "texto": "é o valor do contrato assinado no PNCP, cláusula 5.1 (3 x R$ 99,57), e do DOU de 23/12/2026, p. 23, mas o edital mostra que é o preço de um mês. Em 12 meses seriam R$ 3.584,52 (estimativa)."
+   },
+   "01954/2025": {
+    "id": 507760,
+    "em": "2026-12-24",
+    "cadastro": 45527.54,
+    "fim": "2027-02-13",
+    "termo": "2025-02-13",
+    "valor": 250263.6,
+    "base": "por ano",
+    "texto": "uso da rede (12 x R$ 20.855,30) no contrato assinado, publicado no processo da inexigibilidade 78/2024, no PNCP. A energia, R$ 490.800,00 por ano, é de outra inexigibilidade (77/2024) e não está somada. O 21657/2026, da mesma instalação, repete o uso da rede e também não é somado."
+   }
+  },
+  "160529": {
+   "00002/2022": {
+    "id": 136489,
+    "em": "2026-12-24",
+    "cadastro": 328191.56,
+    "fim": "2027-01-04",
+    "termo": "2023-01-04",
+    "valor": null,
+    "texto": "é o preço de 2022, nunca atualizado, e o serviço é o mesmo do contrato 00040/2026: somar os dois contaria o gasto duas vezes."
+   },
+   "00003/2026": {
+    "id": 850493,
+    "em": "2026-12-24",
+    "cadastro": 15835.49,
+    "fim": "2027-03-12",
+    "termo": "2026-11-05",
+    "valor": 706771.06,
+    "texto": "contrato assinado no PNCP, cláusula 5.1 (R$ 579.638,27), mais os aditivos de R$ 65.529,94, R$ 45.767,36 e R$ 15.835,49, descritos na ficha e com empenho de igual valor. O texto dos aditivos não está publicado."
+   },
+   "00008/2026": {
+    "id": 854686,
+    "em": "2026-12-24",
+    "cadastro": 131564.93,
+    "fim": "2027-03-10",
+    "termo": "2026-03-09",
+    "valor": 131564.93,
+    "texto": "estimativa do contrato assinado no PNCP (R$ 10.963,75 por mês).",
+    "base": "em 12 meses"
+   },
+   "00012/2026": {
+    "id": 868093,
+    "em": "2026-12-24",
+    "cadastro": 1325.67,
+    "fim": "2027-04-17",
+    "termo": "2026-06-15",
+    "valor": 131904.09,
+    "texto": "contrato assinado no PNCP, cláusula 5.1 (R$ 129.999,80), mais o aditivo de R$ 1.904,29 descrito na ficha. O texto do aditivo não está publicado."
+   },
+   "00013/2026": {
+    "id": 868780,
+    "em": "2026-12-24",
+    "cadastro": 29456592.92,
+    "fim": "2027-04-20",
+    "termo": "2026-04-20",
+    "valor": 29456.77,
+    "texto": "contrato assinado no PNCP, cláusula 5.1, e NE 2026NE000101, da UG 167529."
+   },
+   "00040/2026": {
+    "id": 1102042,
+    "em": "2026-12-24",
+    "cadastro": 789676.56,
+    "fim": "2027-11-26",
+    "termo": "2026-11-26",
+    "valor": 789676.56,
+    "base": "em 12 meses",
+    "texto": "estimativa do contrato assinado no PNCP, cláusula 13.1."
+   }
+  }
+ },
+ "situacao_conferida": {
+  "160285": {
+   "00006/2026": {
+    "id": 926013,
+    "em": "2026-12-24",
+    "fim": "2026-09-24",
+    "termo": "2026-02-11",
+    "em_vigor": true,
+    "prazo": "prazo prorrogado até a entrega (cláusula 2.2)",
+    "ate": "2027-03-31",
+    "texto": "o contrato assinado, cláusula 2.2, prorroga o prazo sem termo aditivo enquanto a entrega não termina. Entregues R$ 3.411,00; faltam R$ 39.872,00."
+   },
+   "00010/2026": {
+    "id": 831216,
+    "em": "2026-12-24",
+    "fim": "2026-12-22",
+    "termo": "2026-06-26",
+    "em_vigor": false,
+    "texto": "prazo vencido em 22/12/2026; entregue e pago pelo Portal da Transparência, falta encerrar no cadastro"
+   },
+   "00015/2017": {
+    "id": 74186,
+    "em": "2026-12-24",
+    "fim": "2099-12-31",
+    "termo": "2017-07-03",
+    "em_vigor": false,
+    "texto": "substituído na prática pelo 00037/2025, sem encerramento localizado; o fim em 31/12/2099 não é prazo real"
+   },
+   "00034/2025": {
+    "id": 609265,
+    "em": "2026-12-24",
+    "fim": "2026-10-31",
+    "termo": "2026-03-12",
+    "em_vigor": false,
+    "texto": "prazo vencido em 31/10/2026; entregue e pago pelo Portal da Transparência, falta encerrar no cadastro"
+   },
+   "00040/2025": {
+    "id": 992229,
+    "em": "2026-12-24",
+    "fim": null,
+    "termo": "2026-07-02",
+    "em_vigor": true,
+    "prazo": "prazo indeterminado",
+    "texto": "contrato assinado no PNCP, cláusula 3.1, vigência desde 01/11/2021 por prazo indeterminado (Lei 14.133, art. 109)."
+   },
+   "00044/2025": {
+    "id": 754189,
+    "em": "2026-12-24",
+    "fim": "2026-12-10",
+    "termo": "2025-12-10",
+    "em_vigor": false,
+    "texto": "prazo vencido em 10/12/2026, sem termo localizado; nada liquidado, R$ 375.467,40 pendentes. Falta provar se cabe a prorrogação automática do art. 111 da Lei 14.133"
+   },
+   "00114/2021": {
+    "id": 133470,
+    "em": "2026-12-24",
+    "fim": "2026-10-20",
+    "termo": "2024-04-18",
+    "em_vigor": false,
+    "texto": "prazo vencido em 20/10/2026, sem prorrogação localizada, com conta paga em 08/12/2026; o 00046/2026, do mesmo serviço, começou em 19/12/2026"
+   },
+   "00140/2021": {
+    "id": 129994,
+    "em": "2026-12-24",
+    "fim": "2025-12-13",
+    "termo": "2024-12-13",
+    "em_vigor": false,
+    "texto": "prazo vencido em 13/12/2025; substituído na prática pelo 00040/2025, sem encerramento localizado, com R$ 44.575,61 a liquidar"
+   },
+   "21657/2026": {
+    "id": 1108223,
+    "em": "2026-12-24",
+    "fim": null,
+    "termo": "2026-03-26",
+    "em_vigor": false,
+    "texto": "assinado, com prazo indeterminado e R$ 250.263,60 por ano, mas só vale a partir da passagem ao mercado livre de energia (cláusula 5.1.2). O contrato 00039/2025, de energia do mercado livre, já tem consumo liquidado, indício de que ela ocorreu; a carta com a data não foi localizada. Por ora conta o 01954/2025, da mesma instalação e do mesmo valor",
+    "ate": "2027-02-13"
+   }
+  },
+  "160529": {
+   "00033/2025": {
+    "id": 813754,
+    "em": "2026-12-24",
+    "fim": "2026-12-19",
+    "termo": "2025-12-19",
+    "em_vigor": false,
+    "texto": "prazo vencido em 19/12/2026; entregue e pago pelo Portal da Transparência, falta encerrar no cadastro"
+   },
+   "00040/2026": {
+    "id": 1102042,
+    "em": "2026-12-24",
+    "fim": "2027-11-26",
+    "termo": "2026-11-26",
+    "em_vigor": true,
+    "texto": "contrato assinado no PNCP em 26/11/2026, cláusula 3.1, 12 meses com prorrogação automática. O 00002/2022, do mesmo serviço, vai até 04/01/2027 no cadastro e não é somado."
+   },
+   "00041/2025": {
+    "id": 811339,
+    "em": "2026-12-24",
+    "fim": "2026-11-27",
+    "termo": "2025-11-27",
+    "em_vigor": false,
+    "texto": "prazo vencido em 27/11/2026; entregue e pago pelo Portal da Transparência, falta encerrar no cadastro"
+   },
+   "00050/2025": {
+    "id": 814128,
+    "em": "2026-12-24",
+    "fim": "2026-12-19",
+    "termo": "2025-12-19",
+    "em_vigor": false,
+    "texto": "prazo vencido em 19/12/2026, sem termo localizado; R$ 18.276,66 sem empenho localizado. Falta provar se cabe a prorrogação automática do art. 111 da Lei 14.133"
+   }
   }
  }
 }
