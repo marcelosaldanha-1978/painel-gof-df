@@ -138,5 +138,7 @@ def test_tabela_no_repositorio_tem_o_formato_que_a_rotina_le():
                 assert {"id", "em", "fim", "termo", "texto"} | chaves <= set(x), n
                 assert C.dia(x["em"]) and (x["fim"] is None or C.dia(x["fim"])) and x["texto"].strip()
     # o mesmo gasto não entra duas vezes: o par da rede de energia e o da água
-    assert not t["situacao_conferida"]["160285"]["21657/2026"]["em_vigor"]
+    agr_sit, agr_val = t["situacao_conferida"]["160285"], t["valor_conferido"]["160285"]
+    assert agr_sit["21657/2026"]["em_vigor"] and not agr_sit["01954/2025"]["em_vigor"]
+    assert agr_val["21657/2026"]["valor"] == agr_val["01954/2025"]["valor"]
     assert t["valor_conferido"]["160529"]["00002/2022"]["valor"] is None
