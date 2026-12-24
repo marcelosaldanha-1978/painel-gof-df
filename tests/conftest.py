@@ -43,5 +43,6 @@ def segunda_via_fora_dos_testes(monkeypatch):
     import gof_contratos
 
     monkeypatch.setattr(gof_contratos.cap, "VIA", None)
+    monkeypatch.setattr(gof_contratos.cap, "RECUSOU", set())
     monkeypatch.setattr(gof_contratos, "alcanca", lambda *a, **k: True)
-    monkeypatch.setattr(gof_contratos, "provar_via", lambda base: None)
+    monkeypatch.setattr(gof_contratos, "provar_via", lambda *a: None)

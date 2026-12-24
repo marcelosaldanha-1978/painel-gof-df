@@ -225,7 +225,7 @@ class Transparencia:
                 raise
             except Exception as e:  # noqa: BLE001 (rede pública instável; repete com espera)
                 self.sessao = None
-                codigo, espera = getattr(e, "code", None) if cap.erro_do_site(e) else None, 2 * (i + 1)
+                codigo, espera = cap.codigo_do_site(e, PAGINA), 2 * (i + 1)
                 if codigo == 429:
                     pedida = espera_pedida(e)
                     espera = 15 * (i + 1) if pedida is None else pedida

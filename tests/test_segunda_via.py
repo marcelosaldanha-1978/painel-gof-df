@@ -39,47 +39,76 @@ def test_rota_troca_so_os_tres_sites_e_leva_o_comprovante(ensaio, monkeypatch):
         assert C.cap.rota(fora) == (fora, {})
 
 
-@pytest.mark.parametrize("alcanca, base, liga", [(False, BASE, True), (True, BASE, False), (False, "", False), (False, None, False)])
-def test_liga_so_sem_rede_e_com_endereco(ensaio, monkeypatch, alcanca, base, liga):
-    monkeypatch.setattr(C, "alcanca", lambda: alcanca)
+CONTRATOS, COMPRAS, PNCP = C.cap.Via.CASAS
+
+
+@pytest.mark.parametrize("fora, base, recusou, via, liga", [
+    ({CONTRATOS}, BASE, set(), "", {CONTRATOS}), ({CONTRATOS, PNCP}, BASE, set(), "", {CONTRATOS, PNCP}), ({PNCP}, BASE, set(), "", {PNCP}),
+    (set(), BASE, set(), "", None), ({CONTRATOS}, "", set(), "", None), ({CONTRATOS}, None, set(), "", None),
+    ({CONTRATOS, PNCP}, BASE, {PNCP}, "", {CONTRATOS}),   # quem recusou não passa pela via
+    ({CONTRATOS, PNCP}, BASE, {CONTRATOS}, "", None),
+    ({CONTRATOS}, BASE, set(), "HTTP 511", None)])        # serviço com defeito não toma o lugar da leitura direta
+def test_liga_site_a_site_so_sem_rede_sem_recusa_e_com_o_servico_bom(ensaio, monkeypatch, fora, base, recusou, via, liga):
+    monkeypatch.setattr(C, "alcanca", lambda url: C.cap.site_de(url) not in fora)
+    monkeypatch.setattr(C, "via_responde", lambda v: via)
+    C.cap.RECUSOU.update(recusou)
     C.ligar_via(base)
-    assert bool(C.cap.VIA) == liga
+    assert (C.cap.VIA and C.cap.VIA.sites) == liga
 
 
 def test_sem_comprovante_segue_pela_direta(monkeypatch, capsys):
     for k in ("GOF_VIA_ENSAIO", "ACTIONS_ID_TOKEN_REQUEST_URL", "ACTIONS_ID_TOKEN_REQUEST_TOKEN"):
         monkeypatch.delenv(k, raising=False)
-    monkeypatch.setattr(C, "alcanca", lambda: False)
+    monkeypatch.setattr(C, "alcanca", lambda url: False)
     C.ligar_via(BASE)
-    assert C.cap.VIA is None and "sem comprovante" in capsys.readouterr().out
+    assert C.cap.VIA is None and "não respondeu" in capsys.readouterr().out
 
 
-def test_comprovante_vem_do_github_e_falha_nao_mostra_segredo(monkeypatch):
+@pytest.fixture
+def github(monkeypatch):
     monkeypatch.delenv("GOF_VIA_ENSAIO", raising=False)
     monkeypatch.setenv("ACTIONS_ID_TOKEN_REQUEST_URL", "https://gh.invalid/t?v=1")
     monkeypatch.setenv("ACTIONS_ID_TOKEN_REQUEST_TOKEN", "segredo")
+
+
+def test_comprovante_vem_do_github_uma_vez(github, monkeypatch):
     pedidos = []
 
     def abrir(req, timeout):
-        pedidos.append((req.full_url, req.get_header("Authorization")))
+        pedidos.append((req.full_url, req.get_header("Authorization"), timeout <= 20))
         return io.BytesIO(json.dumps({"value": "abc"}).encode())
     monkeypatch.setattr(C.cap.urllib.request, "urlopen", abrir)
     v = C.cap.Via(BASE)
-    assert v.comprovante() == v.comprovante() == "abc"  # guardado por alguns minutos: um pedido só
-    assert pedidos == [("https://gh.invalid/t?v=1&audience=gof-df-via-contratos", "Bearer segredo")]
-    monkeypatch.setattr(C.cap.urllib.request, "urlopen", lambda *a, **k: (_ for _ in ()).throw(OSError("segredo")))
-    with pytest.raises(OSError) as e:
-        C.cap.Via(BASE).comprovante()
-    assert "segredo" not in str(e.value)
+    assert v.comprovante() == v.comprovante() == "abc"
+    assert pedidos == [("https://gh.invalid/t?v=1&audience=gof-df-via-contratos", "Bearer segredo", True)]
 
 
-@pytest.mark.parametrize("falha, chega", [(erro(403), True), (erro(503), True), (TimeoutError("t"), False),
-                                          (urllib.error.URLError("dns"), False), (C.http.client.BadStatusLine("x"), False)])
-def test_recusa_do_site_conta_como_rede_boa(monkeypatch, falha, chega):
+@pytest.mark.parametrize("falha", [OSError("segredo"), C.http.client.IncompleteRead(b""), C.http.client.BadStatusLine("x"), None])
+def test_emissor_com_defeito_e_pedido_uma_vez_e_nao_mostra_segredo(github, monkeypatch, falha):
+    pedidos = []
+
+    def abrir(*a, **k):
+        pedidos.append(1)
+        if falha:
+            raise falha
+        return io.BytesIO(b"[]")  # JSON que não é objeto
+    monkeypatch.setattr(C.cap.urllib.request, "urlopen", abrir)
+    v = C.cap.Via(BASE)
+    for _ in range(5):
+        with pytest.raises(OSError) as e:
+            v.comprovante()
+        assert "segredo" not in str(e.value)
+    assert len(pedidos) == 1
+
+
+@pytest.mark.parametrize("falha, chega, recusa", [(erro(403), True, True), (erro(503), True, False), (TimeoutError("t"), False, False),
+                                                  (urllib.error.URLError("dns"), False, False), (C.http.client.BadStatusLine("x"), True, False),
+                                                  (urllib.error.URLError(ConnectionResetError()), True, False)])
+def test_recusa_do_site_conta_como_rede_boa_e_fica_anotada(monkeypatch, falha, chega, recusa):
     def abrir(*a, **k):
         raise falha
     monkeypatch.setattr(ORIGINAL.urllib.request, "urlopen", abrir)
-    assert ORIGINAL.alcanca() is chega
+    assert ORIGINAL.alcanca(P.PAGINA) is chega and (CONTRATOS in C.cap.RECUSOU) is recusa
 
 
 def test_recusa_pela_via_so_quando_veio_do_site(ensaio, monkeypatch):
@@ -90,12 +119,39 @@ def test_recusa_pela_via_so_quando_veio_do_site(ensaio, monkeypatch):
         def f():
             raise e
         return P.Transparencia()._repetir(f)
-    with pytest.raises(P.Recusada):
-        tentar(erro(403, x_via="site"))
     for e in (erro(403), erro(511, x_via="sem-comprovante")):  # defeito do caminho: não é recusa, a repescagem ainda vale
         with pytest.raises(RuntimeError) as x:
             tentar(e)
-        assert not isinstance(x.value, P.Recusada)
+        assert not isinstance(x.value, P.Recusada) and not C.cap.RECUSOU
+    with pytest.raises(P.Recusada):
+        tentar(erro(403, x_via="site"))
+    assert C.cap.RECUSOU == {CONTRATOS}
+
+
+def test_recusa_do_compras_e_do_pncp_fica_anotada(monkeypatch):
+    def abrir(*a, **k):
+        raise erro(403)
+    monkeypatch.setattr(C.cap.urllib.request, "urlopen", abrir)
+    for u in (COMPRAS, PNCP):
+        with pytest.raises(RuntimeError):
+            C.cap.http(u + "x", tentativas=1)
+    assert C.cap.RECUSOU == {COMPRAS, PNCP}
+
+
+def test_recusa_numa_unidade_impede_a_via_para_as_outras(ensaio, monkeypatch):
+    """Uma unidade recusada e duas sem rede: a repescagem não leva o site recusado à segunda via."""
+    monkeypatch.setattr(C, "alcanca", lambda url: False)
+    monkeypatch.setattr(C, "via_responde", lambda v: "")
+
+    def lista(ug):
+        if ug == "160336":
+            C.cap.codigo_do_site(erro(403), P.PAGINA)
+            raise P.Recusada("403")
+        raise RuntimeError("fora")
+    f = C.Fontes(lista=lista, ficha=lambda i: None, compras=lambda a, b, h: [], pncp=lambda: C.Pncp(termos=lambda c: [], origem=None),
+                 outra_via=lambda: C.ligar_via(BASE))
+    C.montar(C.dt.date(2026, 12, 24), None, f, guardado={"lido_em": "2026-12-09", "contratos": {}})
+    assert C.cap.VIA is None
 
 
 def test_repescagem_tenta_a_via_so_se_a_falha_foi_de_rede():
@@ -114,18 +170,32 @@ def test_repescagem_tenta_a_via_so_se_a_falha_foi_de_rede():
     assert montar(RuntimeError("fora")) == 1 and montar(P.Recusada("403")) == 0
 
 
-def test_prova_da_reserva_nunca_derruba_e_diz_o_motivo(ensaio, monkeypatch, capsys):
+def test_prova_da_reserva_nunca_derruba_diz_o_motivo_e_respeita_a_recusa(ensaio, monkeypatch, capsys):
     class R(io.BytesIO):
         headers = {"x-via": "site"}
-    monkeypatch.setattr(ORIGINAL.urllib.request, "urlopen", lambda *a, **k: R(b'<meta name="csrf-token">'))
-    assert ORIGINAL.provar_via(BASE) is True and ORIGINAL.provar_via("") is None
-    for e in (erro(511, x_via="sem-comprovante"), TimeoutError("t")):
-        def abrir(*a, _e=e, **k):
-            raise _e
+    pedidos, boa = [], [{"via": "direta", "resultado": "lida"}]
+
+    def responder(x):
+        def abrir(req, **k):
+            pedidos.append(req.full_url)
+            if isinstance(x, Exception):
+                raise x
+            return R(x)
         monkeypatch.setattr(ORIGINAL.urllib.request, "urlopen", abrir)
-        assert ORIGINAL.provar_via(BASE) is False
-    t = capsys.readouterr().out
-    assert "pronta" in t and "HTTP 511, sem-comprovante" in t and "TimeoutError" in t
+    responder(b'<meta name="csrf-token">')
+    ORIGINAL.provar_via(BASE, boa)
+    assert "pronta" in capsys.readouterr().out
+    for x, texto in ((erro(511, x_via="sem-comprovante"), "HTTP 511, sem-comprovante"), (TimeoutError("t"), "TimeoutError"), (b"x", "formato")):
+        responder(x)
+        ORIGINAL.provar_via(BASE, boa)
+        assert texto in capsys.readouterr().out
+    n = len(pedidos)
+    ORIGINAL.provar_via("", boa)
+    ORIGINAL.provar_via(BASE, [{"via": "direta", "resultado": "não lida"}])
+    ORIGINAL.provar_via(BASE, [{"via": "segunda", "resultado": "lida"}])
+    C.cap.RECUSOU.add(CONTRATOS)
+    ORIGINAL.provar_via(BASE, boa)
+    assert len(pedidos) == n
 
 
 def test_montagem_da_o_comprovante_ao_passo_dos_contratos():

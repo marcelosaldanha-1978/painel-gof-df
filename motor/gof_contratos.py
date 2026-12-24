@@ -1113,7 +1113,7 @@ def montar(hoje, anterior=None, fontes=None, config=None, guardado=None, dou=Non
         p = uma_omds(o, a if a.get("ug") == o["ug160"] else {}, anterior.get("data_coleta"), fs, dict(ctx, falhas_pncp=falhas), hoje)
         x = {"em": dt.datetime.now(FUSO).isoformat(timespec="minutes"), "ug": o["ug160"], "omds": o["rotulo"],
              "resultado": "lida" if p[1]["transparencia"] and not p[1]["motivo"] else "não lida", "motivo": p[1]["motivo"],
-             "via": "segunda" if cap.VIA else "direta", "contratos": p[1]["contratos"],
+             "via": "segunda" if cap.VIA and cap.site_de(transp.PAGINA) in cap.VIA.sites else "direta", "contratos": p[1]["contratos"],
              "segundos": round(time.monotonic() - t0), "repescagem": repescagem}
         registro.append(x)
         return (*p, sum(falhas))
@@ -1171,51 +1171,68 @@ def recontar(d, hoje):
     return dict(d, por_omds=por, contado_em=hoje.isoformat())
 
 
-def alcanca(limite=20, tentativas=2):
-    """Este servidor chega ao site? Qualquer resposta HTTP, até recusa, vale como sim: o que se mede é a rede daqui."""
+def alcanca(url, limite=20, tentativas=2):
+    """Este servidor chega ao site? Qualquer resposta, até recusa ou conexão derrubada de lá, vale como sim: o que se mede é a
+    rede daqui (tempo esgotado, nome não resolvido, sem rota), e na dúvida não se usa a segunda via."""
     for _ in range(tentativas):
         try:
-            with urllib.request.urlopen(urllib.request.Request(transp.PAGINA, headers={"user-agent": transp.AGENTE}),
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"user-agent": transp.AGENTE}),
                                         timeout=limite, context=cap.TLS):
                 return True
-        except urllib.error.HTTPError:
+        except urllib.error.HTTPError as e:
+            cap.codigo_do_site(e, url)
             return True
-        except (OSError, http.client.HTTPException):
-            continue
+        except (OSError, http.client.HTTPException) as e:
+            if isinstance(getattr(e, "reason", e), (ConnectionError, http.client.HTTPException)):
+                return True
     return False
 
 
-def ligar_via(base):
-    """Liga a segunda via se houver uma no config e a rede daqui não chegar ao site. Recusa do site não a liga."""
-    if not base or cap.VIA or alcanca():
-        return
-    via = cap.Via(base)
+def via_responde(via):
+    """Um pedido à página pública pela segunda via, com 20 s ao todo -> "" se respondeu bem, ou o motivo."""
+    resta = cap.ate(time.monotonic() + 20)
     try:
-        via.comprovante()
-    except OSError as e:
-        print("CONTRATOS: %s" % e)
-        return
-    cap.VIA = via
-    print("CONTRATOS: este servidor não alcança o Contratos.gov.br; leitura pela segunda via")
-
-
-def provar_via(base):
-    """Montagem que leu direto faz um pedido só pela segunda via: o acesso fica provado antes do dia em que fizer falta.
-    Diz no log se respondeu; nunca muda a leitura já feita."""
-    if not base or cap.VIA:
-        return None
-    try:
-        url, mais = cap.Via(base).rota(transp.PAGINA)
+        url, mais = via.rota(transp.PAGINA)
         with urllib.request.urlopen(urllib.request.Request(url, headers={"user-agent": transp.AGENTE, **mais}),
-                                    timeout=20, context=cap.TLS) as r:
-            ok = r.headers.get("x-via") == "site" and b"csrf-token" in cap.corpo(r, lambda: 20)
-        motivo = "" if ok else "resposta fora do formato"
+                                    timeout=resta(), context=cap.TLS) as r:
+            return "" if r.headers.get("x-via") == "site" and b"csrf-token" in cap.corpo(r, resta) else "resposta fora do formato"
     except urllib.error.HTTPError as e:
-        ok, motivo = False, "HTTP %s, %s" % (e.code, str((e.headers or {}).get("x-via"))[:30])
-    except Exception as e:  # noqa: BLE001 (prova da reserva: a carteira já foi lida)
-        ok, motivo = False, type(e).__name__
-    print("CONTRATOS: segunda via pronta" if ok else "::warning::contratos: a segunda via não respondeu (%s)" % motivo)
-    return ok
+        do = str((e.headers or {}).get("x-via"))[:30]
+        if do == "site" and e.code in (401, 403, 429):
+            cap.RECUSOU.add(cap.site_de(transp.PAGINA))
+        return "HTTP %s, %s" % (e.code, do)
+    except Exception as e:  # noqa: BLE001 (é a reserva: a falha dela não derruba a leitura)
+        return type(e).__name__
+
+
+def ligar_via(base):
+    """Decide de novo, site a site: passa pela segunda via o que a rede daqui não alcança, se ela estiver respondendo.
+    Site que recusou nesta montagem fica de fora; se foi a página pública, nada é ligado."""
+    cap.VIA = None
+    if not base or cap.site_de(transp.PAGINA) in cap.RECUSOU:
+        return
+    provas = {cap.site_de(u): u for u in (transp.PAGINA, COMPRAS, PNCP + "/pncp/v1/orgaos/00394452000103/contratos/2026/1")}
+    sites = [s for s in provas if s not in cap.RECUSOU]
+    with ThreadPoolExecutor(3) as ex:
+        fora = {s for s, chega in zip(sites, ex.map(lambda s: alcanca(provas[s]), sites), strict=True) if not chega}
+    if not fora:
+        return
+    motivo = via_responde(cap.Via(base))
+    if motivo:
+        print("::warning::contratos: servidor sem rede para %d site(s) e a segunda via não respondeu (%s)" % (len(fora), motivo))
+        return
+    cap.VIA = cap.Via(base, fora)
+    print("CONTRATOS: este servidor não alcança %s; leitura pela segunda via" % ", ".join(sorted(s[8:-1] for s in fora)))
+
+
+def provar_via(base, leituras):
+    """Montagem que leu direto faz um pedido só pela segunda via: o acesso fica provado antes do dia em que fizer falta.
+    Só diz no log. Sem leitura direta boa, ou com recusa do site, não pede nada."""
+    direta = any(x["via"] == "direta" and x["resultado"] == "lida" for x in leituras)
+    if not base or not direta or cap.site_de(transp.PAGINA) in cap.RECUSOU:
+        return
+    motivo = via_responde(cap.Via(base))
+    print("::warning::contratos: a segunda via não respondeu (%s)" % motivo if motivo else "CONTRATOS: segunda via pronta")
 
 
 def main(argv=None):
@@ -1244,6 +1261,7 @@ def main(argv=None):
     def fechada(ug):
         raise RuntimeError("ensaio sem a Transparência")
     cap.PRAZO, cap.VIA, via = inicio + TEMPO_TOTAL, None, "" if o.sem_transparencia else c.get("contratos_via")
+    cap.RECUSOU.clear()
     ligar_via(via)
     r = montar(hoje, anterior, Fontes(lista=fechada if o.sem_transparencia else None, inicio=inicio,
                                       outra_via=lambda: ligar_via(via)),
@@ -1252,7 +1270,7 @@ def main(argv=None):
                boletim=ler_json(c.get("designacoes_boletim"), "designações do boletim interno", lambda d: d["lido_em"] <= hoje.isoformat()),
                reserva=ler_json(c.get("contratos_reserva"), "cópia de reserva",
                                 lambda d: 0 <= (hoje - dia(d["lido_em"])).days <= VALIDADE_RESERVA))
-    cap.PRAZO = None
+    cap.PRAZO = cap.VIA = None
     lidas, leituras = r.pop("lidas"), r.pop("leituras", [])
     saida.parent.mkdir(parents=True, exist_ok=True)
     saida.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -1271,7 +1289,7 @@ def main(argv=None):
             dias = mud.precisa_segunda_via(mud.registrar(saida.parent / "leituras.json", leituras, hoje), hoje)
         except OSError as e:  # a carteira já está gravada: o registro não derruba o passo
             print("CONTRATOS: registro das leituras não gravado (%s)" % type(e).__name__)
-        provar_via(via)
+        provar_via(via, leituras)
         if dias:
             print("::warning::contratos: unidade sem leitura por defeito de rede em %s, mesmo com a segunda via" % ", ".join(map(br, dias)))
     if not lidas:
