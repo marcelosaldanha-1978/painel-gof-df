@@ -12,6 +12,7 @@ import ssl
 import time
 import urllib.request
 
+ESPERA_MAXIMA = 60  # segundos: um Retry-After longo não prende a montagem
 CACHE = None  # pasta de cache (opcional): cada URL respondida uma vez por coleta
 
 
@@ -39,7 +40,7 @@ def http(url, tentativas=8, limite=120):
             return json.load(open(arq, encoding="utf-8"))
     for i in range(tentativas):
         try:
-            req = urllib.request.Request(url, headers={"accept": "application/json", "user-agent": "painel-gof-df"})
+            req = urllib.request.Request(url, headers={"accept": "application/json", "user-agent": "leitor-de-dados-publicos"})
             with urllib.request.urlopen(req, timeout=limite, context=TLS) as r:
                 if r.status == 204:  # sem conteúdo (PNCP: contrato sem termo): resposta boa, não é falha
                     return None
@@ -54,7 +55,7 @@ def http(url, tentativas=8, limite=120):
             espera = 2 * (i + 1)
             if getattr(e, "code", None) == 429:  # limite de taxa da API: respeita Retry-After ou espera crescente
                 ra = (getattr(e, "headers", None) or {}).get("Retry-After")
-                espera = int(ra) if ra and str(ra).isdigit() else 15 * (i + 1)
+                espera = min(int(ra), ESPERA_MAXIMA) if ra and str(ra).isdigit() else 15 * (i + 1)
             time.sleep(espera)
 
 

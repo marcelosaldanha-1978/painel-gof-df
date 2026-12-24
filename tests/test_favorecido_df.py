@@ -11,7 +11,7 @@ import gof_rp_por_ano as R
 import pytest
 import verificar_config as vc
 import verificar_saida as VS
-from test_contratos import linha, montar
+from test_contratos import agr, montar, reg
 from test_rp_por_ano import LINHAS, REGUA
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -61,10 +61,8 @@ def test_regra_sem_campo_mostra_favorecido_e_df_com():
 
 
 def _publicados(config):
-    pj = linha("1/2026", "2027-01-01")
-    pf = linha("2/2026", "2027-02-01", ni="12345678901", forn="PESSOA FICTICIA", objeto="SERVICO PRESTADO POR 123.456.789-01")
-    r = montar({}, {"160285": [pj, pf]}, config=config)
-    return next(o for o in r["por_omds"] if o["ug"] == "160285")["contratos"]
+    pf = {"nome": "PESSOA FICTICIA", "cnpj_cpf_idgener": "123.456.789-01"}
+    return agr(montar([reg(1), reg(2, fornecedor=pf, objeto="SERVICO PRESTADO POR 123.456.789-01")], config=config))["contratos"]
 
 
 def test_contratos_com_fornecedor_e_cpf_mascarado():
@@ -148,9 +146,8 @@ def test_b1_liquidacao_com_favorecido_por_ne():
 
 
 def test_nome_de_mei_com_cpf_e_mascarado_no_contratado():
-    pf = linha("3/2026", "2027-03-01", ni="12345678000190", forn="NOME FICTICIO 12345678901")
-    r = montar({}, {"160285": [pf]}, config=_com())
-    cs = next(o for o in r["por_omds"] if o["ug"] == "160285")["contratos"]
+    pf = {"nome": "NOME FICTICIO 12345678901", "cnpj_cpf_idgener": "12.345.678/0001-90"}
+    cs = agr(montar([reg(3, fornecedor=pf)], config=_com()))["contratos"]
     assert cs[0]["fornecedor"] == "NOME FICTICIO ***.456.789-**" and cs[0]["documento"] == "12.345.678/0001-90"
 
 

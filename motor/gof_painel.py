@@ -34,6 +34,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gof_avisos  # noqa: E402
 import gof_config as cfg  # noqa: E402
+import gof_contratos  # noqa: E402
 import gof_estado_tela  # noqa: E402
 import gof_rp_por_ano  # noqa: E402
 import gof_transparencia as tr  # noqa: E402
@@ -449,7 +450,7 @@ def main(argv=None):
              "Restos a pagar por ano de inscrição: a leitura do TG por NE ainda não chegou ou não passou na conferência "
              "(soma por NE = item 43 da régua); a página segue com a régua."),
             ("contratos", o.contratos, "data_coleta",
-             "Contratos vigentes: coleta ainda não disponível (Compras.gov.br fora do ar ou não coletado).")):
+             "Contratos vigentes: coleta ainda não disponível (nenhuma fonte pública respondeu até agora).")):
         if not cfg.bloco_ligado(bloco):
             continue
         try:
@@ -459,6 +460,8 @@ def main(argv=None):
         if isinstance(lido, dict):
             if bloco == "rp_por_ano" and not lido.get("ausente"):  # mesmos anos e as duas UG em toda OMDS (02/12/2026)
                 lido = gof_rp_por_ano.completar_anos(lido, cfg.rp_ano_inicial())
+            if bloco == "contratos":  # coleta de outro dia (o passo caiu): dias e contagens refeitos para hoje
+                lido = gof_contratos.recontar(lido, hoje)
             dados[bloco] = lido
             dados["meta"]["fontes"].append(fonte(bloco, caminho, lido.get(data_campo)))
         else:

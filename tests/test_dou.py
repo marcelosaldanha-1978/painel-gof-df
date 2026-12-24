@@ -2,11 +2,9 @@
 """Conferência de publicação no DOU (motor/gof_dou.py) com extratos FICTÍCIOS."""
 import json
 
-import gof_contratos as C
 import gof_dou as D
 import pytest
-import recalculo_independente as ri
-from test_contratos import HOJE, SEM, agr, antigo, base, linha
+from test_contratos import HOJE, agr, confere, montar, reg
 
 
 def troca(extratos=(), edicoes=None, **k):
@@ -19,18 +17,15 @@ def ext(numero="1/2026", ato="aditivo", fim="2027-03-01", **k):
                  "vigencia_fim": fim, "valor": None}, **k)
 
 
-def rodar(tmp_path, d, contratos=("00001/2026",)):
+def rodar(tmp_path, d, contratos=("00001/2026",), **k):
     p = tmp_path / "dou.json"
     p.write_text(json.dumps(d), encoding="utf-8")
-    return C.montar(HOJE, base({"160285": [antigo(n, "2027-03-01") for n in contratos]}), exc=SEM, pncp=C.Pncp(),
-                    ler=lambda a, b, h: [linha(n, "2027-03-01") for n in contratos] if a == "160285" else [],
-                    dou=D.ler(str(p), HOJE))
+    return montar([reg(i, n) for i, n in enumerate(contratos, 1)], dou=D.ler(str(p), HOJE), **k)
 
 
 def test_desligado_nao_deixa_rastro():
     assert D.ler("", HOJE) is None and D.ler(None, HOJE) is None
-    r = C.montar(HOJE, base({}), exc=SEM, pncp=C.Pncp(), ler=lambda a, b, h: [])
-    assert "dou" not in r
+    assert "dou" not in montar()
 
 
 def test_prazo_igual_anota_e_prazo_diferente_so_marca(tmp_path):
@@ -45,7 +40,26 @@ def test_rescisao_sai_das_contagens(tmp_path):
     r = rodar(tmp_path, troca([ext(ato="rescisao", fim=None)]))
     o = agr(r)
     assert o["quantidade"] == 0 and "rescisão publicada no DOU de 24/12/2026" == o["a_conferir"][0]["motivo"]
-    assert ri.conferir_v24({"contratos": r}) == []
+    assert confere(r) == []
+    # um dia sem leitura do DOU não devolve o contrato às contagens; uma leitura boa sem a rescisão devolve
+    r = rodar(tmp_path, troca(versao=9), anterior=r)
+    assert r["dou"]["estado"] == "nao_lido" and agr(r)["quantidade"] == 0
+    assert agr(rodar(tmp_path, troca(), anterior=r))["quantidade"] == 1
+
+
+def test_valor_do_extrato_do_ultimo_termo_prova_ou_poe_a_conferir(tmp_path):
+    c = agr(rodar(tmp_path, troca([ext(valor=1000.0)])))["contratos"][0]
+    assert c["valor_provado"] == "DOU" and "valor_conferir" not in c
+    r = rodar(tmp_path, troca([ext(valor=1.0)]))
+    c = agr(r)["contratos"][0]
+    assert "DOU de 24/12/2026, p. 30 traz R$ 1,00" in c["valor_conferir"] and agr(r)["teto_total"] == 0 and confere(r) == []
+    # a divergência fica guardada no dia sem leitura do DOU
+    assert agr(rodar(tmp_path, troca(versao=9), anterior=r))["contratos"][0].get("valor_conferir")
+
+
+def test_extrato_anterior_ao_ultimo_termo_nao_serve_de_prova_do_valor(tmp_path):
+    x = ext(ato="contrato", valor=1.0, data_dou="2025-12-31")
+    assert "valor_conferir" not in agr(rodar(tmp_path, troca([x])))["contratos"][0]
 
 
 def test_extrato_sem_contrato_na_lista_e_de_outra_ug(tmp_path):

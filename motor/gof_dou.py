@@ -6,9 +6,10 @@ A leitura do DOU (INLABS, da Imprensa Nacional) é feita fora daqui, em serviço
 pequeno, só com UG, número, ato, data, página e fim de vigência. Este módulo confere esse JSON contra a carteira do painel.
 
 Regras (24/12/2026):
-  - o DOU não muda prazo nem valor: prazo diferente vira «DOU a conferir» no contrato;
-  - rescisão publicada tira o contrato das contagens e o leva para «a conferir»;
-  - extrato de contrato que a lista não tem aparece como aviso da OMDS;
+  - o DOU não muda prazo nem valor: prazo diferente vira «DOU a conferir» no contrato; valor diferente no extrato do último
+    termo vira «valor a conferir» e sai do teto da OMDS (gof_contratos.conferir_valor);
+  - rescisão publicada tira o contrato das contagens e o leva para «a conferir», e assim fica se o DOU faltar no dia seguinte;
+  - extrato de contrato que a lista não tem, e extrato sem número legível, aparecem como aviso da OMDS;
   - dia não lido aparece como «não lido», nunca como «nada publicado»; arquivo ausente, velho ou fora do formato -> o DOU
     inteiro sai como «não lido» e a montagem segue;
   - do JSON só passam os campos conhecidos, com formato conferido: nenhum texto livre de fora chega à página.
@@ -42,11 +43,20 @@ def _numero(v):
 def _extrato(x):
     r = {"ug": str(x.get("ug") or ""), "numero": _numero(x.get("numero")), "ato": x.get("ato"),
          "numero_ato": _numero(x.get("numero_ato")), "data": _data(x.get("data_dou")),
-         "pagina": re.sub(r"\D", "", str(x.get("pagina") or ""))[:5], "fim": _data(x.get("vigencia_fim"))}
+         "pagina": re.sub(r"\D", "", str(x.get("pagina") or ""))[:5], "fim": _data(x.get("vigencia_fim")),
+         "valor": x.get("valor") if isinstance(x.get("valor"), (int, float)) and not isinstance(x.get("valor"), bool) else None}
     if r["ato"] not in ATOS or not r["numero"] or not r["data"] or not re.fullmatch(r"\d{6}", r["ug"]):
         raise ValueError("extrato fora do formato")
     if x.get("vigencia_fim") and not r["fim"]:
         raise ValueError("fim de vigência ilegível no extrato")
+    return r
+
+
+def _a_ler(x):
+    """Retificação ou extrato fora do padrão, em que o número não foi lido com segurança: só UG, data e página."""
+    r = {"ug": str(x.get("ug") or ""), "data": _data(x.get("data_dou")), "pagina": re.sub(r"\D", "", str(x.get("pagina") or ""))[:5]}
+    if not r["data"]:
+        raise ValueError("item a ler sem data")
     return r
 
 
@@ -69,7 +79,8 @@ def ler(origem, hoje):
         return {"estado": "lido" if lidas else "nao_lido", "de": min(edicoes), "ate": max(edicoes),
                 "ultima_lida": lidas[-1] if lidas else None,
                 "nao_lidas": sorted(k for k, e in edicoes.items() if e == "nao_lido"),
-                "extratos": [_extrato(x) for x in d["extratos"]]}
+                "extratos": [_extrato(x) for x in d["extratos"]],
+                "a_ler": [_a_ler(x) for x in d.get("a_ler") or []]}
     except (RuntimeError, OSError, ValueError, TypeError, KeyError, AttributeError) as e:
         print("DOU: não lido (%s)" % str(e)[-120:])
         return {"estado": "nao_lido", "extratos": [], "nao_lidas": []}
@@ -85,37 +96,51 @@ def _rotulo(x):
     return "%s no DOU de %s%s" % (ato, _br(x["data"]), pag)
 
 
-def conferir(ug, contratos, a_conferir, fora, dou):
-    """Anota cada contrato com o último extrato publicado. -> (contratos, a_conferir, extratos sem contrato na lista)."""
-    for c in contratos + a_conferir:
-        c.pop("dou", None)
+def conferir(ug, contratos, fora, dou, hoje):
+    """Anota cada contrato com o último extrato publicado. -> (contratos, avisos: extratos sem contrato na lista e a ler).
+
+    Rescisão publicada fica guardada em `trava`: um dia sem leitura do DOU não devolve o contrato às contagens."""
+    if dou is False:
+        return contratos, []
+    for c in contratos:
+        c.pop("dou", None)  # `trava` e `valor_dou` ficam: vêm da última leitura boa
     if not dou or dou["estado"] != "lido":
-        return contratos, a_conferir, []
+        return contratos, []
     por = {}
     for x in sorted(dou["extratos"], key=lambda x: x["data"]):
         if x["ug"] == str(ug):
             por.setdefault(x["numero"], []).append(x)
-    seguem = []
-    for c in contratos + a_conferir:
-        xs = por.pop(c["numero"], [])
+    vistos = set()
+    for c in contratos:
+        xs = por.get(c["numero"], [])
+        vistos.add(c["numero"])
+        if (c.get("trava") or {}).get("fonte") == "DOU":
+            c.pop("trava")
+        c.pop("valor_dou", None)
+        if not xs:
+            continue
+        x = next((x for x in reversed(xs) if x["valor"] is not None), None)
+        if x and x["data"] >= (c.get("ultimo_termo") or ""):  # extrato do último termo: tem de repetir o valor do cadastro
+            c["valor_dou"] = {"valor": round(float(x["valor"]), 2), "texto": "DOU de %s%s" % (
+                _br(x["data"]), ", p. %s" % x["pagina"] if x["pagina"] else "")}
         resc = next((x for x in xs if x["ato"] == "rescisao"), None)
         com_fim = [x for x in xs if x["fim"]]
         if resc:
-            c["dou"] = {"texto": _rotulo(resc).capitalize().replace("dou", "DOU"), "conferir": True}
+            c["dou"] = {"texto": "Publicado: %s" % _rotulo(resc), "conferir": True}
+            c.setdefault("trava", {"fonte": "DOU", "texto": "rescisão publicada no DOU de %s" % _br(resc["data"])})
         elif com_fim:
             x = com_fim[-1]
-            igual = x["fim"] == c["vigencia_fim"]
-            c["dou"] = {"texto": "Publicado: %s%s" % (_rotulo(x), "" if igual else
-                                                     ", com fim em %s; diferente do prazo desta lista" % _br(x["fim"])),
-                        "conferir": not igual}
-        elif xs:
+            fim = c.get("vigencia_fim") or ""
+            # extrato antigo, já superado por prorrogação posterior, não é divergência
+            divergente = x["fim"] > fim or (x["fim"] < fim and x is xs[-1] and x["data"] >= (c.get("ultimo_termo") or ""))
+            c["dou"] = {"texto": "Publicado: %s%s" % (_rotulo(x), ", com fim em %s; diferente do prazo desta lista" % _br(x["fim"])
+                                                     if divergente else ""), "conferir": divergente}
+        else:
             c["dou"] = {"texto": "Publicado: %s, sem fim de vigência no extrato" % _rotulo(xs[-1]), "conferir": False}
-        if any(c is k for k in contratos):
-            if resc:
-                c["motivo"] = "rescisão publicada no DOU de %s" % _br(resc["data"])
-                a_conferir = a_conferir + [c]
-            else:
-                seguem.append(c)
-    encerrados = {f["numero"] for f in fora}
-    sem = [{"numero": n, "texto": _rotulo(xs[-1])} for n, xs in sorted(por.items()) if n not in encerrados]
-    return seguem, a_conferir, sem
+    vistos |= {f["numero"] for f in fora}
+    avisos = [{"numero": n, "texto": _rotulo(xs[-1])} for n, xs in sorted(por.items())
+              if n not in vistos and (xs[-1]["fim"] or "9999") >= hoje.isoformat()]  # vencido e fora da lista: já encerrado
+    avisos += [{"numero": "extrato sem número legível", "texto": "DOU de %s%s" % (_br(x["data"]), ", p. %s" % x["pagina"]
+                                                                              if x["pagina"] else "")}
+               for x in dou.get("a_ler") or [] if x["ug"] == str(ug)]
+    return contratos, avisos

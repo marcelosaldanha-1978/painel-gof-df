@@ -5,9 +5,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "motor"))
-import gof_contratos as C  # noqa: E402
 import gof_vigencia as V  # noqa: E402
-from test_contratos import linha, montar  # noqa: E402
+from test_contratos import agr, montar, reg  # noqa: E402
 
 HOJE = dt.date(2026, 11, 30)
 
@@ -60,17 +59,15 @@ def test_contratacao_direta_continua_com_conferir_art_191_caput():
     """O parágrafo único só fala em «licitar»: inexigibilidade com contrato após o corte segue em alerta, mesmo na tabela."""
     c = ctr(amparo_legal="LEI 8.666 / 1993 - Artigo: 25 - Inciso: III", data_assinatura="2025-12-19",
             modalidade="Inexigibilidade", licitacao_numero="00003/2023")
-    for reg in (None, {"data_origem": "2023-12-01", "origem": "ratificação"}):
-        al = V.lei(c, reg)[3]
+    for regime in (None, {"data_origem": "2023-12-01", "origem": "ratificação"}):
+        al = V.lei(c, regime)[3]
         assert al and "art. 191, caput" in al and "19/12/2025" in al
 
 
 def test_montar_le_regime_da_tabela_real():
     """A tabela do repositório traz o pregão 30/2023 do AGR: contrato novo dele sai sem alerta."""
-    c = linha("00016/2099", "2028-03-31", nomeModalidadeCompra="Pregão", idCompra="16028505000302023",
-              numeroControlePncpContrato="00394452000103-2-000001/2025")
-    r = montar({}, {"160285": [c]}, origem=("2025-03-31", "LEI 10.520/2002 - Artigo: 1"))
-    v = next(o for o in r["por_omds"] if o["ug"] == "160285")["contratos"][0]["vigencia"]
+    v = agr(montar([reg(1, "00016/2099", "2028-03-31", licitacao_numero="00030/2023", vigencia_inicio="2025-03-31",
+                        amparo_legal="LEI 10.520 / 2002")]))["contratos"][0]["vigencia"]
     assert "alerta" not in v and "23/11/2023" in v["lei_como"]
 
 
@@ -105,13 +102,13 @@ def test_atualizar_reconta_sem_mudar_a_lei():
     assert "presumida" not in p and p["natureza"] == "serviço contínuo"
 
 
-def test_atualizar_reproduz_a_base_congelada():
-    """Na própria data da base, recontar não muda nada do que o enquadramento completo tinha gravado."""
-    b = json.loads(C.BASE.read_text(encoding="utf-8"))
-    for o in b["por_omds"]:
-        for c in o["contratos"]:
-            fim = dt.date.fromisoformat(c["vigencia_fim"])
-            assert V.atualizar(c["vigencia"], fim, dt.date.fromisoformat(b["data_coleta"])) == c["vigencia"], c["numero"]
+def test_recontar_no_mesmo_dia_nao_muda_o_enquadramento():
+    """Na própria data, recontar não muda nada do que o enquadramento completo tinha gravado."""
+    hoje = dt.date(2026, 12, 24)
+    for amparo, objeto in (("LEI 14.133/2021", "SERVICO CONTINUADO DE LIMPEZA"), ("LEI 8.666 / 1993", "SERVICO CONTINUADO DE LIMPEZA"),
+                           ("LEI 14.133/2021", "AQUISICAO DE MATERIAL"), ("", "OBRA DE REFORMA")):
+        c = agr(montar([reg(1, amparo_legal=amparo, objeto=objeto, vigencia_inicio="2022-03-02")]))["contratos"][0]
+        assert V.atualizar(c["vigencia"], dt.date.fromisoformat(c["vigencia_fim"]), hoje) == c["vigencia"], (amparo, objeto)
 
 
 def test_limite_8666_continuo_estados():

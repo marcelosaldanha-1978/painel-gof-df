@@ -1,0 +1,758 @@
+{
+ "versao": 1,
+ "lido_em": "2026-12-24",
+ "ugs": [
+  "160336",
+  "160285"
+ ],
+ "contratos": {
+  "219272": [
+   {
+    "funcao_id": "Gestor",
+    "usuario": "ALESSANDRO CARDOSO BRITES",
+    "situacao": "Ativo",
+    "portaria": "BI NR 78 DE 11/10/2023 DA DF.",
+    "data_inicio": "2023-09-20",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Fiscal Técnico",
+    "usuario": "CARLOS ROBERTO ANTUNES FILHO",
+    "situacao": "Ativo",
+    "portaria": "BI NR 92, DE 29/11/2024.",
+    "data_inicio": "2024-11-29",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Fiscal Técnico Substituto",
+    "usuario": "IASMIN CAMARGO MATHIAS",
+    "situacao": "Ativo",
+    "portaria": "BI NR 47, DE 30/06/2026",
+    "data_inicio": "2026-06-30",
+    "data_fim": null
+   }
+  ],
+  "192861": [
+   {
+    "funcao_id": "Fiscal Titular",
+    "usuario": "MATHEUS FERREIRA QUINTÃO",
+    "situacao": "Ativo",
+    "portaria": "BI NR 80 DE 21/10/2025",
+    "data_inicio": "2025-10-21",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Gestor Substituto",
+    "usuario": "MATHEUS FERREIRA QUINTÃO",
+    "situacao": "Ativo",
+    "portaria": "BI NR 80 DE 21/10/2025",
+    "data_inicio": "2025-10-21",
+    "data_fim": null
+   }
+  ],
+  "192873": [
+   {
+    "funcao_id": "Fiscal Titular",
+    "usuario": "MATHEUS FERREIRA QUINTÃO",
+    "situacao": "Ativo",
+    "portaria": "BI NR 80",
+    "data_inicio": "2025-10-21",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Gestor Substituto",
+    "usuario": "MATHEUS FERREIRA QUINTÃO",
+    "situacao": "Ativo",
+    "portaria": "BI NR 80 DE 21/10/2025",
+    "data_inicio": "2025-10-21",
+    "data_fim": null
+   }
+  ],
+  "561708": [],
+  "313391": [
+   {
+    "funcao_id": "Fiscal Titular",
+    "usuario": "FERNANDO AUGUSTO DOS SANTOS MOTA",
+    "situacao": "Ativo",
+    "portaria": "BI NR 66, DE 27/08/2024.",
+    "data_inicio": "2024-08-27",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Gestor Substituto",
+    "usuario": "FERNANDO AUGUSTO DOS SANTOS MOTA",
+    "situacao": "Ativo",
+    "portaria": "BI NR 66, DE 27/08/2024.",
+    "data_inicio": "2024-08-27",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Fiscal Substituto",
+    "usuario": "NILDO DUARTE DA SILVA",
+    "situacao": "Ativo",
+    "portaria": "BI NR 66, DE 27/08/2024.",
+    "data_inicio": "2024-08-27",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Gestor",
+    "usuario": "NILDO DUARTE DA SILVA",
+    "situacao": "Ativo",
+    "portaria": "BI NR 66, DE 27/08/2024.",
+    "data_inicio": "2024-08-27",
+    "data_fim": null
+   }
+  ],
+  "1025141": [
+   {
+    "funcao_id": "Fiscal Titular",
+    "usuario": "CINTHIA DA SILVA GONCALVES HENRIQUE",
+    "situacao": "Ativo",
+    "portaria": "BI NR 79, DE 22/10/2026.",
+    "data_inicio": "2026-10-28",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Gestor Substituto",
+    "usuario": "CINTHIA DA SILVA GONCALVES HENRIQUE",
+    "situacao": "Ativo",
+    "portaria": "BI NR 79, DE 22/10/2026",
+    "data_inicio": "2026-10-28",
+    "data_fim": null
+   }
+  ],
+  "74063": [
+   {
+    "funcao_id": "Gestor Substituto",
+    "usuario": "GUSTAVO DE OLIVEIRA MENEZES",
+    "situacao": "Ativo",
+    "portaria": "BI NR 47, DE 30/06/2026",
+    "data_inicio": "2026-06-30",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Fiscal Técnico Substituto",
+    "usuario": "RAQUEL FERNANDESFICKELSCHERER GAIO",
+    "situacao": "Ativo",
+    "portaria": "BI 43 DE 30 DE JUNHO DE 2022 DA DIRETORIA DE FABRI...",
+    "data_inicio": "2022-06-30",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Gestor",
+    "usuario": "RAQUEL FERNANDESFICKELSCHERER GAIO",
+    "situacao": "Ativo",
+    "portaria": "ADITAMNETO 1/2022 AO BI 4 DE 27 DE JANEIRO DE 2022...",
+    "data_inicio": "2022-01-27",
+    "data_fim": null
+   }
+  ],
+  "175960": [
+   {
+    "funcao_id": "Gestor",
+    "usuario": "EDUARDO JOSE PINAGES DOS SANTOS",
+    "situacao": "Ativo",
+    "portaria": "BI NR 63, DE 27/08/2026",
+    "data_inicio": "2026-08-27",
+    "data_fim": null
+   }
+  ],
+  "191003": [
+   {
+    "funcao_id": "Gestor",
+    "usuario": "ALESSANDRO CARDOSO BRITES",
+    "situacao": "Ativo",
+    "portaria": "BI NR 78, DE 11/10/2023",
+    "data_inicio": "2023-10-11",
+    "data_fim": "2023-10-12"
+   },
+   {
+    "funcao_id": "Fiscal Administrativo Substituto",
+    "usuario": "JOAO VITOR DE MOURA GIL",
+    "situacao": "Ativo",
+    "portaria": "BI NR 47, DE 30/06/2026",
+    "data_inicio": "2026-06-30",
+    "data_fim": null
+   }
+  ],
+  "74243": [
+   {
+    "funcao_id": "Fiscal Técnico",
+    "usuario": "CARLOS ROBERTO ANTUNES FILHO",
+    "situacao": "Ativo",
+    "portaria": "BI NR 06, DE 21/01/2025.",
+    "data_inicio": "2025-01-21",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Gestor",
+    "usuario": "GUSTAVO DE OLIVEIRA MENEZES",
+    "situacao": "Ativo",
+    "portaria": "BI NR 38, DE 22/05/2025.",
+    "data_inicio": "2025-05-22",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Gestor Substituto",
+    "usuario": "RAQUEL FERNANDESFICKELSCHERER GAIO",
+    "situacao": "Ativo",
+    "portaria": "BI NR 47, DE 30/06/2026",
+    "data_inicio": "2026-06-30",
+    "data_fim": null
+   }
+  ],
+  "150584": [
+   {
+    "funcao_id": "Fiscal Administrativo Substituto",
+    "usuario": "GUSTAVO DE OLIVEIRA MENEZES",
+    "situacao": "Ativo",
+    "portaria": "BI NR 47, DE 30/06/2026",
+    "data_inicio": "2026-06-30",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Fiscal Administrativo",
+    "usuario": "PEDRO HENRIQUE KLEIM DALCIN",
+    "situacao": "Ativo",
+    "portaria": "BI NR 47, DE 30/06/2026",
+    "data_inicio": "2026-06-30",
+    "data_fim": null
+   }
+  ],
+  "74340": [
+   {
+    "funcao_id": "Fiscal Técnico",
+    "usuario": "GUSTAVO CARPEJANI RAIMUNDO",
+    "situacao": "Ativo",
+    "portaria": "BI NR 47, DE 30/06/2026",
+    "data_inicio": "2026-06-30",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Fiscal Técnico Substituto",
+    "usuario": "RODOLFO ROMUALDO DA SILVA",
+    "situacao": "Ativo",
+    "portaria": "BI NR 26 DE 4 DE ABRIL DE 2023 DA DIRETORIA DE FA...",
+    "data_inicio": "2023-04-04",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Gestor",
+    "usuario": "RODOLFO ROMUALDO DA SILVA",
+    "situacao": "Ativo",
+    "portaria": "BI NR 26, DE 04/04/2023, DA DIRETORIA DE FABRICAÇÃ...",
+    "data_inicio": "2023-04-03",
+    "data_fim": null
+   }
+  ],
+  "357841": [
+   {
+    "funcao_id": "Fiscal Titular",
+    "usuario": "LEANDRO COELHO DAMACENO",
+    "situacao": "Ativo",
+    "portaria": "BI NR 41, DE 09/06/2026",
+    "data_inicio": "2026-06-09",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Gestor",
+    "usuario": "THIAGO NOVAES DOS SANTOS",
+    "situacao": "Ativo",
+    "portaria": "BI 41 DF DE 03/06/2025",
+    "data_inicio": "2025-06-03",
+    "data_fim": null
+   }
+  ],
+  "843928": [
+   {
+    "funcao_id": "Fiscal Técnico",
+    "usuario": "GUSTAVO CARPEJANI RAIMUNDO",
+    "situacao": "Ativo",
+    "portaria": "BI NR 17, 10/03/2026",
+    "data_inicio": "2026-03-10",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Gestor",
+    "usuario": "RODOLFO ROMUALDO DA SILVA",
+    "situacao": "Ativo",
+    "portaria": "BI NR 17, 10/03/2026",
+    "data_inicio": "2026-03-10",
+    "data_fim": null
+   }
+  ],
+  "508498": [
+   {
+    "funcao_id": "Fiscal Substituto",
+    "usuario": "FERNANDO AUGUSTO DOS SANTOS MOTA",
+    "situacao": "Ativo",
+    "portaria": "BI NR 51 DE 10/07/2025",
+    "data_inicio": "2025-07-10",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Gestor",
+    "usuario": "FERNANDO AUGUSTO DOS SANTOS MOTA",
+    "situacao": "Ativo",
+    "portaria": "BI NR 35 DE 13/05/2025",
+    "data_inicio": "2025-05-13",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Fiscal Administrativo",
+    "usuario": "JOSÉ GUILHERME TEIXEIRA DE ARRUDA PINTO",
+    "situacao": "Ativo",
+    "portaria": "BI NR 70, DE 22/09/2026",
+    "data_inicio": "2026-09-22",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Gestor Substituto",
+    "usuario": "JOSÉ GUILHERME TEIXEIRA DE ARRUDA PINTO",
+    "situacao": "Ativo",
+    "portaria": "BI NR 85, DE 12/11/2026",
+    "data_inicio": "2026-11-12",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Gestor Substituto",
+    "usuario": "LORRANA DE SOUSA CARDOSO",
+    "situacao": "Ativo",
+    "portaria": "BI NR 51 DE 10/07/2025",
+    "data_inicio": "2025-07-10",
+    "data_fim": "2026-11-12"
+   }
+  ],
+  "275136": [
+   {
+    "funcao_id": "Gestor Substituto",
+    "usuario": "ALEXANDRE LYRIOVIANA DE MELO",
+    "situacao": "Ativo",
+    "portaria": "BI NR 78 DE 08/10/2024 DA DF.",
+    "data_inicio": "2024-10-08",
+    "data_fim": "2025-03-05"
+   },
+   {
+    "funcao_id": "Fiscal Administrativo",
+    "usuario": "VINICIUS RIBEIRO CAVALEIRO DE MACEDO",
+    "situacao": "Ativo",
+    "portaria": "BI NR 50, 09/07/2026",
+    "data_inicio": "2026-07-09",
+    "data_fim": null
+   }
+  ],
+  "287727": [
+   {
+    "funcao_id": "Fiscal Técnico",
+    "usuario": "IASMIN CAMARGO MATHIAS",
+    "situacao": "Ativo",
+    "portaria": "BI NR 91, DE 02/12/2025.",
+    "data_inicio": "2025-12-02",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Gestor",
+    "usuario": "MARCIO NASCIMENTO DE SOUZA LEAO",
+    "situacao": "Ativo",
+    "portaria": "BI NR 53, DE 11/07/2024.",
+    "data_inicio": "2024-07-11",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Fiscal Técnico Substituto",
+    "usuario": "VINICIUS RIBEIRO CAVALEIRO DE MACEDO",
+    "situacao": "Ativo",
+    "portaria": "BI NR 50, DE 09/07/2026",
+    "data_inicio": "2026-07-09",
+    "data_fim": null
+   }
+  ],
+  "754189": [
+   {
+    "funcao_id": "Fiscal Substituto",
+    "usuario": "THALLYO YURI CAETANO PEREIRA",
+    "situacao": "Ativo",
+    "portaria": "BI Nº 201 DE 04/11/2025",
+    "data_inicio": "2025-11-04",
+    "data_fim": null
+   }
+  ],
+  "854988": [
+   {
+    "funcao_id": "Fiscal Titular",
+    "usuario": "JOSE JORDIVAL DE MATOS JÚNIOR",
+    "situacao": "Ativo",
+    "portaria": "BI NR 27, DE 11/02/2026",
+    "data_inicio": "2026-02-11",
+    "data_fim": null
+   }
+  ],
+  "767025": [
+   {
+    "funcao_id": "Fiscal Titular",
+    "usuario": "ADRIENE MARIA ROCHA SOARES",
+    "situacao": "Ativo",
+    "portaria": "Nº 248, TERÇA-FEIRA, 30 DE DEZEMBRO DE 2025",
+    "data_inicio": "2025-12-30",
+    "data_fim": null
+   }
+  ],
+  "787993": [
+   {
+    "funcao_id": "Fiscal Titular",
+    "usuario": "JÉSSICA SANTANA REZENDE JESSICA",
+    "situacao": "Ativo",
+    "portaria": "BI NR 222, DE 08/12/2025",
+    "data_inicio": "2025-12-08",
+    "data_fim": null
+   }
+  ],
+  "828098": [
+   {
+    "funcao_id": "Fiscal Titular",
+    "usuario": "PRISCILA DA SILVA E SOUZA",
+    "situacao": "Ativo",
+    "portaria": "BI NR 208, DE 13/11/2025",
+    "data_inicio": "2025-11-13",
+    "data_fim": null
+   }
+  ],
+  "831216": [],
+  "767469": [],
+  "242157": [
+   {
+    "funcao_id": "Fiscal Titular",
+    "usuario": "GILSON NAIME B. DE ARAÚJO",
+    "situacao": "Ativo",
+    "portaria": "BI Nº 07 DE 10/01/2024",
+    "data_inicio": "2023-12-22",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Fiscal Substituto",
+    "usuario": "HAMILTON FERREIRA DE ARAÚJO JUNIOR",
+    "situacao": "Ativo",
+    "portaria": "BI Nº 07 DE 10/01/2024",
+    "data_inicio": "2023-12-22",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Fiscal Técnico",
+    "usuario": "JONES ARRAES DE ALMEIDA JUNIOR",
+    "situacao": "Ativo",
+    "portaria": "BI Nº 07 DE 10/01/2024",
+    "data_inicio": "2023-12-22",
+    "data_fim": null
+   }
+  ],
+  "502004": [
+   {
+    "funcao_id": "Fiscal Substituto",
+    "usuario": "ELSON LUIZ BARBOSA FILHO",
+    "situacao": "Ativo",
+    "portaria": "BI NR 156, DE 01/09/2025",
+    "data_inicio": "2025-09-01",
+    "data_fim": null
+   }
+  ],
+  "770651": [],
+  "501937": [
+   {
+    "funcao_id": "Fiscal Titular",
+    "usuario": "ANA CAROLINA ACCIOLY MONTEIRO",
+    "situacao": "Ativo",
+    "portaria": "BI Nº 54 DE 25/03/2025",
+    "data_inicio": "2025-03-31",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Fiscal Substituto",
+    "usuario": "LUCAS FROTA GRANGEIRO",
+    "situacao": "Ativo",
+    "portaria": "BI Nº 54 DE 25/03/2025",
+    "data_inicio": "2025-03-31",
+    "data_fim": null
+   }
+  ],
+  "855044": [],
+  "576744": [
+   {
+    "funcao_id": "Fiscal Substituto",
+    "usuario": "ANA CAROLINA ACCIOLY MONTEIRO",
+    "situacao": "Ativo",
+    "portaria": "BI Nº 71 DE 24/04/2025",
+    "data_inicio": "2025-06-18",
+    "data_fim": null
+   }
+  ],
+  "679448": [],
+  "234812": [
+   {
+    "funcao_id": "Fiscal Titular",
+    "usuario": "FRANCISCO DOS SANTOS GAMA DE ARAÚJO JUNIOR",
+    "situacao": "Ativo",
+    "portaria": "BI Nº 220 DE 13/12/2023",
+    "data_inicio": "2023-12-14",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Fiscal Substituto",
+    "usuario": "RENATO MARTINS ABREU",
+    "situacao": "Ativo",
+    "portaria": "BI Nº 220 DE 13/12/2023",
+    "data_inicio": "2023-12-14",
+    "data_fim": null
+   }
+  ],
+  "908631": [],
+  "908650": [],
+  "272937": [
+   {
+    "funcao_id": "Gestor Substituto",
+    "usuario": "ALAN GARCIA MAVIGNIER",
+    "situacao": "Ativo",
+    "portaria": "BI Nº 85 DE 14/05/2024",
+    "data_inicio": "2024-05-23",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Fiscal Titular",
+    "usuario": "GUILHERME ORSI SANT' ANNA",
+    "situacao": "Ativo",
+    "portaria": "BI Nº 89 DE 20/05/2024",
+    "data_inicio": "2024-05-23",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Fiscal Substituto",
+    "usuario": "THALLYO YURI CAETANO PEREIRA",
+    "situacao": "Ativo",
+    "portaria": "BI Nº 89 DE 20/05/2024",
+    "data_inicio": "2024-05-23",
+    "data_fim": null
+   }
+  ],
+  "667910": [
+   {
+    "funcao_id": "Fiscal Titular",
+    "usuario": "ANA CAROLINA ACCIOLY MONTEIRO",
+    "situacao": "Ativo",
+    "portaria": "BI NR 175, DE 29/09/2025,",
+    "data_inicio": "2025-09-29",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Fiscal Substituto",
+    "usuario": "DANIEL NERI NOGUEIRA DO NASCIMENTO",
+    "situacao": "Ativo",
+    "portaria": "BI NR 175, DE 29/09/2025",
+    "data_inicio": "2025-09-29",
+    "data_fim": null
+   }
+  ],
+  "801937": [],
+  "787999": [],
+  "801047": [],
+  "766951": [],
+  "840321": [],
+  "244618": [
+   {
+    "funcao_id": "Fiscal Titular",
+    "usuario": "MAYCON FERREIRA MENDES",
+    "situacao": "Ativo",
+    "portaria": "BI Nº 22 DE 31/01/2024",
+    "data_inicio": "2024-01-19",
+    "data_fim": null
+   }
+  ],
+  "792112": [],
+  "792178": [],
+  "794902": [],
+  "801042": [],
+  "754278": [
+   {
+    "funcao_id": "Fiscal Substituto",
+    "usuario": "RAFAEL GUIMARAES RIBEIRO",
+    "situacao": "Ativo",
+    "portaria": "BI Nº 199 DE 31/10/2025",
+    "data_inicio": "2025-10-31",
+    "data_fim": null
+   }
+  ],
+  "507760": [
+   {
+    "funcao_id": "Fiscal Titular",
+    "usuario": "JONES ARRAES DE ALMEIDA JUNIOR",
+    "situacao": "Ativo",
+    "portaria": "BI Nº 52 DE 21/03/2025",
+    "data_inicio": "2025-02-13",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Fiscal Substituto",
+    "usuario": "ISAAC MARINS SIDACO",
+    "situacao": "Ativo",
+    "portaria": "BI Nº 52 DE 21/03/2025",
+    "data_inicio": "2025-02-13",
+    "data_fim": null
+   }
+  ],
+  "950003": [],
+  "1023493": [],
+  "1023482": [],
+  "702240": [
+   {
+    "funcao_id": "Fiscal Titular",
+    "usuario": "JOSE JORDIVAL DE MATOS JÚNIOR",
+    "situacao": "Ativo",
+    "portaria": "BI NR 176, DE 30/09/2025",
+    "data_inicio": "2025-09-30",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Fiscal Substituto",
+    "usuario": "ROBERTO HUDSON VARANDA DA SILVA",
+    "situacao": "Ativo",
+    "portaria": "BI NR 176, DE 30/09/2025",
+    "data_inicio": "2025-09-30",
+    "data_fim": null
+   }
+  ],
+  "828171": [],
+  "225479": [
+   {
+    "funcao_id": "Fiscal Titular",
+    "usuario": "GABRIEL CORREIA BARBIERI DOS SANTOS",
+    "situacao": "Ativo",
+    "portaria": "BI Nº 196 DE 06/11/2023",
+    "data_inicio": "2023-11-06",
+    "data_fim": null
+   }
+  ],
+  "707885": [
+   {
+    "funcao_id": "Fiscal Titular",
+    "usuario": "VICTOR HUGO LIMA DE OLIVEIRA",
+    "situacao": "Ativo",
+    "portaria": "BI Nº 103 DE 11/06/2025",
+    "data_inicio": "2025-06-11",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Fiscal Substituto",
+    "usuario": "DOUGLAS GABRY FILHO",
+    "situacao": "Ativo",
+    "portaria": "BI Nº 103 DE 11/06/2025",
+    "data_inicio": "2025-06-11",
+    "data_fim": null
+   }
+  ],
+  "545287": [
+   {
+    "funcao_id": "Fiscal Titular",
+    "usuario": "ANA CAROLINA ACCIOLY MONTEIRO",
+    "situacao": "Ativo",
+    "portaria": "BI Nº 71 DE 24/04/2025",
+    "data_inicio": "2025-05-20",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Fiscal Substituto",
+    "usuario": "JOSE JORDIVAL DE MATOS JÚNIOR",
+    "situacao": "Ativo",
+    "portaria": "BI NR 176, DE 30/09/2025",
+    "data_inicio": "2025-09-30",
+    "data_fim": null
+   }
+  ],
+  "855234": [],
+  "855124": [],
+  "855194": [],
+  "904116": [],
+  "1020278": [],
+  "1032250": [],
+  "855146": [],
+  "200177": [],
+  "1072386": [],
+  "928279": [
+   {
+    "funcao_id": "Fiscal Titular",
+    "usuario": "JONATHA TAVARES GONCALVES",
+    "situacao": "Ativo",
+    "portaria": "BI NR 9, DE 14/01/2026, DO AGR",
+    "data_inicio": "2026-01-14",
+    "data_fim": null
+   }
+  ],
+  "988007": [],
+  "201616": [],
+  "985491": [],
+  "968833": [],
+  "962449": [
+   {
+    "funcao_id": "Fiscal Titular",
+    "usuario": "JONES ARRAES DE ALMEIDA JUNIOR",
+    "situacao": "Ativo",
+    "portaria": "BI NR 132, DE 27/07/2026 DO AGR",
+    "data_inicio": "2026-07-27",
+    "data_fim": null
+   }
+  ],
+  "330135": [
+   {
+    "funcao_id": "Fiscal Titular",
+    "usuario": "JORGE LUIS DE SANTANNA TIRRE",
+    "situacao": "Ativo",
+    "portaria": "BI DO AGR",
+    "data_inicio": "2024-08-29",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Gestor Substituto",
+    "usuario": "RAONI DE AGUIAR FRANCISCHELLI",
+    "situacao": "Ativo",
+    "portaria": "BI DO AGR",
+    "data_inicio": "2024-08-29",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Gestor",
+    "usuario": "YAN SURIGUE UZEDA FERREIRA",
+    "situacao": "Ativo",
+    "portaria": "BI DO AGR",
+    "data_inicio": "2024-08-29",
+    "data_fim": null
+   }
+  ],
+  "794254": [],
+  "671686": [
+   {
+    "funcao_id": "Fiscal Titular",
+    "usuario": "ISAAC MARINS SIDACO",
+    "situacao": "Ativo",
+    "portaria": "BI Nº 166 DE 15/09/2025",
+    "data_inicio": "2025-09-15",
+    "data_fim": null
+   },
+   {
+    "funcao_id": "Fiscal Titular",
+    "usuario": "JORGE LUIS DE SANTANNA TIRRE",
+    "situacao": "Ativo",
+    "portaria": "BI Nº 166 DE 15/09/2025",
+    "data_inicio": "2025-09-15",
+    "data_fim": null
+   }
+  ],
+  "801087": [
+   {
+    "funcao_id": "Fiscal Titular",
+    "usuario": "VICTOR HUGO MAMEDE FERNANDES",
+    "situacao": "Ativo",
+    "portaria": "BI NR 200, DE 04/11/2026",
+    "data_inicio": "2026-11-04",
+    "data_fim": null
+   }
+  ],
+  "74186": []
+ }
+}

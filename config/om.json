@@ -68,6 +68,8 @@
     }
   },
   "dou_leitura": "",
+  "responsaveis_leitura": "dados/contratos/responsaveis.json",
+  "contratos_reserva": "",
   "dados_pessoais": {
     "favorecido": true,
     "cpf": "mascarado"

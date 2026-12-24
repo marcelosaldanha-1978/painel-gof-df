@@ -111,13 +111,19 @@ def conferir_v24(D):
             if o.get("indisponivel"):
                 continue
             cs, ac = o["contratos"], o.get("a_conferir") or []
-            if any(c["dias_para_vencer"] < 0 for c in cs):
-                falhas.append("Contratos %s: prazo vencido na lista de vigentes" % o["omds"])
-            repetidos = {c["numero"] for c in cs} & {c["numero"] for c in ac + (o.get("fora") or [])}
-            if repetidos or any(not c.get("motivo") for c in ac):
+            if any(c["dias_para_vencer"] is None or c["dias_para_vencer"] < 0 for c in cs):
+                falhas.append("Contratos %s: prazo vencido ou sem data na lista de vigentes" % o["omds"])
+            if ct.get("contado_em"):  # dias contados do dia da montagem, não do dia da coleta
+                dia = dt.date.fromisoformat(D["meta"]["hoje"])
+                if any((dt.date.fromisoformat(c["vigencia_fim"]) - dia).days != c["dias_para_vencer"] for c in cs):
+                    falhas.append("Contratos %s: dias para vencer não conferem com a data da montagem" % o["omds"])
+            # o id do cadastro identifica o contrato: o número pode repetir entre instrumentos diferentes
+            ids = [str(c.get("id_api") or c["numero"]) for c in cs + ac + (o.get("fora") or [])]
+            if len(ids) != len(set(ids)) or any(not c.get("motivo") for c in ac):
                 falhas.append("Contratos %s: a conferir repetido entre os vigentes ou sem motivo" % o["omds"])
             for nome, esp, pub in (("quantidade", len(cs), o["quantidade"]),
-                                   ("teto", round(sum(c["valor_global_teto"] for c in cs), 2), o["teto_total"]),
+                                   ("teto", round(sum(c["valor_global_teto"] for c in cs if not c.get("valor_conferir")), 2),
+                                    o["teto_total"]),
                                    ("vencem_90", sum(c["dias_para_vencer"] <= 90 for c in cs), o["vencem_90"]),
                                    ("vencem_180", sum(c["dias_para_vencer"] <= 180 for c in cs), o["vencem_180"]),
                                    ("vencem_365", sum(c["dias_para_vencer"] <= 365 for c in cs), o["vencem_365"])):
