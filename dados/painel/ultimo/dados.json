@@ -43,7 +43,7 @@
     "bloco": "contratos",
     "caminho": "dados/contratos/contratos.json",
     "arquivo": "contratos.json",
-    "sha256": "c502a865d08928cfad99511f0aaffa9d2fc4d856badaa7dace58833283ce83ec",
+    "sha256": "2b5ccbec1d9dcc3db94f80927dc34743f34afaf7bb4b22590471e367bf3b3129",
     "data_dado": "2026-12-24"
    },
    {
@@ -68,7 +68,7 @@
    "nivel": "OK",
    "atrasado": false
   },
-  "commit": "6578dba30a2e",
+  "commit": "d046718f91c5",
   "rodape": {
    "dado_pessoal": "Favorecido identificado; CPF de pessoa física mascarado.",
    "fontes": [
@@ -105,7 +105,7 @@
      "bloco": "contratos",
      "caminho": "dados/contratos/contratos.json",
      "data_dado": "2026-12-24",
-     "sha256": "c502a865d08928cfad99511f0aaffa9d2fc4d856badaa7dace58833283ce83ec"
+     "sha256": "2b5ccbec1d9dcc3db94f80927dc34743f34afaf7bb4b22590471e367bf3b3129"
     },
     {
      "nome": "vedados_rpnp",
@@ -121,7 +121,7 @@
    ],
    "vigia": "Vigia da ponte: última conferência em 24/12/2026 às 13h13 (OK).",
    "vigia_atrasado": false,
-   "versao": "Motor v0.5 · código 6578dba30a2e"
+   "versao": "Motor v0.5 · código d046718f91c5"
   }
  },
  "b1": {
@@ -9688,7 +9688,11 @@
       "resp_data": "2026-12-24",
       "dias_para_vencer": 117,
       "faixa": "91 a 180 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2025",
+       4487093.11
+      ]
      },
      {
       "numero": "00002/2023",
@@ -11732,7 +11736,11 @@
       "resp_nota": "Do boletim interno citado, sem titular dessa função no Contratos.gov.br: gestor.",
       "dias_para_vencer": 131,
       "faixa": "91 a 180 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2026",
+       478676.24
+      ]
      },
      {
       "numero": "00003/2023",
@@ -11992,7 +12000,11 @@
       "resp_nota": "Do boletim interno citado, sem titular dessa função no Contratos.gov.br: gestor.",
       "dias_para_vencer": 131,
       "faixa": "91 a 180 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2026",
+       40590.15
+      ]
      },
      {
       "numero": "00002/2025",
@@ -12149,7 +12161,11 @@
       },
       "dias_para_vencer": 140,
       "faixa": "91 a 180 dias",
-      "valor_provado": "DOU"
+      "valor_provado": "DOU",
+      "ne_maior_ano": [
+       "2026",
+       80806.17
+      ]
      },
      {
       "numero": "00006/2024",
@@ -12232,7 +12248,11 @@
       "resp_data": "2026-12-24",
       "dias_para_vencer": 263,
       "faixa": "181 a 365 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2025",
+       5689.07
+      ]
      },
      {
       "numero": "00002/2026",
@@ -12325,7 +12345,11 @@
       },
       "dias_para_vencer": 281,
       "faixa": "181 a 365 dias",
-      "valor_provado": "DOU"
+      "valor_provado": "DOU",
+      "ne_maior_ano": [
+       "2026",
+       633.85
+      ]
      },
      {
       "numero": "00002/2012",
@@ -12532,7 +12556,11 @@
       },
       "dias_para_vencer": 352,
       "faixa": "181 a 365 dias",
-      "valor_provado": "DOU"
+      "valor_provado": "DOU",
+      "ne_maior_ano": [
+       "2026",
+       26120105.05
+      ]
      },
      {
       "numero": "00004/2026",
@@ -12811,7 +12839,11 @@
       },
       "dias_para_vencer": 369,
       "faixa": "mais de 365 dias",
-      "valor_provado": "DOU"
+      "valor_provado": "DOU",
+      "ne_maior_ano": [
+       "2026",
+       222628.7
+      ]
      },
      {
       "numero": "00001/2023",
@@ -12941,7 +12973,11 @@
       "resp_nota": "A conferir: designação com fim já vencido no cadastro: Alessandro Cardoso Brites (gestor), até 12/10/2023. Do boletim interno citado, sem titular dessa função no Contratos.gov.br: fiscal técnico.",
       "dias_para_vencer": 475,
       "faixa": "mais de 365 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2025",
+       19387360.87
+      ]
      },
      {
       "numero": "00004/2012",
@@ -13061,7 +13097,11 @@
       "resp_data": "2026-12-24",
       "dias_para_vencer": 493,
       "faixa": "mais de 365 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2026",
+       21196253.4
+      ]
      },
      {
       "numero": "00003/2022",
@@ -13166,7 +13206,11 @@
       "resp_data": "2026-12-24",
       "dias_para_vencer": 544,
       "faixa": "mais de 365 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2024",
+       25318620.69
+      ]
      },
      {
       "numero": "00006/2020",
@@ -13296,7 +13340,11 @@
       },
       "dias_para_vencer": 724,
       "faixa": "mais de 365 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2024",
+       2952905.67
+      ]
      },
      {
       "numero": "00007/2024",
@@ -13401,7 +13449,11 @@
       "resp_data": "2026-12-24",
       "dias_para_vencer": 1088,
       "faixa": "mais de 365 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2026",
+       2623.03
+      ]
      },
      {
       "numero": "00001/2026",
@@ -13480,7 +13532,11 @@
       "resp_data": "2026-12-24",
       "dias_para_vencer": 1187,
       "faixa": "mais de 365 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2026",
+       824082.03
+      ]
      },
      {
       "numero": "00001/2025",
@@ -13592,7 +13648,11 @@
       "resp_nota": "A conferir: designação com fim já vencido no cadastro: Lorrana de Sousa Cardoso (gestor substituto), até 12/11/2026. Do boletim interno citado, sem titular dessa função no Contratos.gov.br: fiscal.",
       "dias_para_vencer": 1189,
       "faixa": "mais de 365 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2026",
+       10152.69
+      ]
      },
      {
       "numero": "00003/2024",
@@ -13741,7 +13801,11 @@
       "resp_nota": "A conferir: designação com fim já vencido no cadastro: Alexandre Lyrioviana de Melo (gestor substituto), até 05/03/2025.",
       "dias_para_vencer": 1440,
       "faixa": "mais de 365 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2024",
+       7965563.02
+      ]
      },
      {
       "numero": "00005/2024",
@@ -13960,7 +14024,11 @@
       "resp_data": "2026-12-24",
       "dias_para_vencer": 2752,
       "faixa": "mais de 365 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2026",
+       190252073.43
+      ]
      }
     ],
     "a_conferir": [],
@@ -13983,6 +14051,95 @@
     "ug": "160285",
     "indisponivel": false,
     "contratos": [
+     {
+      "numero": "00006/2026",
+      "tipo": "Contrato",
+      "objeto": "AQUISIÇÃO DOS CONJUNTOS PRINCIPAIS PARA A FABRICAÇÃO DO MRT 60 MM",
+      "vigencia_inicio": "2026-02-11",
+      "vigencia_fim": "2026-09-24",
+      "valor_global_teto": 43283.0,
+      "situacao_api": "Ativo",
+      "id_api": 926013,
+      "processo": "64004001345202590",
+      "fim_lido": "2026-09-24",
+      "controle_pncp": "00394452000103-2-004408/2026",
+      "notas": [],
+      "marcas": [],
+      "empenhos": [
+       {
+        "ug": "167285",
+        "ne": "2025NE000152"
+       }
+      ],
+      "garantias": [],
+      "artigo": " - Artigo: 28 - Inciso: I",
+      "fornecedor": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
+      "documento": "27.497.726/0001-38",
+      "indicios_valor": [],
+      "ultimo_termo": "2026-02-11",
+      "ultimo_ato": [
+       "Contrato",
+       "00006/2026"
+      ],
+      "vigencia": {
+       "lei": "Lei 14.133/21",
+       "lei_como": "amparo: art. 28, I",
+       "inicio": "11/02/2026",
+       "meses_total": 7,
+       "meses_corridos": 10,
+       "termo": "contrato original",
+       "natureza": "escopo (presumida)",
+       "presumida": true,
+       "limite": "sem teto fixo",
+       "base": "Lei 14.133, art. 111",
+       "situacao": "prorrogação automática enquanto o objeto não for concluído",
+       "acao": null,
+       "cor": "",
+       "conferir": "natureza presumida pelo objeto, ainda fora da tabela; a rotina semanal propõe a confirmação"
+      },
+      "entrou_em": "2026-12-24",
+      "responsaveis": [
+       {
+        "papel": "Gestor",
+        "nome": null,
+        "falta": "red",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       },
+       {
+        "papel": "Fiscal técnico",
+        "nome": null,
+        "falta": "red",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       },
+       {
+        "papel": "Fiscal administrativo",
+        "nome": null,
+        "falta": "grey",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       }
+      ],
+      "alertas_resp": [
+       "Sem gestor nem fiscal cadastrado"
+      ],
+      "resp_data": "2026-12-24",
+      "dias_para_vencer": null,
+      "faixa": "prazo prorrogado até a entrega (cláusula 2.2)",
+      "valor_provado": "NE",
+      "ne_maior_ano": [
+       "2025",
+       43283.0
+      ],
+      "conferido": [
+       "Em vigor, conferido em 24/12/2026: o contrato assinado, cláusula 2.2, prorroga o prazo sem termo aditivo enquanto a entrega não termina. Entregues R$ 3.411,00; faltam R$ 39.872,00."
+      ],
+      "prazo_texto": "prazo prorrogado até a entrega (cláusula 2.2)"
+     },
      {
       "numero": "00019/2025",
       "tipo": "Contrato",
@@ -14242,7 +14399,11 @@
       },
       "dias_para_vencer": 6,
       "faixa": "até 90 dias",
-      "valor_provado": "DOU"
+      "valor_provado": "DOU",
+      "ne_maior_ano": [
+       "2024",
+       4297.8
+      ]
      },
      {
       "numero": "00017/2026",
@@ -14512,7 +14673,11 @@
       },
       "dias_para_vencer": 6,
       "faixa": "até 90 dias",
-      "valor_provado": "DOU"
+      "valor_provado": "DOU",
+      "ne_maior_ano": [
+       "2025",
+       3073910.0
+      ]
      },
      {
       "numero": "00103/2023",
@@ -14687,7 +14852,11 @@
       },
       "dias_para_vencer": 7,
       "faixa": "até 90 dias",
-      "valor_provado": "DOU"
+      "valor_provado": "DOU",
+      "ne_maior_ano": [
+       "2025",
+       45870.0
+      ]
      },
      {
       "numero": "00026/2026",
@@ -14766,7 +14935,11 @@
       "resp_data": "2026-12-24",
       "dias_para_vencer": 7,
       "faixa": "até 90 dias",
-      "valor_provado": "NE"
+      "valor_provado": "NE",
+      "ne_maior_ano": [
+       "2026",
+       640000.0
+      ]
      },
      {
       "numero": "00045/2025",
@@ -15095,7 +15268,11 @@
       },
       "dias_para_vencer": 18,
       "faixa": "até 90 dias",
-      "valor_provado": "DOU"
+      "valor_provado": "DOU",
+      "ne_maior_ano": [
+       "2025",
+       139888.0
+      ]
      },
      {
       "numero": "00063/2025",
@@ -15174,7 +15351,11 @@
       "resp_data": "2026-12-24",
       "dias_para_vencer": 20,
       "faixa": "até 90 dias",
-      "valor_provado": "NE"
+      "valor_provado": "NE",
+      "ne_maior_ano": [
+       "2025",
+       68537.7
+      ]
      },
      {
       "numero": "00014/2024",
@@ -15264,7 +15445,11 @@
       "resp_data": "2026-12-24",
       "dias_para_vencer": 27,
       "faixa": "até 90 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2026",
+       102000.0
+      ]
      },
      {
       "numero": "00013/2026",
@@ -15514,7 +15699,11 @@
       "resp_data": "2026-12-24",
       "dias_para_vencer": 33,
       "faixa": "até 90 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2025",
+       62653.23
+      ]
      },
      {
       "numero": "00054/2025",
@@ -15688,7 +15877,11 @@
       },
       "dias_para_vencer": 37,
       "faixa": "até 90 dias",
-      "valor_provado": "DOU"
+      "valor_provado": "DOU",
+      "ne_maior_ano": [
+       "2025",
+       180720.0
+      ]
      },
      {
       "numero": "01954/2025",
@@ -15696,7 +15889,7 @@
       "objeto": "FORNECIMENTO DE ENERGIA ELÉTRICA",
       "vigencia_inicio": "2025-02-13",
       "vigencia_fim": "2027-02-13",
-      "valor_global_teto": 45527.54,
+      "valor_global_teto": 250263.6,
       "situacao_api": "Ativo",
       "id_api": 507760,
       "processo": "64004005443202418",
@@ -15802,9 +15995,17 @@
       "dias_para_vencer": 51,
       "faixa": "até 90 dias",
       "valor_provado": "NE parcial",
-      "valor_conferir_ano": "2026",
-      "valor_conferir": "Valor a conferir, fora do teto: o cadastro traz R$ 45.527,54; as NE de 2026 vinculadas somam R$ 290.175,63 no Tesouro Gerencial, mais que o valor global.",
-      "valor_conferir_de": 45527.54
+      "ne_maior_ano": [
+       "2026",
+       290175.63
+      ],
+      "conferido": [
+       "Valor conferido em 24/12/2026: o cadastro traz R$ 45.527,54; uso da rede (12 x R$ 20.855,30) no contrato assinado, publicado no processo da inexigibilidade 78/2024, no PNCP. A energia, R$ 490.800,00 por ano, é de outra inexigibilidade (77/2024) e não está somada. O 21657/2026, da mesma instalação, repete o uso da rede e também não é somado.",
+       "As NE de 2026 vinculadas somam R$ 290.175,63, acima do valor conferido."
+      ],
+      "valor_cadastro": 45527.54,
+      "valor_base": "por ano",
+      "ne_acima": true
      },
      {
       "numero": "00029/2026",
@@ -15883,7 +16084,11 @@
       "resp_data": "2026-12-24",
       "dias_para_vencer": 57,
       "faixa": "até 90 dias",
-      "valor_provado": "NE"
+      "valor_provado": "NE",
+      "ne_maior_ano": [
+       "2025",
+       45870.0
+      ]
      },
      {
       "numero": "00032/2026",
@@ -15975,7 +16180,11 @@
       },
       "dias_para_vencer": 60,
       "faixa": "até 90 dias",
-      "valor_provado": "DOU"
+      "valor_provado": "DOU",
+      "ne_maior_ano": [
+       "2026",
+       2700.0
+      ]
      },
      {
       "numero": "00033/2026",
@@ -16067,7 +16276,11 @@
       },
       "dias_para_vencer": 60,
       "faixa": "até 90 dias",
-      "valor_provado": "DOU"
+      "valor_provado": "DOU",
+      "ne_maior_ano": [
+       "2026",
+       7292.0
+      ]
      },
      {
       "numero": "00042/2025",
@@ -16238,7 +16451,11 @@
       "resp_data": "2026-12-24",
       "dias_para_vencer": 65,
       "faixa": "até 90 dias",
-      "valor_provado": "NE"
+      "valor_provado": "NE",
+      "ne_maior_ano": [
+       "2026",
+       201514.9
+      ]
      },
      {
       "numero": "00045/2024",
@@ -16333,7 +16550,11 @@
       },
       "dias_para_vencer": 66,
       "faixa": "até 90 dias",
-      "valor_provado": "DOU"
+      "valor_provado": "DOU",
+      "ne_maior_ano": [
+       "2024",
+       288280.0
+      ]
      },
      {
       "numero": "00045/2023",
@@ -16425,7 +16646,11 @@
       "resp_data": "2026-12-24",
       "dias_para_vencer": 71,
       "faixa": "até 90 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2026",
+       39014.12
+      ]
      },
      {
       "numero": "00033/2025",
@@ -16521,7 +16746,11 @@
       },
       "dias_para_vencer": 81,
       "faixa": "até 90 dias",
-      "valor_provado": "DOU"
+      "valor_provado": "DOU",
+      "ne_maior_ano": [
+       "2025",
+       1697594.0
+      ]
      },
      {
       "numero": "00022/2025",
@@ -16629,7 +16858,11 @@
       },
       "dias_para_vencer": 97,
       "faixa": "91 a 180 dias",
-      "valor_provado": "DOU"
+      "valor_provado": "DOU",
+      "ne_maior_ano": [
+       "2024",
+       1289098.0
+      ]
      },
      {
       "numero": "00024/2026",
@@ -16712,7 +16945,11 @@
       "resp_data": "2026-12-24",
       "dias_para_vencer": 110,
       "faixa": "91 a 180 dias",
-      "valor_provado": "NE"
+      "valor_provado": "NE",
+      "ne_maior_ano": [
+       "2026",
+       28179.26
+      ]
      },
      {
       "numero": "00018/2026",
@@ -16791,7 +17028,11 @@
       "resp_data": "2026-12-24",
       "dias_para_vencer": 121,
       "faixa": "91 a 180 dias",
-      "valor_provado": "NE"
+      "valor_provado": "NE",
+      "ne_maior_ano": [
+       "2025",
+       127094.4
+      ]
      },
      {
       "numero": "00022/2026",
@@ -16887,7 +17128,11 @@
       },
       "dias_para_vencer": 132,
       "faixa": "91 a 180 dias",
-      "valor_provado": "DOU"
+      "valor_provado": "DOU",
+      "ne_maior_ano": [
+       "2026",
+       51492.0
+      ]
      },
      {
       "numero": "00025/2026",
@@ -16966,7 +17211,11 @@
       "resp_data": "2026-12-24",
       "dias_para_vencer": 134,
       "faixa": "91 a 180 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2026",
+       278849.59
+      ]
      },
      {
       "numero": "00004/2026",
@@ -17058,7 +17307,11 @@
       },
       "dias_para_vencer": 137,
       "faixa": "91 a 180 dias",
-      "valor_provado": "DOU"
+      "valor_provado": "DOU",
+      "ne_maior_ano": [
+       "2025",
+       244546.0
+      ]
      },
      {
       "numero": "00035/2026",
@@ -17066,7 +17319,7 @@
       "objeto": "AQUISIÇÃO DE TUBOS FURADOS E BRUNIDOS PARA MRT 60 MM",
       "vigencia_inicio": "2026-09-28",
       "vigencia_fim": "2027-05-11",
-      "valor_global_teto": 844020000.0,
+      "valor_global_teto": 844020.0,
       "situacao_api": "Ativo",
       "id_api": 1020278,
       "processo": "64004004424202633",
@@ -17151,9 +17404,14 @@
       "dias_para_vencer": 138,
       "faixa": "91 a 180 dias",
       "valor_provado": "NE parcial",
-      "valor_conferir_ano": "2026",
-      "valor_conferir": "Valor a conferir, fora do teto: o cadastro traz R$ 844.020.000,00; DOU de 29/09/2026, p. 21 traz R$ 844.020,00; as NE vinculadas somam R$ 844.020,00 no Tesouro Gerencial.",
-      "valor_conferir_de": 844020000.0
+      "ne_maior_ano": [
+       "2026",
+       844020.0
+      ],
+      "conferido": [
+       "Valor conferido em 24/12/2026: o cadastro traz R$ 844.020.000,00; contrato assinado no PNCP, cláusula 5.1 (18 x R$ 46.890,00), DOU de 29/09/2026, p. 21, e NE 2026NE000023."
+      ],
+      "valor_cadastro": 844020000.0
      },
      {
       "numero": "00034/2026",
@@ -17245,7 +17503,11 @@
       },
       "dias_para_vencer": 139,
       "faixa": "91 a 180 dias",
-      "valor_provado": "DOU"
+      "valor_provado": "DOU",
+      "ne_maior_ano": [
+       "2026",
+       534055.66
+      ]
      },
      {
       "numero": "00019/2026",
@@ -17588,7 +17850,11 @@
       },
       "dias_para_vencer": 189,
       "faixa": "181 a 365 dias",
-      "valor_provado": "DOU"
+      "valor_provado": "DOU",
+      "ne_maior_ano": [
+       "2025",
+       1995000.0
+      ]
      },
      {
       "numero": "00028/2026",
@@ -17680,7 +17946,11 @@
       },
       "dias_para_vencer": 191,
       "faixa": "181 a 365 dias",
-      "valor_provado": "DOU"
+      "valor_provado": "DOU",
+      "ne_maior_ano": [
+       "2026",
+       4994.0
+      ]
      },
      {
       "numero": "00053/2023",
@@ -17939,7 +18209,11 @@
       "resp_data": "2026-12-24",
       "dias_para_vencer": 193,
       "faixa": "181 a 365 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2026",
+       41448.54
+      ]
      },
      {
       "numero": "00027/2026",
@@ -18031,7 +18305,11 @@
       },
       "dias_para_vencer": 201,
       "faixa": "181 a 365 dias",
-      "valor_provado": "DOU"
+      "valor_provado": "DOU",
+      "ne_maior_ano": [
+       "2026",
+       36898.0
+      ]
      },
      {
       "numero": "00031/2026",
@@ -18110,7 +18388,11 @@
       "resp_data": "2026-12-24",
       "dias_para_vencer": 224,
       "faixa": "181 a 365 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2026",
+       2498.86
+      ]
      },
      {
       "numero": "00044/2026",
@@ -18209,7 +18491,11 @@
       },
       "dias_para_vencer": 350,
       "faixa": "181 a 365 dias",
-      "valor_provado": "DOU"
+      "valor_provado": "DOU",
+      "ne_maior_ano": [
+       "2026",
+       18900.0
+      ]
      },
      {
       "numero": "00043/2026",
@@ -18308,7 +18594,11 @@
       },
       "dias_para_vencer": 351,
       "faixa": "181 a 365 dias",
-      "valor_provado": "DOU"
+      "valor_provado": "DOU",
+      "ne_maior_ano": [
+       "2026",
+       19984.87
+      ]
      },
      {
       "numero": "00046/2026",
@@ -18408,9 +18698,16 @@
       "dias_para_vencer": 360,
       "faixa": "181 a 365 dias",
       "valor_provado": "DOU",
-      "valor_conferir_ano": "2026",
-      "valor_conferir": "Valor a conferir, fora do teto: o cadastro traz R$ 298,71; as NE de 2026 vinculadas somam R$ 764,09 no Tesouro Gerencial, mais que o valor global.",
-      "valor_conferir_de": 298.71
+      "ne_maior_ano": [
+       "2026",
+       764.09
+      ],
+      "conferido": [
+       "Valor conferido em 24/12/2026: é o valor do contrato assinado no PNCP, cláusula 5.1 (3 x R$ 99,57), e do DOU de 23/12/2026, p. 23, mas o edital mostra que é o preço de um mês. Em 12 meses seriam R$ 3.584,52 (estimativa).",
+       "As NE de 2026 vinculadas somam R$ 764,09, acima do valor conferido."
+      ],
+      "valor_base": "por mês",
+      "ne_acima": true
      },
      {
       "numero": "00121/2023",
@@ -18520,7 +18817,11 @@
       },
       "dias_para_vencer": 364,
       "faixa": "181 a 365 dias",
-      "valor_provado": "DOU"
+      "valor_provado": "DOU",
+      "ne_maior_ano": [
+       "2026",
+       12000.0
+      ]
      },
      {
       "numero": "00030/2026",
@@ -18597,7 +18898,11 @@
       "resp_data": "2026-12-24",
       "dias_para_vencer": 947,
       "faixa": "mais de 365 dias",
-      "valor_provado": "NE"
+      "valor_provado": "NE",
+      "ne_maior_ano": [
+       "2026",
+       64167.83
+      ]
      },
      {
       "numero": "51299/2024",
@@ -18676,7 +18981,11 @@
       "resp_data": "2026-12-24",
       "dias_para_vencer": 983,
       "faixa": "mais de 365 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2026",
+       2579.22
+      ]
      },
      {
       "numero": "00039/2025",
@@ -18684,7 +18993,7 @@
       "objeto": "CONTRATAÇÃO DE EMPRESA COMERCIALIZADORA VAREJISTA ESPECIALIZADA EM FORNECIMENTO DE ENERGIA ELÉTRICA 100% RENOVÁVEL NO AMBIENTE DE CONTRATAÇÃO LIVRE (ACL)",
       "vigencia_inicio": "2026-01-01",
       "vigencia_fim": "2030-01-01",
-      "valor_global_teto": 110111.44,
+      "valor_global_teto": 778747.2,
       "situacao_api": "Ativo",
       "id_api": 794254,
       "processo": "64004001607202516",
@@ -18781,9 +19090,15 @@
       "dias_para_vencer": 1104,
       "faixa": "mais de 365 dias",
       "valor_provado": "DOU",
-      "valor_conferir_ano": "2025",
-      "valor_conferir": "Valor a conferir, fora do teto: o cadastro traz R$ 110.111,44; as NE de 2025 vinculadas somam R$ 177.279,28 no Tesouro Gerencial, mais que o valor global.",
-      "valor_conferir_de": 110111.44
+      "ne_maior_ano": [
+       "2025",
+       177279.28
+      ],
+      "conferido": [
+       "Valor conferido em 24/12/2026: o cadastro traz R$ 110.111,44; contrato assinado no PNCP, cláusula 5.1, sem o reajuste de 4,14285% de 2026; o máximo, pela flexibilidade de consumo, é R$ 1.557.494,40. Pela cláusula 2.1, os 60 meses contam de 01/01/2026 e vão até o fim de 2030; o cadastro diz 01/01/2030."
+      ],
+      "valor_cadastro": 110111.44,
+      "valor_base": "em 60 meses"
      },
      {
       "numero": "00036/2025",
@@ -18875,9 +19190,11 @@
       "dias_para_vencer": 1377,
       "faixa": "mais de 365 dias",
       "valor_provado": "NE parcial",
-      "valor_conferir_ano": "2025",
-      "valor_conferir": "Valor a conferir, fora do teto: o cadastro traz R$ 1.118,61; as NE de 2025 vinculadas somam R$ 3.948,32 no Tesouro Gerencial, mais que o valor global.",
-      "valor_conferir_de": 1118.61
+      "ne_maior_ano": [
+       "2025",
+       3948.32
+      ],
+      "valor_conferir": "Valor fora do teto: o cadastro traz R$ 1.118,61; o contrato assinado não está publicado. Estimativa do processo no PNCP: R$ 14.889,60 por ano, R$ 74.448,00 em cinco anos."
      },
      {
       "numero": "00037/2025",
@@ -19003,7 +19320,104 @@
       "resp_data": "2026-12-24",
       "dias_para_vencer": 1413,
       "faixa": "mais de 365 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2026",
+       15567.97
+      ],
+      "valor_conferir": "Valor fora do teto: o cadastro traz R$ 62.999,99; o contrato assinado não está publicado. Estimativa da compra no PNCP: R$ 219.729,72 por ano (12 x R$ 18.310,81)."
+     },
+     {
+      "numero": "00040/2025",
+      "tipo": "Contrato",
+      "objeto": "CONTRATAÇÃO DE SERVIÇO DE FORNECIMENTO DE ÁGUA E COLETA DE ESGOTO",
+      "vigencia_inicio": "2026-08-31",
+      "vigencia_fim": null,
+      "valor_global_teto": 1.0,
+      "situacao_api": "Ativo",
+      "id_api": 992229,
+      "processo": "64004001516202581",
+      "fim_lido": null,
+      "controle_pncp": "21744847000150-2-001692/2025",
+      "notas": [
+       "Não localizado no Compras.gov.br."
+      ],
+      "marcas": [],
+      "empenhos": [
+       {
+        "ug": "160285",
+        "ne": "2026NE000457"
+       },
+       {
+        "ug": "160285",
+        "ne": "2026NE000291"
+       },
+       {
+        "ug": "160285",
+        "ne": "2026NE000145"
+       }
+      ],
+      "garantias": [],
+      "artigo": " - Artigo: 74 - Inciso: I",
+      "fornecedor": "AGUAS DO RIO 4 SPE S.A",
+      "documento": "42.644.220/0001-06",
+      "indicios_valor": [],
+      "ultimo_termo": "2026-07-02",
+      "ultimo_ato": [
+       "Contrato",
+       "00040/2025"
+      ],
+      "entrou_em": "2026-12-24",
+      "responsaveis": [
+       {
+        "papel": "Gestor",
+        "nome": null,
+        "falta": "red",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       },
+       {
+        "nome": "Victor Hugo Lima de Oliveira",
+        "bi": "BI NR 148, DE 18/08/2025, DO AGR",
+        "papel": "Fiscal (tipo não informado)",
+        "subst": []
+       },
+       {
+        "papel": "Fiscal administrativo",
+        "nome": null,
+        "falta": "grey",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       }
+      ],
+      "alertas_resp": [
+       "Sem gestor ativo"
+      ],
+      "resp_data": "2026-12-24",
+      "valor_dou": {
+       "valor": 1.0,
+       "data": "2026-09-01",
+       "texto": "DOU de 01/09/2026, p. 25"
+      },
+      "dou": {
+       "data": "2026-09-01",
+       "texto": "Publicado: contrato no DOU de 01/09/2026, p. 25, sem fim de vigência no extrato",
+       "conferir": false
+      },
+      "dias_para_vencer": null,
+      "faixa": "prazo indeterminado",
+      "valor_provado": "DOU",
+      "ne_maior_ano": [
+       "2026",
+       106470.0
+      ],
+      "conferido": [
+       "Em vigor, conferido em 24/12/2026: contrato assinado no PNCP, cláusula 3.1, vigência desde 01/11/2021 por prazo indeterminado (Lei 14.133, art. 109)."
+      ],
+      "valor_conferir": "Valor fora do teto: o cadastro traz R$ 1,00; o contrato assinado cobra pela tarifa e não fixa valor. Estimativa do processo no PNCP: R$ 643.158,40 por ano.",
+      "prazo_texto": "prazo indeterminado"
      }
     ],
     "a_conferir": [
@@ -19127,92 +19541,14 @@
       "dias_para_vencer": -376,
       "faixa": "até 90 dias",
       "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2025",
+       493242.09
+      ],
       "valor_conferir_ano": "2025",
       "valor_conferir": "Valor a conferir, fora do teto: o cadastro traz R$ 343.134,83; as NE de 2025 vinculadas somam R$ 493.242,09 no Tesouro Gerencial, mais que o valor global.",
       "valor_conferir_de": 343134.83,
-      "motivo": "prazo vencido em 13/12/2025 e situação ainda «Ativo», sem prorrogação localizada"
-     },
-     {
-      "numero": "00006/2026",
-      "tipo": "Contrato",
-      "objeto": "AQUISIÇÃO DOS CONJUNTOS PRINCIPAIS PARA A FABRICAÇÃO DO MRT 60 MM",
-      "vigencia_inicio": "2026-02-11",
-      "vigencia_fim": "2026-09-24",
-      "valor_global_teto": 43283.0,
-      "situacao_api": "Ativo",
-      "id_api": 926013,
-      "processo": "64004001345202590",
-      "fim_lido": "2026-09-24",
-      "controle_pncp": "00394452000103-2-004408/2026",
-      "notas": [],
-      "marcas": [],
-      "empenhos": [
-       {
-        "ug": "167285",
-        "ne": "2025NE000152"
-       }
-      ],
-      "garantias": [],
-      "artigo": " - Artigo: 28 - Inciso: I",
-      "fornecedor": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
-      "documento": "27.497.726/0001-38",
-      "indicios_valor": [],
-      "ultimo_termo": "2026-02-11",
-      "ultimo_ato": [
-       "Contrato",
-       "00006/2026"
-      ],
-      "vigencia": {
-       "lei": "Lei 14.133/21",
-       "lei_como": "amparo: art. 28, I",
-       "inicio": "11/02/2026",
-       "meses_total": 7,
-       "meses_corridos": 10,
-       "termo": "contrato original",
-       "natureza": "escopo (presumida)",
-       "presumida": true,
-       "limite": "sem teto fixo",
-       "base": "Lei 14.133, art. 111",
-       "situacao": "prorrogação automática enquanto o objeto não for concluído",
-       "acao": null,
-       "cor": "",
-       "conferir": "natureza presumida pelo objeto, ainda fora da tabela; a rotina semanal propõe a confirmação"
-      },
-      "entrou_em": "2026-12-24",
-      "responsaveis": [
-       {
-        "papel": "Gestor",
-        "nome": null,
-        "falta": "red",
-        "motivo": "não cadastrado",
-        "subst": [],
-        "bi": ""
-       },
-       {
-        "papel": "Fiscal técnico",
-        "nome": null,
-        "falta": "red",
-        "motivo": "não cadastrado",
-        "subst": [],
-        "bi": ""
-       },
-       {
-        "papel": "Fiscal administrativo",
-        "nome": null,
-        "falta": "grey",
-        "motivo": "não cadastrado",
-        "subst": [],
-        "bi": ""
-       }
-      ],
-      "alertas_resp": [
-       "Sem gestor nem fiscal cadastrado"
-      ],
-      "resp_data": "2026-12-24",
-      "dias_para_vencer": -91,
-      "faixa": "até 90 dias",
-      "valor_provado": "NE",
-      "motivo": "prazo vencido em 24/09/2026 e situação ainda «Ativo», sem prorrogação localizada"
+      "motivo": "prazo vencido em 13/12/2025; substituído na prática pelo 00040/2025, sem encerramento localizado, com R$ 44.575,61 a liquidar (conferido em 24/12/2026)"
      },
      {
       "numero": "00114/2021",
@@ -19306,7 +19642,11 @@
       "dias_para_vencer": -65,
       "faixa": "até 90 dias",
       "valor_provado": "NE parcial",
-      "motivo": "prazo vencido em 20/10/2026 e situação ainda «Ativo», sem prorrogação localizada"
+      "ne_maior_ano": [
+       "2026",
+       2586.39
+      ],
+      "motivo": "prazo vencido em 20/10/2026, sem prorrogação localizada, com conta paga em 08/12/2026; o 00046/2026, do mesmo serviço, começou em 19/12/2026 (conferido em 24/12/2026)"
      },
      {
       "numero": "00034/2025",
@@ -19392,7 +19732,7 @@
       "dias_para_vencer": -54,
       "faixa": "até 90 dias",
       "valor_provado": null,
-      "motivo": "prazo vencido em 31/10/2026 e situação ainda «Ativo», sem prorrogação localizada"
+      "motivo": "prazo vencido em 31/10/2026; entregue e pago pelo Portal da Transparência, falta encerrar no cadastro (conferido em 24/12/2026)"
      },
      {
       "numero": "00044/2025",
@@ -19479,7 +19819,11 @@
       "dias_para_vencer": -14,
       "faixa": "até 90 dias",
       "valor_provado": "NE",
-      "motivo": "prazo vencido em 10/12/2026 e situação ainda «Ativo», sem prorrogação localizada"
+      "ne_maior_ano": [
+       "2025",
+       375467.4
+      ],
+      "motivo": "prazo vencido em 10/12/2026, sem termo localizado; nada liquidado, R$ 375.467,40 pendentes. Falta provar se cabe a prorrogação automática do art. 111 da Lei 14.133 (conferido em 24/12/2026)"
      },
      {
       "numero": "00010/2026",
@@ -19559,7 +19903,7 @@
       "dias_para_vencer": -2,
       "faixa": "até 90 dias",
       "valor_provado": null,
-      "motivo": "prazo vencido em 22/12/2026 e situação ainda «Ativo», sem prorrogação localizada"
+      "motivo": "prazo vencido em 22/12/2026; entregue e pago pelo Portal da Transparência, falta encerrar no cadastro (conferido em 24/12/2026)"
      },
      {
       "numero": "00015/2017",
@@ -19788,94 +20132,7 @@
       "dias_para_vencer": 26670,
       "faixa": "mais de 365 dias",
       "valor_provado": null,
-      "motivo": "possível sobreposição com o contrato 00037/2025, do mesmo fornecedor: os dois constam «Ativo» para serviço contínuo; só o que tem empenho mais recente entra nas contagens"
-     },
-     {
-      "numero": "00040/2025",
-      "tipo": "Contrato",
-      "objeto": "CONTRATAÇÃO DE SERVIÇO DE FORNECIMENTO DE ÁGUA E COLETA DE ESGOTO",
-      "vigencia_inicio": "2026-08-31",
-      "vigencia_fim": null,
-      "valor_global_teto": 1.0,
-      "situacao_api": "Ativo",
-      "id_api": 992229,
-      "processo": "64004001516202581",
-      "fim_lido": null,
-      "controle_pncp": "21744847000150-2-001692/2025",
-      "notas": [
-       "Não localizado no Compras.gov.br."
-      ],
-      "marcas": [],
-      "empenhos": [
-       {
-        "ug": "160285",
-        "ne": "2026NE000457"
-       },
-       {
-        "ug": "160285",
-        "ne": "2026NE000291"
-       },
-       {
-        "ug": "160285",
-        "ne": "2026NE000145"
-       }
-      ],
-      "garantias": [],
-      "artigo": " - Artigo: 74 - Inciso: I",
-      "fornecedor": "AGUAS DO RIO 4 SPE S.A",
-      "documento": "42.644.220/0001-06",
-      "indicios_valor": [],
-      "ultimo_termo": "2026-07-02",
-      "ultimo_ato": [
-       "Contrato",
-       "00040/2025"
-      ],
-      "entrou_em": "2026-12-24",
-      "responsaveis": [
-       {
-        "papel": "Gestor",
-        "nome": null,
-        "falta": "red",
-        "motivo": "não cadastrado",
-        "subst": [],
-        "bi": ""
-       },
-       {
-        "nome": "Victor Hugo Lima de Oliveira",
-        "bi": "BI NR 148, DE 18/08/2025, DO AGR",
-        "papel": "Fiscal (tipo não informado)",
-        "subst": []
-       },
-       {
-        "papel": "Fiscal administrativo",
-        "nome": null,
-        "falta": "grey",
-        "motivo": "não cadastrado",
-        "subst": [],
-        "bi": ""
-       }
-      ],
-      "alertas_resp": [
-       "Sem gestor ativo"
-      ],
-      "resp_data": "2026-12-24",
-      "valor_dou": {
-       "valor": 1.0,
-       "data": "2026-09-01",
-       "texto": "DOU de 01/09/2026, p. 25"
-      },
-      "dou": {
-       "data": "2026-09-01",
-       "texto": "Publicado: contrato no DOU de 01/09/2026, p. 25, sem fim de vigência no extrato",
-       "conferir": false
-      },
-      "dias_para_vencer": null,
-      "faixa": "prazo indeterminado",
-      "valor_provado": "DOU",
-      "valor_conferir_ano": "2026",
-      "valor_conferir": "Valor a conferir, fora do teto: o cadastro traz R$ 1,00; as NE de 2026 vinculadas somam R$ 106.470,00 no Tesouro Gerencial, mais que o valor global.",
-      "valor_conferir_de": 1.0,
-      "motivo": "prazo indeterminado no cadastro (só admitido em serviço público em monopólio)"
+      "motivo": "substituído na prática pelo 00037/2025, sem encerramento localizado; o fim em 31/12/2099 não é prazo real (conferido em 24/12/2026)"
      },
      {
       "numero": "21657/2026",
@@ -19953,7 +20210,11 @@
       "dias_para_vencer": null,
       "faixa": "prazo indeterminado",
       "valor_provado": "DOU",
-      "motivo": "prazo indeterminado no cadastro (só admitido em serviço público em monopólio)"
+      "ne_maior_ano": [
+       "2026",
+       46364.67
+      ],
+      "motivo": "assinado, com prazo indeterminado e R$ 250.263,60 por ano, mas só vale a partir da passagem ao mercado livre de energia (cláusula 5.1.2). O contrato 00039/2025, de energia do mercado livre, já tem consumo liquidado, indício de que ela ocorreu; a carta com a data não foi localizada. Por ora conta o 01954/2025, da mesma instalação e do mesmo valor (conferido em 24/12/2026)"
      }
     ],
     "fora": [
@@ -19989,9 +20250,9 @@
      }
     ],
     "dou_sem_contrato": [],
-    "quantidade": 54,
-    "teto_total": 22612065.49,
-    "valor_a_conferir": 5,
+    "quantidade": 56,
+    "teto_total": 24465678.01,
+    "valor_a_conferir": 3,
     "vencem_90": 29,
     "vencem_180": 39,
     "vencem_365": 49,
@@ -20233,7 +20494,11 @@
       "resp_data": "2026-12-09",
       "dias_para_vencer": 7,
       "faixa": "até 90 dias",
-      "valor_provado": "NE"
+      "valor_provado": "NE",
+      "ne_maior_ano": [
+       "2025",
+       11844.0
+      ]
      },
      {
       "numero": "00054/2025",
@@ -20460,7 +20725,11 @@
       "resp_data": "2026-12-09",
       "dias_para_vencer": 7,
       "faixa": "até 90 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2026",
+       14814.4
+      ]
      },
      {
       "numero": "00002/2022",
@@ -20635,9 +20904,11 @@
       "dias_para_vencer": 11,
       "faixa": "até 90 dias",
       "valor_provado": "NE parcial",
-      "valor_conferir_ano": "2026",
-      "valor_conferir": "Valor a conferir, fora do teto: o cadastro traz R$ 328.191,56; as NE de 2026 vinculadas somam R$ 620.404,46 no Tesouro Gerencial, mais que o valor global.",
-      "valor_conferir_de": 328191.56
+      "ne_maior_ano": [
+       "2026",
+       620404.46
+      ],
+      "valor_conferir": "Valor fora do teto: o cadastro traz R$ 328.191,56; é o preço de 2022, nunca atualizado, e o serviço é o mesmo do contrato 00040/2026: somar os dois contaria o gasto duas vezes."
      },
      {
       "numero": "00049/2025",
@@ -21017,7 +21288,11 @@
       "resp_data": "2026-12-09",
       "dias_para_vencer": 34,
       "faixa": "até 90 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2026",
+       1670.0
+      ]
      },
      {
       "numero": "00058/2025",
@@ -21337,7 +21612,11 @@
       "resp_data": "2026-12-09",
       "dias_para_vencer": 41,
       "faixa": "até 90 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2026",
+       556650.0
+      ]
      },
      {
       "numero": "00051/2025",
@@ -21488,7 +21767,11 @@
       "resp_data": "2026-12-09",
       "dias_para_vencer": 71,
       "faixa": "até 90 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2026",
+       7968.0
+      ]
      },
      {
       "numero": "00008/2026",
@@ -21596,9 +21879,16 @@
       "dias_para_vencer": 76,
       "faixa": "até 90 dias",
       "valor_provado": "NE parcial",
-      "valor_conferir_ano": "2026",
-      "valor_conferir": "Valor a conferir, fora do teto: o cadastro traz R$ 131.564,93; as NE de 2026 vinculadas somam R$ 255.606,97 no Tesouro Gerencial, mais que o valor global.",
-      "valor_conferir_de": 131564.93
+      "ne_maior_ano": [
+       "2026",
+       255606.97
+      ],
+      "conferido": [
+       "Valor conferido em 24/12/2026: estimativa do contrato assinado no PNCP (R$ 10.963,75 por mês).",
+       "As NE de 2026 vinculadas somam R$ 255.606,97, acima do valor conferido."
+      ],
+      "valor_base": "em 12 meses",
+      "ne_acima": true
      },
      {
       "numero": "00003/2026",
@@ -21606,7 +21896,7 @@
       "objeto": "ADEQUAÇÃO DO LAYOUT E ELÉTRICA DO SETOR DE APROVISIONAMENTO, NA FORMA ESTABELECIDA NAS PLANILHAS DE SERVIÇOS E INSUMOS DIVERSOS DESCRITOS NO SISTEMA NACIONAL DE PESQUISA DE CUSTOS E ÍNDICES DA CONSTRU",
       "vigencia_inicio": "2026-03-12",
       "vigencia_fim": "2027-03-12",
-      "valor_global_teto": 15835.49,
+      "valor_global_teto": 706771.06,
       "situacao_api": "Ativo",
       "id_api": 850493,
       "processo": "64005008037202585",
@@ -21676,8 +21966,10 @@
       "dias_para_vencer": 78,
       "faixa": "até 90 dias",
       "valor_provado": null,
-      "valor_conferir": "Valor a conferir, fora do teto: o cadastro traz R$ 15.835,49; no histórico, o valor global caiu de R$ 45.767,36 para R$ 15.835,49 no último termo; um aditivo declara acréscimo de R$ 65.529,94, maior que o valor global.",
-      "valor_conferir_de": 15835.49
+      "conferido": [
+       "Valor conferido em 24/12/2026: o cadastro traz R$ 15.835,49; contrato assinado no PNCP, cláusula 5.1 (R$ 579.638,27), mais os aditivos de R$ 65.529,94, R$ 45.767,36 e R$ 15.835,49, descritos na ficha e com empenho de igual valor. O texto dos aditivos não está publicado."
+      ],
+      "valor_cadastro": 15835.49
      },
      {
       "numero": "00010/2026",
@@ -21986,7 +22278,7 @@
       "objeto": "O OBJETO DO PRESENTE INSTRUMENTO É A ADEQUAÇÃO E PINTURA DA FACHADA (PRISÃO) DO ARSENAL DE GUERRA DE SÃO PAULO, QUE SERÁ PRESTADO NAS CONDIÇÕES ESTABELECIDAS NO TERMO DE REFERÊNCIA E DEMAIS DOCUMENTOS",
       "vigencia_inicio": "2026-04-17",
       "vigencia_fim": "2027-04-17",
-      "valor_global_teto": 1325.67,
+      "valor_global_teto": 131904.09,
       "situacao_api": "Ativo",
       "id_api": 868093,
       "processo": "64005011082202517",
@@ -22055,8 +22347,10 @@
       "dias_para_vencer": 114,
       "faixa": "91 a 180 dias",
       "valor_provado": null,
-      "valor_conferir": "Valor a conferir, fora do teto: o cadastro traz R$ 1.325,67; um aditivo declara acréscimo de R$ 1.904,29, maior que o valor global.",
-      "valor_conferir_de": 1325.67
+      "conferido": [
+       "Valor conferido em 24/12/2026: o cadastro traz R$ 1.325,67; contrato assinado no PNCP, cláusula 5.1 (R$ 129.999,80), mais o aditivo de R$ 1.904,29 descrito na ficha. O texto do aditivo não está publicado."
+      ],
+      "valor_cadastro": 1325.67
      },
      {
       "numero": "00013/2026",
@@ -22064,7 +22358,7 @@
       "objeto": "O OBJETO DO PRESENTE INSTRUMENTO É A REPARAÇÃO DE FORROS E PINTURA DO POSTO MÉDICO DO ARSENAL DE GUERRA DE SÃO PAULO, QUE SERÁ PRESTADO NAS CONDIÇÕES ESTABELECIDAS NO TERMO DE REFERÊNCIA E DEMAIS DOCU",
       "vigencia_inicio": "2026-04-20",
       "vigencia_fim": "2027-04-20",
-      "valor_global_teto": 29456592.92,
+      "valor_global_teto": 29456.77,
       "situacao_api": "Ativo",
       "id_api": 868780,
       "processo": "64005002688202642",
@@ -22133,8 +22427,10 @@
       "dias_para_vencer": 117,
       "faixa": "91 a 180 dias",
       "valor_provado": null,
-      "valor_conferir": "Valor a conferir, fora do teto: o cadastro traz R$ 29.456.592,92; o item tem preço unitário de R$ 7,96, e em 7 outros contratos do mesmo fornecedor na mesma licitação ele é de R$ 0,796.",
-      "valor_conferir_de": 29456592.92
+      "conferido": [
+       "Valor conferido em 24/12/2026: o cadastro traz R$ 29.456.592,92; contrato assinado no PNCP, cláusula 5.1, e NE 2026NE000101, da UG 167529."
+      ],
+      "valor_cadastro": 29456592.92
      },
      {
       "numero": "00004/2023",
@@ -22258,7 +22554,11 @@
       "resp_data": "2026-12-09",
       "dias_para_vencer": 122,
       "faixa": "91 a 180 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2026",
+       2250.0
+      ]
      },
      {
       "numero": "00004/2026",
@@ -22615,7 +22915,11 @@
       "resp_data": "2026-12-09",
       "dias_para_vencer": 158,
       "faixa": "91 a 180 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2026",
+       64333.56
+      ]
      },
      {
       "numero": "00020/2022",
@@ -22899,7 +23203,11 @@
       "resp_data": "2026-12-09",
       "dias_para_vencer": 179,
       "faixa": "91 a 180 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2026",
+       30237.51
+      ]
      },
      {
       "numero": "00021/2022",
@@ -23307,7 +23615,11 @@
       "resp_data": "2026-12-09",
       "dias_para_vencer": 179,
       "faixa": "91 a 180 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2026",
+       211229.81
+      ]
      },
      {
       "numero": "00019/2022",
@@ -23923,7 +24235,11 @@
       },
       "dias_para_vencer": 257,
       "faixa": "181 a 365 dias",
-      "valor_provado": "DOU"
+      "valor_provado": "DOU",
+      "ne_maior_ano": [
+       "2026",
+       229387.62
+      ]
      },
      {
       "numero": "00020/2026",
@@ -24155,7 +24471,11 @@
       "resp_data": "2026-12-09",
       "dias_para_vencer": 320,
       "faixa": "181 a 365 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2026",
+       93561.07
+      ]
      },
      {
       "numero": "00050/2022",
@@ -24375,6 +24695,97 @@
       "valor_provado": null
      },
      {
+      "numero": "00040/2026",
+      "tipo": "Contrato",
+      "objeto": "O PRESENTE CONTRATO TEM POR OBJETO A PRESTAÇÃO DE SERVIÇOS PÚBLICOS DE ABASTECIMENTO DE ÁGUA E/OU ESGOTAMENTO SANITÁRIO PELA SABESP AO ARSENAL DE GUERRA DE SÃO PAULO",
+      "vigencia_inicio": "2026-11-26",
+      "vigencia_fim": "2027-11-26",
+      "valor_global_teto": 789676.56,
+      "situacao_api": "Ativo",
+      "id_api": 1102042,
+      "processo": "64005002591202559",
+      "fim_lido": "2027-11-26",
+      "controle_pncp": "00394452000103-2-010701/2026",
+      "notas": [],
+      "marcas": [
+       [
+        "novo",
+        ""
+       ]
+      ],
+      "empenhos": [
+       {
+        "ug": "160529",
+        "ne": "2026NE000570"
+       }
+      ],
+      "garantias": [],
+      "artigo": " - Artigo: 74 - Inciso: I",
+      "fornecedor": "COMPANHIA DE SANEAMENTO BASICO DO ESTADO DE SAO PAULO - SABESP",
+      "documento": "43.776.517/0001-80",
+      "indicios_valor": [],
+      "ultimo_termo": "2026-11-26",
+      "ultimo_ato": [
+       "Contrato",
+       "00040/2026"
+      ],
+      "vigencia": {
+       "lei": "Lei 14.133/21",
+       "lei_como": "amparo: art. 74, I",
+       "inicio": "26/11/2026",
+       "meses_total": 12,
+       "meses_corridos": 0,
+       "termo": "contrato original",
+       "natureza": "serviço contínuo (presumida)",
+       "presumida": true,
+       "limite": "10 anos em 25/11/2036",
+       "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+       "situacao": "cabe prorrogação ordinária",
+       "acao": null,
+       "cor": "",
+       "conferir": "natureza presumida pelo objeto, ainda fora da tabela; a rotina semanal propõe a confirmação"
+      },
+      "entrou_em": "2026-12-24",
+      "responsaveis": [
+       {
+        "papel": "Gestor",
+        "nome": null,
+        "falta": "red",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       },
+       {
+        "papel": "Fiscal técnico",
+        "nome": null,
+        "falta": "red",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       },
+       {
+        "papel": "Fiscal administrativo",
+        "nome": null,
+        "falta": "grey",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       }
+      ],
+      "alertas_resp": [
+       "Sem gestor nem fiscal cadastrado"
+      ],
+      "resp_data": "2026-12-24",
+      "dias_para_vencer": 337,
+      "faixa": "181 a 365 dias",
+      "valor_provado": null,
+      "conferido": [
+       "Valor conferido em 24/12/2026: estimativa do contrato assinado no PNCP, cláusula 13.1.",
+       "Em vigor, conferido em 24/12/2026: contrato assinado no PNCP em 26/11/2026, cláusula 3.1, 12 meses com prorrogação automática. O 00002/2022, do mesmo serviço, vai até 04/01/2027 no cadastro e não é somado."
+      ],
+      "valor_base": "em 12 meses"
+     },
+     {
       "numero": "00006/2021",
       "tipo": "Credenciamento",
       "objeto": "PRESTAÇÃO DE SERVIÇOS MÉDICOS COM O INTUITO DE ATENDER A DEMANDA DE ASSISTÊNCIA MÉDICO-HOSPITALAR, ODONTOLÓGICA E TERAPÊUTICA, AOS MILITARES E DEPENDENTES QUE TIVEREM DIREITO À ASSISTÊNCIA MÉDICO-HOSP",
@@ -24534,7 +24945,11 @@
       },
       "dias_para_vencer": 371,
       "faixa": "mais de 365 dias",
-      "valor_provado": "DOU"
+      "valor_provado": "DOU",
+      "ne_maior_ano": [
+       "2026",
+       4847.73
+      ]
      },
      {
       "numero": "00011/2022",
@@ -24925,7 +25340,11 @@
       },
       "dias_para_vencer": 371,
       "faixa": "mais de 365 dias",
-      "valor_provado": "DOU"
+      "valor_provado": "DOU",
+      "ne_maior_ano": [
+       "2026",
+       64497.91
+      ]
      },
      {
       "numero": "00014/2021",
@@ -25324,7 +25743,11 @@
       },
       "dias_para_vencer": 371,
       "faixa": "mais de 365 dias",
-      "valor_provado": "DOU"
+      "valor_provado": "DOU",
+      "ne_maior_ano": [
+       "2026",
+       553827.08
+      ]
      },
      {
       "numero": "00004/2024",
@@ -25832,7 +26255,11 @@
       "resp_data": "2026-12-09",
       "dias_para_vencer": 873,
       "faixa": "mais de 365 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2026",
+       268034.17
+      ]
      },
      {
       "numero": "00014/2025",
@@ -25965,7 +26392,11 @@
       "resp_data": "2026-12-09",
       "dias_para_vencer": 1279,
       "faixa": "mais de 365 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2026",
+       6011.68
+      ]
      },
      {
       "numero": "00016/2025",
@@ -26088,7 +26519,11 @@
       "resp_data": "2026-12-09",
       "dias_para_vencer": 1455,
       "faixa": "mais de 365 dias",
-      "valor_provado": "NE parcial"
+      "valor_provado": "NE parcial",
+      "ne_maior_ano": [
+       "2026",
+       255957.29
+      ]
      }
     ],
     "a_conferir": [
@@ -26172,7 +26607,7 @@
       "dias_para_vencer": -27,
       "faixa": "até 90 dias",
       "valor_provado": null,
-      "motivo": "prazo vencido em 27/11/2026 e situação ainda «Ativo», sem prorrogação localizada"
+      "motivo": "prazo vencido em 27/11/2026; entregue e pago pelo Portal da Transparência, falta encerrar no cadastro (conferido em 24/12/2026)"
      },
      {
       "numero": "00033/2025",
@@ -26247,7 +26682,7 @@
       "dias_para_vencer": -5,
       "faixa": "até 90 dias",
       "valor_provado": null,
-      "motivo": "prazo vencido em 19/12/2026 e situação ainda «Ativo», sem prorrogação localizada"
+      "motivo": "prazo vencido em 19/12/2026; entregue e pago pelo Portal da Transparência, falta encerrar no cadastro (conferido em 24/12/2026)"
      },
      {
       "numero": "00050/2025",
@@ -26322,94 +26757,7 @@
       "dias_para_vencer": -5,
       "faixa": "até 90 dias",
       "valor_provado": null,
-      "motivo": "prazo vencido em 19/12/2026 e situação ainda «Ativo», sem prorrogação localizada"
-     },
-     {
-      "numero": "00040/2026",
-      "tipo": "Contrato",
-      "objeto": "O PRESENTE CONTRATO TEM POR OBJETO A PRESTAÇÃO DE SERVIÇOS PÚBLICOS DE ABASTECIMENTO DE ÁGUA E/OU ESGOTAMENTO SANITÁRIO PELA SABESP AO ARSENAL DE GUERRA DE SÃO PAULO",
-      "vigencia_inicio": "2026-11-26",
-      "vigencia_fim": "2027-11-26",
-      "valor_global_teto": 789676.56,
-      "situacao_api": "Ativo",
-      "id_api": 1102042,
-      "processo": "64005002591202559",
-      "fim_lido": "2027-11-26",
-      "controle_pncp": "00394452000103-2-010701/2026",
-      "notas": [],
-      "marcas": [
-       [
-        "novo",
-        ""
-       ]
-      ],
-      "empenhos": [
-       {
-        "ug": "160529",
-        "ne": "2026NE000570"
-       }
-      ],
-      "garantias": [],
-      "artigo": " - Artigo: 74 - Inciso: I",
-      "fornecedor": "COMPANHIA DE SANEAMENTO BASICO DO ESTADO DE SAO PAULO - SABESP",
-      "documento": "43.776.517/0001-80",
-      "indicios_valor": [],
-      "ultimo_termo": "2026-11-26",
-      "ultimo_ato": [
-       "Contrato",
-       "00040/2026"
-      ],
-      "vigencia": {
-       "lei": "Lei 14.133/21",
-       "lei_como": "amparo: art. 74, I",
-       "inicio": "26/11/2026",
-       "meses_total": 12,
-       "meses_corridos": 0,
-       "termo": "contrato original",
-       "natureza": "serviço contínuo (presumida)",
-       "presumida": true,
-       "limite": "10 anos em 25/11/2036",
-       "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
-       "situacao": "cabe prorrogação ordinária",
-       "acao": null,
-       "cor": "",
-       "conferir": "natureza presumida pelo objeto, ainda fora da tabela; a rotina semanal propõe a confirmação"
-      },
-      "entrou_em": "2026-12-24",
-      "responsaveis": [
-       {
-        "papel": "Gestor",
-        "nome": null,
-        "falta": "red",
-        "motivo": "não cadastrado",
-        "subst": [],
-        "bi": ""
-       },
-       {
-        "papel": "Fiscal técnico",
-        "nome": null,
-        "falta": "red",
-        "motivo": "não cadastrado",
-        "subst": [],
-        "bi": ""
-       },
-       {
-        "papel": "Fiscal administrativo",
-        "nome": null,
-        "falta": "grey",
-        "motivo": "não cadastrado",
-        "subst": [],
-        "bi": ""
-       }
-      ],
-      "alertas_resp": [
-       "Sem gestor nem fiscal cadastrado"
-      ],
-      "resp_data": "2026-12-24",
-      "dias_para_vencer": 337,
-      "faixa": "181 a 365 dias",
-      "valor_provado": null,
-      "motivo": "possível sobreposição com o contrato 00002/2022, do mesmo fornecedor: os dois constam «Ativo» para serviço contínuo; só o mais antigo entra nas contagens, e o valor dele também está a conferir, fora do teto"
+      "motivo": "prazo vencido em 19/12/2026, sem termo localizado; R$ 18.276,66 sem empenho localizado. Falta provar se cabe a prorrogação automática do art. 111 da Lei 14.133 (conferido em 24/12/2026)"
      }
     ],
     "fora": [
@@ -26427,12 +26775,12 @@
      }
     ],
     "dou_sem_contrato": [],
-    "quantidade": 49,
-    "teto_total": 22584899.12,
-    "valor_a_conferir": 5,
+    "quantidade": 50,
+    "teto_total": 24374272.53,
+    "valor_a_conferir": 1,
     "vencem_90": 18,
     "vencem_180": 31,
-    "vencem_365": 42,
+    "vencem_365": 43,
     "resp_data": "2026-12-09",
     "no_limite": 17,
     "coleta": "2026-12-24",
@@ -26441,7 +26789,7 @@
   ],
   "ressalvas": [],
   "fonte": "página pública de Transparência do Contratos.gov.br; conferência no Compras.gov.br e no PNCP",
-  "regra": "vigente = situação «Ativo» e fim da vigência hoje ou depois; prazo vencido ou indeterminado fica em «a conferir», sem baixa; valor global como teto do instrumento; com fornecedor e documento (CPF mascarado); valor de empenho não exibido (a execução vem do TG)",
+  "regra": "vigente = situação «Ativo» e fim da vigência hoje ou depois; prazo vencido ou indeterminado fica em «a conferir», sem baixa, salvo se o contrato assinado provar que está em vigor; valor global como teto do instrumento; com fornecedor e documento (CPF mascarado); valor de empenho não exibido (a execução vem do TG)",
   "dou": {
    "estado": "lido",
    "de": "2026-08-27",
