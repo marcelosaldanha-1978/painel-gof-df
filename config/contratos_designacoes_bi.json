@@ -1,0 +1,95 @@
+{
+ "versao": 1,
+ "lido_em": "2026-12-24",
+ "nota": "Titulares designados em boletim interno da DF e sem registro correspondente no Contratos.gov.br. Só completam linha sem titular; se o cadastro trouxer titular da função, vale o cadastro.",
+ "contratos": {
+  "74063": [
+   {
+    "contrato": "160336 00002/2012",
+    "funcao_id": "Fiscal Técnico",
+    "usuario": "DANIEL BOTINELLY BEZERRIL RIBEIRO",
+    "portaria": "BI NR 91, DE 02/12/2025",
+    "pagina": "13",
+    "data_inicio": "2025-12-05"
+   }
+  ],
+  "175960": [
+   {
+    "contrato": "160336 00004/2022",
+    "funcao_id": "Fiscal",
+    "usuario": "THAÍS ALEXANDRE DOS SANTOS",
+    "portaria": "BI NR 41, DE 03/06/2025",
+    "pagina": "7",
+    "data_inicio": "2025-06-03"
+   }
+  ],
+  "191003": [
+   {
+    "contrato": "160336 00001/2023",
+    "funcao_id": "Fiscal Técnico",
+    "usuario": "LUCAS ECCARD BRAGA MORAES",
+    "portaria": "BI NR 91, DE 02/12/2025",
+    "pagina": "13",
+    "data_inicio": "2025-12-05"
+   }
+  ],
+  "192861": [
+   {
+    "contrato": "160336 00002/2023",
+    "funcao_id": "Gestor",
+    "usuario": "SERGIO MURILO REIS ALVES JUNIOR",
+    "portaria": "BI NR 41, DE 03/06/2025",
+    "pagina": "8-9",
+    "data_inicio": "2025-06-03"
+   }
+  ],
+  "192873": [
+   {
+    "contrato": "160336 00003/2023",
+    "funcao_id": "Gestor",
+    "usuario": "SERGIO MURILO REIS ALVES JUNIOR",
+    "portaria": "BI NR 41, DE 03/06/2025",
+    "pagina": "8-9",
+    "data_inicio": "2025-06-03"
+   }
+  ],
+  "508498": [
+   {
+    "contrato": "160336 00001/2025",
+    "funcao_id": "Fiscal",
+    "usuario": "JOSÉ GUILHERME TEIXEIRA DE ARRUDA PINTO",
+    "portaria": "BI NR 70, DE 22/09/2026",
+    "pagina": "12",
+    "data_inicio": "2026-09-22"
+   }
+  ],
+  "561708": [
+   {
+    "contrato": "160336 00002/2025",
+    "funcao_id": "Gestor",
+    "usuario": "JORGE LUIZ DA SILVA SANTOS",
+    "portaria": "BI NR 41, DE 03/06/2025",
+    "pagina": "8",
+    "data_inicio": "2025-06-03"
+   },
+   {
+    "contrato": "160336 00002/2025",
+    "funcao_id": "Fiscal",
+    "usuario": "FELIPE RIBEIRO PORTELA",
+    "portaria": "BI NR 41, DE 03/06/2025",
+    "pagina": "7",
+    "data_inicio": "2025-06-03"
+   }
+  ],
+  "1025141": [
+   {
+    "contrato": "160336 00002/2026",
+    "funcao_id": "Gestor",
+    "usuario": "RAPHAEL DA CUNHA ROCHA",
+    "portaria": "BI NR 85, DE 12/11/2026",
+    "pagina": "11",
+    "data_inicio": "2026-11-12"
+   }
+  ]
+ }
+}

@@ -177,6 +177,17 @@ def responsaveis(lista):
     return linhas, alertas
 
 
+def com_boletim(lista, boletim):
+    """Completa a leitura do cadastro com o titular que só está no boletim interno (config `designacoes_boletim`).
+    -> (lista, funções completadas). Titular da mesma função no cadastro prevalece: o boletim nunca troca nome cadastrado."""
+    def grupo(funcao):
+        return {6: 2}.get(papel(funcao)[0], papel(funcao)[0])  # «Fiscal» sem tipo ocupa a linha do técnico
+    tem = {grupo(x.get("funcao_id")) for x in lista if str(x.get("situacao") or "").lower() == "ativo"
+           and papel(x.get("funcao_id")) and not papel(x.get("funcao_id"))[2] and nome_sem_cpf(x.get("usuario"))}
+    novos = [x for x in boletim or [] if grupo(x["funcao_id"]) not in tem]
+    return lista + [dict(x, situacao="Ativo") for x in novos], [x["funcao_id"].lower() for x in novos]
+
+
 # ---------------------------------------------------------------- leitura das fontes de conferência
 def ler_compras(ug160, ug167, hoje):
     """Contratos do Compras.gov.br da OMDS, pelo fim da vigência: a unidade 160 como gestora e as duas como origem.
@@ -374,12 +385,17 @@ def por_gestores(c, r, ctx, hoje):
     if lidos and chave in lidos["contratos"]:
         lista = lidos["contratos"][chave]
         passadas = [x for x in lista if x.get("data_fim") and str(x["data_fim"])[:10] < hoje.isoformat()]
-        c["responsaveis"], c["alertas_resp"] = responsaveis([x for x in lista if x not in passadas])
+        atuais, do_boletim = com_boletim([x for x in lista if x not in passadas],
+                                         (ctx["boletim"] or {"contratos": {}})["contratos"].get(chave))
+        c["responsaveis"], c["alertas_resp"] = responsaveis(atuais)
         c["resp_data"] = lidos["lido_em"]
         if passadas:  # «Ativo» no cadastro com data de fim já passada: não conta como designação vigente
             c["resp_nota"] = "A conferir: designação com fim já vencido no cadastro: %s." % "; ".join(
                 "%s (%s), até %s" % (nome_sem_cpf(x.get("usuario")), str(x.get("funcao_id")).lower(), br(x["data_fim"]))
                 for x in passadas)
+        if do_boletim:
+            c["resp_nota"] = " ".join(filter(None, [c.get("resp_nota"), "Do boletim interno citado, sem titular dessa função no "
+                                                    "Contratos.gov.br: %s." % " e ".join(do_boletim)]))
         return
     pagina = [x for x in (r or {}).get("responsaveis") or [] if papel(x.get("funcao_id"))]
     if chave in guardado:
@@ -927,12 +943,14 @@ def ler_json(origem, rotulo, valida):
         return None
 
 
-def montar(hoje, anterior=None, fontes=None, config=None, guardado=None, dou=None, resp=None, reserva=None, tg=None):
+def montar(hoje, anterior=None, fontes=None, config=None, guardado=None, dou=None, resp=None, reserva=None, tg=None,
+           boletim=None):
     """-> dict de contratos.json. `anterior`: o contratos.json vigente; `guardado`: artigo do amparo e responsáveis de
     09/12/2026; `dou`: leitura do Diário Oficial; `resp`: gestor e fiscais com situação; `reserva`: cópia da página pública;
-    `tg`: {NE: valor} do Tesouro Gerencial."""
+    `tg`: {NE: valor} do Tesouro Gerencial; `boletim`: titulares que só estão no boletim interno."""
     fontes, anterior = fontes or Fontes(), anterior or {}
     ctx = {"pessoais": cfg.dados_pessoais(config), "tab": vig.tabela(), "dou": dou, "resp": resp, "reserva": reserva, "tg": tg,
+           "boletim": boletim,
            "guardado": guardado or json.loads(GUARDADO.read_text(encoding="utf-8")), "falhas_pncp": []}
     antes = {x["omds"]: x for x in anterior.get("por_omds") or [] if not x.get("indisponivel")}
     omds = list(cfg.omds(config))
@@ -1013,6 +1031,7 @@ def main(argv=None):
     r = montar(hoje, anterior, Fontes(lista=fechada) if o.sem_transparencia else None,
                tg=valores_tg(), dou=gof_dou.ler(o.dou or c.get("dou_leitura"), hoje),
                resp=ler_json(c.get("responsaveis_leitura"), "leitura de responsáveis", lambda d: d["lido_em"] <= hoje.isoformat()),
+               boletim=ler_json(c.get("designacoes_boletim"), "designações do boletim interno", lambda d: d["lido_em"] <= hoje.isoformat()),
                reserva=ler_json(c.get("contratos_reserva"), "cópia de reserva",
                                 lambda d: 0 <= (hoje - dia(d["lido_em"])).days <= VALIDADE_RESERVA))
     lidas = r.pop("lidas")
