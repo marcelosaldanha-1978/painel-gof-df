@@ -32,8 +32,9 @@ TENTATIVAS = 3
 ILEGIVEIS_MAXIMO = 0.1
 CAMPOS = ("Unidade da Prestação do Serviço", "Unidade Gestora Origem do Contrato", "Receita / Despesa", "Número Contrato",
           "PNCP", "Número da Compra", "Modalidade da Compra", "Amparo Legal", "Tipo", "Categoria", "Fornecedor", "Objeto",
-          "Vig. Início", "Vig. Fim", "Situação", "Valor Global", "Histórico", "Empenhos", "Garantias", "Itens", "Responsáveis")
-OPCIONAIS = ("PNCP",)  # a ficha de contrato fora do PNCP não traz a linha
+          "Vig. Início", "Vig. Fim", "Situação", "Valor Global", "Histórico", "Empenhos", "Garantias", "Itens", "Responsáveis",
+          "Processo")
+OPCIONAIS = ("PNCP", "Processo")  # a ficha de contrato fora do PNCP não traz a linha
 
 
 def limpo(s):
@@ -164,6 +165,7 @@ def registro(id_, cel):
                        for g in _sub(cel["Garantias"])],
          "empenhos": [{"ug": e.get("UG"), "ne": e.get("Número")} for e in _sub(cel["Empenhos"])],
          "itens": [{"item": i.get("Item"), "unitario": decimal(i.get("Valor Unitário"))} for i in _sub(cel["Itens"])],
+         "processo": re.sub(r"\D", "", t.get("Processo") or "") or None,
          "responsaveis": [{"funcao_id": x.get("Tipo"), "usuario": x.get("Nome")} for x in _sub(cel["Responsáveis"])]}
     if not r["numero"] or not r["situacao"] or not r["ug"]:
         raise ValueError("contrato %s sem número, situação ou UG legível" % id_)
@@ -196,7 +198,7 @@ class Transparencia:
             html = r.read().decode("utf-8")
         chave = re.search(r'name="csrf-token"\s+content="([^"]+)"', html)
         colunas = [limpo(x) for x in re.findall(r"<th[^>]*data-orderable[^>]*>\s*([^<]*)", html)]
-        if not chave or not set(CAMPOS) <= set(colunas):
+        if not chave or not set(CAMPOS) - {"Processo"} <= set(colunas):
             raise ValueError("a página mudou: chave ou colunas não localizadas")
         self.sessao = op, chave.group(1), colunas
 

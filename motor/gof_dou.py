@@ -43,6 +43,7 @@ def _numero(v):
 
 def _extrato(x):
     r = {"ug": str(x.get("ug") or ""), "numero": _numero(x.get("numero")), "ato": x.get("ato"),
+         "processo": re.sub(r"\D", "", str(x.get("processo") or "")),
          "numero_ato": _numero(x.get("numero_ato")), "data": _data(x.get("data_dou")),
          "pagina": re.sub(r"\D", "", str(x.get("pagina") or ""))[:5], "fim": _data(x.get("vigencia_fim")),
          "valor": x.get("valor") if isinstance(x.get("valor"), (int, float)) and not isinstance(x.get("valor"), bool) else None}
@@ -108,28 +109,36 @@ def _rotulo(x):
 def conferir(ug, contratos, fora, dou, hoje):
     """Anota cada contrato com o último extrato publicado. -> (contratos, avisos: extratos sem contrato na lista e a ler).
 
-    Rescisão publicada fica guardada em `trava`: um dia sem leitura do DOU não devolve o contrato às contagens."""
+    O extrato é do contrato de mesmo número e mesmo processo; faltando o processo num dos lados, vale o número, se for único.
+    Rescisão publicada fica guardada em `trava`: um dia sem leitura do DOU não devolve o contrato às contagens. A leitura
+    cobre os últimos meses: o que veio de extrato anterior a ela (`data`) também fica."""
     if dou is False:
         return contratos, []
+    lido = bool(dou) and dou["estado"] == "lido"
     for c in contratos:
-        c.pop("dou", None)  # `trava` e `valor_dou` ficam: vêm da última leitura boa
-    if not dou or dou["estado"] != "lido":
+        x = c.get("dou") or {}
+        if not (x.get("data", "9999") < dou["de"] if lido else dou and not x.get("conferir")):
+            c.pop("dou", None)  # `trava` e `valor_dou` ficam: vêm da última leitura boa
+    if not lido:
         return contratos, []
+
+    def do_contrato(x, c):
+        return x["numero"] == c["numero"] and (not x["processo"] or not c.get("processo") or x["processo"] == c["processo"])
     por = {}
     for x in sorted(dou["extratos"], key=lambda x: x["data"]):
         if x["ug"] == str(ug):
             por.setdefault(x["numero"], []).append(x)
-    vistos, numeros = set(), [c["numero"] for c in contratos]
     for c in contratos:
-        xs = por.get(c["numero"], [])
-        vistos.add(c["numero"])
-        if (c.get("trava") or {}).get("fonte") == "DOU":
+        xs = [x for x in por.get(c["numero"], []) if do_contrato(x, c)]
+        if (c.get("trava") or {}).get("fonte") == "DOU" and c["trava"].get("data", "9999") >= dou["de"]:
             c.pop("trava")
-        c.pop("valor_dou", None)
+        if (c.get("valor_dou") or {}).get("data", "9999") >= dou["de"]:
+            c.pop("valor_dou", None)
         if not xs:
             continue
-        if numeros.count(c["numero"]) > 1:  # o extrato só traz o número: não dá para saber de qual dos contratos ele é
-            c["dou"] = {"texto": "%s; há mais de um contrato com este número" % _rotulo(xs[-1]).capitalize(), "conferir": True}
+        if any(sum(do_contrato(x, y) for y in contratos) > 1 for x in xs):  # não dá para saber de qual dos contratos ele é
+            c["dou"] = {"data": xs[-1]["data"],
+                        "texto": "%s; há mais de um contrato com este número" % _rotulo(xs[-1]).capitalize(), "conferir": True}
             continue
         x = next((x for x in reversed(xs) if x["valor"] is not None), None)
         if x and x["data"] >= (c.get("ultimo_termo") or ""):  # extrato do último termo: tem de repetir o valor do cadastro
@@ -138,21 +147,22 @@ def conferir(ug, contratos, fora, dou, hoje):
         resc = next((x for x in xs if x["ato"] == "rescisao"), None)
         com_fim = [x for x in xs if x["fim"]]
         if resc:
-            c["dou"] = {"texto": "Publicado: %s" % _rotulo(resc), "conferir": True}
-            c.setdefault("trava", {"fonte": "DOU", "texto": "rescisão publicada no DOU de %s" % _br(resc["data"])})
+            c["dou"] = {"data": resc["data"], "texto": "Publicado: %s" % _rotulo(resc), "conferir": True}
+            c.setdefault("trava", {"fonte": "DOU", "data": resc["data"], "texto": "rescisão publicada no DOU de %s" % _br(resc["data"])})
         elif com_fim:
             x = com_fim[-1]
             fim = c.get("vigencia_fim") or ""
             # extrato antigo, já superado por prorrogação posterior, não é divergência
             divergente = x["fim"] > fim or (x["fim"] < fim and x is xs[-1] and x["data"] >= (c.get("ultimo_termo") or ""))
-            c["dou"] = {"texto": "Publicado: %s%s" % (_rotulo(x), ", com fim em %s; diferente do prazo desta lista" % _br(x["fim"])
+            c["dou"] = {"data": x["data"], "texto": "Publicado: %s%s" % (_rotulo(x), ", com fim em %s; diferente do prazo desta lista" % _br(x["fim"])
                                                      if divergente else ""), "conferir": divergente}
         else:
-            c["dou"] = {"texto": "Publicado: %s, sem fim de vigência no extrato" % _rotulo(xs[-1]), "conferir": False}
-    vistos |= {f["numero"] for f in fora}
+            c["dou"] = {"data": xs[-1]["data"], "texto": "Publicado: %s, sem fim de vigência no extrato" % _rotulo(xs[-1]), "conferir": False}
+    baixados = {f["numero"] for f in fora}
     corte = (hoje - dt.timedelta(days=DIAS_AVISO)).isoformat()
-    avisos = [{"numero": n, "texto": _rotulo(xs[-1])} for n, xs in sorted(por.items())
-              if n not in vistos and xs[-1]["data"] >= corte and (xs[-1]["fim"] or "9999") >= hoje.isoformat()]  # vencido e fora da lista: já encerrado
+    sobra = {n: [x for x in xs if not any(do_contrato(x, c) for c in contratos)] for n, xs in por.items() if n not in baixados}
+    avisos = [{"numero": n, "texto": _rotulo(xs[-1])} for n, xs in sorted(sobra.items())
+              if xs and xs[-1]["data"] >= corte and (xs[-1]["fim"] or "9999") >= hoje.isoformat()]  # vencido e fora da lista: já encerrado
     avisos += [{"numero": "extrato sem número legível", "texto": "DOU de %s%s" % (_br(x["data"]), ", p. %s" % x["pagina"]
                                                                               if x["pagina"] else "")}
                for x in dou.get("a_ler") or [] if x["ug"] == str(ug) and x["data"] >= corte]

@@ -24,7 +24,7 @@ def celulas(**k):
          "Empenhos": tab(["UG", "Número"], ["167285", "2026NE000001"]),
          "Garantias": tab(["Tipo", "Valor", "Vencimento"], ["Nenhum registro encontrado"]),
          "Itens": tab(["Tipo", "Item", "Quantidade", "Valor Unitário", "Valor Total"], ["Material", "PARAFUSO", "10.5", "0.796", "8.36"]),
-         "Responsáveis": tab(["Tipo", "Nome"], ["Gestor", "***.111.222-** - FULANO"])}
+         "Responsáveis": tab(["Tipo", "Nome"], ["Gestor", "***.111.222-** - FULANO"]), "Processo": "64004.000001/2026-26"}
     c.update(k)
     return c
 
@@ -48,6 +48,7 @@ def test_linha_da_pesquisa():
     assert (r["id"], r["numero"], r["ug"], r["ug_origem"], r["situacao"]) == (7, "00007/2026", "160285", "167285", "Ativo")
     assert (r["vigencia_inicio"], r["vigencia_fim"], r["indeterminado"], r["valor_global"]) == ("2026-01-01", "2027-03-01", False, 1234.56)
     assert r["controle_pncp"] == "00394452000103-2-000007/2026" and r["objeto"] == "OBJETO INTEIRO & LONGO"
+    assert r["processo"] == "64004000001202626"
     assert r["fornecedor"] == {"nome": "EMPRESA - FICTICIA", "cnpj_cpf_idgener": "00.000.000/0001-00"}
     assert [h["vigencia_fim"] for h in r["historico"]] == ["2026-12-31", "2027-03-01"] and r["historico"][1]["valor_global"] == 1234.56
     assert r["garantias"] == [] and r["empenhos"] == [{"ug": "167285", "ne": "2026NE000001"}]

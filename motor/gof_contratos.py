@@ -322,13 +322,14 @@ def montar_registro(r, o, hoje, ctx, antes, artigo):
         objeto = objeto_publico(r)
     c = {"numero": n, "tipo": r["tipo"], "objeto": objeto, "vigencia_inicio": r["vigencia_inicio"],
          "vigencia_fim": r["vigencia_fim"], "valor_global_teto": r["valor_global"], "situacao_api": r["situacao"],
-         "id_api": r["id"], "fim_lido": r["vigencia_fim"], "controle_pncp": r["controle_pncp"], "notas": [], "marcas": [],
+         "id_api": r["id"], "processo": r.get("processo"), "fim_lido": r["vigencia_fim"],
+         "controle_pncp": r["controle_pncp"], "notas": [], "marcas": [],
          "empenhos": [{"ug": e["ug"], "ne": e["ne"]} for e in r["empenhos"]
                       if re.fullmatch(r"\d{6}", str(e.get("ug"))) and re.fullmatch(r"\d{4}NE\d{6}", str(e.get("ne")))],
          "garantias": [g for g in r["garantias"] if g.get("fim")], "artigo": artigo}
     c["fornecedor"], c["documento"] = fornecedor(r, pessoais["cpf"])
     # do DOU e do PNCP: valem até a próxima leitura da mesma fonte; valor a conferir: até o cadastro mudar ou ser confirmado
-    for k in ("trava", "valor_dou", "valor_conferir", "valor_conferir_de"):
+    for k in ("trava", "dou", "valor_dou", "valor_conferir", "valor_conferir_de"):
         if (antes or {}).get(k):
             c[k] = antes[k]
     if n in ((ctx["tab"].get("sobreposicao_conferida") or {}).get(ug) or {}):

@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Conferência de publicação no DOU (motor/gof_dou.py) com extratos FICTÍCIOS."""
+import datetime as dt
 import json
 
 import gof_dou as D
@@ -30,7 +31,8 @@ def test_desligado_nao_deixa_rastro():
 
 def test_prazo_igual_anota_e_prazo_diferente_so_marca(tmp_path):
     c = agr(rodar(tmp_path, troca([ext()])))["contratos"][0]
-    assert c["dou"] == {"texto": "Publicado: termo aditivo 00002/2026 no DOU de 24/12/2026, p. 30", "conferir": False}
+    assert c["dou"] == {"data": "2026-12-24", "texto": "Publicado: termo aditivo 00002/2026 no DOU de 24/12/2026, p. 30",
+                        "conferir": False}
     o = agr(rodar(tmp_path, troca([ext(fim="2027-09-01")])))
     c = o["contratos"][0]
     assert c["dou"]["conferir"] and "01/09/2027" in c["dou"]["texto"] and c["vigencia_fim"] == "2027-03-01" and o["quantidade"] == 1
@@ -79,6 +81,42 @@ def test_aviso_de_extrato_sem_contrato_sai_depois_de_sessenta_dias(tmp_path):
 def test_numero_repetido_nao_trava_os_dois_contratos(tmp_path):
     r = rodar(tmp_path, troca([ext(ato="rescisao", fim=None)]), contratos=("00001/2026", "00001/2026"))
     assert agr(r)["quantidade"] == 2 and all("mais de um contrato" in c["dou"]["texto"] for c in agr(r)["contratos"])
+
+
+P1, P2 = "64004000001202600", "64004000002202600"
+
+
+def _montar(tmp_path, regs, d, hoje=HOJE, **k):
+    p = tmp_path / "dou.json"
+    p.write_text(json.dumps(dict(d, gerado_em=hoje.isoformat())), encoding="utf-8")
+    return montar(regs, dou=D.ler(str(p), hoje), hoje=hoje, **k)
+
+
+def test_processo_separa_contratos_de_mesmo_numero(tmp_path):
+    regs = [dict(reg(1, "00001/2026"), processo=P1), dict(reg(2, "00001/2026"), processo=P2)]
+    o = agr(_montar(tmp_path, regs, troca([ext(ato="rescisao", fim=None, processo=P2)])))
+    assert [c["id_api"] for c in o["contratos"]] == [1] and o["a_conferir"][0]["id_api"] == 2
+    assert "dou" not in o["contratos"][0]
+
+
+def test_extrato_de_outro_processo_nao_e_deste_contrato(tmp_path):
+    o = agr(_montar(tmp_path, [dict(reg(1), processo=P1)], troca([ext(ato="rescisao", fim=None, processo=P2)])))
+    assert o["quantidade"] == 1 and o["dou_sem_contrato"][0]["numero"] == "00001/2026"
+    assert agr(_montar(tmp_path, [reg(1)], troca([ext(ato="rescisao", fim=None, processo=P2)])))["quantidade"] == 0
+
+
+def test_o_que_veio_de_extrato_anterior_a_janela_fica(tmp_path):
+    ed = [{"data": "2026-12-24", "estado": "lido"}]
+    dia1 = _montar(tmp_path, [reg(1), reg(2)], troca([ext(ato="rescisao", fim=None), ext("2/2026", valor=1.0)], ed))
+    amanha = [{"data": "2026-12-28", "estado": "lido"}]
+    r = dia1
+    for d in (troca((), amanha), troca((), [{"data": "2026-12-28", "estado": "nao_lido"}]), troca((), amanha)):
+        r = _montar(tmp_path, [reg(1), reg(2)], d, dt.date(2026, 12, 28), anterior=r)
+        assert "rescisão publicada" in agr(r)["a_conferir"][0]["motivo"]
+        c = agr(r)["contratos"][0]
+        assert c["dou"]["texto"].startswith("Publicado: termo aditivo") and "DOU de 24/12/2026" in c["valor_conferir"]
+    r = _montar(tmp_path, [reg(1), reg(2)], troca((), ed + amanha), dt.date(2026, 12, 28), anterior=dia1)
+    assert agr(r)["quantidade"] == 2 and "dou" not in agr(r)["contratos"][0]  # dentro da janela, o extrato sumiu: retificado
 
 
 def test_leitura_parada_nao_passa_por_lida(tmp_path):
