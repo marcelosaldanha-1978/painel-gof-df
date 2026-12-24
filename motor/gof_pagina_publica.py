@@ -225,7 +225,7 @@ class Transparencia:
                 raise
             except Exception as e:  # noqa: BLE001 (rede pública instável; repete com espera)
                 self.sessao = None
-                codigo, espera = getattr(e, "code", None), 2 * (i + 1)
+                codigo, espera = cap.codigo_do_site(e, PAGINA), 2 * (i + 1)
                 if codigo == 429:
                     pedida = espera_pedida(e)
                     espera = 15 * (i + 1) if pedida is None else pedida
@@ -243,7 +243,8 @@ class Transparencia:
         op = urllib.request.build_opener(urllib.request.HTTPSHandler(context=cap.TLS),
                                          urllib.request.HTTPCookieProcessor(jarro))
         op.addheaders = [("User-Agent", AGENTE)]
-        with op.open(PAGINA, timeout=self._resta()) as r:
+        onde, mais = cap.rota(PAGINA)
+        with op.open(urllib.request.Request(onde, headers=mais), timeout=self._resta()) as r:
             html = self._corpo(r)
         chave = re.search(r'name="csrf-token"\s+content="([^"]+)"', html)
         colunas = [limpo(x) for x in re.findall(r"<th[^>]*data-orderable[^>]*>\s*([^<]*)", html)]
@@ -259,10 +260,11 @@ class Transparencia:
         for i in range(len(colunas)):
             corpo += [("columns[%d][data]" % i, i), ("columns[%d][searchable]" % i, "true"),
                       ("columns[%d][orderable]" % i, "true"), ("columns[%d][search][value]" % i, "")]
-        req = urllib.request.Request("%s/search?%s" % (PAGINA, urllib.parse.urlencode({"unidade": ug})),
+        onde, mais = cap.rota("%s/search?%s" % (PAGINA, urllib.parse.urlencode({"unidade": ug})))
+        req = urllib.request.Request(onde,
                                      data=urllib.parse.urlencode(corpo).encode(),
                                      headers={"X-CSRF-TOKEN": chave, "X-Requested-With": "XMLHttpRequest",
-                                              "Accept": "application/json"})
+                                              "Accept": "application/json", **mais})
         with op.open(req, timeout=self._resta()) as r:
             return json.loads(self._corpo(r)), colunas
 
@@ -293,7 +295,8 @@ class Transparencia:
     def ficha(self, id_):
         """Ficha de um contrato, qualquer que seja a situação."""
         def buscar():
-            req = urllib.request.Request("%s/%d" % (PAGINA, int(id_)), headers={"User-Agent": AGENTE})
+            onde, mais = cap.rota("%s/%d" % (PAGINA, int(id_)))
+            req = urllib.request.Request(onde, headers={"User-Agent": AGENTE, **mais})
             with urllib.request.urlopen(req, timeout=self._resta(), context=cap.TLS) as r:
                 return self._corpo(r)
         return ler_ficha(id_, self._repetir(buscar))

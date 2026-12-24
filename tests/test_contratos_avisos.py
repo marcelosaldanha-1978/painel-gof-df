@@ -278,6 +278,7 @@ def test_unidade_esvaziada_com_prova_continua_valendo_no_dia_seguinte():
 def test_falha_ao_gravar_o_registro_nao_derruba_a_carteira(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(C, "montar", lambda *a, **k: {"lidas": 3, "leituras": [], "data_coleta": "", "por_omds": [], "ressalvas": []})
     (tmp_path / "leituras.json").mkdir()
+    monkeypatch.setattr(C.gof_dou, "ler", lambda *a: None)  # sem ir ao DOU de verdade
     assert C.main(["--saida", str(tmp_path / "contratos.json"), "--hoje", "2026-12-24"]) == 0
     assert "registro das leituras não gravado" in capsys.readouterr().out
 

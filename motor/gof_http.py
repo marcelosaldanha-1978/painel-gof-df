@@ -9,12 +9,14 @@ import hashlib
 import json
 import os
 import ssl
+import threading
 import time
 import urllib.error
 import urllib.request
 
 ESPERA_MAXIMA = 60  # segundos: um Retry-After longo não prende a montagem
 PRAZO = None  # time.monotonic() em que toda leitura tem de ter acabado (opcional): protege o tempo do passo da montagem
+VIA = None  # segunda via (Via), ligada só quando a rede deste servidor não chega aos sites
 CACHE = None  # pasta de cache (opcional): cada URL respondida uma vez por coleta
 
 
@@ -33,6 +35,85 @@ def contexto_tls():
 
 
 TLS = contexto_tls()
+
+
+class Via:
+    """Segunda via das leituras públicas de contratos: o serviço gof-df-via-contratos, na Cloudflare, faz o mesmo pedido de lá
+    e devolve a resposta como veio. Vale só para os `sites` que a rede deste servidor não alcança; os demais seguem direto, e
+    site que recusou nunca entra. O acesso é pelo comprovante que o GitHub emite para a execução (OIDC, vale minutos);
+    GOF_VIA_ENSAIO o substitui em ensaio local."""
+    CASAS = {"https://contratos.comprasnet.gov.br/": "/", "https://dadosabertos.compras.gov.br/": "/compras/",
+             "https://pncp.gov.br/": "/pncp/"}
+    PUBLICO, VALE, ESPERA = "gof-df-via-contratos", 120, 20  # segundos de uso de cada comprovante e de espera por ele
+
+    def __init__(self, base, sites=None):
+        self.base, self.sites = base.rstrip("/"), set(self.CASAS if sites is None else sites)
+        self._texto, self._ate, self._trava = "", 0.0, threading.Lock()
+
+    def comprovante(self):
+        with self._trava:  # a falha também fica guardada: um leitor espera pelo emissor, os outros não somam esperas
+            if time.monotonic() >= self._ate:
+                self._texto = os.environ.get("GOF_VIA_ENSAIO") or self._pedir()
+                self._ate = time.monotonic() + self.VALE
+            if not self._texto:
+                raise OSError("segunda via: sem comprovante da execução")
+            return self._texto
+
+    def _pedir(self):
+        """-> comprovante, ou "" se o GitHub não o emitir."""
+        url, chave = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL"), os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN")
+        if not url or not chave:
+            return ""
+        fim = time.monotonic() + self.ESPERA
+        if PRAZO is not None:
+            fim = min(fim, PRAZO)
+        try:
+            req = urllib.request.Request("%s&audience=%s" % (url, self.PUBLICO), headers={"Authorization": "Bearer " + chave})
+            with urllib.request.urlopen(req, timeout=ate(fim)()) as r:
+                return str(json.loads(corpo(r, ate(fim)).decode("utf-8"))["value"])
+        except Exception:  # noqa: BLE001 (o texto do erro pode trazer o endereço com a chave: não sai daqui)
+            return ""
+
+    def rota(self, url):
+        site = site_de(url)
+        if site not in self.sites:
+            return url, {}
+        if site in RECUSOU:  # a recusa do site vale também para as leituras que faltam
+            raise urllib.error.HTTPError(url, 403, "o site recusou o acesso nesta montagem", {"x-via": "site"}, None)
+        return self.base + self.CASAS[site] + url[len(site):], {"x-via-comprovante": self.comprovante()}
+
+
+RECUSOU = set()  # sites que recusaram uma leitura (401, 403 ou 429) nesta montagem: não passam pela segunda via
+
+
+def site_de(url):
+    return next((s for s in Via.CASAS if url.startswith(s)), "")
+
+
+def ate(fim):
+    """-> função que diz quantos segundos restam até `fim`; passou, TimeoutError."""
+    def resta():
+        s = fim - time.monotonic()
+        if s <= 0:
+            raise TimeoutError("prazo esgotado")
+        return s
+    return resta
+
+
+def rota(url):
+    """-> (endereço, cabeçalhos) por onde ler: o próprio site ou, se ligada para ele, a segunda via."""
+    return VIA.rota(url) if VIA else (url, {})
+
+
+def codigo_do_site(e, url):
+    """Código HTTP que o site respondeu, e a recusa fica anotada. Pela segunda via, só a resposta com x-via: site é do site;
+    as demais são defeito do caminho -> None."""
+    codigo = getattr(e, "code", None)
+    if codigo and VIA and site_de(url) in VIA.sites and (getattr(e, "headers", None) or {}).get("x-via") != "site":
+        return None
+    if codigo in (401, 403, 429):
+        RECUSOU.add(site_de(url))
+    return codigo
 
 
 def _resta(limite):
@@ -63,7 +144,8 @@ def http(url, tentativas=8, limite=120):
             return json.load(open(arq, encoding="utf-8"))
     for i in range(tentativas):
         try:
-            req = urllib.request.Request(url, headers={"accept": "application/json", "user-agent": "leitor-de-dados-publicos"})
+            onde, mais = rota(url)
+            req = urllib.request.Request(onde, headers={"accept": "application/json", "user-agent": "leitor-de-dados-publicos", **mais})
             with urllib.request.urlopen(req, timeout=_resta(limite), context=TLS) as r:
                 if r.status == 204:  # sem conteúdo (PNCP: contrato sem termo): resposta boa, não é falha
                     return None
@@ -73,10 +155,11 @@ def http(url, tentativas=8, limite=120):
                     json.dump(d, fo, ensure_ascii=False)
             return d
         except Exception as e:  # noqa: BLE001 (rede pública instável; repete com espera)
-            if i == tentativas - 1:
+            codigo = codigo_do_site(e, url)
+            if i == tentativas - 1 or VIA and site_de(url) in VIA.sites & RECUSOU:
                 raise RuntimeError("falha em %s: %s" % (url, e)) from e
             espera = 2 * (i + 1)
-            if getattr(e, "code", None) == 429:  # limite de taxa da API: respeita Retry-After ou espera crescente
+            if codigo == 429:  # limite de taxa da API: respeita Retry-After ou espera crescente
                 ra = (getattr(e, "headers", None) or {}).get("Retry-After")
                 espera = min(int(ra), ESPERA_MAXIMA) if ra and str(ra).isdigit() else 15 * (i + 1)
             if PRAZO is not None and time.monotonic() + espera >= PRAZO:

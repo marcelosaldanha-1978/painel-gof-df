@@ -527,11 +527,14 @@ def test_data_da_coleta_e_a_mais_antiga_entre_as_omds():
     d = montar([reg(1)])
     d["por_omds"][0].update(contratos=agr(d)["contratos"], coleta="2026-12-20")
 
+    def fora(id_):  # sem isto, o teste iria à página de verdade
+        raise RuntimeError("fora")
+
     def lista(ug):
         if ug == "160336":
             raise RuntimeError("fora")
         return [reg(1)] if ug == "160285" else []
-    f = C.Fontes(lista=lista, ficha=None, compras=lambda a, b, h: [], pncp=lambda: C.Pncp(termos=lambda c: [], origem=None))
+    f = C.Fontes(lista=lista, ficha=fora, compras=lambda a, b, h: [], pncp=lambda: C.Pncp(termos=lambda c: [], origem=None))
     assert C.montar(HOJE, d, f, guardado=VAZIO)["data_coleta"] == "2026-12-20"
 
 
