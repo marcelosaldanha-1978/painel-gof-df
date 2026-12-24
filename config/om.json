@@ -69,6 +69,7 @@
   },
   "dou_leitura": "https://teste-inlabs-dou-241226.marcelofsaldanha.workers.dev/troca.json",
   "responsaveis_leitura": "dados/contratos/responsaveis.json",
+  "designacoes_boletim": "config/contratos_designacoes_bi.json",
   "contratos_reserva": "",
   "dados_pessoais": {
     "favorecido": true,

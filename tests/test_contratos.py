@@ -448,6 +448,30 @@ def test_responsaveis_sem_a_leitura_valem_os_guardados_com_a_data_deles():
     assert agr(r)["resp_data"] == "2026-12-09"
 
 
+def test_boletim_so_completa_linha_sem_titular_e_diz_a_origem():
+    bi = {"portaria": "BI 9", "data_inicio": "2026-11-01"}
+    bol = {"versao": 1, "lido_em": "2026-12-24", "contratos": {
+        "1": [dict(bi, funcao_id="Gestor", usuario="DO BOLETIM"), dict(bi, funcao_id="Fiscal", usuario="FISCAL DO BOLETIM")],
+        "2": [dict(bi, funcao_id="Gestor", usuario="DO BOLETIM")], "3": [dict(bi, funcao_id="Fiscal Técnico", usuario="DO BOLETIM")]}}
+    lidos = {"versao": 1, "lido_em": "2026-12-24", "contratos": {
+        "1": [_resp(funcao_id="Gestor Substituto")], "2": [_resp()], "3": [_resp(), _resp(funcao_id="Fiscal Titular")]}}
+    a, b, c = agr(montar([reg(1), reg(2), reg(3)], resp=lidos, boletim=bol))["contratos"]
+    g, f = a["responsaveis"][:2]
+    assert (g["nome"], g["bi"], g["subst"]) == ("Do Boletim", "BI 9", ["Fulano de Tal"]) and f["nome"] == "Fiscal do Boletim"
+    assert a["alertas_resp"] == [] and "boletim interno citado" in a["resp_nota"] and "gestor e fiscal" in a["resp_nota"]
+    for x in (b, c):  # o cadastro tem titular da função: vale o cadastro, sem nota
+        assert "Boletim" not in json.dumps(x["responsaveis"]) and "resp_nota" not in x
+    sem = agr(montar([reg(1)], resp=lidos))["contratos"][0]
+    assert sem["responsaveis"][0]["nome"] is None and "resp_nota" not in sem
+
+
+def test_boletim_com_designacao_vencida_no_cadastro_mantem_as_duas_notas():
+    bol = {"contratos": {"1": [{"funcao_id": "Gestor", "usuario": "DO BOLETIM", "portaria": "BI 9"}]}}
+    lidos = {"versao": 1, "lido_em": "2026-12-24", "contratos": {"1": [_resp(data_fim="2026-11-12")]}}
+    a = agr(montar([reg(1)], resp=lidos, boletim=bol))["contratos"][0]
+    assert a["responsaveis"][0]["nome"] == "Do Boletim" and "A conferir" in a["resp_nota"] and "boletim interno" in a["resp_nota"]
+
+
 # ---------------------------------------------------------------- queda da página pública
 FORA = RuntimeError("página fora")
 
@@ -676,5 +700,8 @@ def test_leituras_guardadas_no_repositorio_sem_cpf():
     cfg_om = cfg.carregar()
     d = C.ler_json(cfg_om["responsaveis_leitura"], "responsáveis", lambda d: True)
     assert d and all(isinstance(x, list) for x in d["contratos"].values())
-    for t in (json.dumps(g), json.dumps(d)):
+    b = C.ler_json(cfg_om["designacoes_boletim"], "boletim", lambda d: True)
+    xs = [x for v in b["contratos"].values() for x in v]
+    assert len(xs) == 9 and all(C.papel(x["funcao_id"]) and not C.papel(x["funcao_id"])[2] and x["portaria"] for x in xs)
+    for t in (json.dumps(g), json.dumps(d), json.dumps(b)):
         assert "***" not in t and not C.RE_DOC.search(t)
