@@ -2121,14 +2121,12 @@
      "entrou_em": null,
      "responsaveis": [
       {
+       "nome": "Sergio Murilo Reis Alves Junior",
+       "bi": "BI NR 41, DE 03/06/2025",
        "papel": "Gestor",
-       "nome": null,
-       "falta": "red",
-       "motivo": "sem titular",
        "subst": [
         "Matheus Ferreira Quintão"
-       ],
-       "bi": "BI NR 80 DE 21/10/2025"
+       ]
       },
       {
        "nome": "Matheus Ferreira Quintão",
@@ -2145,10 +2143,9 @@
        "bi": ""
       }
      ],
-     "alertas_resp": [
-      "Gestor só substituto, sem titular"
-     ],
+     "alertas_resp": [],
      "resp_data": "2026-12-24",
+     "resp_nota": "Do boletim interno citado, sem titular dessa função no Contratos.gov.br: gestor.",
      "dias_para_vencer": 131,
      "faixa": "91 a 180 dias",
      "valor_provado": "NE parcial"
@@ -2384,14 +2381,12 @@
      "entrou_em": null,
      "responsaveis": [
       {
+       "nome": "Sergio Murilo Reis Alves Junior",
+       "bi": "BI NR 41, DE 03/06/2025",
        "papel": "Gestor",
-       "nome": null,
-       "falta": "red",
-       "motivo": "sem titular",
        "subst": [
         "Matheus Ferreira Quintão"
-       ],
-       "bi": "BI NR 80 DE 21/10/2025"
+       ]
       },
       {
        "nome": "Matheus Ferreira Quintão",
@@ -2408,10 +2403,9 @@
        "bi": ""
       }
      ],
-     "alertas_resp": [
-      "Gestor só substituto, sem titular"
-     ],
+     "alertas_resp": [],
      "resp_data": "2026-12-24",
+     "resp_nota": "Do boletim interno citado, sem titular dessa função no Contratos.gov.br: gestor.",
      "dias_para_vencer": 131,
      "faixa": "91 a 180 dias",
      "valor_provado": "NE parcial"
@@ -2533,20 +2527,16 @@
      "entrou_em": null,
      "responsaveis": [
       {
+       "nome": "Jorge Luiz da Silva Santos",
+       "bi": "BI NR 41, DE 03/06/2025",
        "papel": "Gestor",
-       "nome": null,
-       "falta": "red",
-       "motivo": "não cadastrado",
-       "subst": [],
-       "bi": ""
+       "subst": []
       },
       {
-       "papel": "Fiscal técnico",
-       "nome": null,
-       "falta": "red",
-       "motivo": "não cadastrado",
-       "subst": [],
-       "bi": ""
+       "nome": "Felipe Ribeiro Portela",
+       "bi": "BI NR 41, DE 03/06/2025",
+       "papel": "Fiscal (tipo não informado)",
+       "subst": []
       },
       {
        "papel": "Fiscal administrativo",
@@ -2557,10 +2547,9 @@
        "bi": ""
       }
      ],
-     "alertas_resp": [
-      "Sem gestor nem fiscal cadastrado"
-     ],
+     "alertas_resp": [],
      "resp_data": "2026-12-24",
+     "resp_nota": "Do boletim interno citado, sem titular dessa função no Contratos.gov.br: gestor e fiscal.",
      "valor_dou": {
       "valor": 75177.65,
       "data": "2026-12-03",
@@ -2712,14 +2701,12 @@
      "entrou_em": null,
      "responsaveis": [
       {
+       "nome": "Raphael da Cunha Rocha",
+       "bi": "BI NR 85, DE 12/11/2026",
        "papel": "Gestor",
-       "nome": null,
-       "falta": "red",
-       "motivo": "sem titular",
        "subst": [
         "Cinthia da Silva Goncalves Henrique"
-       ],
-       "bi": "BI NR 79, DE 22/10/2026"
+       ]
       },
       {
        "nome": "Cinthia da Silva Goncalves Henrique",
@@ -2736,10 +2723,9 @@
        "bi": ""
       }
      ],
-     "alertas_resp": [
-      "Gestor só substituto, sem titular"
-     ],
+     "alertas_resp": [],
      "resp_data": "2026-12-24",
+     "resp_nota": "Do boletim interno citado, sem titular dessa função no Contratos.gov.br: gestor.",
      "valor_dou": {
       "valor": 40159.5,
       "data": "2026-10-02",
@@ -2829,14 +2815,12 @@
        ]
       },
       {
+       "nome": "Daniel Botinelly Bezerril Ribeiro",
+       "bi": "BI NR 91, DE 02/12/2025",
        "papel": "Fiscal técnico",
-       "nome": null,
-       "falta": "red",
-       "motivo": "sem titular",
        "subst": [
         "Raquel Fernandesfickelscherer Gaio"
-       ],
-       "bi": "BI 43 DE 30 DE JUNHO DE 2022 DA DIRETORIA DE FABRI..."
+       ]
       },
       {
        "papel": "Fiscal administrativo",
@@ -2847,10 +2831,9 @@
        "bi": ""
       }
      ],
-     "alertas_resp": [
-      "Fiscal só substituto, sem titular"
-     ],
+     "alertas_resp": [],
      "resp_data": "2026-12-24",
+     "resp_nota": "Do boletim interno citado, sem titular dessa função no Contratos.gov.br: fiscal técnico.",
      "valor_dou": {
       "valor": 41476007.76,
       "data": "2026-11-04",
@@ -3212,12 +3195,10 @@
        "subst": []
       },
       {
-       "papel": "Fiscal técnico",
-       "nome": null,
-       "falta": "red",
-       "motivo": "não cadastrado",
-       "subst": [],
-       "bi": ""
+       "nome": "Thaís Alexandre dos Santos",
+       "bi": "BI NR 41, DE 03/06/2025",
+       "papel": "Fiscal (tipo não informado)",
+       "subst": []
       },
       {
        "papel": "Fiscal administrativo",
@@ -3228,10 +3209,9 @@
        "bi": ""
       }
      ],
-     "alertas_resp": [
-      "Sem fiscal ativo"
-     ],
+     "alertas_resp": [],
      "resp_data": "2026-12-24",
+     "resp_nota": "Do boletim interno citado, sem titular dessa função no Contratos.gov.br: fiscal.",
      "valor_dou": {
       "valor": 192581.16,
       "data": "2026-12-03",
@@ -3354,12 +3334,10 @@
        "bi": ""
       },
       {
+       "nome": "Lucas Eccard Braga Moraes",
+       "bi": "BI NR 91, DE 02/12/2025",
        "papel": "Fiscal técnico",
-       "nome": null,
-       "falta": "red",
-       "motivo": "não cadastrado",
-       "subst": [],
-       "bi": ""
+       "subst": []
       },
       {
        "papel": "Fiscal administrativo",
@@ -3373,11 +3351,10 @@
       }
      ],
      "alertas_resp": [
-      "Sem gestor ativo",
-      "Fiscal só substituto, sem titular"
+      "Sem gestor ativo"
      ],
      "resp_data": "2026-12-24",
-     "resp_nota": "A conferir: designação com fim já vencido no cadastro: Alessandro Cardoso Brites (gestor), até 12/10/2023.",
+     "resp_nota": "A conferir: designação com fim já vencido no cadastro: Alessandro Cardoso Brites (gestor), até 12/10/2023. Do boletim interno citado, sem titular dessa função no Contratos.gov.br: fiscal técnico.",
      "dias_para_vencer": 475,
      "faixa": "mais de 365 dias",
      "valor_provado": "NE parcial"
@@ -4012,14 +3989,12 @@
        ]
       },
       {
+       "nome": "José Guilherme Teixeira de Arruda Pinto",
+       "bi": "BI NR 70, DE 22/09/2026",
        "papel": "Fiscal (tipo não informado)",
-       "nome": null,
-       "falta": "red",
-       "motivo": "sem titular",
        "subst": [
         "Fernando Augusto dos Santos Mota"
-       ],
-       "bi": "BI NR 51 DE 10/07/2025"
+       ]
       },
       {
        "nome": "José Guilherme Teixeira de Arruda Pinto",
@@ -4030,7 +4005,7 @@
      ],
      "alertas_resp": [],
      "resp_data": "2026-12-24",
-     "resp_nota": "A conferir: designação com fim já vencido no cadastro: Lorrana de Sousa Cardoso (gestor substituto), até 12/11/2026.",
+     "resp_nota": "A conferir: designação com fim já vencido no cadastro: Lorrana de Sousa Cardoso (gestor substituto), até 12/11/2026. Do boletim interno citado, sem titular dessa função no Contratos.gov.br: fiscal.",
      "dias_para_vencer": 1189,
      "faixa": "mais de 365 dias",
      "valor_provado": "NE parcial"
@@ -6693,9 +6668,7 @@
      "processo": "64004006009202371",
      "fim_lido": "2027-02-28",
      "controle_pncp": null,
-     "notas": [
-      "O Compras.gov.br ainda registra fim em 31/12/2026."
-     ],
+     "notas": [],
      "marcas": [],
      "empenhos": [
       {
@@ -7423,9 +7396,7 @@
      "processo": "64004002072202410",
      "fim_lido": "2027-05-10",
      "controle_pncp": "00394452054700-2-000009/2026",
-     "notas": [
-      "O Compras.gov.br ainda registra fim em 05/01/2027."
-     ],
+     "notas": [],
      "marcas": [],
      "empenhos": [
       {
@@ -8767,9 +8738,7 @@
      "processo": "64004003968202688",
      "fim_lido": "2027-12-19",
      "controle_pncp": "00394452000103-2-010853/2026",
-     "notas": [
-      "Não localizado no Compras.gov.br."
-     ],
+     "notas": [],
      "marcas": [
       [
        "novo",
