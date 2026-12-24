@@ -71,14 +71,14 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 4097220.72,
-   "liquidado": 3598712.64,
-   "cancelado": 17961.4,
-   "a_liquidar": 480546.68,
+   "liquidado": 3599242.94,
+   "cancelado": 18214.9,
+   "a_liquidar": 479762.88,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 88.27
+   "indice": 88.29
   },
   {
    "omds": "AGR",
@@ -295,23 +295,23 @@
    "bloqueio": "2027-06-30",
    "cancelamento": "2028-12-31",
    "inscrito": 19179744.96,
-   "liquidado": 13356350.98,
-   "cancelado": 17961.4,
-   "a_liquidar": 5805432.58,
+   "liquidado": 13356881.28,
+   "cancelado": 18214.9,
+   "a_liquidar": 5804648.78,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
    "a_classificar": 0.0,
-   "indice": 69.73
+   "indice": 69.74
   },
   {
    "omds": "AGR",
    "rotulo": "AGR",
    "ano": "total",
    "inscrito": 34639889.49,
-   "liquidado": 27551224.64,
-   "cancelado": 357718.36,
-   "a_liquidar": 6730946.49,
+   "liquidado": 27551754.94,
+   "cancelado": 357971.86,
+   "a_liquidar": 6730162.69,
    "em_liquidacao": 0.0,
    "bloqueado": 0.0,
    "excetuado": 0.0,
@@ -1210,22 +1210,6 @@
    "modalidade": "12 · PREGAO"
   },
   {
-   "omds": "AGR",
-   "ug": "160285",
-   "ne": "160285000012025NE000278",
-   "ano": 2025,
-   "favorecido": "J D DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
-   "a_liquidar": 783.8,
-   "inscrito": 956.0,
-   "liquidado": 172.2,
-   "cancelado": 0.0,
-   "bloqueado": 0.0,
-   "em_liquidacao": 0.0,
-   "objeto": "2025NC418217 DE 23OUT25/COEX 30/(000703-AGR)CSUP-DIV SUBS-SOL-QR DSP EXTRAORDINARIA. OBS REGRAS DO BT30.410-01(AQS SUPLEMENTAR DE QR). SI 07:GENEROS DE ALIMENTACAO. REQ NR 124-APROV/DA/SUBDIR/64004.005716/2025-11 DE 24NOV25. PREGAO N° 90004/2025-CMDO 1ª RM(160298)-UG PARTICIPANTE. PDR CONF NR NE DEZEMBRO DE 2025.",
-   "chave": "16029805900042025 - UASG MINUTA: 160285",
-   "modalidade": "12 · PREGAO"
-  },
-  {
    "omds": "DF",
    "ug": "160336",
    "ne": "160336000012025NE000420",
@@ -1354,10 +1338,10 @@
    "modalidade": "12 · PREGAO"
   }
  ],
- "data_dado": "2026-12-22",
+ "data_dado": "2026-12-23",
  "avisos": {},
  "nes": 515,
  "conferencia": "Σ 631100000 por NE = item 43 da régua em todas as UG; Σ531 = Σ631 em cada NE",
  "criterio_indice": "(liquidado + cancelado) ÷ (inscrito + reinscrito), Diretriz 26-27",
- "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-23_rpnp_por_ne.csv (assinatura do TG via ponte))"
+ "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-24_rpnp_por_ne.csv (assinatura do TG via ponte))"
 }
