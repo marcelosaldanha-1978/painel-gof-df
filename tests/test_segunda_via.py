@@ -1,9 +1,12 @@
 # -*- coding: utf-8 -*-
 """Segunda via da leitura dos contratos: quando liga, por onde vai e o que não pode ser confundido com recusa do site."""
 import email.message
+import http.client
 import importlib.util
 import io
 import json
+import socket
+import ssl
 import urllib.error
 
 import gof_contratos as C
@@ -49,8 +52,8 @@ CONTRATOS, COMPRAS, PNCP = C.cap.Via.CASAS
     ({CONTRATOS, PNCP}, BASE, {CONTRATOS}, "", None),
     ({CONTRATOS}, BASE, set(), "HTTP 511", None)])        # serviço com defeito não toma o lugar da leitura direta
 def test_liga_site_a_site_so_sem_rede_sem_recusa_e_com_o_servico_bom(ensaio, monkeypatch, fora, base, recusou, via, liga):
-    monkeypatch.setattr(C, "alcanca", lambda url: C.cap.site_de(url) not in fora)
-    monkeypatch.setattr(C, "via_responde", lambda v: via)
+    monkeypatch.setattr(C, "alcanca", lambda url, **k: C.cap.site_de(url) not in fora)
+    monkeypatch.setattr(C, "via_responde", lambda v, s: via)
     C.cap.RECUSOU.update(recusou)
     C.ligar_via(base)
     assert (C.cap.VIA and C.cap.VIA.sites) == liga
@@ -59,7 +62,7 @@ def test_liga_site_a_site_so_sem_rede_sem_recusa_e_com_o_servico_bom(ensaio, mon
 def test_sem_comprovante_segue_pela_direta(monkeypatch, capsys):
     for k in ("GOF_VIA_ENSAIO", "ACTIONS_ID_TOKEN_REQUEST_URL", "ACTIONS_ID_TOKEN_REQUEST_TOKEN"):
         monkeypatch.delenv(k, raising=False)
-    monkeypatch.setattr(C, "alcanca", lambda url: False)
+    monkeypatch.setattr(C, "alcanca", lambda url, **k: False)
     C.ligar_via(BASE)
     assert C.cap.VIA is None and "não respondeu" in capsys.readouterr().out
 
@@ -83,7 +86,7 @@ def test_comprovante_vem_do_github_uma_vez(github, monkeypatch):
     assert pedidos == [("https://gh.invalid/t?v=1&audience=gof-df-via-contratos", "Bearer segredo", True)]
 
 
-@pytest.mark.parametrize("falha", [OSError("segredo"), C.http.client.IncompleteRead(b""), C.http.client.BadStatusLine("x"), None])
+@pytest.mark.parametrize("falha", [OSError("segredo"), http.client.IncompleteRead(b""), http.client.BadStatusLine("x"), None])
 def test_emissor_com_defeito_e_pedido_uma_vez_e_nao_mostra_segredo(github, monkeypatch, falha):
     pedidos = []
 
@@ -102,8 +105,10 @@ def test_emissor_com_defeito_e_pedido_uma_vez_e_nao_mostra_segredo(github, monke
 
 
 @pytest.mark.parametrize("falha, chega, recusa", [(erro(403), True, True), (erro(503), True, False), (TimeoutError("t"), False, False),
-                                                  (urllib.error.URLError("dns"), False, False), (C.http.client.BadStatusLine("x"), True, False),
-                                                  (urllib.error.URLError(ConnectionResetError()), True, False)])
+                                                  (urllib.error.URLError(socket.gaierror(-2, "dns")), False, False), (http.client.BadStatusLine("x"), True, False),
+                                                  (urllib.error.URLError(ConnectionResetError()), True, False),
+                                                  (urllib.error.URLError(ssl.SSLEOFError(8, "eof")), True, False), (ValueError("location"), True, False),
+                                                  (urllib.error.URLError(OSError(101, "sem rota")), False, False)])
 def test_recusa_do_site_conta_como_rede_boa_e_fica_anotada(monkeypatch, falha, chega, recusa):
     def abrir(*a, **k):
         raise falha
@@ -128,6 +133,53 @@ def test_recusa_pela_via_so_quando_veio_do_site(ensaio, monkeypatch):
     assert C.cap.RECUSOU == {CONTRATOS}
 
 
+def test_recusa_vista_na_sondagem_impede_a_via(ensaio, monkeypatch):
+    """Página pública recusa e o PNCP está sem rede: a página não é pedida pela via, nem a via liga para o PNCP."""
+    def sondar(url, **k):
+        if url == P.PAGINA:
+            C.cap.RECUSOU.add(CONTRATOS)
+        return url == P.PAGINA
+    monkeypatch.setattr(C, "alcanca", sondar)
+    monkeypatch.setattr(C, "via_responde", lambda *a: pytest.fail("pedido pela via depois da recusa"))
+    C.ligar_via(BASE)
+    assert C.cap.VIA is None
+
+
+def test_via_liga_so_para_o_site_que_ela_alcanca(ensaio, monkeypatch):
+    monkeypatch.setattr(C, "alcanca", lambda url, **k: False)
+    monkeypatch.setattr(C, "via_responde", lambda v, s: "HTTP 502" if s == COMPRAS else "")
+    C.ligar_via(BASE)
+    assert C.cap.VIA.sites == {CONTRATOS, PNCP}
+
+
+def test_recusa_recebida_pela_via_encerra_os_pedidos_daquele_site(ensaio, monkeypatch):
+    pedidos = []
+
+    def abrir(req, **k):
+        pedidos.append(req.full_url)
+        raise erro(403, x_via="site")
+    monkeypatch.setattr(C.cap.urllib.request, "urlopen", abrir)
+    monkeypatch.setattr(C.cap.time, "sleep", lambda s: pytest.fail("insistiu"))
+    monkeypatch.setattr(C.cap, "VIA", C.cap.Via(BASE, {PNCP}))
+    for _ in range(4):
+        with pytest.raises(RuntimeError):
+            C.cap.http(PNCP + "x")
+    assert len(pedidos) == 1
+
+
+def test_sem_folga_de_tempo_a_repescagem_vai_direto():
+    vezes = []
+
+    def lista(ug):
+        vezes.append(ug)
+        raise RuntimeError("fora")
+    f = C.Fontes(lista=lista, ficha=lambda i: None, compras=lambda a, b, h: [], pncp=lambda: C.Pncp(termos=lambda c: [], origem=None),
+                 outra_via=lambda: pytest.fail("sondou sem folga"))
+    f.inicio -= C.TEMPO_PAGINA - C.SONDAGEM + 5
+    C.montar(C.dt.date(2026, 12, 24), None, f, guardado={"lido_em": "2026-12-09", "contratos": {}})
+    assert len(vezes) == 6
+
+
 def test_recusa_do_compras_e_do_pncp_fica_anotada(monkeypatch):
     def abrir(*a, **k):
         raise erro(403)
@@ -140,8 +192,8 @@ def test_recusa_do_compras_e_do_pncp_fica_anotada(monkeypatch):
 
 def test_recusa_numa_unidade_impede_a_via_para_as_outras(ensaio, monkeypatch):
     """Uma unidade recusada e duas sem rede: a repescagem não leva o site recusado à segunda via."""
-    monkeypatch.setattr(C, "alcanca", lambda url: False)
-    monkeypatch.setattr(C, "via_responde", lambda v: "")
+    monkeypatch.setattr(C, "alcanca", lambda url, **k: False)
+    monkeypatch.setattr(C, "via_responde", lambda v, s: "")
 
     def lista(ug):
         if ug == "160336":
@@ -196,6 +248,10 @@ def test_prova_da_reserva_nunca_derruba_diz_o_motivo_e_respeita_a_recusa(ensaio,
     C.cap.RECUSOU.add(CONTRATOS)
     ORIGINAL.provar_via(BASE, boa)
     assert len(pedidos) == n
+
+
+def test_consulta_de_prova_e_das_previstas_no_servico():
+    assert set(ORIGINAL.PROVAS) == set(C.cap.Via.CASAS) and "codigoOrgao=52121" in ORIGINAL.PROVAS[COMPRAS]
 
 
 def test_montagem_da_o_comprovante_ao_passo_dos_contratos():

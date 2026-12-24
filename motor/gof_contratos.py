@@ -40,9 +40,10 @@ A data da coleta é a da leitura mais antiga da Transparência entre as OMDS, pa
 Nenhuma OMDS lida na Transparência -> arquivo gravado do mesmo modo e código de saída 2.
 """
 import datetime as dt
-import http.client
+import errno
 import json
 import re
+import socket
 import sys as _sys
 import time
 import urllib.error
@@ -76,6 +77,7 @@ JANELA_RESERVA = 120     # dias: sem a Transparência, o PNCP passa a ser a font
 SAIDOS_MAXIMO = 0.5      # mais que isto da carteira anterior fora da lista = leitura estranha, não é baixa de contrato
 DIAS_NOVO = 15             # por quanto tempo o contrato novo leva a marca
 DIAS_FORA = 60           # por quanto tempo o encerrado continua relacionado
+SONDAGEM = 180           # segundos que precisam restar da página para, antes da repescagem, sondar a rede e a segunda via
 VALIDADE_RESERVA = 2     # dias: idade máxima da cópia usada no lugar da leitura direta (`contratos_reserva`)
 # o passo da montagem tem 900 s, contados aqui desde o início: página pública até 540 s, PNCP até 660 s, tudo até 780 s
 TEMPO_PAGINA, TEMPO_PNCP, TEMPO_TOTAL = 540, 660, 780
@@ -829,8 +831,8 @@ class Fontes:
         self.outra_via = outra_via or (lambda: None)  # chamada antes de reler o que a rede não deixou ler
         self.pncp = pncp or (lambda: Pncp(segundos=min(TEMPO_TERMOS, self.inicio + TEMPO_PNCP - time.monotonic())))
 
-    def ha_tempo(self):
-        return time.monotonic() + ESPERA_REPESCAGEM < self.inicio + TEMPO_PAGINA
+    def ha_tempo(self, folga=0):
+        return time.monotonic() + max(folga, ESPERA_REPESCAGEM) < self.inicio + TEMPO_PAGINA
 
 
 # ---------------------------------------------------------------- carteira de cada OMDS
@@ -1122,7 +1124,7 @@ def montar(hoje, anterior=None, fontes=None, config=None, guardado=None, dou=Non
     faltam = [i for i, p in enumerate(partes) if p[1]["motivo"] and p[1]["motivo"] != "recusa"]
     if faltam and fontes.ha_tempo():
         time.sleep(ESPERA_REPESCAGEM)
-        if any(partes[i][1]["motivo"] == "rede" for i in faltam):
+        if any(partes[i][1]["motivo"] == "rede" for i in faltam) and fontes.ha_tempo(SONDAGEM):
             fontes.outra_via()
         with ThreadPoolExecutor(3) as ex:
             for i, p in zip(faltam, ex.map(lambda i: uma(omds[i], True), faltam), strict=True):
@@ -1171,9 +1173,13 @@ def recontar(d, hoje):
     return dict(d, por_omds=por, contado_em=hoje.isoformat())
 
 
-def alcanca(url, limite=20, tentativas=2):
-    """Este servidor chega ao site? Qualquer resposta, até recusa ou conexão derrubada de lá, vale como sim: o que se mede é a
-    rede daqui (tempo esgotado, nome não resolvido, sem rota), e na dúvida não se usa a segunda via."""
+PROVAS = {cap.site_de(u): u for u in (transp.PAGINA, COMPRAS + "?codigoOrgao=52121", PNCP + "/pncp/v1/orgaos/00394452000103/contratos/2026/1")}
+SEM_ROTA = {errno.ENETUNREACH, errno.EHOSTUNREACH, errno.ENETDOWN}
+
+
+def alcanca(url, limite=45, tentativas=2):
+    """Este servidor chega ao site? Só tempo esgotado, nome não resolvido ou falta de rota contam como não. Resposta HTTP,
+    conexão derrubada ou erro no TLS vêm de lá e podem ser recusa: na dúvida, não se usa a segunda via."""
     for _ in range(tentativas):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"user-agent": transp.AGENTE}),
@@ -1182,47 +1188,53 @@ def alcanca(url, limite=20, tentativas=2):
         except urllib.error.HTTPError as e:
             cap.codigo_do_site(e, url)
             return True
-        except (OSError, http.client.HTTPException) as e:
-            if isinstance(getattr(e, "reason", e), (ConnectionError, http.client.HTTPException)):
+        except Exception as e:  # noqa: BLE001 (a sondagem não derruba a leitura)
+            causa = getattr(e, "reason", e)
+            if not isinstance(causa, (TimeoutError, socket.gaierror)) and getattr(causa, "errno", None) not in SEM_ROTA:
                 return True
     return False
 
 
-def via_responde(via):
-    """Um pedido à página pública pela segunda via, com 20 s ao todo -> "" se respondeu bem, ou o motivo."""
-    resta = cap.ate(time.monotonic() + 20)
+def via_responde(via, site=None):
+    """Um pedido ao site (a página pública, se nenhum for dito) pela segunda via, em 20 s -> "" se respondeu bem, ou o motivo."""
+    resta, pagina = cap.ate(time.monotonic() + 20), cap.site_de(transp.PAGINA)
+    site = site or pagina
     try:
-        url, mais = via.rota(transp.PAGINA)
+        url, mais = via.rota(PROVAS[site])
         with urllib.request.urlopen(urllib.request.Request(url, headers={"user-agent": transp.AGENTE, **mais}),
                                     timeout=resta(), context=cap.TLS) as r:
-            return "" if r.headers.get("x-via") == "site" and b"csrf-token" in cap.corpo(r, resta) else "resposta fora do formato"
+            boa = r.headers.get("x-via") == "site" and (site != pagina or b"csrf-token" in cap.corpo(r, resta))
+            return "" if boa else "resposta fora do formato"
     except urllib.error.HTTPError as e:
         do = str((e.headers or {}).get("x-via"))[:30]
         if do == "site" and e.code in (401, 403, 429):
-            cap.RECUSOU.add(cap.site_de(transp.PAGINA))
+            cap.RECUSOU.add(site)
+        elif do == "site" and e.code < 500 and site != pagina:  # a consulta de prova vai sem filtros: 400 e 404 são o site respondendo
+            return ""
         return "HTTP %s, %s" % (e.code, do)
     except Exception as e:  # noqa: BLE001 (é a reserva: a falha dela não derruba a leitura)
         return type(e).__name__
 
 
-def ligar_via(base):
-    """Decide de novo, site a site: passa pela segunda via o que a rede daqui não alcança, se ela estiver respondendo.
+def ligar_via(base, tentativas=2):
+    """Decide de novo, site a site: passa pela segunda via o que a rede daqui não alcança e ela alcança.
     Site que recusou nesta montagem fica de fora; se foi a página pública, nada é ligado."""
-    cap.VIA = None
-    if not base or cap.site_de(transp.PAGINA) in cap.RECUSOU:
+    cap.VIA, pagina = None, cap.site_de(transp.PAGINA)
+    if not base or pagina in cap.RECUSOU:
         return
-    provas = {cap.site_de(u): u for u in (transp.PAGINA, COMPRAS, PNCP + "/pncp/v1/orgaos/00394452000103/contratos/2026/1")}
-    sites = [s for s in provas if s not in cap.RECUSOU]
+    sites, via = [s for s in PROVAS if s not in cap.RECUSOU], cap.Via(base)
     with ThreadPoolExecutor(3) as ex:
-        fora = {s for s, chega in zip(sites, ex.map(lambda s: alcanca(provas[s]), sites), strict=True) if not chega}
-    if not fora:
-        return
-    motivo = via_responde(cap.Via(base))
-    if motivo:
-        print("::warning::contratos: servidor sem rede para %d site(s) e a segunda via não respondeu (%s)" % (len(fora), motivo))
-        return
-    cap.VIA = cap.Via(base, fora)
-    print("CONTRATOS: este servidor não alcança %s; leitura pela segunda via" % ", ".join(sorted(s[8:-1] for s in fora)))
+        chega = dict(zip(sites, ex.map(lambda s: alcanca(PROVAS[s], tentativas=tentativas), sites), strict=True))
+        fora = [s for s in sites if not chega[s]]
+        if not fora or pagina in cap.RECUSOU:  # a recusa pode ter vindo na sondagem
+            return
+        motivos = dict(zip(fora, ex.map(lambda s: via_responde(via, s), fora), strict=True))
+    for s, motivo in motivos.items():
+        print("::warning::contratos: servidor sem rede para %s e a segunda via não respondeu (%s)" % (s[8:-1], motivo) if motivo
+              else "CONTRATOS: este servidor não alcança %s; leitura pela segunda via" % s[8:-1])
+    boas = {s for s, motivo in motivos.items() if not motivo}
+    if boas and pagina not in cap.RECUSOU:
+        cap.VIA = cap.Via(base, boas)
 
 
 def provar_via(base, leituras):
@@ -1264,7 +1276,7 @@ def main(argv=None):
     cap.RECUSOU.clear()
     ligar_via(via)
     r = montar(hoje, anterior, Fontes(lista=fechada if o.sem_transparencia else None, inicio=inicio,
-                                      outra_via=lambda: ligar_via(via)),
+                                      outra_via=lambda: ligar_via(via, 1)),
                tg=valores_tg(), dou=gof_dou.ler(o.dou or c.get("dou_leitura"), hoje),
                resp=ler_json(c.get("responsaveis_leitura"), "leitura de responsáveis", lambda d: d["lido_em"] <= hoje.isoformat()),
                boletim=ler_json(c.get("designacoes_boletim"), "designações do boletim interno", lambda d: d["lido_em"] <= hoje.isoformat()),

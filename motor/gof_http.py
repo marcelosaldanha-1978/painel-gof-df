@@ -78,6 +78,8 @@ class Via:
         site = site_de(url)
         if site not in self.sites:
             return url, {}
+        if site in RECUSOU:  # a recusa do site vale também para as leituras que faltam
+            raise urllib.error.HTTPError(url, 403, "o site recusou o acesso nesta montagem", {"x-via": "site"}, None)
         return self.base + self.CASAS[site] + url[len(site):], {"x-via-comprovante": self.comprovante()}
 
 
@@ -154,7 +156,7 @@ def http(url, tentativas=8, limite=120):
             return d
         except Exception as e:  # noqa: BLE001 (rede pública instável; repete com espera)
             codigo = codigo_do_site(e, url)
-            if i == tentativas - 1:
+            if i == tentativas - 1 or VIA and site_de(url) in VIA.sites & RECUSOU:
                 raise RuntimeError("falha em %s: %s" % (url, e)) from e
             espera = 2 * (i + 1)
             if codigo == 429:  # limite de taxa da API: respeita Retry-After ou espera crescente
