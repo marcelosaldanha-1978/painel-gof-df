@@ -86,7 +86,7 @@ def ler(origem, hoje):
             if d_i.weekday() < 5:
                 edicoes[d_i.isoformat()] = "nao_lido"
         lidas = sorted(k for k, e in edicoes.items() if e == "lido")
-        return {"estado": "lido" if lidas else "nao_lido", "de": min(edicoes), "ate": max(edicoes),
+        return {"estado": "lido" if lidas else "nao_lido", "de": lidas[0] if lidas else min(edicoes), "ate": max(edicoes),
                 "ultima_lida": lidas[-1] if lidas else None,
                 "nao_lidas": sorted(k for k, e in edicoes.items() if e == "nao_lido"),
                 "extratos": [_extrato(x) for x in d["extratos"]],

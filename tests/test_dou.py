@@ -119,6 +119,14 @@ def test_o_que_veio_de_extrato_anterior_a_janela_fica(tmp_path):
     assert agr(r)["quantidade"] == 2 and "dou" not in agr(r)["contratos"][0]  # dentro da janela, o extrato sumiu: retificado
 
 
+def test_janela_comeca_no_primeiro_dia_lido(tmp_path):
+    """Dia antigo ainda em aberto continua na lista de edições, mas os extratos daquela época já saíram dela."""
+    p = tmp_path / "dou.json"
+    p.write_text(json.dumps(troca(edicoes=[{"data": "2026-06-01", "estado": "nao_lido"}, {"data": "2026-12-24", "estado": "lido"}])))
+    d = D.ler(str(p), HOJE)
+    assert d["de"] == "2026-12-24" and "2026-06-01" in d["nao_lidas"]
+
+
 def test_leitura_parada_nao_passa_por_lida(tmp_path):
     r = rodar(tmp_path, troca(edicoes=[{"data": "2026-12-21", "estado": "lido"}]))
     assert r["dou"]["estado"] == "lido" and r["dou"]["nao_lidas"] == ["2026-12-22", "2026-12-23"]
