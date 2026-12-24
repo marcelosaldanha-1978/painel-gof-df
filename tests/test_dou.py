@@ -31,8 +31,7 @@ def test_desligado_nao_deixa_rastro():
 
 def test_prazo_igual_anota_e_prazo_diferente_so_marca(tmp_path):
     c = agr(rodar(tmp_path, troca([ext()])))["contratos"][0]
-    assert c["dou"] == {"data": "2026-12-24", "texto": "Publicado: termo aditivo 00002/2026 no DOU de 24/12/2026, p. 30",
-                        "conferir": False}
+    assert c["dou"]["texto"] == "Publicado: termo aditivo 00002/2026 no DOU de 24/12/2026, p. 30" and not c["dou"]["conferir"]
     o = agr(rodar(tmp_path, troca([ext(fim="2027-09-01")])))
     c = o["contratos"][0]
     assert c["dou"]["conferir"] and "01/09/2027" in c["dou"]["texto"] and c["vigencia_fim"] == "2027-03-01" and o["quantidade"] == 1
@@ -99,9 +98,35 @@ def test_processo_separa_contratos_de_mesmo_numero(tmp_path):
     assert "dou" not in o["contratos"][0]
 
 
+def test_extrato_ambiguo_nao_anula_o_inequivoco(tmp_path):
+    regs = [dict(reg(1, "00001/2026"), processo=P1), dict(reg(2, "00001/2026"), processo=P2)]
+    o = agr(_montar(tmp_path, regs, troca([ext(ato="apostilamento", data_dou="2026-12-21"),
+                                           ext(ato="rescisao", fim=None, processo=P1, data_dou="2026-12-22")])))
+    assert [c["id_api"] for c in o["a_conferir"]] == [1] and "mais de um contrato" in o["contratos"][0]["dou"]["texto"]
+
+
+def test_nota_guardada_acompanha_o_cadastro_e_resiste_a_dia_nao_lido(tmp_path):
+    lido, nao = ([{"data": "2026-12-28", "estado": e}] for e in ("lido", "nao_lido"))
+    dia = dt.date(2026, 12, 28)
+    r = _montar(tmp_path, [reg(1)], troca([ext(fim="2027-09-01")]))
+    for ed in (nao, lido):
+        r = _montar(tmp_path, [reg(1)], troca((), ed), dia, anterior=r)
+        assert agr(r)["contratos"][0]["dou"]["conferir"] and "01/09/2027" in agr(r)["contratos"][0]["dou"]["texto"]
+    c = agr(_montar(tmp_path, [reg(1, fim="2027-09-01")], troca((), lido), dia, anterior=r))["contratos"][0]
+    assert not c["dou"]["conferir"] and "diferente" not in c["dou"]["texto"]
+
+
+def test_rescisao_fica_se_o_dia_dela_reaparece_nao_lido(tmp_path):
+    ed = [{"data": "2026-12-23", "estado": "lido"}, {"data": "2026-12-24", "estado": "lido"}]
+    r = _montar(tmp_path, [reg(1)], troca([ext(ato="rescisao", fim=None)], ed))
+    r = _montar(tmp_path, [reg(1)], troca((), [ed[0], {"data": "2026-12-24", "estado": "nao_lido"}]), anterior=r)
+    assert agr(r)["quantidade"] == 0
+
+
 def test_extrato_de_outro_processo_nao_e_deste_contrato(tmp_path):
     o = agr(_montar(tmp_path, [dict(reg(1), processo=P1)], troca([ext(ato="rescisao", fim=None, processo=P2)])))
-    assert o["quantidade"] == 1 and o["dou_sem_contrato"][0]["numero"] == "00001/2026"
+    assert o["quantidade"] == 1 and o["dou_sem_contrato"] == []
+    assert o["contratos"][0]["dou"]["conferir"] and "o processo é diferente do cadastro" in o["contratos"][0]["dou"]["texto"]
     assert agr(_montar(tmp_path, [reg(1)], troca([ext(ato="rescisao", fim=None, processo=P2)])))["quantidade"] == 0
 
 
@@ -134,10 +159,14 @@ def test_leitura_parada_nao_passa_por_lida(tmp_path):
 
 
 def test_valor_do_extrato_antigo_nao_vale_contra_termo_posterior(tmp_path):
-    d1 = rodar(tmp_path, troca([ext(valor=1000.0)]))
     x = reg(1, valor=1500.0)
-    x["historico"].append(dict(x["historico"][0], tipo="Termo Aditivo", data_assinatura="2026-12-26", valor_global=1500.0))
-    assert "valor_conferir" not in agr(montar([x], anterior=d1))["contratos"][0]
+    x["historico"].append(dict(x["historico"][0], tipo="Termo Aditivo", numero="00003/2026", data_assinatura="2026-12-22", valor_global=1500.0))
+
+    def c(**k):
+        return agr(_montar(tmp_path, [x], troca([ext(valor=1000.0, **k)])))["contratos"][0]
+    assert "valor_conferir" not in c(data_dou="2026-12-20")
+    assert "valor_conferir" not in c()  # termo 2, publicado depois da assinatura do termo 3
+    assert "DOU de 24/12/2026" in c(numero_ato="3/2026")["valor_conferir"]
 
 
 def test_dia_nao_lido_e_dito(tmp_path):

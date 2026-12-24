@@ -70,4 +70,6 @@ def test_garantia_a_vencer_mesmo_com_outra_menor_mais_longa():
 def test_garantia_renovada_nao_vira_alerta_e_vencida_vira():
     assert "garantia" not in tela({"contratos": [ctr(garantias=[g("2026-12-31", 500.0), g("2028-06-30", 500.0)])]})
     h = tela({"contratos": [ctr(garantias=[g("2024-12-31", 500.0), g("2025-12-31", 500.0)])]})
+    assert "com o contrato em vigor" in h and "com o contrato em vigor" not in tela({"a_conferir": [
+        ctr(motivo="prazo vencido", garantias=[g("2025-12-31", 500.0)])]})
     assert "garantia vencida no cadastro" in h and "31/12/2025" in h and "31/12/2024" not in h

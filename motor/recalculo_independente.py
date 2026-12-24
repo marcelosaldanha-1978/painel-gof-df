@@ -117,8 +117,8 @@ def conferir_v24(D):
                 dia = dt.date.fromisoformat(D["meta"]["hoje"])
                 if any((dt.date.fromisoformat(c["vigencia_fim"]) - dia).days != c["dias_para_vencer"] for c in cs):
                     falhas.append("Contratos %s: dias para vencer não conferem com a data da montagem" % o["omds"])
-            # o id do cadastro identifica o contrato: o número pode repetir entre instrumentos diferentes
-            ids = [str(c.get("id_api") or c["numero"]) for c in cs + ac + (o.get("fora") or [])]
+            # o id do cadastro identifica o contrato; sem ele, número e fornecedor: o número pode repetir entre instrumentos
+            ids = [str(c.get("id_api") or (c["numero"], c.get("documento"))) for c in cs + ac + (o.get("fora") or [])]
             if len(ids) != len(set(ids)) or any(not c.get("motivo") for c in ac):
                 falhas.append("Contratos %s: a conferir repetido entre os vigentes ou sem motivo" % o["omds"])
             for nome, esp, pub in (("quantidade", len(cs), o["quantidade"]),

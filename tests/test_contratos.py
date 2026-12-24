@@ -219,15 +219,19 @@ def test_dou_igual_nao_apaga_a_prova_das_ne_que_sairam_do_tg():
         C.conferir_valor(x := dict(x, **antes), tg, HOJE)
         return x
     d1 = c({"160285000012026NE000001": 2500.0}, {})
-    antes = {k: d1[k] for k in ("valor_conferir", "valor_conferir_de")}
+    antes = {k: d1[k] for k in ("valor_conferir", "valor_conferir_de", "valor_conferir_ano")}
     assert "as NE de 2026" in c({}, antes)["valor_conferir"]
+    x = {"empenhos": _ne(2026, 2027)}  # em janeiro o TG só traz a NE nova, que não desmente nada
+    d2 = c({"160285000012027NE000002": 137.0}, dict(antes, **x))
+    assert "as NE de 2026" in d2["valor_conferir"] and d2["valor_conferir_ano"] == "2026"
     assert "valor_conferir" not in c({"160285000012026NE000001": 500.0}, antes)
 
 
 def test_valor_conferido_na_tabela_volta_ao_teto(monkeypatch):
-    tab = dict(C.vig.tabela(), valor_conferido={"160285": {"00001/2026": "contrato assinado"}})
+    tab = dict(C.vig.tabela(), valor_conferido={"160285": {"00001/2026": {"valor": 1000.0, "prova": "contrato assinado"}}})
     monkeypatch.setattr(C.vig, "tabela", lambda: tab)
-    assert agr(montar([reg(empenhos=_ne(2026))], tg={"160285000012026NE000001": 5000.0}))["teto_total"] == 1000.0
+    for v, teto in ((1000.0, 1000.0), (1000000.0, 0)):  # vale para o valor conferido, não para o que vier depois
+        assert agr(montar([reg(valor=v, empenhos=_ne(2026))], tg={"160285000012026NE000001": v * 5}))["teto_total"] == teto
 
 
 def test_historico_que_desmente_o_valor_global():
@@ -278,6 +282,12 @@ def test_sobreposicao_conta_o_que_tem_empenho_mais_recente():
     b = _agua(2, "2025-11-06", "2030-11-06", empenhos=_ne(2025, 2026))
     o = agr(montar([a, b]))
     assert [c["numero"] for c in o["contratos"]] == ["00002/2026"] and "empenho mais recente" in o["a_conferir"][0]["motivo"]
+    c = _agua(3, "2026-01-01", "2031-01-01", empenhos=_ne(2027))
+    o = agr(montar([a, b, c]))  # em cadeia: o motivo aponta o que de fato conta
+    assert [x["numero"] for x in o["contratos"]] == ["00003/2026"] and all("00003/2026" in x["motivo"] for x in o["a_conferir"])
+    b2 = dict(b, valor_global=100.0, empenhos=_ne(2026))
+    o = agr(montar([a, b2], tg={"160285000012026NE000001": 500.0}))
+    assert "o valor dele também está a conferir" in o["a_conferir"][0]["motivo"]
     a["empenhos"], b["empenhos"] = _ne(2024, 2026), _ne(2025)
     assert [c["numero"] for c in agr(montar([a, b]))["contratos"]] == ["00001/2026"]
 
@@ -341,6 +351,41 @@ def test_contrato_com_valor_ou_prazo_ilegivel_nao_derruba_a_lista():
     r = montar([ruim, reg(2)], [linha("00002/2026")])
     assert agr(r)["a_conferir"][0]["motivo"] == "valor ilegível na página pública" and confere(r) == []
     assert agr(montar([reg(1), reg(2)], anterior=r))["quantidade"] == 2
+
+
+def test_aviso_so_no_compras_fica_na_falha_e_na_recontagem():
+    li = [linha(), linha("00065/2025", "2027-02-10", dataHoraInclusao="2025-08-01")]
+    d1 = montar([reg()], li)
+    esperado = [{"numero": "00065/2025", "fim": "2027-02-10"}]
+    for r in (montar(FORA, li, anterior=d1), montar(FORA, FORA, anterior=d1), montar([reg()], FORA, anterior=d1),
+              C.recontar(d1, dt.date(2026, 12, 25))):
+        assert agr(r)["so_no_compras"] == esperado
+    assert agr(C.recontar(d1, dt.date(2027, 2, 11)))["so_no_compras"] == []
+
+
+def test_dois_contratos_novos_de_mesmo_numero_na_reserva_passam_no_portao():
+    li = [linha(), linha("00077/2026", "2027-06-01"), linha("00077/2026", "2027-06-01", ni="11111111000111")]
+    r = montar([reg(1)])
+    for _ in range(2):
+        r = montar(FORA, li, anterior=r)
+        assert agr(r)["quantidade"] == 3 and confere(r) == []
+
+
+def test_contrato_novo_sem_valor_no_compras_nao_vale_zero():
+    li = [linha(), linha("00078/2026", "2027-06-01", valor=None)]
+    o = agr(montar(FORA, li, anterior=montar([reg(1)])))
+    assert o["quantidade"] == 1 and "valor não informado no Compras.gov.br" in o["a_conferir"][0]["motivo"]
+
+
+def test_global_diferente_do_ultimo_historico_vira_nota():
+    c = um(montar([reg(valor=30000.0, historico=[termo_h("2027-03-01", tipo="Contrato", valor=15000.0)])]))
+    assert "O último registro do histórico traz valor global de R$ 15.000,00." in c["notas"] and "valor_conferir" not in c
+
+
+def test_termo_de_encerramento_e_data_futura_nao_sao_o_ultimo_termo():
+    h = [dict(termo_h("2027-03-01", tipo=t), data_assinatura=d) for t, d in (
+        ("Contrato", "2026-01-01"), ("Termo Aditivo", "2062-01-01"), ("Termo de Encerramento", "2026-12-24"))]
+    assert um(montar([reg(historico=h)]))["ultimo_termo"] == "2026-01-01"
 
 
 def test_contrato_so_no_compras_vira_aviso(monkeypatch):

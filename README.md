@@ -125,9 +125,9 @@ Escolha a unidade e abra **Ver os contratos**. A lista segue a ordem de vencimen
 
 A fonte principal é a [página pública de Transparência do Contratos.gov.br](https://contratos.comprasnet.gov.br/transparencia/contratos), aberta a qualquer cidadão, sem login. Cada contrato é conferido nos dados abertos do Compras.gov.br e, perto do vencimento, nos termos do Portal Nacional de Contratações Públicas (PNCP). Se a página pública não responder, essas duas fontes sustentam a lista, com aviso e com a data da última leitura.
 
-- **A conferir, fora das contagens:** prazo vencido com situação ainda «Ativo», prazo indeterminado, rescisão publicada e serviço contínuo do mesmo fornecedor com período sobreposto ao de outro contrato e cadastro com prazo ou valor ilegível.
+- **A conferir, fora das contagens:** prazo vencido com situação ainda «Ativo», prazo indeterminado, rescisão publicada, serviço contínuo do mesmo fornecedor com período sobreposto ao de outro contrato, cadastro com prazo ou valor ilegível, contrato que saiu da lista sem que a ficha explicasse.
 - **Valor a conferir, fora do total:** o valor do cadastro é desmentido pelo extrato do Diário Oficial da União (DOU), pelas notas de empenho do Tesouro Gerencial, pelo preço do mesmo item nos demais contratos da licitação ou pelo próprio histórico de termos. Quando a leitura do DOU não está disponível, a página diz «não lido». O contrato continua na lista, com o valor divergente à vista.
-- **Garantias:** as que ainda valem, com valor e vencimento, e aviso nos 90 dias finais.
+- **Garantias:** as que ainda valem, com valor e vencimento, ou a última, se todas venceram no cadastro. Há aviso nos 90 dias finais, salvo se outra garantia de valor igual ou maior já cobre o período seguinte.
 - **Gestor e fiscais:** nome e função, com a data da leitura, que pode ser anterior à dos contratos.
 
 <p align="center"><picture>
@@ -149,7 +149,7 @@ A fonte principal é a [página pública de Transparência do Contratos.gov.br](
 
 **Como interpretar o valor.** O valor global representa o teto contratual. Os blocos de empenho, liquidação e pagamento apresentam a execução financeira por unidade e nota de empenho. O teto, por si só, não demonstra execução por contrato.
 
-**Como interpretar a ficha.** A análise de prazo considera a legislação, a natureza do objeto e o termo registrado. A ficha distingue a classificação conferida da classificação presumida. Os responsáveis aparecem conforme as designações ativas da fonte. O alerta sobre gestor ou fiscal titular orienta a conferência do cadastro.
+**Como interpretar a ficha.** A análise de prazo considera a legislação, a natureza do objeto e o termo registrado. A ficha distingue a classificação conferida da classificação presumida. Gestor e fiscais vêm da leitura mais recente das designações, com a data ao lado; em contrato que ela não cobre, o nome sai com a ressalva de que a fonte não informa quais designações estão ativas. O alerta sobre gestor ou fiscal titular orienta a conferência do cadastro.
 
 <details>
 <summary>Ver como a natureza do contrato influencia o prazo</summary>

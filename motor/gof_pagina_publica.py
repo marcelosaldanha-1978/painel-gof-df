@@ -124,7 +124,10 @@ def dinheiro(v):
     v = limpo(v).replace("R$", "").strip()
     if not re.fullmatch(r"-?[\d.,]+", v) or re.fullmatch(r"-?\d{1,3}(\.\d{3})+", v):
         return None
-    return round(cap.num(v) if "," in v else float(v), 2)
+    try:
+        return round(cap.num(v) if "," in v else float(v), 2)
+    except ValueError:
+        return None
 
 
 def decimal(v):

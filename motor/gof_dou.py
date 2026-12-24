@@ -46,7 +46,8 @@ def _extrato(x):
          "processo": re.sub(r"\D", "", str(x.get("processo") or "")),
          "numero_ato": _numero(x.get("numero_ato")), "data": _data(x.get("data_dou")),
          "pagina": re.sub(r"\D", "", str(x.get("pagina") or ""))[:5], "fim": _data(x.get("vigencia_fim")),
-         "valor": x.get("valor") if isinstance(x.get("valor"), (int, float)) and not isinstance(x.get("valor"), bool) else None}
+         "valor": x.get("valor") if isinstance(x.get("valor"), (int, float)) and not isinstance(x.get("valor"), bool)
+         and 0 <= x["valor"] < 1e13 else None}
     if r["ato"] not in ATOS or not r["numero"] or not r["data"] or not re.fullmatch(r"\d{6}", r["ug"]):
         raise ValueError("extrato fora do formato")
     if x.get("vigencia_fim") and not r["fim"]:
@@ -106,19 +107,41 @@ def _rotulo(x):
     return "%s no DOU de %s%s" % (ato, _br(x["data"]), pag)
 
 
+def _anotar(c):
+    """Texto e marca do extrato guardado em c["dou"], contra o prazo que o cadastro tem agora. Extrato antigo, já superado por
+    prorrogação posterior, não é divergência."""
+    x, fim = c["dou"], c.get("vigencia_fim") or ""
+    if x.get("fim"):
+        x["conferir"] = x["fim"] > fim or (x["fim"] < fim and x["ultimo"] and x["data"] >= (c.get("ultimo_termo") or ""))
+        x["texto"] = "Publicado: %s%s" % (x["rotulo"], ", com fim em %s; diferente do prazo desta lista" % _br(x["fim"])
+                                          if x["conferir"] else "")
+
+
+def _superado(x, c):
+    """Extrato publicado depois de um termo mais novo já assinado: o valor dele não é o atual. O número do ato diz qual é."""
+    tipo, numero = c.get("ultimo_ato") or (None, None)
+    return str(tipo).startswith("Termo Aditivo") and (x["ato"] == "contrato" or (
+        x["ato"] == "aditivo" and x["numero_ato"] and x["numero_ato"] != _numero(numero)))
+
+
 def conferir(ug, contratos, fora, dou, hoje):
     """Anota cada contrato com o último extrato publicado. -> (contratos, avisos: extratos sem contrato na lista e a ler).
 
     O extrato é do contrato de mesmo número e mesmo processo; faltando o processo num dos lados, vale o número, se for único.
-    Rescisão publicada fica guardada em `trava`: um dia sem leitura do DOU não devolve o contrato às contagens. A leitura
-    cobre os últimos meses: o que veio de extrato anterior a ela (`data`) também fica."""
+    Processo diferente num contrato de número único vira marca no contrato, sem tirá-lo das contagens.
+    O que foi lido fica guardado (`dou`, `trava`, `valor_dou`): um dia sem leitura do DOU não o apaga, nem o extrato que saiu
+    da janela, porque a leitura só cobre os últimos meses."""
     if dou is False:
         return contratos, []
     lido = bool(dou) and dou["estado"] == "lido"
+
+    def fica(x):  # anterior à janela lida, ou de dia que ela não conseguiu reler
+        return bool(x and x.get("data")) and (x["data"] < dou["de"] or x["data"] in dou["nao_lidas"])
     for c in contratos:
-        x = c.get("dou") or {}
-        if not (x.get("data", "9999") < dou["de"] if lido else dou and not x.get("conferir")):
-            c.pop("dou", None)  # `trava` e `valor_dou` ficam: vêm da última leitura boa
+        if c.get("dou") and (fica(c["dou"]) if lido else dou):
+            _anotar(c)
+        else:
+            c.pop("dou", None)
     if not lido:
         return contratos, []
 
@@ -128,19 +151,26 @@ def conferir(ug, contratos, fora, dou, hoje):
     for x in sorted(dou["extratos"], key=lambda x: x["data"]):
         if x["ug"] == str(ug):
             por.setdefault(x["numero"], []).append(x)
+    numeros = [c["numero"] for c in contratos]
     for c in contratos:
-        xs = [x for x in por.get(c["numero"], []) if do_contrato(x, c)]
-        if (c.get("trava") or {}).get("fonte") == "DOU" and c["trava"].get("data", "9999") >= dou["de"]:
+        todos = por.get(c["numero"], [])
+        meus = [x for x in todos if do_contrato(x, c)]
+        xs = [x for x in meus if sum(do_contrato(x, y) for y in contratos) == 1]
+        if (c.get("trava") or {}).get("fonte") == "DOU" and not fica(c["trava"]):
             c.pop("trava")
-        if (c.get("valor_dou") or {}).get("data", "9999") >= dou["de"]:
+        if not fica(c.get("valor_dou")):
             c.pop("valor_dou", None)
         if not xs:
-            continue
-        if any(sum(do_contrato(x, y) for y in contratos) > 1 for x in xs):  # não dá para saber de qual dos contratos ele é
-            c["dou"] = {"data": xs[-1]["data"],
-                        "texto": "%s; há mais de um contrato com este número" % _rotulo(xs[-1]).capitalize(), "conferir": True}
+            # não dá para saber de qual dos contratos o extrato é, ou o processo dele não é o do cadastro
+            duvida = meus or (todos if numeros.count(c["numero"]) == 1 else [])
+            if duvida:
+                x = next((x for x in duvida if x["ato"] == "rescisao"), duvida[-1])
+                c["dou"] = {"data": x["data"], "conferir": True, "texto": "%s; %s" % (
+                    _rotulo(x).capitalize(), "há mais de um contrato com este número" if meus else "o processo é diferente do cadastro")}
             continue
         x = next((x for x in reversed(xs) if x["valor"] is not None), None)
+        if x and _superado(x, c) and abs(x["valor"] - (c.get("valor_global_teto") or 0)) > 0.01:
+            x = None
         if x and x["data"] >= (c.get("ultimo_termo") or ""):  # extrato do último termo: tem de repetir o valor do cadastro
             c["valor_dou"] = {"valor": round(float(x["valor"]), 2), "data": x["data"], "texto": "DOU de %s%s" % (
                 _br(x["data"]), ", p. %s" % x["pagina"] if x["pagina"] else "")}
@@ -151,14 +181,11 @@ def conferir(ug, contratos, fora, dou, hoje):
             c.setdefault("trava", {"fonte": "DOU", "data": resc["data"], "texto": "rescisão publicada no DOU de %s" % _br(resc["data"])})
         elif com_fim:
             x = com_fim[-1]
-            fim = c.get("vigencia_fim") or ""
-            # extrato antigo, já superado por prorrogação posterior, não é divergência
-            divergente = x["fim"] > fim or (x["fim"] < fim and x is xs[-1] and x["data"] >= (c.get("ultimo_termo") or ""))
-            c["dou"] = {"data": x["data"], "texto": "Publicado: %s%s" % (_rotulo(x), ", com fim em %s; diferente do prazo desta lista" % _br(x["fim"])
-                                                     if divergente else ""), "conferir": divergente}
+            c["dou"] = {"data": x["data"], "fim": x["fim"], "rotulo": _rotulo(x), "ultimo": x is xs[-1]}
+            _anotar(c)
         else:
             c["dou"] = {"data": xs[-1]["data"], "texto": "Publicado: %s, sem fim de vigência no extrato" % _rotulo(xs[-1]), "conferir": False}
-    baixados = {f["numero"] for f in fora}
+    baixados = {f["numero"] for f in fora} | {n for n in numeros if numeros.count(n) == 1}  # o de número único já foi marcado
     corte = (hoje - dt.timedelta(days=DIAS_AVISO)).isoformat()
     sobra = {n: [x for x in xs if not any(do_contrato(x, c) for c in contratos)] for n, xs in por.items() if n not in baixados}
     avisos = [{"numero": n, "texto": _rotulo(xs[-1])} for n, xs in sorted(sobra.items())

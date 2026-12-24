@@ -84,6 +84,10 @@ def test_acrescimo_declarado_no_termo():
     assert P.acrescimo("Prorrogação do prazo") is P.acrescimo(None) is None
 
 
+def test_numero_malformado_nao_levanta_excecao():
+    assert [P.dinheiro(x) for x in ("1.2.3", "1.234.56", ".", "1,2,3", ",")] == [None] * 5
+
+
 def test_nulo_nao_e_zero():
     assert P.dinheiro("R$ 1.234,56") == P.dinheiro("1234.56") == 1234.56 and P.dinheiro("0,00") == 0
     assert P.dinheiro("") is P.dinheiro("a definir") is P.data("Indeterminado") is P.decimal("x") is None

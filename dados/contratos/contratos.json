@@ -57,6 +57,10 @@
      "documento": "60.055.695/0001-30",
      "indicios_valor": [],
      "ultimo_termo": "2026-03-02",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00002/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 74",
@@ -2096,6 +2100,10 @@
      "documento": "06.064.175/0001-49",
      "indicios_valor": [],
      "ultimo_termo": "2026-04-15",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00003/2026"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
@@ -2355,6 +2363,10 @@
      "documento": "02.676.310/0001-56",
      "indicios_valor": [],
      "ultimo_termo": "2026-04-15",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00003/2026"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
@@ -2500,6 +2512,10 @@
      "documento": "13.754.000/0001-29",
      "indicios_valor": [],
      "ultimo_termo": "2026-11-13",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00002/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -2552,8 +2568,11 @@
      },
      "dou": {
       "data": "2026-12-03",
-      "texto": "Publicado: termo aditivo 00002/2026 no DOU de 03/12/2026, p. 31",
-      "conferir": false
+      "fim": "2027-05-13",
+      "rotulo": "termo aditivo 00002/2026 no DOU de 03/12/2026, p. 31",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: termo aditivo 00002/2026 no DOU de 03/12/2026, p. 31"
      },
      "dias_para_vencer": 140,
      "faixa": "91 a 180 dias",
@@ -2591,6 +2610,10 @@
      "documento": "03.951.766/0001-40",
      "indicios_valor": [],
      "ultimo_termo": "2026-07-29",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00002/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 28, I",
@@ -2668,6 +2691,10 @@
      "documento": "95.592.077/0001-04",
      "indicios_valor": [],
      "ultimo_termo": "2026-10-01",
+     "ultimo_ato": [
+      "Contrato",
+      "00002/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 74, I",
@@ -2720,8 +2747,11 @@
      },
      "dou": {
       "data": "2026-10-02",
-      "texto": "Publicado: contrato no DOU de 02/10/2026, p. 23",
-      "conferir": false
+      "fim": "2027-10-01",
+      "rotulo": "contrato no DOU de 02/10/2026, p. 23",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: contrato no DOU de 02/10/2026, p. 23"
      },
      "dias_para_vencer": 281,
      "faixa": "181 a 365 dias",
@@ -2769,6 +2799,10 @@
      "documento": "00.435.091/0001-98",
      "indicios_valor": [],
      "ultimo_termo": "2026-10-30",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00013/2026"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "amparo: art. 25, II",
@@ -2824,8 +2858,11 @@
      },
      "dou": {
       "data": "2026-11-04",
-      "texto": "Publicado: termo aditivo 00013/2026 no DOU de 04/11/2026, p. 29",
-      "conferir": false
+      "fim": "2027-11-01",
+      "rotulo": "termo aditivo 00013/2026 no DOU de 04/11/2026, p. 29",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: termo aditivo 00013/2026 no DOU de 04/11/2026, p. 29"
      },
      "dias_para_vencer": 312,
      "faixa": "181 a 365 dias",
@@ -2862,6 +2899,10 @@
      "documento": "53.630.901/0001-23",
      "indicios_valor": [],
      "ultimo_termo": "2026-12-11",
+     "ultimo_ato": [
+      "Contrato",
+      "00003/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 74",
@@ -2916,8 +2957,11 @@
      },
      "dou": {
       "data": "2026-12-14",
-      "texto": "Publicado: contrato no DOU de 14/12/2026, p. 29",
-      "conferir": false
+      "fim": "2027-12-11",
+      "rotulo": "contrato no DOU de 14/12/2026, p. 29",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: contrato no DOU de 14/12/2026, p. 29"
      },
      "dias_para_vencer": 352,
      "faixa": "181 a 365 dias",
@@ -2949,6 +2993,10 @@
      "documento": "42.114.867/0001-18",
      "indicios_valor": [],
      "ultimo_termo": "2026-12-17",
+     "ultimo_ato": [
+      "Contrato",
+      "00004/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 75, I",
@@ -3003,8 +3051,11 @@
      },
      "dou": {
       "data": "2026-12-22",
-      "texto": "Publicado: contrato no DOU de 22/12/2026, p. 23",
-      "conferir": false
+      "fim": "2027-12-17",
+      "rotulo": "contrato no DOU de 22/12/2026, p. 23",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: contrato no DOU de 22/12/2026, p. 23"
      },
      "dias_para_vencer": 358,
      "faixa": "181 a 365 dias",
@@ -3134,6 +3185,10 @@
      "documento": "22.774.230/0001-40",
      "indicios_valor": [],
      "ultimo_termo": "2026-11-11",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00004/2026"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
@@ -3184,8 +3239,11 @@
      },
      "dou": {
       "data": "2026-12-03",
-      "texto": "Publicado: termo aditivo 00004/2026 no DOU de 03/12/2026, p. 31",
-      "conferir": false
+      "fim": "2027-12-28",
+      "rotulo": "termo aditivo 00004/2026 no DOU de 03/12/2026, p. 31",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: termo aditivo 00004/2026 no DOU de 03/12/2026, p. 31"
      },
      "dias_para_vencer": 369,
      "faixa": "mais de 365 dias",
@@ -3267,6 +3325,10 @@
      "documento": "33.966.391/0001-52",
      "indicios_valor": [],
      "ultimo_termo": "2025-09-07",
+     "ultimo_ato": [
+      "Termo de Apostilamento",
+      "00002/2025"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 74",
@@ -3390,6 +3452,10 @@
      "documento": "00.435.091/0001-98",
      "indicios_valor": [],
      "ultimo_termo": "2026-08-13",
+     "ultimo_ato": [
+      "Termo de Apostilamento",
+      "00001/2026"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "assinado antes da Lei 14.133 (art. 190)",
@@ -3488,6 +3554,10 @@
      "documento": "46.694.942/0001-18",
      "indicios_valor": [],
      "ultimo_termo": "2026-10-07",
+     "ultimo_ato": [
+      "Termo de Apostilamento",
+      "00005/2026"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "amparo: art. 23, I",
@@ -3609,6 +3679,10 @@
      "documento": "03.848.688/0001-52",
      "indicios_valor": [],
      "ultimo_termo": "2026-10-09",
+     "ultimo_ato": [
+      "Termo de Apostilamento",
+      "00014/2026"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "assinado antes da Lei 14.133 (art. 190)",
@@ -3653,8 +3727,11 @@
      "resp_data": "2026-12-24",
      "dou": {
       "data": "2026-09-29",
-      "texto": "Publicado: termo aditivo 00005/2026 no DOU de 29/09/2026, p. 21",
-      "conferir": false
+      "fim": "2028-12-17",
+      "rotulo": "termo aditivo 00005/2026 no DOU de 29/09/2026, p. 21",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: termo aditivo 00005/2026 no DOU de 29/09/2026, p. 21"
      },
      "dias_para_vencer": 724,
      "faixa": "mais de 365 dias",
@@ -3718,6 +3795,10 @@
      "documento": "34.028.316/0002-94",
      "indicios_valor": [],
      "ultimo_termo": "2024-12-16",
+     "ultimo_ato": [
+      "Contrato",
+      "00007/2024"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 75, IX",
@@ -3793,6 +3874,10 @@
      "documento": "03.848.688/0001-52",
      "indicios_valor": [],
      "ultimo_termo": "2026-03-30",
+     "ultimo_ato": [
+      "Termo de Apostilamento",
+      "00001/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 74",
@@ -3898,6 +3983,10 @@
      "documento": "40.432.544/0001-47",
      "indicios_valor": [],
      "ultimo_termo": "2025-08-19",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00001/2025"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -4043,6 +4132,10 @@
      "documento": "07.689.002/0008-55",
      "indicios_valor": [],
      "ultimo_termo": "2026-06-18",
+     "ultimo_ato": [
+      "Termo de Apostilamento",
+      "00007/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 74, I",
@@ -4261,6 +4354,10 @@
      "documento": "60.055.695/0001-30",
      "indicios_valor": [],
      "ultimo_termo": "2026-09-18",
+     "ultimo_ato": [
+      "Termo de Apostilamento",
+      "00021/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 75, IV, f",
@@ -4357,6 +4454,10 @@
      "documento": "02.241.899/0001-60",
      "indicios_valor": [],
      "ultimo_termo": "2026-07-07",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00003/2026"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666; art. 191, parágrafo único: edital do pregão SRP 30/2023 (UASG 160285) de 23/11/2023",
@@ -4435,6 +4536,10 @@
      "documento": "41.569.982/0001-14",
      "indicios_valor": [],
      "ultimo_termo": "2025-12-29",
+     "ultimo_ato": [
+      "Contrato",
+      "00061/2025"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -4514,6 +4619,10 @@
      "documento": "40.357.735/0001-91",
      "indicios_valor": [],
      "ultimo_termo": "2026-09-14",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00004/2026"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666; art. 191, parágrafo único: edital do pregão SRP 30/2023 (UASG 160285) de 23/11/2023",
@@ -4566,8 +4675,11 @@
      },
      "dou": {
       "data": "2026-09-15",
-      "texto": "Publicado: termo aditivo 00004/2026 no DOU de 15/09/2026, p. 21",
-      "conferir": false
+      "fim": "2026-12-30",
+      "rotulo": "termo aditivo 00004/2026 no DOU de 15/09/2026, p. 21",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: termo aditivo 00004/2026 no DOU de 15/09/2026, p. 21"
      },
      "dias_para_vencer": 6,
      "faixa": "até 90 dias",
@@ -4599,6 +4711,10 @@
      "documento": "40.357.735/0001-91",
      "indicios_valor": [],
      "ultimo_termo": "2026-10-04",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00001/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -4651,8 +4767,11 @@
      },
      "dou": {
       "data": "2026-11-11",
-      "texto": "Publicado: termo aditivo 00001/2026 no DOU de 11/11/2026, p. 26",
-      "conferir": false
+      "fim": "2026-12-30",
+      "rotulo": "termo aditivo 00001/2026 no DOU de 11/11/2026, p. 26",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: termo aditivo 00001/2026 no DOU de 11/11/2026, p. 26"
      },
      "dias_para_vencer": 6,
      "faixa": "até 90 dias",
@@ -4688,6 +4807,10 @@
      "documento": "02.241.899/0001-60",
      "indicios_valor": [],
      "ultimo_termo": "2026-06-29",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00002/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 28, I",
@@ -4766,6 +4889,10 @@
      "documento": "27.497.726/0001-38",
      "indicios_valor": [],
      "ultimo_termo": "2026-09-24",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00002/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 28, I",
@@ -4818,8 +4945,11 @@
      },
      "dou": {
       "data": "2026-09-29",
-      "texto": "Publicado: termo aditivo 00002/2026 no DOU de 29/09/2026, p. 21",
-      "conferir": false
+      "fim": "2026-12-30",
+      "rotulo": "termo aditivo 00002/2026 no DOU de 29/09/2026, p. 21",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: termo aditivo 00002/2026 no DOU de 29/09/2026, p. 21"
      },
      "dias_para_vencer": 6,
      "faixa": "até 90 dias",
@@ -4855,6 +4985,10 @@
      "documento": "40.357.735/0001-91",
      "indicios_valor": [],
      "ultimo_termo": "2026-08-14",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00007/2026"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
@@ -4930,6 +5064,10 @@
      "documento": "27.497.726/0001-38",
      "indicios_valor": [],
      "ultimo_termo": "2026-09-30",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00001/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -4982,8 +5120,11 @@
      },
      "dou": {
       "data": "2026-10-01",
-      "texto": "Publicado: termo aditivo 00001/2026 no DOU de 01/10/2026, p. 24",
-      "conferir": false
+      "fim": "2026-12-31",
+      "rotulo": "termo aditivo 00001/2026 no DOU de 01/10/2026, p. 24",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: termo aditivo 00001/2026 no DOU de 01/10/2026, p. 24"
      },
      "dias_para_vencer": 7,
      "faixa": "até 90 dias",
@@ -5015,6 +5156,10 @@
      "documento": "21.893.408/0001-00",
      "indicios_valor": [],
      "ultimo_termo": "2026-05-20",
+     "ultimo_ato": [
+      "Contrato",
+      "00026/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -5090,6 +5235,10 @@
      "documento": "33.641.663/0001-44",
      "indicios_valor": [],
      "ultimo_termo": "2025-09-02",
+     "ultimo_ato": [
+      "Contrato",
+      "00045/2025"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 74, III, f",
@@ -5165,6 +5314,10 @@
      "documento": "41.569.982/0001-14",
      "indicios_valor": [],
      "ultimo_termo": "2026-07-24",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00001/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 28, I",
@@ -5240,6 +5393,10 @@
      "documento": "41.569.982/0001-14",
      "indicios_valor": [],
      "ultimo_termo": "2026-01-08",
+     "ultimo_ato": [
+      "Contrato",
+      "00057/2025"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 28, I",
@@ -5315,6 +5472,10 @@
      "documento": "40.357.735/0001-91",
      "indicios_valor": [],
      "ultimo_termo": "2026-09-14",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00002/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -5367,8 +5528,11 @@
      },
      "dou": {
       "data": "2026-09-16",
-      "texto": "Publicado: termo aditivo 00002/2026 no DOU de 16/09/2026, p. 20",
-      "conferir": false
+      "fim": "2027-01-11",
+      "rotulo": "termo aditivo 00002/2026 no DOU de 16/09/2026, p. 20",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: termo aditivo 00002/2026 no DOU de 16/09/2026, p. 20"
      },
      "dias_para_vencer": 18,
      "faixa": "até 90 dias",
@@ -5400,6 +5564,10 @@
      "documento": "02.241.899/0001-60",
      "indicios_valor": [],
      "ultimo_termo": "2026-01-13",
+     "ultimo_ato": [
+      "Contrato",
+      "00063/2025"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 28, I",
@@ -5487,6 +5655,10 @@
      "documento": "02.478.800/0001-48",
      "indicios_valor": [],
      "ultimo_termo": "2025-10-15",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00002/2025"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666; art. 191, parágrafo único: edital do pregão SRP 3/2022 (UASG 160241, OCEx) de 22/12/2022",
@@ -5561,6 +5733,10 @@
      "documento": "07.560.240/0001-90",
      "indicios_valor": [],
      "ultimo_termo": "2026-11-06",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00001/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 74, I",
@@ -5613,8 +5789,11 @@
      },
      "dou": {
       "data": "2026-11-11",
-      "texto": "Publicado: termo aditivo 00001/2026 no DOU de 11/11/2026, p. 26",
-      "conferir": false
+      "fim": "2027-01-21",
+      "rotulo": "termo aditivo 00001/2026 no DOU de 11/11/2026, p. 26",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: termo aditivo 00001/2026 no DOU de 11/11/2026, p. 26"
      },
      "dias_para_vencer": 28,
      "faixa": "até 90 dias",
@@ -5646,6 +5825,10 @@
      "documento": "41.569.982/0001-14",
      "indicios_valor": [],
      "ultimo_termo": "2026-07-07",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00001/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -5721,6 +5904,10 @@
      "documento": "41.569.982/0001-14",
      "indicios_valor": [],
      "ultimo_termo": "2026-07-27",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00001/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 28, I",
@@ -5796,6 +5983,10 @@
      "documento": "41.569.982/0001-14",
      "indicios_valor": [],
      "ultimo_termo": "2026-07-20",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00001/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 28, I",
@@ -5871,6 +6062,10 @@
      "documento": "27.497.726/0001-38",
      "indicios_valor": [],
      "ultimo_termo": "2026-09-23",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00002/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -5926,8 +6121,11 @@
      },
      "dou": {
       "data": "2026-09-28",
-      "texto": "Publicado: termo aditivo 00002/2026 no DOU de 28/09/2026, p. 20",
-      "conferir": false
+      "fim": "2027-01-30",
+      "rotulo": "termo aditivo 00002/2026 no DOU de 28/09/2026, p. 20",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: termo aditivo 00002/2026 no DOU de 28/09/2026, p. 20"
      },
      "dias_para_vencer": 37,
      "faixa": "até 90 dias",
@@ -5993,6 +6191,10 @@
      "documento": "60.444.437/0001-46",
      "indicios_valor": [],
      "ultimo_termo": "2025-02-13",
+     "ultimo_ato": [
+      "Contrato",
+      "01954/2025"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 74, I",
@@ -6041,6 +6243,7 @@
      "dias_para_vencer": 51,
      "faixa": "até 90 dias",
      "valor_provado": "NE parcial",
+     "valor_conferir_ano": "2026",
      "valor_conferir": "Valor a conferir, fora do teto: o cadastro traz R$ 45.527,54; as NE de 2026 vinculadas somam R$ 290.175,63 no Tesouro Gerencial, mais que o valor global.",
      "valor_conferir_de": 45527.54
     },
@@ -6070,6 +6273,10 @@
      "documento": "27.497.726/0001-38",
      "indicios_valor": [],
      "ultimo_termo": "2026-07-09",
+     "ultimo_ato": [
+      "Contrato",
+      "00029/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -6145,6 +6352,10 @@
      "documento": "54.620.460/0001-41",
      "indicios_valor": [],
      "ultimo_termo": "2026-09-24",
+     "ultimo_ato": [
+      "Contrato",
+      "00032/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -6197,8 +6408,11 @@
      },
      "dou": {
       "data": "2026-10-01",
-      "texto": "Publicado: contrato no DOU de 01/10/2026, p. 24",
-      "conferir": false
+      "fim": "2027-02-22",
+      "rotulo": "contrato no DOU de 01/10/2026, p. 24",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: contrato no DOU de 01/10/2026, p. 24"
      },
      "dias_para_vencer": 60,
      "faixa": "até 90 dias",
@@ -6230,6 +6444,10 @@
      "documento": "47.292.532/0001-03",
      "indicios_valor": [],
      "ultimo_termo": "2026-09-24",
+     "ultimo_ato": [
+      "Contrato",
+      "00033/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -6282,8 +6500,11 @@
      },
      "dou": {
       "data": "2026-10-01",
-      "texto": "Publicado: contrato no DOU de 01/10/2026, p. 24",
-      "conferir": false
+      "fim": "2027-02-22",
+      "rotulo": "contrato no DOU de 01/10/2026, p. 24",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: contrato no DOU de 01/10/2026, p. 24"
      },
      "dias_para_vencer": 60,
      "faixa": "até 90 dias",
@@ -6315,6 +6536,10 @@
      "documento": "02.241.899/0001-60",
      "indicios_valor": [],
      "ultimo_termo": "2026-07-13",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00001/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 28, I",
@@ -6367,8 +6592,11 @@
      },
      "dou": {
       "data": "2026-11-11",
-      "texto": "Publicado: termo aditivo 00001/2026 no DOU de 11/11/2026, p. 26",
-      "conferir": false
+      "fim": "2027-02-23",
+      "rotulo": "termo aditivo 00001/2026 no DOU de 11/11/2026, p. 26",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: termo aditivo 00001/2026 no DOU de 11/11/2026, p. 26"
      },
      "dias_para_vencer": 61,
      "faixa": "até 90 dias",
@@ -6400,6 +6628,10 @@
      "documento": "41.569.982/0001-14",
      "indicios_valor": [],
      "ultimo_termo": "2026-02-27",
+     "ultimo_ato": [
+      "Contrato",
+      "00020/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -6477,6 +6709,10 @@
      "documento": "02.241.899/0001-60",
      "indicios_valor": [],
      "ultimo_termo": "2026-12-23",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00009/2026"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666; art. 191, parágrafo único: edital do pregão SRP 30/2023 (UASG 160285) de 23/11/2023",
@@ -6532,8 +6768,11 @@
      },
      "dou": {
       "data": "2026-12-24",
-      "texto": "Publicado: termo aditivo 00009/2026 no DOU de 24/12/2026, p. 30",
-      "conferir": false
+      "fim": "2027-02-28",
+      "rotulo": "termo aditivo 00009/2026 no DOU de 24/12/2026, p. 30",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: termo aditivo 00009/2026 no DOU de 24/12/2026, p. 30"
      },
      "dias_para_vencer": 66,
      "faixa": "até 90 dias",
@@ -6580,6 +6819,10 @@
      "documento": "24.219.106/0001-49",
      "indicios_valor": [],
      "ultimo_termo": "2026-03-04",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00003/2026"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
@@ -6657,6 +6900,10 @@
      "documento": "28.374.039/0001-98",
      "indicios_valor": [],
      "ultimo_termo": "2026-10-14",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00002/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 28, I",
@@ -6709,8 +6956,11 @@
      },
      "dou": {
       "data": "2026-11-04",
-      "texto": "Publicado: termo aditivo 00002/2026 no DOU de 04/11/2026, p. 29",
-      "conferir": false
+      "fim": "2027-03-15",
+      "rotulo": "termo aditivo 00002/2026 no DOU de 04/11/2026, p. 29",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: termo aditivo 00002/2026 no DOU de 04/11/2026, p. 29"
      },
      "dias_para_vencer": 81,
      "faixa": "até 90 dias",
@@ -6758,6 +7008,10 @@
      "documento": "28.374.039/0001-98",
      "indicios_valor": [],
      "ultimo_termo": "2026-10-04",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00002/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 28, I",
@@ -6810,8 +7064,11 @@
      },
      "dou": {
       "data": "2026-11-13",
-      "texto": "Publicado: termo aditivo 00002/2026 no DOU de 13/11/2026, p. 23",
-      "conferir": false
+      "fim": "2027-03-31",
+      "rotulo": "termo aditivo 00002/2026 no DOU de 13/11/2026, p. 23",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: termo aditivo 00002/2026 no DOU de 13/11/2026, p. 23"
      },
      "dias_para_vencer": 97,
      "faixa": "91 a 180 dias",
@@ -6847,6 +7104,10 @@
      "documento": "22.567.346/0001-09",
      "indicios_valor": [],
      "ultimo_termo": "2026-04-13",
+     "ultimo_ato": [
+      "Contrato",
+      "00024/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -6922,6 +7183,10 @@
      "documento": "02.241.899/0001-60",
      "indicios_valor": [],
      "ultimo_termo": "2026-08-06",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00001/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -7001,6 +7266,10 @@
      "documento": "28.374.039/0001-98",
      "indicios_valor": [],
      "ultimo_termo": "2026-11-03",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00001/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -7053,8 +7322,11 @@
      },
      "dou": {
       "data": "2026-11-11",
-      "texto": "Publicado: termo aditivo 00001/2026 no DOU de 11/11/2026, p. 26",
-      "conferir": false
+      "fim": "2027-05-05",
+      "rotulo": "termo aditivo 00001/2026 no DOU de 11/11/2026, p. 26",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: termo aditivo 00001/2026 no DOU de 11/11/2026, p. 26"
      },
      "dias_para_vencer": 132,
      "faixa": "91 a 180 dias",
@@ -7086,6 +7358,10 @@
      "documento": "41.569.982/0001-14",
      "indicios_valor": [],
      "ultimo_termo": "2026-07-13",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00001/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -7163,6 +7439,10 @@
      "documento": "28.374.039/0001-98",
      "indicios_valor": [],
      "ultimo_termo": "2026-12-23",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00001/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 28, I",
@@ -7215,8 +7495,11 @@
      },
      "dou": {
       "data": "2026-12-24",
-      "texto": "Publicado: termo aditivo 00001/2026 no DOU de 24/12/2026, p. 30",
-      "conferir": false
+      "fim": "2027-05-10",
+      "rotulo": "termo aditivo 00001/2026 no DOU de 24/12/2026, p. 30",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: termo aditivo 00001/2026 no DOU de 24/12/2026, p. 30"
      },
      "dias_para_vencer": 137,
      "faixa": "91 a 180 dias",
@@ -7248,6 +7531,10 @@
      "documento": "21.893.408/0001-00",
      "indicios_valor": [],
      "ultimo_termo": "2026-09-28",
+     "ultimo_ato": [
+      "Contrato",
+      "00035/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -7300,12 +7587,16 @@
      },
      "dou": {
       "data": "2026-09-29",
-      "texto": "Publicado: contrato no DOU de 29/09/2026, p. 21",
-      "conferir": false
+      "fim": "2027-05-11",
+      "rotulo": "contrato no DOU de 29/09/2026, p. 21",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: contrato no DOU de 29/09/2026, p. 21"
      },
      "dias_para_vencer": 138,
      "faixa": "91 a 180 dias",
      "valor_provado": "NE parcial",
+     "valor_conferir_ano": "2026",
      "valor_conferir": "Valor a conferir, fora do teto: o cadastro traz R$ 844.020.000,00; DOU de 29/09/2026, p. 21 traz R$ 844.020,00; as NE vinculadas somam R$ 844.020,00 no Tesouro Gerencial.",
      "valor_conferir_de": 844020000.0
     },
@@ -7335,6 +7626,10 @@
      "documento": "27.497.726/0001-38",
      "indicios_valor": [],
      "ultimo_termo": "2026-09-29",
+     "ultimo_ato": [
+      "Contrato",
+      "00034/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -7387,8 +7682,11 @@
      },
      "dou": {
       "data": "2026-11-04",
-      "texto": "Publicado: contrato no DOU de 04/11/2026, p. 29",
-      "conferir": false
+      "fim": "2027-05-12",
+      "rotulo": "contrato no DOU de 04/11/2026, p. 29",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: contrato no DOU de 04/11/2026, p. 29"
      },
      "dias_para_vencer": 139,
      "faixa": "91 a 180 dias",
@@ -7420,6 +7718,10 @@
      "documento": "31.540.818/0001-20",
      "indicios_valor": [],
      "ultimo_termo": "2026-08-11",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00001/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -7503,6 +7805,10 @@
      "documento": "02.676.310/0001-56",
      "indicios_valor": [],
      "ultimo_termo": "2026-06-19",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00003/2026"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
@@ -7573,6 +7879,10 @@
      "documento": "00.658.540/0001-67",
      "indicios_valor": [],
      "ultimo_termo": "2026-11-17",
+     "ultimo_ato": [
+      "Contrato",
+      "00038/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -7625,8 +7935,11 @@
      },
      "dou": {
       "data": "2026-11-19",
-      "texto": "Publicado: contrato no DOU de 19/11/2026, p. 21",
-      "conferir": false
+      "fim": "2027-06-30",
+      "rotulo": "contrato no DOU de 19/11/2026, p. 21",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: contrato no DOU de 19/11/2026, p. 21"
      },
      "dias_para_vencer": 188,
      "faixa": "181 a 365 dias",
@@ -7658,6 +7971,10 @@
      "documento": "33.966.391/0001-52",
      "indicios_valor": [],
      "ultimo_termo": "2026-09-09",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00001/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 74, I",
@@ -7708,8 +8025,11 @@
      },
      "dou": {
       "data": "2026-09-16",
-      "texto": "Publicado: termo aditivo 00001/2026 no DOU de 16/09/2026, p. 20",
-      "conferir": false
+      "fim": "2027-07-01",
+      "rotulo": "termo aditivo 00001/2026 no DOU de 16/09/2026, p. 20",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: termo aditivo 00001/2026 no DOU de 16/09/2026, p. 20"
      },
      "dias_para_vencer": 189,
      "faixa": "181 a 365 dias",
@@ -7741,6 +8061,10 @@
      "documento": "00.773.768/0001-06",
      "indicios_valor": [],
      "ultimo_termo": "2026-07-03",
+     "ultimo_ato": [
+      "Contrato",
+      "00028/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -7793,8 +8117,11 @@
      },
      "dou": {
       "data": "2026-09-15",
-      "texto": "Publicado: contrato no DOU de 15/09/2026, p. 21",
-      "conferir": false
+      "fim": "2027-07-03",
+      "rotulo": "contrato no DOU de 15/09/2026, p. 21",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: contrato no DOU de 15/09/2026, p. 21"
      },
      "dias_para_vencer": 191,
      "faixa": "181 a 365 dias",
@@ -8006,6 +8333,10 @@
      "documento": "06.064.175/0001-49",
      "indicios_valor": [],
      "ultimo_termo": "2026-06-16",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00003/2026"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
@@ -8081,6 +8412,10 @@
      "documento": "08.022.270/0001-05",
      "indicios_valor": [],
      "ultimo_termo": "2026-07-13",
+     "ultimo_ato": [
+      "Contrato",
+      "00027/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -8133,8 +8468,11 @@
      },
      "dou": {
       "data": "2026-09-25",
-      "texto": "Publicado: contrato no DOU de 25/09/2026, p. 22",
-      "conferir": false
+      "fim": "2027-07-13",
+      "rotulo": "contrato no DOU de 25/09/2026, p. 22",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: contrato no DOU de 25/09/2026, p. 22"
      },
      "dias_para_vencer": 201,
      "faixa": "181 a 365 dias",
@@ -8166,6 +8504,10 @@
      "documento": "60.055.695/0001-30",
      "indicios_valor": [],
      "ultimo_termo": "2026-08-05",
+     "ultimo_ato": [
+      "Contrato",
+      "00031/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -8246,6 +8588,10 @@
      "documento": "43.960.588/0001-38",
      "indicios_valor": [],
      "ultimo_termo": "2026-12-09",
+     "ultimo_ato": [
+      "Contrato",
+      "00044/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 74, II",
@@ -8300,8 +8646,11 @@
      },
      "dou": {
       "data": "2026-12-14",
-      "texto": "Publicado: contrato no DOU de 14/12/2026, p. 29",
-      "conferir": false
+      "fim": "2027-12-09",
+      "rotulo": "contrato no DOU de 14/12/2026, p. 29",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: contrato no DOU de 14/12/2026, p. 29"
      },
      "dias_para_vencer": 350,
      "faixa": "181 a 365 dias",
@@ -8338,6 +8687,10 @@
      "documento": "10.522.729/0001-81",
      "indicios_valor": [],
      "ultimo_termo": "2026-12-10",
+     "ultimo_ato": [
+      "Contrato",
+      "00043/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 28, I",
@@ -8392,8 +8745,11 @@
      },
      "dou": {
       "data": "2026-12-14",
-      "texto": "Publicado: contrato no DOU de 14/12/2026, p. 29",
-      "conferir": false
+      "fim": "2027-12-10",
+      "rotulo": "contrato no DOU de 14/12/2026, p. 29",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: contrato no DOU de 14/12/2026, p. 29"
      },
      "dias_para_vencer": 351,
      "faixa": "181 a 365 dias",
@@ -8432,6 +8788,10 @@
      "documento": "40.432.544/0001-47",
      "indicios_valor": [],
      "ultimo_termo": "2026-12-18",
+     "ultimo_ato": [
+      "Contrato",
+      "00046/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 28, I",
@@ -8486,12 +8846,16 @@
      },
      "dou": {
       "data": "2026-12-23",
-      "texto": "Publicado: contrato no DOU de 23/12/2026, p. 23",
-      "conferir": false
+      "fim": "2027-12-19",
+      "rotulo": "contrato no DOU de 23/12/2026, p. 23",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: contrato no DOU de 23/12/2026, p. 23"
      },
      "dias_para_vencer": 360,
      "faixa": "181 a 365 dias",
      "valor_provado": "DOU",
+     "valor_conferir_ano": "2026",
      "valor_conferir": "Valor a conferir, fora do teto: o cadastro traz R$ 298,71; as NE de 2026 vinculadas somam R$ 764,09 no Tesouro Gerencial, mais que o valor global.",
      "valor_conferir_de": 298.71
     },
@@ -8533,6 +8897,10 @@
      "documento": "05.531.749/0001-89",
      "indicios_valor": [],
      "ultimo_termo": "2026-12-03",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00003/2026"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
@@ -8591,8 +8959,11 @@
      },
      "dou": {
       "data": "2026-12-16",
-      "texto": "Publicado: termo aditivo 00003/2026 no DOU de 16/12/2026, p. 26",
-      "conferir": false
+      "fim": "2027-12-23",
+      "rotulo": "termo aditivo 00003/2026 no DOU de 16/12/2026, p. 26",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: termo aditivo 00003/2026 no DOU de 16/12/2026, p. 26"
      },
      "dias_para_vencer": 364,
      "faixa": "181 a 365 dias",
@@ -8624,6 +8995,10 @@
      "documento": "04.198.254/0001-17",
      "indicios_valor": [],
      "ultimo_termo": "2026-07-28",
+     "ultimo_ato": [
+      "Contrato",
+      "00030/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -8701,6 +9076,10 @@
      "documento": "34.028.316/0002-94",
      "indicios_valor": [],
      "ultimo_termo": "2024-08-21",
+     "ultimo_ato": [
+      "Outros",
+      "51299/2024"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 74, I",
@@ -8784,6 +9163,10 @@
      "documento": "17.858.631/0001-49",
      "indicios_valor": [],
      "ultimo_termo": "2026-10-28",
+     "ultimo_ato": [
+      "Termo de Apostilamento",
+      "00001/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 28, I",
@@ -8836,12 +9219,16 @@
      },
      "dou": {
       "data": "2026-11-04",
-      "texto": "Publicado: apostila 00001/2026 no DOU de 04/11/2026, p. 29",
-      "conferir": false
+      "fim": "2030-01-01",
+      "rotulo": "apostila 00001/2026 no DOU de 04/11/2026, p. 29",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: apostila 00001/2026 no DOU de 04/11/2026, p. 29"
      },
      "dias_para_vencer": 1104,
      "faixa": "mais de 365 dias",
      "valor_provado": "DOU",
+     "valor_conferir_ano": "2025",
      "valor_conferir": "Valor a conferir, fora do teto: o cadastro traz R$ 110.111,44; as NE de 2025 vinculadas somam R$ 177.279,28 no Tesouro Gerencial, mais que o valor global.",
      "valor_conferir_de": 110111.44
     },
@@ -8879,6 +9266,10 @@
      "documento": "09.168.704/0001-42",
      "indicios_valor": [],
      "ultimo_termo": "2025-10-01",
+     "ultimo_ato": [
+      "Contrato",
+      "00036/2025"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 74, I",
@@ -8931,6 +9322,7 @@
      "dias_para_vencer": 1377,
      "faixa": "mais de 365 dias",
      "valor_provado": "NE parcial",
+     "valor_conferir_ano": "2025",
      "valor_conferir": "Valor a conferir, fora do teto: o cadastro traz R$ 1.118,61; as NE de 2025 vinculadas somam R$ 3.948,32 no Tesouro Gerencial, mais que o valor global.",
      "valor_conferir_de": 1118.61
     },
@@ -9008,6 +9400,10 @@
      "documento": "33.938.119/0002-40",
      "indicios_valor": [],
      "ultimo_termo": "2025-11-06",
+     "ultimo_ato": [
+      "Outros",
+      "00037/2025"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 74, I",
@@ -9124,6 +9520,10 @@
      "documento": "42.644.220/0001-06",
      "indicios_valor": [],
      "ultimo_termo": "2024-12-13",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00003/2025"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "amparo cadastrado sem artigo",
@@ -9174,6 +9574,7 @@
      "dias_para_vencer": -376,
      "faixa": "até 90 dias",
      "valor_provado": "NE parcial",
+     "valor_conferir_ano": "2025",
      "valor_conferir": "Valor a conferir, fora do teto: o cadastro traz R$ 343.134,83; as NE de 2025 vinculadas somam R$ 493.242,09 no Tesouro Gerencial, mais que o valor global.",
      "valor_conferir_de": 343134.83,
      "motivo": "prazo vencido em 13/12/2025 e situação ainda «Ativo», sem prorrogação localizada"
@@ -9204,6 +9605,10 @@
      "documento": "27.497.726/0001-38",
      "indicios_valor": [],
      "ultimo_termo": "2026-02-11",
+     "ultimo_ato": [
+      "Contrato",
+      "00006/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 28, I",
@@ -9294,6 +9699,10 @@
      "documento": "02.421.421/0001-11",
      "indicios_valor": [],
      "ultimo_termo": "2024-04-18",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00001/2024"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
@@ -9376,6 +9785,10 @@
      "documento": "02.241.899/0001-60",
      "indicios_valor": [],
      "ultimo_termo": "2026-03-12",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00001/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 28, I",
@@ -9458,6 +9871,10 @@
      "documento": "02.241.899/0001-60",
      "indicios_valor": [],
      "ultimo_termo": "2025-12-10",
+     "ultimo_ato": [
+      "Contrato",
+      "00044/2025"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 28, I",
@@ -9537,6 +9954,10 @@
      "documento": "21.893.408/0001-00",
      "indicios_valor": [],
      "ultimo_termo": "2026-06-26",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00001/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -9761,6 +10182,10 @@
      "documento": "33.938.119/0002-40",
      "indicios_valor": [],
      "ultimo_termo": "2017-07-03",
+     "ultimo_ato": [
+      "Contrato",
+      "00015/2017"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "assinado antes da Lei 14.133 (art. 190)",
@@ -9848,6 +10273,10 @@
      "documento": "42.644.220/0001-06",
      "indicios_valor": [],
      "ultimo_termo": "2026-07-02",
+     "ultimo_ato": [
+      "Contrato",
+      "00040/2025"
+     ],
      "entrou_em": "2026-12-24",
      "responsaveis": [
       {
@@ -9890,6 +10319,7 @@
      "dias_para_vencer": null,
      "faixa": "prazo indeterminado",
      "valor_provado": "DOU",
+     "valor_conferir_ano": "2026",
      "valor_conferir": "Valor a conferir, fora do teto: o cadastro traz R$ 1,00; as NE de 2026 vinculadas somam R$ 106.470,00 no Tesouro Gerencial, mais que o valor global.",
      "valor_conferir_de": 1.0,
      "motivo": "prazo indeterminado no cadastro (só admitido em serviço público em monopólio)"
@@ -9922,6 +10352,10 @@
      "documento": "60.444.437/0001-46",
      "indicios_valor": [],
      "ultimo_termo": "2026-03-26",
+     "ultimo_ato": [
+      "Contrato",
+      "21657/2026"
+     ],
      "entrou_em": "2026-12-24",
      "responsaveis": [
       {
@@ -10045,6 +10479,10 @@
      "documento": "27.829.335/0001-73",
      "indicios_valor": [],
      "ultimo_termo": "2021-12-30",
+     "ultimo_ato": [
+      "Contrato",
+      "00012/2022"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "amparo: art. 25",
@@ -10113,6 +10551,10 @@
      "documento": "13.272.309/0001-82",
      "indicios_valor": [],
      "ultimo_termo": "2021-03-01",
+     "ultimo_ato": [
+      "Contrato",
+      "00015/2022"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "amparo: art. 25",
@@ -10187,6 +10629,10 @@
      "documento": "26.544.849/0001-10",
      "indicios_valor": [],
      "ultimo_termo": "2025-12-31",
+     "ultimo_ato": [
+      "Outros",
+      "00044/2025"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 75, II",
@@ -10257,6 +10703,10 @@
      "documento": "00.593.602/0001-08",
      "indicios_valor": [],
      "ultimo_termo": "2025-12-31",
+     "ultimo_ato": [
+      "Contrato",
+      "00054/2025"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -10327,6 +10777,10 @@
      "documento": "00.593.602/0001-08",
      "indicios_valor": [],
      "ultimo_termo": "2025-12-31",
+     "ultimo_ato": [
+      "Contrato",
+      "00055/2025"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -10402,6 +10856,10 @@
      "documento": "11.858.978/0001-05",
      "indicios_valor": [],
      "ultimo_termo": "2026-03-03",
+     "ultimo_ato": [
+      "Empenho",
+      "2026NE000149"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -10573,6 +11031,10 @@
      "documento": "43.776.517/0001-80",
      "indicios_valor": [],
      "ultimo_termo": "2023-01-04",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00001/2023"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "amparo: art. 25",
@@ -10620,6 +11082,7 @@
      "dias_para_vencer": 11,
      "faixa": "até 90 dias",
      "valor_provado": "NE parcial",
+     "valor_conferir_ano": "2026",
      "valor_conferir": "Valor a conferir, fora do teto: o cadastro traz R$ 328.191,56; as NE de 2026 vinculadas somam R$ 620.404,46 no Tesouro Gerencial, mais que o valor global.",
      "valor_conferir_de": 328191.56
     },
@@ -10644,6 +11107,10 @@
      "documento": "13.365.229/0001-71",
      "indicios_valor": [],
      "ultimo_termo": "2026-01-06",
+     "ultimo_ato": [
+      "Contrato",
+      "00049/2025"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -10714,6 +11181,10 @@
      "documento": "31.189.504/0001-25",
      "indicios_valor": [],
      "ultimo_termo": "2026-01-06",
+     "ultimo_ato": [
+      "Contrato",
+      "00056/2025"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -10784,6 +11255,10 @@
      "documento": "07.453.141/0001-09",
      "indicios_valor": [],
      "ultimo_termo": "2026-01-06",
+     "ultimo_ato": [
+      "Contrato",
+      "00057/2025"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -10859,6 +11334,10 @@
      "documento": "52.704.921/0001-39",
      "indicios_valor": [],
      "ultimo_termo": "2026-01-19",
+     "ultimo_ato": [
+      "Outros",
+      "00043/2025"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 74, I",
@@ -10934,6 +11413,10 @@
      "documento": "09.168.704/0001-42",
      "indicios_valor": [],
      "ultimo_termo": "2026-01-27",
+     "ultimo_ato": [
+      "Outros",
+      "00047/2025"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 74, I",
@@ -11004,6 +11487,10 @@
      "documento": "29.791.171/0001-68",
      "indicios_valor": [],
      "ultimo_termo": "2026-02-02",
+     "ultimo_ato": [
+      "Contrato",
+      "00058/2025"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -11246,6 +11733,10 @@
      "documento": "33.417.101/0001-11",
      "indicios_valor": [],
      "ultimo_termo": "2026-01-29",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00001/2026"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "amparo: art. 25",
@@ -11316,6 +11807,10 @@
      "documento": "02.415.173/0001-04",
      "indicios_valor": [],
      "ultimo_termo": "2026-02-05",
+     "ultimo_ato": [
+      "Contrato",
+      "00051/2025"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 75, II",
@@ -11391,6 +11886,10 @@
      "documento": "59.585.354/0001-98",
      "indicios_valor": [],
      "ultimo_termo": "2026-03-05",
+     "ultimo_ato": [
+      "Outros",
+      "00006/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -11488,6 +11987,10 @@
      "documento": "61.695.227/0001-93",
      "indicios_valor": [],
      "ultimo_termo": "2026-03-09",
+     "ultimo_ato": [
+      "Contrato",
+      "00008/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 74, I",
@@ -11536,6 +12039,7 @@
      "dias_para_vencer": 76,
      "faixa": "até 90 dias",
      "valor_provado": "NE parcial",
+     "valor_conferir_ano": "2026",
      "valor_conferir": "Valor a conferir, fora do teto: o cadastro traz R$ 131.564,93; as NE de 2026 vinculadas somam R$ 255.606,97 no Tesouro Gerencial, mais que o valor global.",
      "valor_conferir_de": 131564.93
     },
@@ -11563,6 +12067,10 @@
       "um aditivo declara acréscimo de R$ 65.529,94, maior que o valor global"
      ],
      "ultimo_termo": "2026-11-05",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00010/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -11635,6 +12143,10 @@
      "documento": "41.569.982/0001-14",
      "indicios_valor": [],
      "ultimo_termo": "2026-03-16",
+     "ultimo_ato": [
+      "Contrato",
+      "00010/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -11705,6 +12217,10 @@
      "documento": "41.569.982/0001-14",
      "indicios_valor": [],
      "ultimo_termo": "2026-03-16",
+     "ultimo_ato": [
+      "Contrato",
+      "00011/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -11775,6 +12291,10 @@
      "documento": "41.569.982/0001-14",
      "indicios_valor": [],
      "ultimo_termo": "2026-03-16",
+     "ultimo_ato": [
+      "Empenho",
+      "2025NE000650"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -11850,6 +12370,10 @@
      "documento": "51.242.235/0001-20",
      "indicios_valor": [],
      "ultimo_termo": "2026-06-08",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00005/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -11922,6 +12446,10 @@
       "um aditivo declara acréscimo de R$ 1.904,29, maior que o valor global"
      ],
      "ultimo_termo": "2026-06-15",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00006/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -11996,6 +12524,10 @@
       "o item tem preço unitário de R$ 7,96, e em 7 outros contratos do mesmo fornecedor na mesma licitação ele é de R$ 0,796"
      ],
      "ultimo_termo": "2026-04-20",
+     "ultimo_ato": [
+      "Contrato",
+      "00013/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -12117,6 +12649,10 @@
      "documento": "40.432.544/0001-47",
      "indicios_valor": [],
      "ultimo_termo": "2026-04-24",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00004/2026"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
@@ -12188,6 +12724,10 @@
      "documento": "35.147.368/0001-61",
      "indicios_valor": [],
      "ultimo_termo": "2026-05-06",
+     "ultimo_ato": [
+      "Contrato",
+      "00004/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 75, I",
@@ -12258,6 +12798,10 @@
      "documento": "35.798.947/0001-74",
      "indicios_valor": [],
      "ultimo_termo": "2026-05-18",
+     "ultimo_ato": [
+      "Contrato",
+      "00014/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -12463,6 +13007,10 @@
      "documento": "06.064.175/0001-49",
      "indicios_valor": [],
      "ultimo_termo": "2026-03-17",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00001/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 28, I",
@@ -12742,6 +13290,10 @@
      "documento": "02.162.577/0001-25",
      "indicios_valor": [],
      "ultimo_termo": "2022-03-16",
+     "ultimo_ato": [
+      "Contrato",
+      "00020/2022"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "amparo: art. 25",
@@ -12818,6 +13370,10 @@
      "documento": "30.738.327/0001-26",
      "indicios_valor": [],
      "ultimo_termo": "2021-09-16",
+     "ultimo_ato": [
+      "Contrato",
+      "00021/2022"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "amparo: art. 25",
@@ -13144,6 +13700,10 @@
      "documento": "01.624.743/0001-03",
      "indicios_valor": [],
      "ultimo_termo": "2022-03-16",
+     "ultimo_ato": [
+      "Contrato",
+      "00023/2022"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "amparo: art. 25",
@@ -13222,6 +13782,10 @@
      "documento": "32.465.401/0002-94",
      "indicios_valor": [],
      "ultimo_termo": "2022-03-16",
+     "ultimo_ato": [
+      "Contrato",
+      "00019/2022"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "amparo: art. 25",
@@ -13287,6 +13851,10 @@
      "documento": "41.569.982/0001-14",
      "indicios_valor": [],
      "ultimo_termo": "2026-07-15",
+     "ultimo_ato": [
+      "Contrato",
+      "00015/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -13357,6 +13925,10 @@
      "documento": "41.569.982/0001-14",
      "indicios_valor": [],
      "ultimo_termo": "2026-12-11",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00011/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -13432,6 +14004,10 @@
      "documento": "10.257.164/0001-52",
      "indicios_valor": [],
      "ultimo_termo": "2022-06-06",
+     "ultimo_ato": [
+      "Contrato",
+      "00024/2022"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "amparo: art. 25",
@@ -13502,6 +14078,10 @@
      "documento": "41.569.982/0001-14",
      "indicios_valor": [],
      "ultimo_termo": "2026-12-09",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00013/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -13572,6 +14152,10 @@
      "documento": "41.569.982/0001-14",
      "indicios_valor": [],
      "ultimo_termo": "2026-08-26",
+     "ultimo_ato": [
+      "Contrato",
+      "00017/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -13720,6 +14304,10 @@
      "documento": "09.009.524/0001-18",
      "indicios_valor": [],
      "ultimo_termo": "2026-12-02",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00001/2026"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "amparo: art. 25",
@@ -13770,8 +14358,11 @@
      },
      "dou": {
       "data": "2026-12-14",
-      "texto": "Publicado: termo aditivo 00001/2026 no DOU de 14/12/2026, p. 29",
-      "conferir": false
+      "fim": "2027-09-07",
+      "rotulo": "termo aditivo 00001/2026 no DOU de 14/12/2026, p. 29",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: termo aditivo 00001/2026 no DOU de 14/12/2026, p. 29"
      },
      "dias_para_vencer": 257,
      "faixa": "181 a 365 dias",
@@ -13798,6 +14389,10 @@
      "documento": "41.569.982/0001-14",
      "indicios_valor": [],
      "ultimo_termo": "2026-09-28",
+     "ultimo_ato": [
+      "Contrato",
+      "00020/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -13953,6 +14548,10 @@
      "documento": "24.690.945/0001-40",
      "indicios_valor": [],
      "ultimo_termo": "2022-08-01",
+     "ultimo_ato": [
+      "Contrato",
+      "00029/2022"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "amparo: art. 25",
@@ -14091,6 +14690,10 @@
      "documento": "19.958.364/0001-07",
      "indicios_valor": [],
      "ultimo_termo": "2022-10-03",
+     "ultimo_ato": [
+      "Contrato",
+      "00050/2022"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "amparo: art. 25",
@@ -14160,6 +14763,10 @@
      "documento": "18.387.435/0001-04",
      "indicios_valor": [],
      "ultimo_termo": "2026-11-24",
+     "ultimo_ato": [
+      "Contrato",
+      "00021/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -14308,6 +14915,10 @@
      "documento": "24.737.913/0001-53",
      "indicios_valor": [],
      "ultimo_termo": "2026-10-29",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00001/2026"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "amparo: art. 25",
@@ -14358,8 +14969,11 @@
      },
      "dou": {
       "data": "2026-12-14",
-      "texto": "Publicado: termo aditivo 00001/2026 no DOU de 14/12/2026, p. 29",
-      "conferir": false
+      "fim": "2027-12-30",
+      "rotulo": "termo aditivo 00001/2026 no DOU de 14/12/2026, p. 29",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: termo aditivo 00001/2026 no DOU de 14/12/2026, p. 29"
      },
      "dias_para_vencer": 371,
      "faixa": "mais de 365 dias",
@@ -14691,6 +15305,10 @@
      "documento": "59.054.098/0001-02",
      "indicios_valor": [],
      "ultimo_termo": "2026-10-29",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00001/2026"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "amparo: art. 25",
@@ -14742,8 +15360,11 @@
      },
      "dou": {
       "data": "2026-12-14",
-      "texto": "Publicado: termo aditivo 00001/2026 no DOU de 14/12/2026, p. 29",
-      "conferir": false
+      "fim": "2027-12-30",
+      "rotulo": "termo aditivo 00001/2026 no DOU de 14/12/2026, p. 29",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: termo aditivo 00001/2026 no DOU de 14/12/2026, p. 29"
      },
      "dias_para_vencer": 371,
      "faixa": "mais de 365 dias",
@@ -15083,6 +15704,10 @@
      "documento": "64.160.302/0001-00",
      "indicios_valor": [],
      "ultimo_termo": "2026-10-29",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00001/2026"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "amparo: art. 25",
@@ -15134,8 +15759,11 @@
      },
      "dou": {
       "data": "2026-12-14",
-      "texto": "Publicado: termo aditivo 00001/2026 no DOU de 14/12/2026, p. 29",
-      "conferir": false
+      "fim": "2027-12-30",
+      "rotulo": "termo aditivo 00001/2026 no DOU de 14/12/2026, p. 29",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: termo aditivo 00001/2026 no DOU de 14/12/2026, p. 29"
      },
      "dias_para_vencer": 371,
      "faixa": "mais de 365 dias",
@@ -15162,6 +15790,10 @@
      "documento": "44.649.812/0258-07",
      "indicios_valor": [],
      "ultimo_termo": "2023-12-27",
+     "ultimo_ato": [
+      "Contrato",
+      "00004/2024"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "amparo: art. 25",
@@ -15590,6 +16222,10 @@
      "documento": "45.970.166/0001-79",
      "indicios_valor": [],
      "ultimo_termo": "2024-05-15",
+     "ultimo_ato": [
+      "Contrato",
+      "00012/2023"
+     ],
      "vigencia": {
       "lei": "Lei 8.666/93",
       "lei_como": "amparo: art. 25, I",
@@ -15653,7 +16289,9 @@
      "processo": "64005003750202532",
      "fim_lido": "2030-06-25",
      "controle_pncp": "00394452000103-2-005512/2025",
-     "notas": [],
+     "notas": [
+      "O último registro do histórico traz valor global de R$ 15.000,00."
+     ],
      "marcas": [],
      "empenhos": [
       {
@@ -15719,6 +16357,10 @@
      "documento": "34.028.316/0031-29",
      "indicios_valor": [],
      "ultimo_termo": "2025-06-25",
+     "ultimo_ato": [
+      "Contrato",
+      "00014/2025"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 74, I",
@@ -15834,6 +16476,10 @@
      "documento": "17.858.631/0001-49",
      "indicios_valor": [],
      "ultimo_termo": "2026-12-15",
+     "ultimo_ato": [
+      "Termo de Apostilamento",
+      "00001/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -15911,6 +16557,10 @@
      "documento": "07.758.095/0001-56",
      "indicios_valor": [],
      "ultimo_termo": "2025-11-27",
+     "ultimo_ato": [
+      "Contrato",
+      "00041/2025"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 28, I",
@@ -15984,6 +16634,10 @@
      "documento": "47.436.319/0001-28",
      "indicios_valor": [],
      "ultimo_termo": "2025-12-19",
+     "ultimo_ato": [
+      "Contrato",
+      "00033/2025"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -16055,6 +16709,10 @@
      "documento": "28.496.801/0001-09",
      "indicios_valor": [],
      "ultimo_termo": "2025-12-19",
+     "ultimo_ato": [
+      "Contrato",
+      "00050/2025"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo cadastrado sem artigo",
@@ -16136,6 +16794,10 @@
      "documento": "43.776.517/0001-80",
      "indicios_valor": [],
      "ultimo_termo": "2026-11-26",
+     "ultimo_ato": [
+      "Contrato",
+      "00040/2026"
+     ],
      "vigencia": {
       "lei": "Lei 14.133/21",
       "lei_como": "amparo: art. 74, I",
@@ -16186,7 +16848,7 @@
      "dias_para_vencer": 337,
      "faixa": "181 a 365 dias",
      "valor_provado": null,
-     "motivo": "possível sobreposição com o contrato 00002/2022, do mesmo fornecedor: os dois constam «Ativo» para serviço contínuo; só o mais antigo entra nas contagens"
+     "motivo": "possível sobreposição com o contrato 00002/2022, do mesmo fornecedor: os dois constam «Ativo» para serviço contínuo; só o mais antigo entra nas contagens, e o valor dele também está a conferir, fora do teto"
     }
    ],
    "fora": [
