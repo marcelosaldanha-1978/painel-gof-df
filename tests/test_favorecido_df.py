@@ -11,7 +11,7 @@ import gof_rp_por_ano as R
 import pytest
 import verificar_config as vc
 import verificar_saida as VS
-from test_contratos import HOJE, reg
+from test_contratos import linha, montar
 from test_rp_por_ano import LINHAS, REGUA
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -60,20 +60,23 @@ def test_regra_sem_campo_mostra_favorecido_e_df_com():
     assert cfg.dados_pessoais(DF) == {"favorecido": True, "cpf": "mascarado"}
 
 
+def _publicados(config):
+    pj = linha("1/2026", "2027-01-01")
+    pf = linha("2/2026", "2027-02-01", ni="12345678901", forn="PESSOA FICTICIA", objeto="SERVICO PRESTADO POR 123.456.789-01")
+    r = montar({}, {"160285": [pj, pf]}, config=config)
+    return next(o for o in r["por_omds"] if o["ug"] == "160285")["contratos"]
+
+
 def test_contratos_com_fornecedor_e_cpf_mascarado():
-    pj = reg("1/2026", "2027-01-01", forn="EMPRESA FICTICIA LTDA")
-    pf = reg("2/2026", "2027-02-01", forn="PESSOA FICTICIA")
-    pf["fornecedor"]["cnpj_cpf_idgener"] = "123.456.789-01"
-    pf["objeto"] = "SERVICO PRESTADO POR 123.456.789-01"
-    cs = C.vigentes([pj, pf], HOJE, pessoais={"favorecido": True, "cpf": "mascarado"})
+    cs = _publicados(_com())
     assert (cs[0]["fornecedor"], cs[0]["documento"]) == ("EMPRESA FICTICIA LTDA", "00.000.000/0001-00")
     assert (cs[1]["fornecedor"], cs[1]["documento"]) == ("PESSOA FICTICIA", "***.456.789-**")
     assert "123.456.789-01" not in json.dumps(cs) and "***.456.789-**" in cs[1]["objeto"]
 
 
 def test_contratos_sem_permissao_seguem_sem_fornecedor():
-    cs = C.vigentes([reg("1/2026", "2027-01-01")], HOJE)
-    assert "fornecedor" not in cs[0] and "documento" not in cs[0]
+    cs = _publicados(SEM_FAV)
+    assert all("fornecedor" not in c and "documento" not in c for c in cs) and cs[1]["objeto"] == C.OBJETO_PF
 
 
 CAB_FAV = ('T\n\n"UG Executora"\t\t"NE CCor"\t"NE CCor - Favorecido"\t"Conta Contábil"\t"531110100"\t"531210000"\t"631100000"'
@@ -145,9 +148,9 @@ def test_b1_liquidacao_com_favorecido_por_ne():
 
 
 def test_nome_de_mei_com_cpf_e_mascarado_no_contratado():
-    pf = reg("3/2026", "2027-03-01", forn="NOME FICTICIO 12345678901")
-    pf["fornecedor"]["cnpj_cpf_idgener"] = "12.345.678/0001-90"
-    cs = C.vigentes([pf], HOJE, pessoais={"favorecido": True, "cpf": "mascarado"})
+    pf = linha("3/2026", "2027-03-01", ni="12345678000190", forn="NOME FICTICIO 12345678901")
+    r = montar({}, {"160285": [pf]}, config=_com())
+    cs = next(o for o in r["por_omds"] if o["ug"] == "160285")["contratos"]
     assert cs[0]["fornecedor"] == "NOME FICTICIO ***.456.789-**" and cs[0]["documento"] == "12.345.678/0001-90"
 
 

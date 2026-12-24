@@ -449,7 +449,7 @@ def main(argv=None):
              "Restos a pagar por ano de inscrição: a leitura do TG por NE ainda não chegou ou não passou na conferência "
              "(soma por NE = item 43 da régua); a página segue com a régua."),
             ("contratos", o.contratos, "data_coleta",
-             "Contratos vigentes: coleta ainda não disponível (API pública fora do ar ou não coletada).")):
+             "Contratos vigentes: coleta ainda não disponível (Compras.gov.br fora do ar ou não coletado).")):
         if not cfg.bloco_ligado(bloco):
             continue
         try:

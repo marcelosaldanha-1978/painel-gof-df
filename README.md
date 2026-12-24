@@ -17,7 +17,7 @@
 
 **[Abrir o painel](https://marcelosaldanha-1978.github.io/painel-gof-df/)　·　[Consultar os dados](https://marcelosaldanha-1978.github.io/painel-gof-df/dados.json)　·　[Segurança](SECURITY.md)**
 
-A Diretoria de Fabricação acompanha a execução orçamentária e financeira da DF e dos Arsenais de Guerra do Rio e de São Paulo em uma única página. A rotina diária reúne relatórios do Tesouro Gerencial e registros do Contratos.gov.br na nuvem.
+A Diretoria de Fabricação acompanha a execução orçamentária e financeira da DF e dos Arsenais de Guerra do Rio e de São Paulo em uma única página. A rotina diária reúne relatórios do Tesouro Gerencial e registros públicos de contratos do Compras.gov.br e do PNCP na nuvem.
 
 [Unidades](#unidades) · [Execução](#execução) · [Avisos](#avisos) · [Contratos](#contratos) · [Automação](#automação) · [Conferências](#conferências) · [Salvaguardas](#salvaguardas) · [Histórico](#histórico)
 
@@ -122,6 +122,8 @@ O calendário do painel usa a Portaria SEF/C Ex nº 399/2026 e as diretrizes de 
 ## Contratos
 
 Escolha a unidade e abra **Ver os contratos**. A lista segue a ordem de vencimento. Selecione um contrato para consultar fornecedor, objeto, valor global, termo vigente, prazo, gestor e fiscais, conforme os registros da fonte.
+
+Prazos e valores vêm dos dados abertos do Compras.gov.br, com os termos aditivos do Portal Nacional de Contratações Públicas (PNCP). Gestor, fiscais e amparo legal são da última leitura pública do Contratos.gov.br, com a data indicada na página. Contratos com prazo vencido sem prova de encerramento e contratos novos com possível sobreposição ficam em **A conferir**, fora das contagens.
 
 <p align="center"><picture>
   <source media="(prefers-reduced-motion: reduce) and (max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-consulta-fixo-cel-claro.svg">

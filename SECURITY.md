@@ -92,7 +92,7 @@ O recebimento dos relatórios, a montagem e a publicação ocorrem em ambientes 
 | Gmail e Google Apps Script | Identificam as entregas do Tesouro Gerencial, tratam os arquivos e solicitam a montagem. |
 | Google Drive | A conta usada pela montagem tem acesso de leitura à pasta de entrada. |
 | Portal da Transparência | Consulta de reserva do extrato de empenhos durante a montagem. |
-| Contratos.gov.br e PNCP | Consultas aos registros públicos conforme o fluxo descrito no [README](README.md#contratos). |
+| Compras.gov.br e PNCP | Consultas aos registros públicos conforme o fluxo descrito no [README](README.md#contratos). |
 | GitHub Actions | Executa a montagem em ambiente temporário e grava o histórico pelo trabalho autorizado. |
 | GitHub Pages | Distribui a página e os dados conferidos. |
 

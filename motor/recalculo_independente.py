@@ -110,7 +110,12 @@ def conferir_v24(D):
         for o in ct["por_omds"]:
             if o.get("indisponivel"):
                 continue
-            cs = o["contratos"]
+            cs, ac = o["contratos"], o.get("a_conferir") or []
+            if any(c["dias_para_vencer"] < 0 for c in cs):
+                falhas.append("Contratos %s: prazo vencido na lista de vigentes" % o["omds"])
+            repetidos = {c["numero"] for c in cs} & {c["numero"] for c in ac + (o.get("fora") or [])}
+            if repetidos or any(not c.get("motivo") for c in ac):
+                falhas.append("Contratos %s: a conferir repetido entre os vigentes ou sem motivo" % o["omds"])
             for nome, esp, pub in (("quantidade", len(cs), o["quantidade"]),
                                    ("teto", round(sum(c["valor_global_teto"] for c in cs), 2), o["teto_total"]),
                                    ("vencem_90", sum(c["dias_para_vencer"] <= 90 for c in cs), o["vencem_90"]),
@@ -120,7 +125,7 @@ def conferir_v24(D):
                     falhas.append("Contratos %s %s: recalculado %s, publicado %s" % (o["omds"], nome, esp, pub))
             dp = cfg.dados_pessoais()
             vetadas = ("cnpj_cpf_idgener", "empenhado", "empenhado_ano") + (() if dp["favorecido"] else ("fornecedor", "cnpj", "documento"))
-            if any(k in c for c in cs for k in vetadas):
+            if any(k in c for c in cs + ac for k in vetadas):
                 falhas.append("Contratos %s: campo vetado pelo config na saída (fornecedor/CNPJ/empenhado)" % o["omds"])
             if dp["favorecido"]:
                 doc = cfg._RE_CPF
@@ -128,10 +133,10 @@ def conferir_v24(D):
             else:
                 doc = re.compile(r"\b\d{2}\.?\d{3}\.?\d{3}/?\d{4}-?\d{2}\b|\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b")
                 campos = ("objeto",)
-            if doc and any(doc.search(str(c.get(k) or "")) for c in cs for k in campos):
+            if doc and any(doc.search(str(c.get(k) or "")) for c in cs + ac for k in campos):
                 falhas.append("Contratos %s: CPF/CNPJ indevido no texto" % o["omds"])
             # gestor e fiscais (01/12/2026): só nome, nunca dígito ou asterisco de CPF mascarado
-            nomes = [n for c in cs for r in c.get("responsaveis") or [] for n in [r.get("nome")] + list(r.get("subst") or []) if n]
+            nomes = [n for c in cs + ac for r in c.get("responsaveis") or [] for n in [r.get("nome")] + list(r.get("subst") or []) if n]
             if any(any(ch.isdigit() or ch == "*" for ch in n) for n in nomes):
                 falhas.append("Contratos %s: nome de gestor ou fiscal com dígito ou CPF" % o["omds"])
     return falhas

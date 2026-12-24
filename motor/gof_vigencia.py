@@ -24,7 +24,7 @@ serviço contínuo) e Anexo IX, itens 1.1 (prazo indeterminado: energia, água e
 couber, às contratações da Lei 14.133).
 
 Decisões do usuário (30/11/2026): primeiro só fatos (opção B); depois, alerta dos 60 meses (8.666) e dos 10 anos
-(14.133) no próprio cartão, verificado contrato a contrato. O Contratos.gov.br não informa se o objeto é contínuo ou
+(14.133) no próprio cartão, verificado contrato a contrato. O cadastro público não informa se o objeto é contínuo ou
 de escopo (categoria e «prorrogável» erram nos dois sentidos): a natureza vem de `config/contratos_natureza.json`,
 montada pela leitura do objeto e dos aditivos; contrato fora da tabela tem a natureza presumida pelo objeto e pelo amparo, com a marca «(presumida)».
 """
@@ -96,7 +96,7 @@ def lei(c, regime=None):
     elif ass and ass < INICIO_14133:
         cod, como = "8666", "assinado antes da Lei 14.133 (art. 190)"
     else:
-        return None, "lei não informada no Contratos.gov.br", "", "amparo legal não cadastrado: conferir"
+        return None, "lei não informada nas fontes públicas", "", "amparo legal não localizado: conferir"
     if cod == "8666" and ass > FIM_8666:
         quando = br(dt.date.fromisoformat(ass))
         origem = str((regime or {}).get("data_origem") or "")[:10]
@@ -244,7 +244,7 @@ def limite(cod, nat, ini, fim, hoje, fim_original=None):
         else:
             r["situacao"] = "cabe prorrogação ordinária"
         if fim_original and (fim_original - ini).days > 5 * 365.25 + 1:
-            r["situacao"] += "; contrato inicial acima de 5 anos (art. 106): conferir"
+            r["situacao"] += "; %s: conferir" % MARCA_ART_106
     if r["acao"]:
         alem = "além" in r["situacao"]  # limite legal já vencido: vermelho, qualquer que seja o fim cadastrado
         r["cor"] = "red" if alem or dias <= 90 else "orange"  # régua única: vermelho até 90 dias, laranja depois
@@ -254,6 +254,35 @@ def limite(cod, nat, ini, fim, hoje, fim_original=None):
 def chave_regime(ug, c):
     """Chave da tabela `regime_conferido`: UG 160 | modalidade | número da licitação (cobre todos os contratos da ata)."""
     return "%s|%s|%s" % (ug, str(c.get("modalidade") or "").strip(), str(c.get("licitacao_numero") or "").strip())
+
+
+CODIGO_LEI = {"Lei 8.666/93": "8666", "Lei 14.133/21": "14133"}
+MARCA_ART_106 = "contrato inicial acima de 5 anos (art. 106)"
+
+
+def atualizar(v, fim, hoje, natureza=None, conferir=None, termo=None):
+    """Bloco `vigencia` já enquadrado -> o mesmo, recontado para `hoje` e para o fim `fim` (24/12/2026).
+
+    Serve ao contrato da última leitura pública do Contratos.gov.br: lei, amparo e alerta continuam os daquela leitura;
+    meses, limite, situação e cor são refeitos. `natureza` e `conferir` vêm da tabela e valem sobre os guardados."""
+    v = dict(v)
+    ini = dt.datetime.strptime(v["inicio"], "%d/%m/%Y").date()
+    if natureza in NATUREZA:
+        v.pop("presumida", None)
+        v["natureza"] = NATUREZA[natureza]
+        v.pop("conferir", None)
+        if conferir:
+            v["conferir"] = conferir
+    else:
+        guardada = str(v.get("natureza") or "").replace(" (presumida)", "")
+        natureza = next((k for k, r in NATUREZA.items() if r == guardada), None)
+    v["meses_total"] = round((fim - ini).days / MES)
+    v["meses_corridos"] = max(int((hoje - ini).days // MES), 0)
+    longo = MARCA_ART_106 in str(v.get("situacao") or "")
+    v.update(limite(CODIGO_LEI.get(v.get("lei")), natureza, ini, fim, hoje, mais_meses(ini, 72) if longo else None))
+    if termo:
+        v["termo"] = termo
+    return v
 
 
 def enquadrar(c, hist, hoje, natureza=None, conferir=None, regime=None):

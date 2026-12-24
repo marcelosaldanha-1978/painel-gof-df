@@ -67,6 +67,7 @@
       "info_complementar": "NE Informacao Complementar"
     }
   },
+  "dou_leitura": "",
   "dados_pessoais": {
     "favorecido": true,
     "cpf": "mascarado"

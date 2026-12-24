@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "motor"))
 import gof_contratos as C  # noqa: E402
 import gof_vigencia as V  # noqa: E402
+from test_contratos import linha, montar  # noqa: E402
 
 HOJE = dt.date(2026, 11, 30)
 
@@ -31,7 +32,7 @@ def test_lei_pelo_amparo_pregao_e_data():
     cod, _, como, al = V.lei(ctr())
     assert cod == "8666" and "art. 190" in como and al is None
     cod, _, _, al = V.lei(ctr(data_assinatura="2024-05-01", vigencia_inicio="2024-05-01"))
-    assert cod is None and "não cadastrado" in al
+    assert cod is None and "não localizado" in al
 
 
 def test_alerta_8666_depois_da_revogacao():
@@ -65,12 +66,11 @@ def test_contratacao_direta_continua_com_conferir_art_191_caput():
 
 
 def test_montar_le_regime_da_tabela_real():
-    """A tabela do repositório traz o pregão 30/2023 do AGR: os contratos dele saem sem alerta."""
-    c = ctr(amparo_legal="LEI 10.520 / 2002 - Artigo: 1", data_assinatura="2025-03-31", vigencia_inicio="2025-03-31",
-            modalidade="Pregão", licitacao_numero="00030/2023", numero="00016/2025")
-    r = C.montar(HOJE, ler=lambda ug: [c] if str(ug) == "160285" else [], ler_resp=None, ler_hist=lambda i: [])
-    agr = next(o for o in r["por_omds"] if str(o["ug"]) == "160285")
-    v = agr["contratos"][0]["vigencia"]
+    """A tabela do repositório traz o pregão 30/2023 do AGR: contrato novo dele sai sem alerta."""
+    c = linha("00016/2099", "2028-03-31", nomeModalidadeCompra="Pregão", idCompra="16028505000302023",
+              numeroControlePncpContrato="00394452000103-2-000001/2025")
+    r = montar({}, {"160285": [c]}, origem=("2025-03-31", "LEI 10.520/2002 - Artigo: 1"))
+    v = next(o for o in r["por_omds"] if o["ug"] == "160285")["contratos"][0]["vigencia"]
     assert "alerta" not in v and "23/11/2023" in v["lei_como"]
 
 
@@ -93,20 +93,25 @@ def test_meses():
     assert V.enquadrar(ctr(vigencia_inicio="2022-01-05", vigencia_fim="2027-01-04"), [], HOJE)["meses_total"] == 60
 
 
-def test_montar_grava_vigencia_sem_campos_brutos():
-    r = C.montar(HOJE, ler=lambda ug: [ctr()], ler_resp=None,
-                 ler_hist=lambda i: [termo("Termo Aditivo", "00005/2026", "2026-09-23", "2028-12-17")])
-    k = r["por_omds"][0]["contratos"][0]
-    assert "_api" not in k and k["vigencia"]["lei"] == "Lei 8.666/93"
-    assert k["vigencia"]["termo"].startswith("TA 00005/2026")
+def test_atualizar_reconta_sem_mudar_a_lei():
+    v0 = V.enquadrar(ctr(vigencia_inicio="2022-01-05", vigencia_fim="2027-01-04", data_assinatura="2022-01-05",
+                         amparo_legal="LEI 8.666 / 1993 - Artigo: 25"), [], HOJE, "continuo", "ler o processo")
+    igual = V.atualizar(v0, dt.date(2027, 1, 4), HOJE)
+    assert igual == v0
+    v = V.atualizar(v0, dt.date(2028, 1, 4), dt.date(2027, 2, 5), termo="TA 1/2027, de 02/01/2027")
+    assert v["meses_total"] == 72 and v["meses_corridos"] == 61 and v["acao"] == "nova" and v["termo"].startswith("TA 1/2027")
+    assert v["lei_como"] == v0["lei_como"] and v["conferir"] == "ler o processo"
+    p = V.atualizar(dict(v0, natureza="escopo (presumida)", presumida=True), dt.date(2027, 1, 4), HOJE, "continuo")
+    assert "presumida" not in p and p["natureza"] == "serviço contínuo"
 
 
-def test_historico_falho_nao_derruba():
-    def falha(i):
-        raise RuntimeError("503")
-    r = C.montar(HOJE, ler=lambda ug: [ctr()], ler_resp=None, ler_hist=falha)
-    assert r["por_omds"][0]["contratos"][0]["vigencia"]["termo"] == "contrato original"
-    assert any("histórico" in x for x in r["ressalvas"])
+def test_atualizar_reproduz_a_base_congelada():
+    """Na própria data da base, recontar não muda nada do que o enquadramento completo tinha gravado."""
+    b = json.loads(C.BASE.read_text(encoding="utf-8"))
+    for o in b["por_omds"]:
+        for c in o["contratos"]:
+            fim = dt.date.fromisoformat(c["vigencia_fim"])
+            assert V.atualizar(c["vigencia"], fim, dt.date.fromisoformat(b["data_coleta"])) == c["vigencia"], c["numero"]
 
 
 def test_limite_8666_continuo_estados():

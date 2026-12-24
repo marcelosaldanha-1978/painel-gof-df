@@ -1,0 +1,74 @@
+# -*- coding: utf-8 -*-
+"""Conferência de publicação no DOU (motor/gof_dou.py) com extratos FICTÍCIOS."""
+import json
+
+import gof_contratos as C
+import gof_dou as D
+import pytest
+import recalculo_independente as ri
+from test_contratos import HOJE, SEM, agr, antigo, base, linha
+
+
+def troca(extratos=(), edicoes=None, **k):
+    return dict({"versao": 1, "gerado_em": "2026-12-24T11:00:00-03:00", "extratos": list(extratos),
+                 "edicoes": edicoes or [{"data": "2026-12-23", "estado": "lido"}, {"data": "2026-12-24", "estado": "lido"}]}, **k)
+
+
+def ext(numero="1/2026", ato="aditivo", fim="2027-03-01", **k):
+    return dict({"ug": "160285", "numero": numero, "ato": ato, "numero_ato": "2/2026", "data_dou": "2026-12-24", "pagina": "30",
+                 "vigencia_fim": fim, "valor": None}, **k)
+
+
+def rodar(tmp_path, d, contratos=("00001/2026",)):
+    p = tmp_path / "dou.json"
+    p.write_text(json.dumps(d), encoding="utf-8")
+    return C.montar(HOJE, base({"160285": [antigo(n, "2027-03-01") for n in contratos]}), exc=SEM, pncp=C.Pncp(),
+                    ler=lambda a, b, h: [linha(n, "2027-03-01") for n in contratos] if a == "160285" else [],
+                    dou=D.ler(str(p), HOJE))
+
+
+def test_desligado_nao_deixa_rastro():
+    assert D.ler("", HOJE) is None and D.ler(None, HOJE) is None
+    r = C.montar(HOJE, base({}), exc=SEM, pncp=C.Pncp(), ler=lambda a, b, h: [])
+    assert "dou" not in r
+
+
+def test_prazo_igual_anota_e_prazo_diferente_so_marca(tmp_path):
+    c = agr(rodar(tmp_path, troca([ext()])))["contratos"][0]
+    assert c["dou"] == {"texto": "Publicado: termo aditivo 00002/2026 no DOU de 24/12/2026, p. 30", "conferir": False}
+    o = agr(rodar(tmp_path, troca([ext(fim="2027-09-01")])))
+    c = o["contratos"][0]
+    assert c["dou"]["conferir"] and "01/09/2027" in c["dou"]["texto"] and c["vigencia_fim"] == "2027-03-01" and o["quantidade"] == 1
+
+
+def test_rescisao_sai_das_contagens(tmp_path):
+    r = rodar(tmp_path, troca([ext(ato="rescisao", fim=None)]))
+    o = agr(r)
+    assert o["quantidade"] == 0 and "rescisão publicada no DOU de 24/12/2026" == o["a_conferir"][0]["motivo"]
+    assert ri.conferir_v24({"contratos": r}) == []
+
+
+def test_extrato_sem_contrato_na_lista_e_de_outra_ug(tmp_path):
+    r = rodar(tmp_path, troca([ext("46/2026", "contrato"), ext("1/2026", ug="160336")]))
+    assert [x["numero"] for x in agr(r)["dou_sem_contrato"]] == ["00046/2026"] and "dou" not in agr(r)["contratos"][0]
+    assert next(o for o in r["por_omds"] if o["ug"] == "160336")["dou_sem_contrato"][0]["numero"] == "00001/2026"
+
+
+def test_dia_nao_lido_e_dito(tmp_path):
+    r = rodar(tmp_path, troca(edicoes=[{"data": "2026-12-23", "estado": "nao_lido"}, {"data": "2026-12-24", "estado": "lido"}]))
+    assert r["dou"]["estado"] == "lido" and r["dou"]["nao_lidas"] == ["2026-12-23"] and "extratos" not in r["dou"]
+
+
+@pytest.mark.parametrize("d", [
+    troca(versao=2), troca(gerado_em="2026-12-10T11:00:00-03:00"), troca(gerado_em="2026-12-25T11:00:00-03:00"),
+    troca(edicoes=[{"data": "2026-12-24", "estado": "talvez"}]), troca([ext(ato="outro")]), troca([ext(numero="<b>1</b>")]),
+    troca([ext(fim="amanhã")]), troca(edicoes=[{"data": "2026-12-24", "estado": "nao_lido"}]), {}, [], None, {"versao": 1}])
+def test_velho_fora_do_formato_ou_nada_lido_vira_nao_lido_e_a_montagem_segue(tmp_path, d):
+    r = rodar(tmp_path, d)
+    assert r["dou"]["estado"] == "nao_lido" and agr(r)["quantidade"] == 1 and "dou" not in agr(r)["contratos"][0]
+
+
+def test_arquivo_ausente_e_campo_a_mais_nao_passa(tmp_path):
+    assert D.ler(str(tmp_path / "nada.json"), HOJE)["estado"] == "nao_lido"
+    r = rodar(tmp_path, troca([ext(fornecedor="EMPRESA SECRETA", trecho="<script>")]))
+    assert "SECRETA" not in json.dumps(r) and "script" not in json.dumps(r)
