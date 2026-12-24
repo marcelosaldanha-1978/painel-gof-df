@@ -227,6 +227,13 @@ def test_dou_igual_nao_apaga_a_prova_das_ne_que_sairam_do_tg():
     assert "valor_conferir" not in c({"160285000012026NE000001": 500.0}, antes)
 
 
+def test_extrato_guardado_nao_vale_depois_de_termo_mais_novo():
+    for termo, acusa in (("2026-12-20", True), ("2026-12-22", False)):
+        c = {"valor_global_teto": 1000.0, "ultimo_termo": termo, "valor_dou": {"valor": 800.0, "texto": "DOU", "data": "2026-12-21"}}
+        C.conferir_valor(c, {}, HOJE)
+        assert ("valor_conferir" in c) == acusa and c["valor_provado"] is None
+
+
 def test_valor_conferido_na_tabela_volta_ao_teto(monkeypatch):
     tab = dict(C.vig.tabela(), valor_conferido={"160285": {"00001/2026": {"valor": 1000.0, "prova": "contrato assinado"}}})
     monkeypatch.setattr(C.vig, "tabela", lambda: tab)
