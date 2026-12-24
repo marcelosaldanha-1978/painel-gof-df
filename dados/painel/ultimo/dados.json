@@ -68,7 +68,7 @@
    "nivel": "OK",
    "atrasado": false
   },
-  "commit": "8c2412306a4a",
+  "commit": "fa03208550e5",
   "rodape": {
    "dado_pessoal": "Favorecido identificado; CPF de pessoa física mascarado.",
    "fontes": [
@@ -121,7 +121,7 @@
    ],
    "vigia": "Vigia da ponte: última conferência em 24/12/2026 às 13h13 (OK).",
    "vigia_atrasado": false,
-   "versao": "Motor v0.5 · código 8c2412306a4a"
+   "versao": "Motor v0.5 · código fa03208550e5"
   }
  },
  "b1": {
