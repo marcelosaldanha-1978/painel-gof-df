@@ -195,6 +195,9 @@ if(CT!==undefined){var ec=sec("contratos","tcontratos");
    if(o.contratos&&o.contratos.length){c+='<details><summary>Ver os '+n(o.contratos.length)+' contratos</summary><div class="avd ctr">';
     c+=o.contratos.map(ctrHTML).join('');
     c+='</div></details>';}
+   // só aviso (24/12/2026): o que mudou no cadastro nos últimos 15 dias e a idade da leitura de gestor e fiscais
+   var MU=(o.contratos||[]).concat(o.a_conferir||[]).filter(function(k){return (k.mudancas||[]).length>0;});if(MU.length)c+='<details><summary><span class="orange">Mudaram no cadastro nos últimos 15 dias: '+n(MU.length)+'</span></summary><div class="avd">'+MU.map(function(k){return '<p class="note">'+esc(k.numero)+': '+k.mudancas.map(function(m){return esc(m.texto)+' (vista em '+dbr(m.em)+')';}).join('; ')+'.</p>';}).join('')+'</div></details>';
+   if(o.resp_antiga)c+='<p class="note orange">Gestor e fiscais: '+n(o.resp_antiga.quantidade)+' contrato'+(o.resp_antiga.quantidade>1?'s':'')+' com leitura de mais de 30 dias, a mais antiga de '+dbr(o.resp_antiga.de)+'.</p>';
    if((o.dou_sem_contrato||[]).length)c+='<p class="note orange">No DOU e fora desta lista: '+o.dou_sem_contrato.map(function(x){return esc(x.numero)+' ('+esc(x.texto)+')';}).join('; ')+'.</p>';
    if((o.so_no_compras||[]).length)c+='<p class="note orange">Em vigor no Compras.gov.br e fora da lista de ativos do Contratos.gov.br: '+o.so_no_compras.map(function(x){return esc(x.numero)+' (fim em '+dataBR(x.fim)+')';}).join('; ')+'.</p>';
    // fora das contagens: prazo vencido ou indeterminado com situação ainda ativa, rescisão sem baixa no cadastro (24/12/2026)

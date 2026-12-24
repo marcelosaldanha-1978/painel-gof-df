@@ -10,9 +10,11 @@ import json
 import os
 import ssl
 import time
+import urllib.error
 import urllib.request
 
 ESPERA_MAXIMA = 60  # segundos: um Retry-After longo não prende a montagem
+PRAZO = None  # time.monotonic() em que toda leitura tem de ter acabado (opcional): protege o tempo do passo da montagem
 CACHE = None  # pasta de cache (opcional): cada URL respondida uma vez por coleta
 
 
@@ -33,6 +35,27 @@ def contexto_tls():
 TLS = contexto_tls()
 
 
+def _resta(limite):
+    """Segundos para a próxima espera de rede, dentro do PRAZO."""
+    resta = limite if PRAZO is None else min(limite, PRAZO - time.monotonic())
+    if resta <= 0:
+        raise TimeoutError("prazo total das leituras esgotado")
+    return resta
+
+
+def corpo(r, resta):
+    """Corpo da resposta, em pedaços: `resta()` levanta exceção quando o prazo acaba, mesmo com o servidor respondendo aos poucos."""
+    partes = []
+    while True:
+        resta()
+        x = r.read1(1 << 16)
+        if not x:
+            if getattr(r, "length", None):  # read1 não acusa a conexão que caiu no meio
+                raise OSError("resposta interrompida")
+            return b"".join(partes)
+        partes.append(x)
+
+
 def http(url, tentativas=8, limite=120):
     if CACHE:
         arq = os.path.join(CACHE, hashlib.sha256(url.encode()).hexdigest() + ".json")
@@ -41,10 +64,10 @@ def http(url, tentativas=8, limite=120):
     for i in range(tentativas):
         try:
             req = urllib.request.Request(url, headers={"accept": "application/json", "user-agent": "leitor-de-dados-publicos"})
-            with urllib.request.urlopen(req, timeout=limite, context=TLS) as r:
+            with urllib.request.urlopen(req, timeout=_resta(limite), context=TLS) as r:
                 if r.status == 204:  # sem conteúdo (PNCP: contrato sem termo): resposta boa, não é falha
                     return None
-                d = json.loads(r.read().decode("utf-8"))
+                d = json.loads((r.read() if PRAZO is None else corpo(r, lambda: _resta(limite))).decode("utf-8"))
             if CACHE:
                 with open(arq, "w", encoding="utf-8") as fo:
                     json.dump(d, fo, ensure_ascii=False)
@@ -56,6 +79,8 @@ def http(url, tentativas=8, limite=120):
             if getattr(e, "code", None) == 429:  # limite de taxa da API: respeita Retry-After ou espera crescente
                 ra = (getattr(e, "headers", None) or {}).get("Retry-After")
                 espera = min(int(ra), ESPERA_MAXIMA) if ra and str(ra).isdigit() else 15 * (i + 1)
+            if PRAZO is not None and time.monotonic() + espera >= PRAZO:
+                raise RuntimeError("falha em %s: %s" % (url, e)) from e
             time.sleep(espera)
 
 

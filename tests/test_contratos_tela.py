@@ -81,3 +81,12 @@ def test_garantia_renovada_nao_vira_alerta_e_vencida_vira():
     assert "com o contrato em vigor" in h and "com o contrato em vigor" not in tela({"a_conferir": [
         ctr(motivo="prazo vencido", garantias=[g("2025-12-31", 500.0)])]})
     assert "garantia vencida no cadastro" in h and "31/12/2025" in h and "31/12/2024" not in h
+
+
+def test_mudanca_do_cadastro_e_leitura_antiga_aparecem_com_escape():
+    m = [{"em": HOJE, "campo": "fornecedor", "texto": "nome do fornecedor, de A para <img src=x>", "ato": ""}]
+    h = tela({"contratos": [ctr(mudancas=m), ctr(numero="00002/2026")], "a_conferir": [ctr(numero="00003/2026", mudancas=m, motivo="x")],
+              "resp_antiga": {"quantidade": 2, "de": "2026-11-09"}})
+    assert "Mudaram no cadastro nos últimos 15 dias: 2" in h and "de A para &lt;img src=x&gt; (vista em 24/12)" in h and "<img" not in h
+    assert "2 contratos com leitura de mais de 30 dias, a mais antiga de 09/11" in h
+    assert "Mudaram no cadastro" not in tela({"contratos": [ctr()]}) and "mais de 30 dias" not in tela({"contratos": [ctr()]})
