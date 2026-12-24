@@ -43,7 +43,7 @@
     "bloco": "contratos",
     "caminho": "dados/contratos/contratos.json",
     "arquivo": "contratos.json",
-    "sha256": "d556ed65488b342e423d2f27fea5cc9392e0f7e56cad3f2f2add2b6e859ce4a0",
+    "sha256": "0afe0e4c594c98a1f2daafa6de7f093dd81d1536da20db55b50742def8d5de92",
     "data_dado": "2026-12-24"
    },
    {
@@ -68,7 +68,7 @@
    "nivel": "OK",
    "atrasado": false
   },
-  "commit": "fa03208550e5",
+  "commit": "bb373b3a3705",
   "rodape": {
    "dado_pessoal": "Favorecido identificado; CPF de pessoa física mascarado.",
    "fontes": [
@@ -105,7 +105,7 @@
      "bloco": "contratos",
      "caminho": "dados/contratos/contratos.json",
      "data_dado": "2026-12-24",
-     "sha256": "d556ed65488b342e423d2f27fea5cc9392e0f7e56cad3f2f2add2b6e859ce4a0"
+     "sha256": "0afe0e4c594c98a1f2daafa6de7f093dd81d1536da20db55b50742def8d5de92"
     },
     {
      "nome": "vedados_rpnp",
@@ -121,7 +121,7 @@
    ],
    "vigia": "Vigia da ponte: última conferência em 24/12/2026 às 13h13 (OK).",
    "vigia_atrasado": false,
-   "versao": "Motor v0.5 · código fa03208550e5"
+   "versao": "Motor v0.5 · código bb373b3a3705"
   }
  },
  "b1": {
@@ -9599,8 +9599,9 @@
       "vigencia_inicio": "2023-09-20",
       "vigencia_fim": "2027-04-20",
       "valor_global_teto": 14286153.3,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 219272,
+      "ug_origem": "160336",
       "processo": "64473006790202358",
       "fim_lido": "2027-04-20",
       "controle_pncp": "00394452000103-2-018414/2023",
@@ -9644,6 +9645,12 @@
        4487093.11
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00004/2023",
+       "Termo de Apostilamento 00001/2023",
+       "Termo Aditivo 00001/2024",
+       "Termo Aditivo 00002/2026"
+      ],
       "ultimo_termo": "2026-03-02",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -9701,8 +9708,9 @@
       "vigencia_inicio": "2023-05-05",
       "vigencia_fim": "2027-05-04",
       "valor_global_teto": 700007.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 192861,
+      "ug_origem": "160336",
       "processo": "64004000370202394",
       "fim_lido": "2027-05-04",
       "controle_pncp": null,
@@ -11691,6 +11699,12 @@
        478676.24
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00002/2023",
+       "Termo Aditivo 00001/2024",
+       "Termo Aditivo 00002/2025",
+       "Termo Aditivo 00003/2026"
+      ],
       "ultimo_termo": "2026-04-15",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -11749,8 +11763,9 @@
       "vigencia_inicio": "2023-05-05",
       "vigencia_fim": "2027-05-04",
       "valor_global_teto": 300006.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 192873,
+      "ug_origem": "160336",
       "processo": "64004000370202394",
       "fim_lido": "2027-05-04",
       "controle_pncp": null,
@@ -11955,6 +11970,12 @@
        40590.15
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00003/2023",
+       "Termo Aditivo 00001/2024",
+       "Termo Aditivo 00002/2025",
+       "Termo Aditivo 00003/2026"
+      ],
       "ultimo_termo": "2026-04-15",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -12013,8 +12034,9 @@
       "vigencia_inicio": "2025-05-13",
       "vigencia_fim": "2027-05-13",
       "valor_global_teto": 75177.65,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 561708,
+      "ug_origem": "160336",
       "processo": "64445066927202441",
       "fim_lido": "2027-05-13",
       "controle_pncp": "00394452000103-2-004833/2025",
@@ -12105,6 +12127,11 @@
        80806.17
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00002/2025",
+       "Termo Aditivo 00001/2026",
+       "Termo Aditivo 00002/2026"
+      ],
       "ultimo_termo": "2026-11-13",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -12150,9 +12177,6 @@
       "alertas_resp": [],
       "resp_data": "2026-12-24",
       "resp_nota": "Do boletim interno citado, sem titular dessa função no Contratos.gov.br: gestor e fiscal.",
-      "dias_para_vencer": 140,
-      "faixa": "91 a 180 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 75177.65,
        "data": "2026-12-03",
@@ -12165,7 +12189,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: termo aditivo 00002/2026 no DOU de 03/12/2026, p. 31"
-      }
+      },
+      "dias_para_vencer": 140,
+      "faixa": "91 a 180 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00006/2024",
@@ -12174,8 +12201,9 @@
       "vigencia_inicio": "2024-09-13",
       "vigencia_fim": "2027-09-13",
       "valor_global_teto": 5501.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 313391,
+      "ug_origem": "160336",
       "processo": "64004002471202219",
       "fim_lido": "2027-09-13",
       "controle_pncp": "00394452000103-2-005200/2024",
@@ -12202,6 +12230,11 @@
        5689.07
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00006/2024",
+       "Termo Aditivo 00001/2025",
+       "Termo Aditivo 00002/2026"
+      ],
       "ultimo_termo": "2026-07-29",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -12261,8 +12294,9 @@
       "vigencia_inicio": "2026-10-01",
       "vigencia_fim": "2027-10-01",
       "valor_global_teto": 40159.5,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 1025141,
+      "ug_origem": "160336",
       "processo": "64473004263202651",
       "fim_lido": "2027-10-01",
       "controle_pncp": "00394452000103-2-008287/2026",
@@ -12287,6 +12321,9 @@
        633.85
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00002/2026"
+      ],
       "ultimo_termo": "2026-10-01",
       "ultimo_ato": [
        "Contrato",
@@ -12334,9 +12371,6 @@
       "alertas_resp": [],
       "resp_data": "2026-12-24",
       "resp_nota": "Do boletim interno citado, sem titular dessa função no Contratos.gov.br: gestor.",
-      "dias_para_vencer": 281,
-      "faixa": "181 a 365 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 40159.5,
        "data": "2026-10-02",
@@ -12349,7 +12383,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: contrato no DOU de 02/10/2026, p. 23"
-      }
+      },
+      "dias_para_vencer": 281,
+      "faixa": "181 a 365 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00002/2012",
@@ -12358,8 +12395,9 @@
       "vigencia_inicio": "2012-11-01",
       "vigencia_fim": "2027-11-01",
       "valor_global_teto": 41476007.76,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 74063,
+      "ug_origem": "160336",
       "processo": "64473001332201270",
       "fim_lido": "2027-11-01",
       "controle_pncp": null,
@@ -12392,6 +12430,32 @@
       "fornecedor": "AVIBRAS DIVISAO AEREA E NAVAL S/A",
       "documento": "00.435.091/0001-98",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00002/2012",
+       "Termo de Apostilamento 00009/2014",
+       "Termo de Apostilamento 00005/2014",
+       "Termo de Apostilamento 00006/2014",
+       "Termo de Apostilamento 00007/2014",
+       "Termo de Apostilamento 00008/2014",
+       "Termo de Apostilamento 00010/2015",
+       "Termo de Apostilamento 00011/2015",
+       "Termo de Apostilamento 00012/2015",
+       "Termo de Apostilamento 00013/2015",
+       "Termo de Apostilamento 00014/2016",
+       "Termo de Apostilamento 00015/2016",
+       "Termo de Apostilamento 00016/2016",
+       "Termo Aditivo 00005/2018",
+       "Termo de Apostilamento 00017/2018",
+       "Termo de Apostilamento 00018/2019",
+       "Termo de Apostilamento 00019/2019",
+       "Termo de Apostilamento 00020/2020",
+       "Termo Aditivo 00008/2022",
+       "Termo Aditivo 00011/2024",
+       "Termo de Apostilamento 00001/2025",
+       "Termo de Apostilamento 00002/2025",
+       "Termo Aditivo 00012/2025",
+       "Termo Aditivo 00013/2026"
+      ],
       "ultimo_termo": "2026-10-30",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -12442,9 +12506,6 @@
       "alertas_resp": [],
       "resp_data": "2026-12-24",
       "resp_nota": "Do boletim interno citado, sem titular dessa função no Contratos.gov.br: fiscal técnico.",
-      "dias_para_vencer": 312,
-      "faixa": "181 a 365 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 41476007.76,
        "data": "2026-11-04",
@@ -12457,7 +12518,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: termo aditivo 00013/2026 no DOU de 04/11/2026, p. 29"
-      }
+      },
+      "dias_para_vencer": 312,
+      "faixa": "181 a 365 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00003/2026",
@@ -12466,13 +12530,19 @@
       "vigencia_inicio": "2026-12-11",
       "vigencia_fim": "2027-12-11",
       "valor_global_teto": 26120105.05,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 1097331,
+      "ug_origem": "160336",
       "processo": "64473005802202670",
       "fim_lido": "2027-12-11",
       "controle_pncp": "00394452000103-2-010552/2026",
       "notas": [],
-      "marcas": [],
+      "marcas": [
+       [
+        "novo",
+        ""
+       ]
+      ],
       "empenhos": [
        {
         "ug": "160336",
@@ -12488,6 +12558,9 @@
        26120105.05
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00003/2026"
+      ],
       "ultimo_termo": "2026-12-11",
       "ultimo_ato": [
        "Contrato",
@@ -12540,9 +12613,6 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 352,
-      "faixa": "181 a 365 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 26120105.05,
        "data": "2026-12-14",
@@ -12555,7 +12625,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: contrato no DOU de 14/12/2026, p. 29"
-      }
+      },
+      "dias_para_vencer": 352,
+      "faixa": "181 a 365 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00004/2026",
@@ -12564,19 +12637,28 @@
       "vigencia_inicio": "2026-12-17",
       "vigencia_fim": "2027-12-17",
       "valor_global_teto": 44984.4,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 1106575,
+      "ug_origem": "160336",
       "processo": "64473006963202681",
       "fim_lido": "2027-12-17",
       "controle_pncp": "00394452000103-2-010783/2026",
       "notas": [],
-      "marcas": [],
+      "marcas": [
+       [
+        "novo",
+        ""
+       ]
+      ],
       "empenhos": [],
       "garantias": [],
       "artigo": " - Artigo: 75 - Inciso: I",
       "fornecedor": "DSS COMERCIO E MANUTENCAO AUTOMOTIVA LTDA",
       "documento": "42.114.867/0001-18",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00004/2026"
+      ],
       "ultimo_termo": "2026-12-17",
       "ultimo_ato": [
        "Contrato",
@@ -12629,9 +12711,6 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 358,
-      "faixa": "181 a 365 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 44984.4,
        "data": "2026-12-22",
@@ -12644,7 +12723,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: contrato no DOU de 22/12/2026, p. 23"
-      }
+      },
+      "dias_para_vencer": 358,
+      "faixa": "181 a 365 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00004/2022",
@@ -12653,8 +12735,9 @@
       "vigencia_inicio": "2022-12-29",
       "vigencia_fim": "2027-12-28",
       "valor_global_teto": 192581.16,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 175960,
+      "ug_origem": "160336",
       "processo": "64473002917202289",
       "fim_lido": "2027-12-28",
       "controle_pncp": null,
@@ -12773,6 +12856,18 @@
        222628.7
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00004/2022",
+       "Termo de Apostilamento 00001/2023",
+       "Termo Aditivo 00001/2023",
+       "Termo Aditivo 00001/2024",
+       "Termo de Apostilamento 00001/2024",
+       "Termo Aditivo 00002/2024",
+       "Termo de Apostilamento 00001/2025",
+       "Termo Aditivo 00001/2025",
+       "Termo de Apostilamento 00001/2026",
+       "Termo Aditivo 00004/2026"
+      ],
       "ultimo_termo": "2026-11-11",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -12818,9 +12913,6 @@
       "alertas_resp": [],
       "resp_data": "2026-12-24",
       "resp_nota": "Do boletim interno citado, sem titular dessa função no Contratos.gov.br: fiscal.",
-      "dias_para_vencer": 369,
-      "faixa": "mais de 365 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 192581.16,
        "data": "2026-12-03",
@@ -12833,7 +12925,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: termo aditivo 00004/2026 no DOU de 03/12/2026, p. 31"
-      }
+      },
+      "dias_para_vencer": 369,
+      "faixa": "mais de 365 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00001/2023",
@@ -12842,8 +12937,9 @@
       "vigencia_inicio": "2023-04-12",
       "vigencia_fim": "2028-04-12",
       "valor_global_teto": 51177319.25,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 191003,
+      "ug_origem": "160336",
       "processo": "64473006789202323",
       "fim_lido": "2028-04-12",
       "controle_pncp": "00394452000103-2-004393/2023",
@@ -12914,6 +13010,11 @@
        19387360.87
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00001/2023",
+       "Termo de Apostilamento 00002/2024",
+       "Termo de Apostilamento 00002/2025"
+      ],
       "ultimo_termo": "2025-09-07",
       "ultimo_ato": [
        "Termo de Apostilamento",
@@ -12976,8 +13077,9 @@
       "vigencia_inicio": "2012-11-30",
       "vigencia_fim": "2028-04-30",
       "valor_global_teto": 288914869.54,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 74243,
+      "ug_origem": "160336",
       "processo": "64473001490201220",
       "fim_lido": "2028-04-30",
       "controle_pncp": null,
@@ -13042,6 +13144,47 @@
        21196253.4
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00004/2012",
+       "Termo Aditivo 00001/2013",
+       "Termo de Apostilamento 00009/2014",
+       "Termo de Apostilamento 00010/2014",
+       "Termo de Apostilamento 00012/2014",
+       "Termo de Apostilamento 00013/2014",
+       "Termo de Apostilamento 00014/2015",
+       "Termo de Apostilamento 00015/2015",
+       "Termo de Apostilamento 00018/2015",
+       "Termo de Apostilamento 00019/2015",
+       "Termo de Apostilamento 00020/2015",
+       "Termo de Apostilamento 00023/2016",
+       "Termo Aditivo 00002/2016",
+       "Termo de Apostilamento 00024/2016",
+       "Termo Aditivo 00003/2017",
+       "Termo Aditivo 00004/2018",
+       "Termo de Apostilamento 00028/2019",
+       "Termo de Apostilamento 00029/2019",
+       "Termo de Apostilamento 00030/2019",
+       "Termo Aditivo 00005/2019",
+       "Termo de Apostilamento 00031/2019",
+       "Termo de Apostilamento 00032/2019",
+       "Termo de Apostilamento 00033/2019",
+       "Termo de Apostilamento 00001/2020",
+       "Termo Aditivo 00006/2020",
+       "Termo de Apostilamento 00001/2021",
+       "Termo Aditivo 00007/2021",
+       "Termo de Apostilamento 00034/2022",
+       "Termo Aditivo 00008/2021",
+       "Termo Aditivo 00009/2022",
+       "Termo de Apostilamento 00002/2022",
+       "Termo Aditivo 00010/2022",
+       "Termo de Apostilamento 00003/2023",
+       "Termo Aditivo 00011/2023",
+       "Termo de Apostilamento 00001/2024",
+       "Termo Aditivo 00012/2024",
+       "Termo de Apostilamento 00001/2025",
+       "Termo Aditivo 00013/2026",
+       "Termo de Apostilamento 00001/2026"
+      ],
       "ultimo_termo": "2026-08-13",
       "ultimo_ato": [
        "Termo de Apostilamento",
@@ -13100,8 +13243,9 @@
       "vigencia_inicio": "2022-06-21",
       "vigencia_fim": "2028-06-20",
       "valor_global_teto": 74889505.78,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 150584,
+      "ug_origem": "160336",
       "processo": "64473003703202149",
       "fim_lido": "2028-06-20",
       "controle_pncp": null,
@@ -13148,6 +13292,15 @@
        25318620.69
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00003/2022",
+       "Termo de Apostilamento 00002/2023",
+       "Termo de Apostilamento 00003/2024",
+       "Termo Aditivo 00001/2025",
+       "Termo de Apostilamento 00004/2025",
+       "Termo Aditivo 00002/2025",
+       "Termo de Apostilamento 00005/2026"
+      ],
       "ultimo_termo": "2026-10-07",
       "ultimo_ato": [
        "Termo de Apostilamento",
@@ -13209,8 +13362,9 @@
       "vigencia_inicio": "2020-11-17",
       "vigencia_fim": "2028-12-17",
       "valor_global_teto": 17855292.38,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 74340,
+      "ug_origem": "160336",
       "processo": "64473010902202022",
       "fim_lido": "2028-12-17",
       "controle_pncp": null,
@@ -13277,6 +13431,26 @@
        2952905.67
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00006/2020",
+       "Termo de Apostilamento 00001/2021",
+       "Termo de Apostilamento 00002/2022",
+       "Termo Aditivo 00001/2022",
+       "Termo de Apostilamento 00003/2023",
+       "Termo de Apostilamento 00004/2023",
+       "Termo de Apostilamento 00005/2023",
+       "Termo Aditivo 00002/2023",
+       "Termo de Apostilamento 00007/2023",
+       "Termo Aditivo 00003/2023",
+       "Termo de Apostilamento 00008/2024",
+       "Termo de Apostilamento 00009/2024",
+       "Termo Aditivo 00004/2024",
+       "Termo de Apostilamento 00010/2025",
+       "Termo de Apostilamento 00012/2025",
+       "Termo de Apostilamento 00013/2026",
+       "Termo Aditivo 00005/2026",
+       "Termo de Apostilamento 00014/2026"
+      ],
       "ultimo_termo": "2026-10-09",
       "ultimo_ato": [
        "Termo de Apostilamento",
@@ -13324,9 +13498,6 @@
       ],
       "alertas_resp": [],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 724,
-      "faixa": "mais de 365 dias",
-      "valor_provado": "NE parcial",
       "dou": {
        "data": "2026-09-29",
        "fim": "2028-12-17",
@@ -13334,7 +13505,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: termo aditivo 00005/2026 no DOU de 29/09/2026, p. 21"
-      }
+      },
+      "dias_para_vencer": 724,
+      "faixa": "mais de 365 dias",
+      "valor_provado": "NE parcial"
      },
      {
       "numero": "00007/2024",
@@ -13343,8 +13517,9 @@
       "vigencia_inicio": "2024-12-18",
       "vigencia_fim": "2029-12-16",
       "valor_global_teto": 4000.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 357841,
+      "ug_origem": "160336",
       "processo": "53117041788202015",
       "fim_lido": "2029-12-16",
       "controle_pncp": "00394452000103-2-007275/2024",
@@ -13397,6 +13572,9 @@
        2623.03
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00007/2024"
+      ],
       "ultimo_termo": "2024-12-16",
       "ultimo_ato": [
        "Contrato",
@@ -13452,8 +13630,9 @@
       "vigencia_inicio": "2026-03-25",
       "vigencia_fim": "2030-03-25",
       "valor_global_teto": 2635431.98,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 843928,
+      "ug_origem": "160336",
       "processo": "64473001832202526",
       "fim_lido": "2030-03-25",
       "controle_pncp": "00394452000103-2-001833/2026",
@@ -13480,6 +13659,10 @@
        824082.03
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00001/2026",
+       "Termo de Apostilamento 00001/2026"
+      ],
       "ultimo_termo": "2026-03-30",
       "ultimo_ato": [
        "Termo de Apostilamento",
@@ -13535,8 +13718,9 @@
       "vigencia_inicio": "2025-03-27",
       "vigencia_fim": "2030-03-27",
       "valor_global_teto": 55945.2,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 508498,
+      "ug_origem": "160336",
       "processo": "64473006063202471",
       "fim_lido": "2030-03-27",
       "controle_pncp": "00394452000103-2-003429/2025",
@@ -13593,6 +13777,10 @@
        10152.69
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00001/2025",
+       "Termo Aditivo 00001/2025"
+      ],
       "ultimo_termo": "2025-08-19",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -13651,8 +13839,9 @@
       "vigencia_inicio": "2024-05-03",
       "vigencia_fim": "2030-12-03",
       "valor_global_teto": 38781686.39,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 275136,
+      "ug_origem": "160336",
       "processo": "64473010320202399",
       "fim_lido": "2030-12-03",
       "controle_pncp": "00394452000103-2-002359/2024",
@@ -13744,6 +13933,15 @@
        7965563.02
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00003/2024",
+       "Termo Aditivo 00001/2024",
+       "Termo de Apostilamento 00001/2024",
+       "Termo Aditivo 00002/2025",
+       "Termo de Apostilamento 00004/2025",
+       "Termo de Apostilamento 00005/2024",
+       "Termo de Apostilamento 00007/2026"
+      ],
       "ultimo_termo": "2026-06-18",
       "ultimo_ato": [
        "Termo de Apostilamento",
@@ -13804,8 +14002,9 @@
       "vigencia_inicio": "2024-07-09",
       "vigencia_fim": "2034-07-07",
       "valor_global_teto": 1445036995.22,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 287727,
+      "ug_origem": "160336",
       "processo": "64473000392202417",
       "fim_lido": "2034-07-07",
       "controle_pncp": "00394452000103-2-003334/2024",
@@ -13970,6 +14169,23 @@
        190252073.43
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00005/2024",
+       "Termo de Apostilamento 00007/2025",
+       "Termo de Apostilamento 00009/2025",
+       "Termo de Apostilamento 00010/2025",
+       "Termo de Apostilamento 00011/2025",
+       "Termo de Apostilamento 00013/2025",
+       "Termo de Apostilamento 00014/2026",
+       "Termo Aditivo 00001/2026",
+       "Termo de Apostilamento 00016/2026",
+       "Termo de Apostilamento 00017/2026",
+       "Termo de Apostilamento 00018/2026",
+       "Termo de Apostilamento 00019/2026",
+       "Termo de Apostilamento 00020/2026",
+       "Termo de Apostilamento 00022/2026",
+       "Termo de Apostilamento 00021/2026"
+      ],
       "ultimo_termo": "2026-09-18",
       "ultimo_ato": [
        "Termo de Apostilamento",
@@ -14050,8 +14266,9 @@
       "vigencia_inicio": "2026-02-11",
       "vigencia_fim": "2026-09-24",
       "valor_global_teto": 43283.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 926013,
+      "ug_origem": "160285",
       "processo": "64004001345202590",
       "fim_lido": "2026-09-24",
       "controle_pncp": "00394452000103-2-004408/2026",
@@ -14072,6 +14289,9 @@
        43283.0
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00006/2026"
+      ],
       "ultimo_termo": "2026-02-11",
       "ultimo_ato": [
        "Contrato",
@@ -14139,8 +14359,9 @@
       "vigencia_inicio": "2025-04-01",
       "vigencia_fim": "2026-12-28",
       "valor_global_teto": 709500.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 502004,
+      "ug_origem": "160285",
       "processo": "64004006009202371",
       "fim_lido": "2026-12-28",
       "controle_pncp": null,
@@ -14161,6 +14382,12 @@
       "fornecedor": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
       "documento": "02.241.899/0001-60",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00019/2025",
+       "Termo Aditivo 00001/2025",
+       "Termo Aditivo 00002/2026",
+       "Termo Aditivo 00003/2026"
+      ],
       "ultimo_termo": "2026-07-07",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -14225,8 +14452,9 @@
       "vigencia_inicio": "2025-12-29",
       "vigencia_fim": "2026-12-29",
       "valor_global_teto": 123979.02,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 770651,
+      "ug_origem": "160285",
       "processo": "64326000667202589",
       "fim_lido": "2026-12-29",
       "controle_pncp": "00394452000103-2-010512/2025",
@@ -14243,6 +14471,9 @@
       "fornecedor": "CAMALEAO ENGENHARIA LTDA",
       "documento": "41.569.982/0001-14",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00061/2025"
+      ],
       "ultimo_termo": "2025-12-29",
       "ultimo_ato": [
        "Contrato",
@@ -14304,8 +14535,9 @@
       "vigencia_inicio": "2025-03-31",
       "vigencia_fim": "2026-12-30",
       "valor_global_teto": 94628.1,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 501937,
+      "ug_origem": "160285",
       "processo": "64004006009202371",
       "fim_lido": "2026-12-30",
       "controle_pncp": null,
@@ -14330,6 +14562,13 @@
        4297.8
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00016/2025",
+       "Termo Aditivo 00001/2026",
+       "Termo Aditivo 00002/2026",
+       "Termo Aditivo 00003/2026",
+       "Termo Aditivo 00004/2026"
+      ],
       "ultimo_termo": "2026-09-14",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -14380,9 +14619,6 @@
        "Sem gestor ativo"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 6,
-      "faixa": "até 90 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 94628.1,
        "data": "2026-09-15",
@@ -14395,7 +14631,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: termo aditivo 00004/2026 no DOU de 15/09/2026, p. 21"
-      }
+      },
+      "dias_para_vencer": 6,
+      "faixa": "até 90 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00017/2026",
@@ -14404,8 +14643,9 @@
       "vigencia_inicio": "2026-03-30",
       "vigencia_fim": "2026-12-30",
       "valor_global_teto": 24249.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 855044,
+      "ug_origem": "160285",
       "processo": "64004002662202523",
       "fim_lido": "2026-12-30",
       "controle_pncp": "00394452000103-2-002520/2026",
@@ -14422,6 +14662,10 @@
       "fornecedor": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
       "documento": "40.357.735/0001-91",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00017/2026",
+       "Termo Aditivo 00001/2026"
+      ],
       "ultimo_termo": "2026-10-04",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -14472,9 +14716,6 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 6,
-      "faixa": "até 90 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 24249.0,
        "data": "2026-11-11",
@@ -14487,7 +14728,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: termo aditivo 00001/2026 no DOU de 11/11/2026, p. 26"
-      }
+      },
+      "dias_para_vencer": 6,
+      "faixa": "até 90 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00021/2025",
@@ -14496,8 +14740,9 @@
       "vigencia_inicio": "2025-06-18",
       "vigencia_fim": "2026-12-30",
       "valor_global_teto": 5295680.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 576744,
+      "ug_origem": "160285",
       "processo": "64004001345202417",
       "fim_lido": "2026-12-30",
       "controle_pncp": "00394452000103-2-005263/2025",
@@ -14518,6 +14763,11 @@
       "fornecedor": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
       "documento": "02.241.899/0001-60",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00021/2025",
+       "Termo Aditivo 00001/2026",
+       "Termo Aditivo 00002/2026"
+      ],
       "ultimo_termo": "2026-06-29",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -14582,8 +14832,9 @@
       "vigencia_inicio": "2025-10-14",
       "vigencia_fim": "2026-12-30",
       "valor_global_teto": 3073910.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 679448,
+      "ug_origem": "167285",
       "processo": "64004001345202590",
       "fim_lido": "2026-12-30",
       "controle_pncp": "00394452054700-2-000289/2025",
@@ -14604,6 +14855,11 @@
        3073910.0
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00043/2025",
+       "Termo Aditivo 00001/2026",
+       "Termo Aditivo 00002/2026"
+      ],
       "ultimo_termo": "2026-09-24",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -14654,9 +14910,6 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 6,
-      "faixa": "até 90 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 3073910.0,
        "data": "2026-09-29",
@@ -14669,7 +14922,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: termo aditivo 00002/2026 no DOU de 29/09/2026, p. 21"
-      }
+      },
+      "dias_para_vencer": 6,
+      "faixa": "até 90 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00103/2023",
@@ -14678,8 +14934,9 @@
       "vigencia_inicio": "2023-12-18",
       "vigencia_fim": "2026-12-30",
       "valor_global_teto": 994242.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 234812,
+      "ug_origem": "160285",
       "processo": "64004002751202316",
       "fim_lido": "2026-12-30",
       "controle_pncp": null,
@@ -14700,6 +14957,16 @@
       "fornecedor": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
       "documento": "40.357.735/0001-91",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00103/2023",
+       "Termo Aditivo 00001/2024",
+       "Termo Aditivo 00002/2024",
+       "Termo Aditivo 00003/2025",
+       "Termo Aditivo 00004/2025",
+       "Termo Aditivo 00005/2025",
+       "Termo Aditivo 00006/2026",
+       "Termo Aditivo 00007/2026"
+      ],
       "ultimo_termo": "2026-08-14",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -14761,8 +15028,9 @@
       "vigencia_inicio": "2026-02-17",
       "vigencia_fim": "2026-12-31",
       "valor_global_teto": 45870.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 908631,
+      "ug_origem": "160285",
       "processo": "64004000921202581",
       "fim_lido": "2026-12-31",
       "controle_pncp": "21744847000150-2-000021/2026",
@@ -14783,6 +15051,10 @@
        45870.0
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00011/2026",
+       "Termo Aditivo 00001/2026"
+      ],
       "ultimo_termo": "2026-09-30",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -14833,9 +15105,6 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 7,
-      "faixa": "até 90 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 45870.0,
        "data": "2026-10-01",
@@ -14848,7 +15117,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: termo aditivo 00001/2026 no DOU de 01/10/2026, p. 24"
-      }
+      },
+      "dias_para_vencer": 7,
+      "faixa": "até 90 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00026/2026",
@@ -14857,8 +15129,9 @@
       "vigencia_inicio": "2026-05-20",
       "vigencia_fim": "2026-12-31",
       "valor_global_teto": 640000.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 908650,
+      "ug_origem": "160285",
       "processo": "64004001347202589",
       "fim_lido": "2026-12-31",
       "controle_pncp": "00394452000103-2-003374/2026",
@@ -14879,6 +15152,9 @@
        640000.0
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00026/2026"
+      ],
       "ultimo_termo": "2026-05-20",
       "ultimo_ato": [
        "Contrato",
@@ -14940,8 +15216,9 @@
       "vigencia_inicio": "2025-09-02",
       "vigencia_fim": "2027-01-02",
       "valor_global_teto": 36051.3,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 667910,
+      "ug_origem": "160285",
       "processo": "64004003556202567",
       "fim_lido": "2027-01-02",
       "controle_pncp": "00394452000103-2-008006/2025",
@@ -14958,6 +15235,9 @@
       "fornecedor": "FUNDACAO GETULIO VARGAS",
       "documento": "33.641.663/0001-44",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00045/2025"
+      ],
       "ultimo_termo": "2025-09-02",
       "ultimo_ato": [
        "Contrato",
@@ -15019,8 +15299,9 @@
       "vigencia_inicio": "2026-01-08",
       "vigencia_fim": "2027-01-08",
       "valor_global_teto": 57304.92,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 787999,
+      "ug_origem": "160285",
       "processo": "64326000667202589",
       "fim_lido": "2027-01-08",
       "controle_pncp": "00394452000103-2-010730/2025",
@@ -15037,6 +15318,10 @@
       "fornecedor": "CAMALEAO ENGENHARIA LTDA",
       "documento": "41.569.982/0001-14",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00056/2025",
+       "Termo Aditivo 00001/2026"
+      ],
       "ultimo_termo": "2026-07-24",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -15098,8 +15383,9 @@
       "vigencia_inicio": "2026-01-08",
       "vigencia_fim": "2027-01-08",
       "valor_global_teto": 42091.18,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 801047,
+      "ug_origem": "160285",
       "processo": "64326000667202589",
       "fim_lido": "2027-01-08",
       "controle_pncp": "00394452000103-2-010887/2025",
@@ -15116,6 +15402,9 @@
       "fornecedor": "CAMALEAO ENGENHARIA LTDA",
       "documento": "41.569.982/0001-14",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00057/2025"
+      ],
       "ultimo_termo": "2026-01-08",
       "ultimo_ato": [
        "Contrato",
@@ -15177,8 +15466,9 @@
       "vigencia_inicio": "2025-11-19",
       "vigencia_fim": "2027-01-11",
       "valor_global_teto": 139888.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 766951,
+      "ug_origem": "167285",
       "processo": "64004000921202581",
       "fim_lido": "2027-01-11",
       "controle_pncp": "00394452054700-2-000396/2025",
@@ -15199,6 +15489,11 @@
        139888.0
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00046/2025",
+       "Termo Aditivo 00001/2026",
+       "Termo Aditivo 00002/2026"
+      ],
       "ultimo_termo": "2026-09-14",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -15249,9 +15544,6 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 18,
-      "faixa": "até 90 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 139888.0,
        "data": "2026-09-16",
@@ -15264,7 +15556,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: termo aditivo 00002/2026 no DOU de 16/09/2026, p. 20"
-      }
+      },
+      "dias_para_vencer": 18,
+      "faixa": "até 90 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00063/2025",
@@ -15273,8 +15568,9 @@
       "vigencia_inicio": "2026-01-13",
       "vigencia_fim": "2027-01-13",
       "valor_global_teto": 68537.7,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 840321,
+      "ug_origem": "167285",
       "processo": "64004002163202455",
       "fim_lido": "2027-01-13",
       "controle_pncp": "00394452054700-2-000468/2025",
@@ -15295,6 +15591,9 @@
        68537.7
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00063/2025"
+      ],
       "ultimo_termo": "2026-01-13",
       "ultimo_ato": [
        "Contrato",
@@ -15356,8 +15655,9 @@
       "vigencia_inicio": "2024-01-19",
       "vigencia_fim": "2027-01-20",
       "valor_global_teto": 121680.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 244618,
+      "ug_origem": "160285",
       "processo": "64616000727202255",
       "fim_lido": "2027-01-20",
       "controle_pncp": null,
@@ -15390,6 +15690,11 @@
        102000.0
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00014/2024",
+       "Termo Aditivo 00001/2025",
+       "Termo Aditivo 00002/2025"
+      ],
       "ultimo_termo": "2025-10-15",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -15450,8 +15755,9 @@
       "vigencia_inicio": "2026-01-23",
       "vigencia_fim": "2027-01-21",
       "valor_global_teto": 850000.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 792112,
+      "ug_origem": "160285",
       "processo": "64004005409202521",
       "fim_lido": "2027-01-21",
       "controle_pncp": "00394452000103-2-000088/2026",
@@ -15468,6 +15774,10 @@
       "fornecedor": "MARINE METALURGICA LTDA",
       "documento": "07.560.240/0001-90",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00013/2026",
+       "Termo Aditivo 00001/2026"
+      ],
       "ultimo_termo": "2026-11-06",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -15518,9 +15828,6 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 28,
-      "faixa": "até 90 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 850000.0,
        "data": "2026-11-11",
@@ -15533,7 +15840,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: termo aditivo 00001/2026 no DOU de 11/11/2026, p. 26"
-      }
+      },
+      "dias_para_vencer": 28,
+      "faixa": "até 90 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00060/2025",
@@ -15542,8 +15852,9 @@
       "vigencia_inicio": "2026-01-23",
       "vigencia_fim": "2027-01-23",
       "valor_global_teto": 121076.16,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 792178,
+      "ug_origem": "160285",
       "processo": "64326000667202589",
       "fim_lido": "2027-01-23",
       "controle_pncp": "00394452000103-2-010795/2025",
@@ -15560,6 +15871,10 @@
       "fornecedor": "CAMALEAO ENGENHARIA LTDA",
       "documento": "41.569.982/0001-14",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00060/2025",
+       "Termo Aditivo 00001/2026"
+      ],
       "ultimo_termo": "2026-07-07",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -15621,8 +15936,9 @@
       "vigencia_inicio": "2026-01-26",
       "vigencia_fim": "2027-01-26",
       "valor_global_teto": 66293.38,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 794902,
+      "ug_origem": "160285",
       "processo": "64326000667202589",
       "fim_lido": "2027-01-26",
       "controle_pncp": "00394452000103-2-010824/2025",
@@ -15643,6 +15959,10 @@
        62653.23
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00052/2025",
+       "Termo Aditivo 00001/2026"
+      ],
       "ultimo_termo": "2026-07-27",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -15704,8 +16024,9 @@
       "vigencia_inicio": "2026-01-28",
       "vigencia_fim": "2027-01-28",
       "valor_global_teto": 255391.59,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 801042,
+      "ug_origem": "160285",
       "processo": "64326000667202589",
       "fim_lido": "2027-01-28",
       "controle_pncp": "00394452000103-2-010886/2025",
@@ -15722,6 +16043,10 @@
       "fornecedor": "CAMALEAO ENGENHARIA LTDA",
       "documento": "41.569.982/0001-14",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00054/2025",
+       "Termo Aditivo 00001/2026"
+      ],
       "ultimo_termo": "2026-07-20",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -15783,8 +16108,9 @@
       "vigencia_inicio": "2025-12-11",
       "vigencia_fim": "2027-01-30",
       "valor_global_teto": 180720.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 754278,
+      "ug_origem": "160285",
       "processo": "64004000921202581",
       "fim_lido": "2027-01-30",
       "controle_pncp": "00394452000103-2-010174/2025",
@@ -15805,6 +16131,11 @@
        180720.0
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00048/2025",
+       "Termo Aditivo 00001/2026",
+       "Termo Aditivo 00002/2026"
+      ],
       "ultimo_termo": "2026-09-23",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -15858,9 +16189,6 @@
        "Fiscal só substituto, sem titular"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 37,
-      "faixa": "até 90 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 180720.0,
        "data": "2026-09-28",
@@ -15873,7 +16201,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: termo aditivo 00002/2026 no DOU de 28/09/2026, p. 20"
-      }
+      },
+      "dias_para_vencer": 37,
+      "faixa": "até 90 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00029/2026",
@@ -15882,8 +16213,9 @@
       "vigencia_inicio": "2026-07-09",
       "vigencia_fim": "2027-02-19",
       "valor_global_teto": 45870.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 950003,
+      "ug_origem": "160285",
       "processo": "64004000921202581",
       "fim_lido": "2027-02-19",
       "controle_pncp": "21744847000150-2-000038/2026",
@@ -15904,6 +16236,9 @@
        45870.0
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00029/2026"
+      ],
       "ultimo_termo": "2026-07-09",
       "ultimo_ato": [
        "Contrato",
@@ -15965,8 +16300,9 @@
       "vigencia_inicio": "2026-09-25",
       "vigencia_fim": "2027-02-22",
       "valor_global_teto": 2700.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 1023493,
+      "ug_origem": "160285",
       "processo": "64004003921202614",
       "fim_lido": "2027-02-22",
       "controle_pncp": "00394452000103-2-008260/2026",
@@ -15987,6 +16323,9 @@
        2700.0
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00032/2026"
+      ],
       "ultimo_termo": "2026-09-24",
       "ultimo_ato": [
        "Contrato",
@@ -16037,9 +16376,6 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 60,
-      "faixa": "até 90 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 2700.0,
        "data": "2026-10-01",
@@ -16052,7 +16388,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: contrato no DOU de 01/10/2026, p. 24"
-      }
+      },
+      "dias_para_vencer": 60,
+      "faixa": "até 90 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00033/2026",
@@ -16061,8 +16400,9 @@
       "vigencia_inicio": "2026-09-25",
       "vigencia_fim": "2027-02-22",
       "valor_global_teto": 7292.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 1023482,
+      "ug_origem": "160285",
       "processo": "64004003921202614",
       "fim_lido": "2027-02-22",
       "controle_pncp": "00394452000103-2-008116/2026",
@@ -16083,6 +16423,9 @@
        7292.0
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00033/2026"
+      ],
       "ultimo_termo": "2026-09-24",
       "ultimo_ato": [
        "Contrato",
@@ -16133,9 +16476,6 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 60,
-      "faixa": "até 90 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 7292.0,
        "data": "2026-10-01",
@@ -16148,7 +16488,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: contrato no DOU de 01/10/2026, p. 24"
-      }
+      },
+      "dias_para_vencer": 60,
+      "faixa": "até 90 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00042/2025",
@@ -16157,8 +16500,9 @@
       "vigencia_inicio": "2025-10-31",
       "vigencia_fim": "2027-02-23",
       "valor_global_teto": 1289080.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 702240,
+      "ug_origem": "167285",
       "processo": "64004001345202417",
       "fim_lido": "2027-02-23",
       "controle_pncp": "00394452054700-2-000319/2025",
@@ -16175,6 +16519,10 @@
       "fornecedor": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
       "documento": "02.241.899/0001-60",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00042/2025",
+       "Termo Aditivo 00001/2026"
+      ],
       "ultimo_termo": "2026-07-13",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -16225,9 +16573,6 @@
        "Sem gestor ativo"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 61,
-      "faixa": "até 90 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 1289080.0,
        "data": "2026-11-11",
@@ -16240,7 +16585,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: termo aditivo 00001/2026 no DOU de 11/11/2026, p. 26"
-      }
+      },
+      "dias_para_vencer": 61,
+      "faixa": "até 90 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00020/2026",
@@ -16249,8 +16597,9 @@
       "vigencia_inicio": "2026-02-27",
       "vigencia_fim": "2027-02-27",
       "valor_global_teto": 201514.9,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 828171,
+      "ug_origem": "160285",
       "processo": "64326000667202589",
       "fim_lido": "2027-02-27",
       "controle_pncp": "00394452000103-2-001428/2026",
@@ -16271,6 +16620,9 @@
        201514.9
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00020/2026"
+      ],
       "ultimo_termo": "2026-02-27",
       "ultimo_ato": [
        "Contrato",
@@ -16332,8 +16684,9 @@
       "vigencia_inicio": "2024-05-23",
       "vigencia_fim": "2027-02-28",
       "valor_global_teto": 679315.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 272937,
+      "ug_origem": "160285",
       "processo": "64004006009202371",
       "fim_lido": "2027-02-28",
       "controle_pncp": null,
@@ -16354,6 +16707,18 @@
        288280.0
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00045/2024",
+       "Termo Aditivo 00001/2024",
+       "Termo Aditivo 00005/2026",
+       "Termo Aditivo 00002/2025",
+       "Termo Aditivo 00003/2025",
+       "Termo Aditivo 00004/2025",
+       "Termo Aditivo 00006/2026",
+       "Termo Aditivo 00007/2026",
+       "Termo Aditivo 00008/2026",
+       "Termo Aditivo 00009/2026"
+      ],
       "ultimo_termo": "2026-12-23",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -16407,9 +16772,6 @@
        "Gestor só substituto, sem titular"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 66,
-      "faixa": "até 90 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 679315.0,
        "data": "2026-12-24",
@@ -16422,7 +16784,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: termo aditivo 00009/2026 no DOU de 24/12/2026, p. 30"
-      }
+      },
+      "dias_para_vencer": 66,
+      "faixa": "até 90 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00045/2023",
@@ -16431,12 +16796,14 @@
       "vigencia_inicio": "2023-11-06",
       "vigencia_fim": "2027-03-05",
       "valor_global_teto": 38159.28,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 225479,
+      "ug_origem": "160285",
       "processo": "65340008779202210",
       "fim_lido": "2027-03-05",
       "controle_pncp": null,
       "notas": [
+       "O Compras.gov.br ainda registra fim em 05/11/2025.",
        "As NE de 2026 vinculadas somam R$ 39.014,12, acima do valor global."
       ],
       "marcas": [],
@@ -16467,6 +16834,12 @@
        39014.12
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00045/2023",
+       "Termo Aditivo 00001/2024",
+       "Termo Aditivo 00002/2025",
+       "Termo Aditivo 00003/2026"
+      ],
       "ultimo_termo": "2026-03-04",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -16526,8 +16899,9 @@
       "vigencia_inicio": "2025-09-11",
       "vigencia_fim": "2027-03-15",
       "valor_global_teto": 1697594.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 707885,
+      "ug_origem": "160285",
       "processo": "64004002072202410",
       "fim_lido": "2027-03-15",
       "controle_pncp": "00394452000103-2-009126/2025",
@@ -16552,6 +16926,11 @@
        1697594.0
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00033/2025",
+       "Termo Aditivo 00001/2026",
+       "Termo Aditivo 00002/2026"
+      ],
       "ultimo_termo": "2026-10-14",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -16602,9 +16981,6 @@
        "Sem gestor ativo"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 81,
-      "faixa": "até 90 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 1697594.0,
        "data": "2026-11-04",
@@ -16617,7 +16993,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: termo aditivo 00002/2026 no DOU de 04/11/2026, p. 29"
-      }
+      },
+      "dias_para_vencer": 81,
+      "faixa": "até 90 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00022/2025",
@@ -16626,8 +17005,9 @@
       "vigencia_inicio": "2025-05-20",
       "vigencia_fim": "2027-03-31",
       "valor_global_teto": 1418760.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 545287,
+      "ug_origem": "160285",
       "processo": "64004001345202417",
       "fim_lido": "2027-03-31",
       "controle_pncp": "00394452000103-2-004598/2025",
@@ -16664,6 +17044,11 @@
        1289098.0
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00022/2025",
+       "Termo Aditivo 00001/2026",
+       "Termo Aditivo 00002/2026"
+      ],
       "ultimo_termo": "2026-10-04",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -16714,9 +17099,6 @@
        "Sem gestor ativo"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 97,
-      "faixa": "91 a 180 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 1418760.0,
        "data": "2026-11-13",
@@ -16729,7 +17111,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: termo aditivo 00002/2026 no DOU de 13/11/2026, p. 23"
-      }
+      },
+      "dias_para_vencer": 97,
+      "faixa": "91 a 180 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00024/2026",
@@ -16738,8 +17123,9 @@
       "vigencia_inicio": "2026-04-13",
       "vigencia_fim": "2027-04-13",
       "valor_global_teto": 28179.26,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 855234,
+      "ug_origem": "160285",
       "processo": "64450003519202418",
       "fim_lido": "2027-04-13",
       "controle_pncp": "00394452000103-2-002537/2026",
@@ -16764,6 +17150,9 @@
        28179.26
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00024/2026"
+      ],
       "ultimo_termo": "2026-04-13",
       "ultimo_ato": [
        "Contrato",
@@ -16825,8 +17214,9 @@
       "vigencia_inicio": "2026-03-30",
       "vigencia_fim": "2027-04-24",
       "valor_global_teto": 127094.4,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 855124,
+      "ug_origem": "160285",
       "processo": "64004002662202523",
       "fim_lido": "2027-04-24",
       "controle_pncp": "00394452000103-2-002523/2026",
@@ -16847,6 +17237,10 @@
        127094.4
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00018/2026",
+       "Termo Aditivo 00001/2026"
+      ],
       "ultimo_termo": "2026-08-06",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -16908,8 +17302,9 @@
       "vigencia_inicio": "2026-04-09",
       "vigencia_fim": "2027-05-05",
       "valor_global_teto": 51492.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 855194,
+      "ug_origem": "167285",
       "processo": "64004002072202410",
       "fim_lido": "2027-05-05",
       "controle_pncp": "00394452054700-2-000053/2026",
@@ -16934,6 +17329,10 @@
        51492.0
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00022/2026",
+       "Termo Aditivo 00001/2026"
+      ],
       "ultimo_termo": "2026-11-03",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -16984,9 +17383,6 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 132,
-      "faixa": "91 a 180 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 51492.0,
        "data": "2026-11-11",
@@ -16999,7 +17395,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: termo aditivo 00001/2026 no DOU de 11/11/2026, p. 26"
-      }
+      },
+      "dias_para_vencer": 132,
+      "faixa": "91 a 180 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00025/2026",
@@ -17008,8 +17407,9 @@
       "vigencia_inicio": "2026-05-07",
       "vigencia_fim": "2027-05-07",
       "valor_global_teto": 295050.75,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 904116,
+      "ug_origem": "160285",
       "processo": "64326000667202589",
       "fim_lido": "2027-05-07",
       "controle_pncp": "00394452000103-2-003354/2026",
@@ -17030,6 +17430,10 @@
        278849.59
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00025/2026",
+       "Termo Aditivo 00001/2026"
+      ],
       "ultimo_termo": "2026-07-13",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -17091,8 +17495,9 @@
       "vigencia_inicio": "2026-01-28",
       "vigencia_fim": "2027-05-10",
       "valor_global_teto": 244546.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 801937,
+      "ug_origem": "167285",
       "processo": "64004002072202410",
       "fim_lido": "2027-05-10",
       "controle_pncp": "00394452054700-2-000009/2026",
@@ -17113,6 +17518,11 @@
        244546.0
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00004/2026",
+       "Termo de Apostilamento 00001/2026",
+       "Termo Aditivo 00001/2026"
+      ],
       "ultimo_termo": "2026-12-23",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -17163,9 +17573,6 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 137,
-      "faixa": "91 a 180 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 244546.0,
        "data": "2026-12-24",
@@ -17178,7 +17585,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: termo aditivo 00001/2026 no DOU de 24/12/2026, p. 30"
-      }
+      },
+      "dias_para_vencer": 137,
+      "faixa": "91 a 180 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00035/2026",
@@ -17187,8 +17597,9 @@
       "vigencia_inicio": "2026-09-28",
       "vigencia_fim": "2027-05-11",
       "valor_global_teto": 844020.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 1020278,
+      "ug_origem": "160285",
       "processo": "64004004424202633",
       "fim_lido": "2027-05-11",
       "controle_pncp": "00394452000103-2-007849/2026",
@@ -17209,6 +17620,9 @@
        844020.0
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00035/2026"
+      ],
       "ultimo_termo": "2026-09-28",
       "ultimo_ato": [
        "Contrato",
@@ -17259,9 +17673,6 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 138,
-      "faixa": "91 a 180 dias",
-      "valor_provado": "NE parcial",
       "valor_dou": {
        "valor": 844020.0,
        "data": "2026-09-29",
@@ -17275,6 +17686,9 @@
        "conferir": false,
        "texto": "Publicado: contrato no DOU de 29/09/2026, p. 21"
       },
+      "dias_para_vencer": 138,
+      "faixa": "91 a 180 dias",
+      "valor_provado": "NE parcial",
       "conferido": [
        "Valor conferido em 24/12/2026: o cadastro traz R$ 844.020.000,00; contrato assinado no PNCP, cláusula 5.1 (18 x R$ 46.890,00), DOU de 29/09/2026, p. 21, e NE 2026NE000023."
       ],
@@ -17287,8 +17701,9 @@
       "vigencia_inicio": "2026-09-29",
       "vigencia_fim": "2027-05-12",
       "valor_global_teto": 534055.66,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 1032250,
+      "ug_origem": "160285",
       "processo": "64004004434202679",
       "fim_lido": "2027-05-12",
       "controle_pncp": "00394452000103-2-008542/2026",
@@ -17309,6 +17724,9 @@
        534055.66
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00034/2026"
+      ],
       "ultimo_termo": "2026-09-29",
       "ultimo_ato": [
        "Contrato",
@@ -17359,9 +17777,6 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 139,
-      "faixa": "91 a 180 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 534055.66,
        "data": "2026-11-04",
@@ -17374,7 +17789,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: contrato no DOU de 04/11/2026, p. 29"
-      }
+      },
+      "dias_para_vencer": 139,
+      "faixa": "91 a 180 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00019/2026",
@@ -17383,8 +17801,9 @@
       "vigencia_inicio": "2026-03-30",
       "vigencia_fim": "2027-05-24",
       "valor_global_teto": 13800.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 855146,
+      "ug_origem": "160285",
       "processo": "64004002662202523",
       "fim_lido": "2027-05-24",
       "controle_pncp": "00394452000103-2-002525/2026",
@@ -17401,6 +17820,10 @@
       "fornecedor": "CIPAFLEX COMERCIO E REPRESENTACOES LTDA",
       "documento": "31.540.818/0001-20",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00019/2026",
+       "Termo Aditivo 00001/2026"
+      ],
       "ultimo_termo": "2026-08-11",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -17462,8 +17885,9 @@
       "vigencia_inicio": "2023-06-22",
       "vigencia_fim": "2027-06-21",
       "valor_global_teto": 300005.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 200177,
+      "ug_origem": "160285",
       "processo": "64004000370202394",
       "fim_lido": "2027-06-21",
       "controle_pncp": null,
@@ -17488,6 +17912,12 @@
       "fornecedor": "IDEIAS TURISMO LTDA",
       "documento": "02.676.310/0001-56",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00051/2023",
+       "Termo Aditivo 00001/2024",
+       "Termo Aditivo 00002/2025",
+       "Termo Aditivo 00003/2026"
+      ],
       "ultimo_termo": "2026-06-19",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -17549,8 +17979,9 @@
       "vigencia_inicio": "2026-11-17",
       "vigencia_fim": "2027-06-30",
       "valor_global_teto": 161040.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 1072386,
+      "ug_origem": "160285",
       "processo": "64004004381202696",
       "fim_lido": "2027-06-30",
       "controle_pncp": "00394452000103-2-009687/2026",
@@ -17562,6 +17993,9 @@
       "fornecedor": "DEBRIN BRASIL LTDA",
       "documento": "00.658.540/0001-67",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00038/2026"
+      ],
       "ultimo_termo": "2026-11-17",
       "ultimo_ato": [
        "Contrato",
@@ -17612,9 +18046,6 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 188,
-      "faixa": "181 a 365 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 161040.0,
        "data": "2026-11-19",
@@ -17627,7 +18058,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: contrato no DOU de 19/11/2026, p. 21"
-      }
+      },
+      "dias_para_vencer": 188,
+      "faixa": "181 a 365 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00009/2026",
@@ -17636,8 +18070,9 @@
       "vigencia_inicio": "2026-02-20",
       "vigencia_fim": "2027-07-01",
       "valor_global_teto": 1995000.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 928279,
+      "ug_origem": "160285",
       "processo": "64004001343202509",
       "fim_lido": "2027-07-01",
       "controle_pncp": "00394452000103-2-004495/2026",
@@ -17658,6 +18093,10 @@
        1995000.0
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00009/2026",
+       "Termo Aditivo 00001/2026"
+      ],
       "ultimo_termo": "2026-09-09",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -17706,9 +18145,6 @@
        "Sem gestor ativo"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 189,
-      "faixa": "181 a 365 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 1995000.0,
        "data": "2026-09-16",
@@ -17721,7 +18157,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: termo aditivo 00001/2026 no DOU de 16/09/2026, p. 20"
-      }
+      },
+      "dias_para_vencer": 189,
+      "faixa": "181 a 365 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00028/2026",
@@ -17730,8 +18169,9 @@
       "vigencia_inicio": "2026-07-03",
       "vigencia_fim": "2027-07-03",
       "valor_global_teto": 4994.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 988007,
+      "ug_origem": "160285",
       "processo": "64498001601202534",
       "fim_lido": "2027-07-03",
       "controle_pncp": "00394452000103-2-006746/2026",
@@ -17752,6 +18192,9 @@
        4994.0
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00028/2026"
+      ],
       "ultimo_termo": "2026-07-03",
       "ultimo_ato": [
        "Contrato",
@@ -17802,9 +18245,6 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 191,
-      "faixa": "181 a 365 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 4994.0,
        "data": "2026-09-15",
@@ -17817,7 +18257,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: contrato no DOU de 15/09/2026, p. 21"
-      }
+      },
+      "dias_para_vencer": 191,
+      "faixa": "181 a 365 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00053/2023",
@@ -17826,8 +18269,9 @@
       "vigencia_inicio": "2023-07-06",
       "vigencia_fim": "2027-07-05",
       "valor_global_teto": 300005.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 201616,
+      "ug_origem": "160285",
       "processo": "64004000370202394",
       "fim_lido": "2027-07-05",
       "controle_pncp": null,
@@ -18028,6 +18472,12 @@
        41448.54
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00053/2023",
+       "Termo Aditivo 00001/2024",
+       "Termo Aditivo 00002/2025",
+       "Termo Aditivo 00003/2026"
+      ],
       "ultimo_termo": "2026-06-16",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -18089,8 +18539,9 @@
       "vigencia_inicio": "2026-07-13",
       "vigencia_fim": "2027-07-13",
       "valor_global_teto": 36898.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 985491,
+      "ug_origem": "160285",
       "processo": "64450003519202418",
       "fim_lido": "2027-07-13",
       "controle_pncp": "00394452000103-2-005982/2026",
@@ -18111,6 +18562,9 @@
        36898.0
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00027/2026"
+      ],
       "ultimo_termo": "2026-07-13",
       "ultimo_ato": [
        "Contrato",
@@ -18161,9 +18615,6 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 201,
-      "faixa": "181 a 365 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 36898.0,
        "data": "2026-09-25",
@@ -18176,7 +18627,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: contrato no DOU de 25/09/2026, p. 22"
-      }
+      },
+      "dias_para_vencer": 201,
+      "faixa": "181 a 365 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00031/2026",
@@ -18185,8 +18639,9 @@
       "vigencia_inicio": "2026-08-05",
       "vigencia_fim": "2027-08-05",
       "valor_global_teto": 2499.45,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 968833,
+      "ug_origem": "160285",
       "processo": "64004003456202611",
       "fim_lido": "2027-08-05",
       "controle_pncp": "00394452000103-2-005643/2026",
@@ -18207,6 +18662,9 @@
        2498.86
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00031/2026"
+      ],
       "ultimo_termo": "2026-08-05",
       "ultimo_ato": [
        "Contrato",
@@ -18268,13 +18726,19 @@
       "vigencia_inicio": "2026-12-09",
       "vigencia_fim": "2027-12-09",
       "valor_global_teto": 18900.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 1096765,
+      "ug_origem": "160285",
       "processo": "64004002350202609",
       "fim_lido": "2027-12-09",
       "controle_pncp": "00394452000103-2-010442/2026",
       "notas": [],
-      "marcas": [],
+      "marcas": [
+       [
+        "novo",
+        ""
+       ]
+      ],
       "empenhos": [
        {
         "ug": "167285",
@@ -18290,6 +18754,9 @@
        18900.0
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00044/2026"
+      ],
       "ultimo_termo": "2026-12-09",
       "ultimo_ato": [
        "Contrato",
@@ -18342,9 +18809,6 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 350,
-      "faixa": "181 a 365 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 18900.0,
        "data": "2026-12-14",
@@ -18357,7 +18821,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: contrato no DOU de 14/12/2026, p. 29"
-      }
+      },
+      "dias_para_vencer": 350,
+      "faixa": "181 a 365 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00043/2026",
@@ -18366,13 +18833,19 @@
       "vigencia_inicio": "2026-12-10",
       "vigencia_fim": "2027-12-10",
       "valor_global_teto": 19984.87,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 1096787,
+      "ug_origem": "160285",
       "processo": "64004004370202614",
       "fim_lido": "2027-12-10",
       "controle_pncp": "00394452000103-2-010443/2026",
       "notas": [],
-      "marcas": [],
+      "marcas": [
+       [
+        "novo",
+        ""
+       ]
+      ],
       "empenhos": [
        {
         "ug": "160285",
@@ -18388,6 +18861,9 @@
        19984.87
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00043/2026"
+      ],
       "ultimo_termo": "2026-12-10",
       "ultimo_ato": [
        "Contrato",
@@ -18440,9 +18916,6 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 351,
-      "faixa": "181 a 365 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 19984.87,
        "data": "2026-12-14",
@@ -18455,7 +18928,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: contrato no DOU de 14/12/2026, p. 29"
-      }
+      },
+      "dias_para_vencer": 351,
+      "faixa": "181 a 365 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00046/2026",
@@ -18464,13 +18940,19 @@
       "vigencia_inicio": "2026-12-19",
       "vigencia_fim": "2027-12-19",
       "valor_global_teto": 298.71,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 1108415,
+      "ug_origem": "160285",
       "processo": "64004003968202688",
       "fim_lido": "2027-12-19",
       "controle_pncp": "00394452000103-2-010853/2026",
       "notas": [],
-      "marcas": [],
+      "marcas": [
+       [
+        "novo",
+        ""
+       ]
+      ],
       "empenhos": [
        {
         "ug": "160285",
@@ -18486,6 +18968,9 @@
        764.09
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00046/2026"
+      ],
       "ultimo_termo": "2026-12-18",
       "ultimo_ato": [
        "Contrato",
@@ -18538,9 +19023,6 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 360,
-      "faixa": "181 a 365 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 298.71,
        "data": "2026-12-23",
@@ -18554,6 +19036,9 @@
        "conferir": false,
        "texto": "Publicado: contrato no DOU de 23/12/2026, p. 23"
       },
+      "dias_para_vencer": 360,
+      "faixa": "181 a 365 dias",
+      "valor_provado": "DOU",
       "conferido": [
        "Valor conferido em 24/12/2026: é o valor do contrato assinado no PNCP, cláusula 5.1 (3 x R$ 99,57), e do DOU de 23/12/2026, p. 23, mas o edital mostra que é o preço de um mês. Em 12 meses seriam R$ 3.584,52 (estimativa).",
        "As NE de 2026 vinculadas somam R$ 764,09, acima do valor conferido."
@@ -18568,8 +19053,9 @@
       "vigencia_inicio": "2023-12-22",
       "vigencia_fim": "2027-12-23",
       "valor_global_teto": 12000.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 242157,
+      "ug_origem": "160285",
       "processo": "64004004612202319",
       "fim_lido": "2027-12-23",
       "controle_pncp": null,
@@ -18602,6 +19088,12 @@
        12000.0
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00121/2023",
+       "Termo Aditivo 00001/2024",
+       "Termo Aditivo 00002/2025",
+       "Termo Aditivo 00003/2026"
+      ],
       "ultimo_termo": "2026-12-03",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -18658,9 +19150,6 @@
        "Sem gestor ativo"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 364,
-      "faixa": "181 a 365 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 12000.0,
        "data": "2026-12-16",
@@ -18673,7 +19162,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: termo aditivo 00003/2026 no DOU de 16/12/2026, p. 26"
-      }
+      },
+      "dias_para_vencer": 364,
+      "faixa": "181 a 365 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00030/2026",
@@ -18682,8 +19174,9 @@
       "vigencia_inicio": "2026-07-28",
       "vigencia_fim": "2029-07-28",
       "valor_global_teto": 64167.83,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 962449,
+      "ug_origem": "160285",
       "processo": "64004002933202621",
       "fim_lido": "2029-07-28",
       "controle_pncp": "00394452000103-2-005474/2026",
@@ -18704,6 +19197,9 @@
        64167.83
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00030/2026"
+      ],
       "ultimo_termo": "2026-07-28",
       "ultimo_ato": [
        "Contrato",
@@ -18763,8 +19259,9 @@
       "vigencia_inicio": "2024-09-02",
       "vigencia_fim": "2029-09-02",
       "valor_global_teto": 17975.75,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 330135,
+      "ug_origem": "160285",
       "processo": "53117025274202446",
       "fim_lido": "2029-09-02",
       "controle_pncp": "00394452000103-2-006287/2024",
@@ -18789,6 +19286,9 @@
        2579.22
       ],
       "indicios_valor": [],
+      "termos": [
+       "Outros 51299/2024"
+      ],
       "ultimo_termo": "2024-08-21",
       "ultimo_ato": [
        "Outros",
@@ -18846,8 +19346,9 @@
       "vigencia_inicio": "2026-01-01",
       "vigencia_fim": "2030-01-01",
       "valor_global_teto": 778747.2,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 794254,
+      "ug_origem": "160285",
       "processo": "64004001607202516",
       "fim_lido": "2030-01-01",
       "controle_pncp": "00394452000103-2-010812/2025",
@@ -18880,6 +19381,10 @@
        177279.28
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00039/2025",
+       "Termo de Apostilamento 00001/2026"
+      ],
       "ultimo_termo": "2026-10-28",
       "ultimo_ato": [
        "Termo de Apostilamento",
@@ -18930,9 +19435,6 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 1104,
-      "faixa": "mais de 365 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 110111.44,
        "data": "2026-11-04",
@@ -18946,6 +19448,9 @@
        "conferir": false,
        "texto": "Publicado: apostila 00001/2026 no DOU de 04/11/2026, p. 29"
       },
+      "dias_para_vencer": 1104,
+      "faixa": "mais de 365 dias",
+      "valor_provado": "DOU",
       "conferido": [
        "Valor conferido em 24/12/2026: o cadastro traz R$ 110.111,44; contrato assinado no PNCP, cláusula 5.1, sem o reajuste de 4,14285% de 2026; o máximo, pela flexibilidade de consumo, é R$ 1.557.494,40. Pela cláusula 2.1, os 60 meses contam de 01/01/2026 e vão até o fim de 2030; o cadastro diz 01/01/2030."
       ],
@@ -18959,8 +19464,9 @@
       "vigencia_inicio": "2025-10-01",
       "vigencia_fim": "2030-10-01",
       "valor_global_teto": 1118.61,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 671686,
+      "ug_origem": "160285",
       "processo": "64004001538202541",
       "fim_lido": "2030-10-01",
       "controle_pncp": "00394452000103-2-008053/2025",
@@ -18989,6 +19495,9 @@
        3948.32
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00036/2025"
+      ],
       "ultimo_termo": "2025-10-01",
       "ultimo_ato": [
        "Contrato",
@@ -19055,8 +19564,9 @@
       "vigencia_inicio": "2025-11-06",
       "vigencia_fim": "2030-11-06",
       "valor_global_teto": 62999.99,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 801087,
+      "ug_origem": "167285",
       "processo": "64004000383202525",
       "fim_lido": "2030-11-06",
       "controle_pncp": "00394452054700-2-000441/2025",
@@ -19125,6 +19635,9 @@
        15567.97
       ],
       "indicios_valor": [],
+      "termos": [
+       "Outros 00037/2025"
+      ],
       "ultimo_termo": "2025-11-06",
       "ultimo_ato": [
        "Outros",
@@ -19186,12 +19699,15 @@
       "vigencia_inicio": "2026-08-31",
       "vigencia_fim": null,
       "valor_global_teto": 1.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 992229,
+      "ug_origem": "160285",
       "processo": "64004001516202581",
       "fim_lido": null,
       "controle_pncp": "21744847000150-2-001692/2025",
-      "notas": [],
+      "notas": [
+       "Não localizado no Compras.gov.br."
+      ],
       "marcas": [],
       "empenhos": [
        {
@@ -19216,6 +19732,9 @@
        106470.0
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00040/2025"
+      ],
       "ultimo_termo": "2026-07-02",
       "ultimo_ato": [
        "Contrato",
@@ -19250,9 +19769,6 @@
        "Sem gestor ativo"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": null,
-      "faixa": "prazo indeterminado",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 1.0,
        "data": "2026-09-01",
@@ -19263,6 +19779,9 @@
        "texto": "Publicado: contrato no DOU de 01/09/2026, p. 25, sem fim de vigência no extrato",
        "conferir": false
       },
+      "dias_para_vencer": null,
+      "faixa": "prazo indeterminado",
+      "valor_provado": "DOU",
       "conferido": [
        "Em vigor, conferido em 24/12/2026: contrato assinado no PNCP, cláusula 3.1, vigência desde 01/11/2021 por prazo indeterminado (Lei 14.133, art. 109)."
       ],
@@ -19276,12 +19795,15 @@
       "vigencia_inicio": "2026-03-27",
       "vigencia_fim": null,
       "valor_global_teto": 250263.6,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 1108223,
+      "ug_origem": "160285",
       "processo": "64004005043202418",
       "fim_lido": null,
       "controle_pncp": "00394452000103-2-010869/2026",
-      "notas": [],
+      "notas": [
+       "Não localizado no Compras.gov.br."
+      ],
       "marcas": [],
       "empenhos": [
        {
@@ -19298,6 +19820,9 @@
        46364.67
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 21657/2026"
+      ],
       "ultimo_termo": "2026-03-26",
       "ultimo_ato": [
        "Contrato",
@@ -19334,9 +19859,6 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": null,
-      "faixa": "prazo indeterminado",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 46364.67,
        "data": "2026-12-23",
@@ -19347,6 +19869,9 @@
        "texto": "Publicado: contrato no DOU de 23/12/2026, p. 23, sem fim de vigência no extrato",
        "conferir": false
       },
+      "dias_para_vencer": null,
+      "faixa": "prazo indeterminado",
+      "valor_provado": "DOU",
       "conferido": [
        "Valor conferido em 24/12/2026: o cadastro traz R$ 46.364,67; uso da rede (12 x R$ 20.855,30) no contrato assinado, publicado no PNCP. É o mesmo gasto do 01954/2025, da mesma instalação, que por isso não é somado.",
        "Em vigor, conferido em 24/12/2026: contrato assinado no PNCP, prazo indeterminado, com renovação automática limitada a 5 anos (cláusula 5.1.3). Vale desde a passagem ao mercado livre de energia (cláusula 5.1.2), que a queda da conta da Light, as notas do 00039/2025 e a declaração de ICMS desse mercado situam em janeiro de 2026. A carta da Light com a data não foi localizada."
@@ -19364,8 +19889,9 @@
       "vigencia_inicio": "2021-12-13",
       "vigencia_fim": "2025-12-13",
       "valor_global_teto": 343134.83,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 129994,
+      "ug_origem": "160285",
       "processo": "64004006644202197",
       "fim_lido": "2025-12-13",
       "controle_pncp": null,
@@ -19426,6 +19952,12 @@
        493242.09
       ],
       "indicios_valor": [],
+      "termos": [
+       "Termo de Adesão 00140/2021",
+       "Termo Aditivo 00001/2022",
+       "Termo Aditivo 00001/2024",
+       "Termo Aditivo 00003/2025"
+      ],
       "ultimo_termo": "2024-12-13",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -19493,8 +20025,9 @@
       "vigencia_inicio": "2021-10-20",
       "vigencia_fim": "2026-10-20",
       "valor_global_teto": 9187.8,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 133470,
+      "ug_origem": "201057",
       "processo": "64004005876202128",
       "fim_lido": "2026-10-20",
       "controle_pncp": null,
@@ -19527,6 +20060,10 @@
        2586.39
       ],
       "indicios_valor": [],
+      "termos": [
+       "Carta Contrato 00114/2021",
+       "Termo Aditivo 00001/2024"
+      ],
       "ultimo_termo": "2024-04-18",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -19591,8 +20128,9 @@
       "vigencia_inicio": "2025-07-08",
       "vigencia_fim": "2026-10-31",
       "valor_global_teto": 176962.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 609265,
+      "ug_origem": "160285",
       "processo": "64004002072202410",
       "fim_lido": "2026-10-31",
       "controle_pncp": "21744847000150-2-000086/2025",
@@ -19613,6 +20151,10 @@
       "fornecedor": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
       "documento": "02.241.899/0001-60",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00034/2025",
+       "Termo Aditivo 00001/2026"
+      ],
       "ultimo_termo": "2026-03-12",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -19677,8 +20219,9 @@
       "vigencia_inicio": "2025-12-10",
       "vigencia_fim": "2026-12-10",
       "valor_global_teto": 375467.4,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 754189,
+      "ug_origem": "167285",
       "processo": "64004002163202455",
       "fim_lido": "2026-12-10",
       "controle_pncp": "00394452054700-2-000385/2025",
@@ -19703,6 +20246,9 @@
        375467.4
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00044/2025"
+      ],
       "ultimo_termo": "2025-12-10",
       "ultimo_ato": [
        "Contrato",
@@ -19768,8 +20314,9 @@
       "vigencia_inicio": "2026-03-03",
       "vigencia_fim": "2026-12-22",
       "valor_global_teto": 2156940.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 831216,
+      "ug_origem": "167285",
       "processo": "64004001347202589",
       "fim_lido": "2026-12-22",
       "controle_pncp": "00394452054700-2-000027/2026",
@@ -19786,6 +20333,10 @@
       "fornecedor": "ENGEFISI CONSTRUCAO, MANUTENCAO, PROJETO E REFORMA LTDA",
       "documento": "21.893.408/0001-00",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00010/2026",
+       "Termo Aditivo 00001/2026"
+      ],
       "ultimo_termo": "2026-06-26",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -19848,12 +20399,15 @@
       "vigencia_inicio": "2025-02-13",
       "vigencia_fim": "2027-02-13",
       "valor_global_teto": 250263.6,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 507760,
+      "ug_origem": "160285",
       "processo": "64004005443202418",
       "fim_lido": "2027-02-13",
       "controle_pncp": "00394452000103-2-003399/2025",
-      "notas": [],
+      "notas": [
+       "O Compras.gov.br ainda registra fim em 13/02/2026."
+      ],
       "marcas": [],
       "empenhos": [
        {
@@ -19902,6 +20456,9 @@
        290175.63
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 01954/2025"
+      ],
       "ultimo_termo": "2025-02-13",
       "ultimo_ato": [
        "Contrato",
@@ -19971,8 +20528,9 @@
       "vigencia_inicio": "2017-07-03",
       "vigencia_fim": "2099-12-31",
       "valor_global_teto": 60041.16,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 74186,
+      "ug_origem": "160285",
       "processo": "64004000202201751",
       "fim_lido": "2099-12-31",
       "controle_pncp": null,
@@ -20137,6 +20695,9 @@
       "fornecedor": "COMPANHIA DISTRIBUIDORA DE GAS DO RIO DE JANEIRO - CEG",
       "documento": "33.938.119/0002-40",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00015/2017"
+      ],
       "ultimo_termo": "2017-07-03",
       "ultimo_ato": [
        "Contrato",
@@ -20258,8 +20819,9 @@
       "vigencia_inicio": "2021-12-31",
       "vigencia_fim": "2026-12-30",
       "valor_global_teto": 600000.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 159818,
+      "ug_origem": "160529",
       "processo": "64005007014202049",
       "fim_lido": "2026-12-30",
       "controle_pncp": null,
@@ -20271,6 +20833,9 @@
       "fornecedor": "RALPH CARE ATENDIMENTO DOMICILIAR LTDA",
       "documento": "27.829.335/0001-73",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00012/2022"
+      ],
       "ultimo_termo": "2021-12-30",
       "ultimo_ato": [
        "Contrato",
@@ -20330,8 +20895,9 @@
       "vigencia_inicio": "2021-12-31",
       "vigencia_fim": "2026-12-30",
       "valor_global_teto": 200000.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 147910,
+      "ug_origem": "160529",
       "processo": "64005008373202013",
       "fim_lido": "2026-12-30",
       "controle_pncp": null,
@@ -20343,6 +20909,9 @@
       "fornecedor": "MATHIAS E SALINA CLINICA DE SERVICOS MEDICOS S/S",
       "documento": "13.272.309/0001-82",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00015/2022"
+      ],
       "ultimo_termo": "2021-03-01",
       "ultimo_ato": [
        "Contrato",
@@ -20403,8 +20972,9 @@
       "vigencia_inicio": "2025-12-31",
       "vigencia_fim": "2026-12-31",
       "valor_global_teto": 11844.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 811765,
+      "ug_origem": "167529",
       "processo": "64005006590202583",
       "fim_lido": "2026-12-31",
       "controle_pncp": "00394452054700-2-000452/2025",
@@ -20425,6 +20995,9 @@
        11844.0
       ],
       "indicios_valor": [],
+      "termos": [
+       "Outros 00044/2025"
+      ],
       "ultimo_termo": "2025-12-31",
       "ultimo_ato": [
        "Outros",
@@ -20486,8 +21059,9 @@
       "vigencia_inicio": "2025-12-31",
       "vigencia_fim": "2026-12-31",
       "valor_global_teto": 14172.1,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 814295,
+      "ug_origem": "160529",
       "processo": "64005011817202421",
       "fim_lido": "2026-12-31",
       "controle_pncp": "00394452000103-2-011052/2025",
@@ -20499,6 +21073,9 @@
       "fornecedor": "THADIG INDUSTRIA MECANICA LTDA",
       "documento": "00.593.602/0001-08",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00054/2025"
+      ],
       "ultimo_termo": "2025-12-31",
       "ultimo_ato": [
        "Contrato",
@@ -20560,8 +21137,9 @@
       "vigencia_inicio": "2025-12-31",
       "vigencia_fim": "2026-12-31",
       "valor_global_teto": 18576.58,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 820795,
+      "ug_origem": "160529",
       "processo": "64005011817202421",
       "fim_lido": "2026-12-31",
       "controle_pncp": "00394452000103-2-011078/2025",
@@ -20573,6 +21151,9 @@
       "fornecedor": "THADIG INDUSTRIA MECANICA LTDA",
       "documento": "00.593.602/0001-08",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00055/2025"
+      ],
       "ultimo_termo": "2025-12-31",
       "ultimo_ato": [
        "Contrato",
@@ -20634,8 +21215,9 @@
       "vigencia_inicio": "2026-03-04",
       "vigencia_fim": "2026-12-31",
       "valor_global_teto": 181869.2,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 853749,
+      "ug_origem": "160529",
       "processo": "64005002908202638",
       "fim_lido": "2026-12-31",
       "controle_pncp": "00394452000103-2-002426/2026",
@@ -20656,6 +21238,9 @@
        14814.4
       ],
       "indicios_valor": [],
+      "termos": [
+       "Empenho 2026NE000149"
+      ],
       "ultimo_termo": "2026-03-03",
       "ultimo_ato": [
        "Empenho",
@@ -20717,8 +21302,9 @@
       "vigencia_inicio": "2022-01-05",
       "vigencia_fim": "2027-01-04",
       "valor_global_teto": 328191.56,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 136489,
+      "ug_origem": "160529",
       "processo": "64005000642202184",
       "fim_lido": "2027-01-04",
       "controle_pncp": null,
@@ -20835,6 +21421,10 @@
        620404.46
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00002/2022",
+       "Termo Aditivo 00001/2023"
+      ],
       "ultimo_termo": "2023-01-04",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -20896,8 +21486,9 @@
       "vigencia_inicio": "2026-01-06",
       "vigencia_fim": "2027-01-06",
       "valor_global_teto": 17500.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 814092,
+      "ug_origem": "160529",
       "processo": "64005009879202473",
       "fim_lido": "2027-01-06",
       "controle_pncp": "00394452000103-2-011047/2025",
@@ -20909,6 +21500,9 @@
       "fornecedor": "PROATIVA COMERCIO DE PECAS E ACESSORIOS AUTOMOTORES LTDA",
       "documento": "13.365.229/0001-71",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00049/2025"
+      ],
       "ultimo_termo": "2026-01-06",
       "ultimo_ato": [
        "Contrato",
@@ -20970,8 +21564,9 @@
       "vigencia_inicio": "2026-01-06",
       "vigencia_fim": "2027-01-06",
       "valor_global_teto": 173440.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 820864,
+      "ug_origem": "160529",
       "processo": "64005011817202421",
       "fim_lido": "2027-01-06",
       "controle_pncp": "00394452000103-2-011080/2025",
@@ -20983,6 +21578,9 @@
       "fornecedor": "R. C. COMERCIO DE PRODUTOS METALURGICOS FERROVIARIOS LTDA",
       "documento": "31.189.504/0001-25",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00056/2025"
+      ],
       "ultimo_termo": "2026-01-06",
       "ultimo_ato": [
        "Contrato",
@@ -21044,8 +21642,9 @@
       "vigencia_inicio": "2026-01-06",
       "vigencia_fim": "2027-01-06",
       "valor_global_teto": 107211.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 822329,
+      "ug_origem": "160529",
       "processo": "64005011817202421",
       "fim_lido": "2027-01-06",
       "controle_pncp": "00394452000103-2-011084/2025",
@@ -21057,6 +21656,9 @@
       "fornecedor": "TORCMETAL COMERCIO E SERVICOS DE MAQUINAS EQUIPAMENTOS LTDA",
       "documento": "07.453.141/0001-09",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00057/2025"
+      ],
       "ultimo_termo": "2026-01-06",
       "ultimo_ato": [
        "Contrato",
@@ -21118,8 +21720,9 @@
       "vigencia_inicio": "2026-01-19",
       "vigencia_fim": "2027-01-19",
       "valor_global_teto": 6630.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 811756,
+      "ug_origem": "167529",
       "processo": "64005006842202574",
       "fim_lido": "2027-01-19",
       "controle_pncp": "00394452054700-2-000451/2025",
@@ -21136,6 +21739,9 @@
       "fornecedor": "SIMPRO PUBLICACOES E TELEPROCESSAMENTO LTDA",
       "documento": "52.704.921/0001-39",
       "indicios_valor": [],
+      "termos": [
+       "Outros 00043/2025"
+      ],
       "ultimo_termo": "2026-01-19",
       "ultimo_ato": [
        "Outros",
@@ -21197,8 +21803,9 @@
       "vigencia_inicio": "2026-01-27",
       "vigencia_fim": "2027-01-27",
       "valor_global_teto": 41958.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 811821,
+      "ug_origem": "160529",
       "processo": "64005007507202593",
       "fim_lido": "2027-01-27",
       "controle_pncp": "00394452000103-2-011021/2025",
@@ -21219,6 +21826,9 @@
        1670.0
       ],
       "indicios_valor": [],
+      "termos": [
+       "Outros 00047/2025"
+      ],
       "ultimo_termo": "2026-01-27",
       "ultimo_ato": [
        "Outros",
@@ -21280,8 +21890,9 @@
       "vigencia_inicio": "2026-02-02",
       "vigencia_fim": "2027-02-02",
       "valor_global_teto": 45390.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 822672,
+      "ug_origem": "160529",
       "processo": "64005011817202421",
       "fim_lido": "2027-02-02",
       "controle_pncp": "00394452000103-2-011085/2025",
@@ -21293,6 +21904,9 @@
       "fornecedor": "ERM COMERCIO E DISTRIBUICAO LTDA",
       "documento": "29.791.171/0001-68",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00058/2025"
+      ],
       "ultimo_termo": "2026-02-02",
       "ultimo_ato": [
        "Contrato",
@@ -21354,12 +21968,14 @@
       "vigencia_inicio": "2021-02-04",
       "vigencia_fim": "2027-02-03",
       "valor_global_teto": 480000.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 102500,
+      "ug_origem": "160529",
       "processo": "64005008270202053",
       "fim_lido": "2027-02-03",
       "controle_pncp": null,
       "notas": [
+       "O Compras.gov.br ainda registra fim em 03/02/2026.",
        "As NE de 2026 vinculadas somam R$ 556.650,00, acima do valor global."
       ],
       "marcas": [],
@@ -21542,6 +22158,10 @@
        556650.0
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00003/2021",
+       "Termo Aditivo 00001/2026"
+      ],
       "ultimo_termo": "2026-01-29",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -21603,8 +22223,9 @@
       "vigencia_inicio": "2026-02-05",
       "vigencia_fim": "2027-02-05",
       "valor_global_teto": 2760.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 814175,
+      "ug_origem": "160529",
       "processo": "64005006600202581",
       "fim_lido": "2027-02-05",
       "controle_pncp": "00394452000103-2-011050/2025",
@@ -21616,6 +22237,9 @@
       "fornecedor": "BIOSFERA CONTROLE E IMUNIZACAO LTDA",
       "documento": "02.415.173/0001-04",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00051/2025"
+      ],
       "ultimo_termo": "2026-02-05",
       "ultimo_ato": [
        "Contrato",
@@ -21677,8 +22301,9 @@
       "vigencia_inicio": "2026-03-05",
       "vigencia_fim": "2027-03-05",
       "valor_global_teto": 82860.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 850687,
+      "ug_origem": "160529",
       "processo": "64005001282202642",
       "fim_lido": "2027-03-05",
       "controle_pncp": "00394452000103-2-002264/2026",
@@ -21699,6 +22324,9 @@
        7968.0
       ],
       "indicios_valor": [],
+      "termos": [
+       "Outros 00006/2026"
+      ],
       "ultimo_termo": "2026-03-05",
       "ultimo_ato": [
        "Outros",
@@ -21758,8 +22386,9 @@
       "vigencia_inicio": "2026-03-10",
       "vigencia_fim": "2027-03-10",
       "valor_global_teto": 131564.93,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 854686,
+      "ug_origem": "160529",
       "processo": "64005007951202517",
       "fim_lido": "2027-03-10",
       "controle_pncp": "00394452000103-2-002488/2026",
@@ -21808,6 +22437,9 @@
        255606.97
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00008/2026"
+      ],
       "ultimo_termo": "2026-03-09",
       "ultimo_ato": [
        "Contrato",
@@ -21875,8 +22507,9 @@
       "vigencia_inicio": "2026-03-12",
       "vigencia_fim": "2027-03-12",
       "valor_global_teto": 706771.06,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 850493,
+      "ug_origem": "160529",
       "processo": "64005008037202585",
       "fim_lido": "2027-03-12",
       "controle_pncp": "00394452000103-2-002260/2026",
@@ -21890,6 +22523,12 @@
       "indicios_valor": [
        "no histórico, o valor global caiu de R$ 45.767,36 para R$ 15.835,49 no último termo",
        "um aditivo declara acréscimo de R$ 65.529,94, maior que o valor global"
+      ],
+      "termos": [
+       "Outros 00003/2026",
+       "Termo Aditivo 00007/2026",
+       "Termo Aditivo 00008/2026",
+       "Termo Aditivo 00010/2026"
       ],
       "ultimo_termo": "2026-11-05",
       "ultimo_ato": [
@@ -21956,8 +22595,9 @@
       "vigencia_inicio": "2026-04-01",
       "vigencia_fim": "2027-04-01",
       "valor_global_teto": 18458.64,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 855149,
+      "ug_origem": "160529",
       "processo": "64005011247202551",
       "fim_lido": "2027-04-01",
       "controle_pncp": "00394452000103-2-002526/2026",
@@ -21969,6 +22609,9 @@
       "fornecedor": "CAMALEAO ENGENHARIA LTDA",
       "documento": "41.569.982/0001-14",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00010/2026"
+      ],
       "ultimo_termo": "2026-03-16",
       "ultimo_ato": [
        "Contrato",
@@ -22030,8 +22673,9 @@
       "vigencia_inicio": "2026-04-01",
       "vigencia_fim": "2027-04-01",
       "valor_global_teto": 149994.46,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 855349,
+      "ug_origem": "160529",
       "processo": "64005011080202528",
       "fim_lido": "2027-04-01",
       "controle_pncp": "00394452000103-2-002543/2026",
@@ -22043,6 +22687,9 @@
       "fornecedor": "CAMALEAO ENGENHARIA LTDA",
       "documento": "41.569.982/0001-14",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00011/2026"
+      ],
       "ultimo_termo": "2026-03-16",
       "ultimo_ato": [
        "Contrato",
@@ -22104,8 +22751,9 @@
       "vigencia_inicio": "2026-04-01",
       "vigencia_fim": "2027-04-01",
       "valor_global_teto": 149988.82,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 854986,
+      "ug_origem": "160529",
       "processo": "64005011081202572",
       "fim_lido": "2027-04-01",
       "controle_pncp": "00394452000103-2-011202/2025",
@@ -22117,6 +22765,9 @@
       "fornecedor": "CAMALEAO ENGENHARIA LTDA",
       "documento": "41.569.982/0001-14",
       "indicios_valor": [],
+      "termos": [
+       "Empenho 2025NE000650"
+      ],
       "ultimo_termo": "2026-03-16",
       "ultimo_ato": [
        "Empenho",
@@ -22178,8 +22829,9 @@
       "vigencia_inicio": "2025-04-08",
       "vigencia_fim": "2027-04-08",
       "valor_global_teto": 122904.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 727734,
+      "ug_origem": "160529",
       "processo": "65475005267202438",
       "fim_lido": "2027-04-08",
       "controle_pncp": "00394452000103-2-009524/2025",
@@ -22196,6 +22848,11 @@
       "fornecedor": "NXT SAUDE LTDA",
       "documento": "51.242.235/0001-20",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00008/2025",
+       "Termo Aditivo 00003/2026",
+       "Termo Aditivo 00005/2026"
+      ],
       "ultimo_termo": "2026-06-08",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -22257,8 +22914,9 @@
       "vigencia_inicio": "2026-04-17",
       "vigencia_fim": "2027-04-17",
       "valor_global_teto": 131904.09,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 868093,
+      "ug_origem": "160529",
       "processo": "64005011082202517",
       "fim_lido": "2027-04-17",
       "controle_pncp": "00394452000103-2-002847/2026",
@@ -22271,6 +22929,10 @@
       "documento": "41.569.982/0001-14",
       "indicios_valor": [
        "um aditivo declara acréscimo de R$ 1.904,29, maior que o valor global"
+      ],
+      "termos": [
+       "Contrato 00012/2026",
+       "Termo Aditivo 00006/2026"
       ],
       "ultimo_termo": "2026-06-15",
       "ultimo_ato": [
@@ -22337,8 +22999,9 @@
       "vigencia_inicio": "2026-04-20",
       "vigencia_fim": "2027-04-20",
       "valor_global_teto": 29456.77,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 868780,
+      "ug_origem": "160529",
       "processo": "64005002688202642",
       "fim_lido": "2027-04-20",
       "controle_pncp": "00394452000103-2-002852/2026",
@@ -22351,6 +23014,9 @@
       "documento": "41.569.982/0001-14",
       "indicios_valor": [
        "o item tem preço unitário de R$ 7,96, e em 7 outros contratos do mesmo fornecedor na mesma licitação ele é de R$ 0,796"
+      ],
+      "termos": [
+       "Contrato 00013/2026"
       ],
       "ultimo_termo": "2026-04-20",
       "ultimo_ato": [
@@ -22417,8 +23083,9 @@
       "vigencia_inicio": "2023-10-25",
       "vigencia_fim": "2027-04-25",
       "valor_global_teto": 304164.01,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 277330,
+      "ug_origem": "160529",
       "processo": "64005006269202337",
       "fim_lido": "2027-04-25",
       "controle_pncp": null,
@@ -22483,6 +23150,10 @@
        2250.0
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00004/2023",
+       "Termo Aditivo 00004/2026"
+      ],
       "ultimo_termo": "2026-04-24",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -22545,8 +23216,9 @@
       "vigencia_inicio": "2026-05-06",
       "vigencia_fim": "2027-05-06",
       "valor_global_teto": 10200.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 909909,
+      "ug_origem": "160529",
       "processo": "64005001164202535",
       "fim_lido": "2027-05-06",
       "controle_pncp": "00394452000103-2-003404/2026",
@@ -22558,6 +23230,9 @@
       "fornecedor": "MINERVA ENGENHARIA LTDA",
       "documento": "35.147.368/0001-61",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00004/2026"
+      ],
       "ultimo_termo": "2026-05-06",
       "ultimo_ato": [
        "Contrato",
@@ -22619,8 +23294,9 @@
       "vigencia_inicio": "2026-05-18",
       "vigencia_fim": "2027-05-18",
       "valor_global_teto": 24600.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 909860,
+      "ug_origem": "160529",
       "processo": "64005001099202647",
       "fim_lido": "2027-05-18",
       "controle_pncp": "00394452000103-2-003402/2026",
@@ -22632,6 +23308,9 @@
       "fornecedor": "FABIANE KROLOW LTDA",
       "documento": "35.798.947/0001-74",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00014/2026"
+      ],
       "ultimo_termo": "2026-05-18",
       "ultimo_ato": [
        "Contrato",
@@ -22693,12 +23372,15 @@
       "vigencia_inicio": "2024-05-31",
       "vigencia_fim": "2027-05-31",
       "valor_global_teto": 100000.01,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 277835,
+      "ug_origem": "160529",
       "processo": "64005004685202481",
       "fim_lido": "2027-05-31",
       "controle_pncp": "00394452000103-2-002608/2024",
-      "notas": [],
+      "notas": [
+       "O Compras.gov.br ainda registra fim em 31/05/2026."
+      ],
       "marcas": [],
       "empenhos": [
        {
@@ -22843,6 +23525,11 @@
        64333.56
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00008/2024",
+       "Termo Aditivo 00001/2025",
+       "Termo Aditivo 00001/2026"
+      ],
       "ultimo_termo": "2026-03-17",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -22904,8 +23591,9 @@
       "vigencia_inicio": "2022-06-22",
       "vigencia_fim": "2027-06-21",
       "valor_global_teto": 1500000.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 150092,
+      "ug_origem": "160529",
       "processo": "64005012014202141",
       "fim_lido": "2027-06-21",
       "controle_pncp": null,
@@ -23130,6 +23818,9 @@
        30237.51
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00020/2022"
+      ],
       "ultimo_termo": "2022-03-16",
       "ultimo_ato": [
        "Contrato",
@@ -23192,8 +23883,9 @@
       "vigencia_inicio": "2022-06-22",
       "vigencia_fim": "2027-06-21",
       "valor_global_teto": 900000.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 150082,
+      "ug_origem": "160529",
       "processo": "64005009331202181",
       "fim_lido": "2027-06-21",
       "controle_pncp": null,
@@ -23210,6 +23902,9 @@
       "fornecedor": "DAX SERVIÇOS MÉDICOS LTDA",
       "documento": "30.738.327/0001-26",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00021/2022"
+      ],
       "ultimo_termo": "2021-09-16",
       "ultimo_ato": [
        "Contrato",
@@ -23270,8 +23965,9 @@
       "vigencia_inicio": "2022-06-22",
       "vigencia_fim": "2027-06-21",
       "valor_global_teto": 500000.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 150090,
+      "ug_origem": "160529",
       "processo": "64005008385202048",
       "fim_lido": "2027-06-21",
       "controle_pncp": null,
@@ -23544,6 +24240,9 @@
        211229.81
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00023/2022"
+      ],
       "ultimo_termo": "2022-03-16",
       "ultimo_ato": [
        "Contrato",
@@ -23604,8 +24303,9 @@
       "vigencia_inicio": "2022-07-15",
       "vigencia_fim": "2027-07-14",
       "valor_global_teto": 980000.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 152788,
+      "ug_origem": "160529",
       "processo": "64005004216202110",
       "fim_lido": "2027-07-14",
       "controle_pncp": null,
@@ -23626,6 +24326,9 @@
       "fornecedor": "HUMANIZZARE LTDA",
       "documento": "32.465.401/0002-94",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00019/2022"
+      ],
       "ultimo_termo": "2022-03-16",
       "ultimo_ato": [
        "Contrato",
@@ -23682,8 +24385,9 @@
       "vigencia_inicio": "2026-07-15",
       "vigencia_fim": "2027-07-15",
       "valor_global_teto": 32184.08,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 954676,
+      "ug_origem": "160529",
       "processo": "64005011229202579",
       "fim_lido": "2027-07-15",
       "controle_pncp": "00394452000103-2-005286/2026",
@@ -23695,6 +24399,9 @@
       "fornecedor": "CAMALEAO ENGENHARIA LTDA",
       "documento": "41.569.982/0001-14",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00015/2026"
+      ],
       "ultimo_termo": "2026-07-15",
       "ultimo_ato": [
        "Contrato",
@@ -23756,8 +24463,9 @@
       "vigencia_inicio": "2026-07-15",
       "vigencia_fim": "2027-07-15",
       "valor_global_teto": 65182.31,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 954729,
+      "ug_origem": "160529",
       "processo": "64005011229202579",
       "fim_lido": "2027-07-15",
       "controle_pncp": "00394452000103-2-005287/2026",
@@ -23769,6 +24477,10 @@
       "fornecedor": "CAMALEAO ENGENHARIA LTDA",
       "documento": "41.569.982/0001-14",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00016/2026",
+       "Termo Aditivo 00011/2026"
+      ],
       "ultimo_termo": "2026-12-11",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -23830,8 +24542,9 @@
       "vigencia_inicio": "2022-08-15",
       "vigencia_fim": "2027-08-14",
       "valor_global_teto": 1500000.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 156653,
+      "ug_origem": "160529",
       "processo": "64005013048202153",
       "fim_lido": "2027-08-14",
       "controle_pncp": null,
@@ -23848,6 +24561,9 @@
       "fornecedor": "SAUDE SANTA CELINA ASSISTENCIA MEDICA S.A.",
       "documento": "10.257.164/0001-52",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00024/2022"
+      ],
       "ultimo_termo": "2022-06-06",
       "ultimo_ato": [
        "Contrato",
@@ -23909,8 +24625,9 @@
       "vigencia_inicio": "2026-08-24",
       "vigencia_fim": "2027-08-24",
       "valor_global_teto": 339342.06,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 1017499,
+      "ug_origem": "160529",
       "processo": "64005004029202641",
       "fim_lido": "2027-08-24",
       "controle_pncp": "00394452000103-2-007641/2026",
@@ -23922,6 +24639,10 @@
       "fornecedor": "CAMALEAO ENGENHARIA LTDA",
       "documento": "41.569.982/0001-14",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00018/2026",
+       "Termo Aditivo 00013/2026"
+      ],
       "ultimo_termo": "2026-12-09",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -23983,8 +24704,9 @@
       "vigencia_inicio": "2026-08-26",
       "vigencia_fim": "2027-08-26",
       "valor_global_teto": 76200.82,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 1012712,
+      "ug_origem": "160529",
       "processo": "64005006121202645",
       "fim_lido": "2027-08-26",
       "controle_pncp": "00394452000103-2-007366/2026",
@@ -23996,6 +24718,9 @@
       "fornecedor": "CAMALEAO ENGENHARIA LTDA",
       "documento": "41.569.982/0001-14",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00017/2026"
+      ],
       "ultimo_termo": "2026-08-26",
       "ultimo_ato": [
        "Contrato",
@@ -24058,8 +24783,9 @@
       "vigencia_inicio": "2022-09-08",
       "vigencia_fim": "2027-09-07",
       "valor_global_teto": 1000000.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 160199,
+      "ug_origem": "160529",
       "processo": "64005001876202220",
       "fim_lido": "2027-09-07",
       "controle_pncp": null,
@@ -24152,6 +24878,10 @@
        229387.62
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00028/2022",
+       "Termo Aditivo 00001/2026"
+      ],
       "ultimo_termo": "2026-12-02",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -24200,9 +24930,6 @@
        "Sem fiscal ativo"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 257,
-      "faixa": "181 a 365 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 1000000.0,
        "data": "2026-12-14",
@@ -24215,7 +24942,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: termo aditivo 00001/2026 no DOU de 14/12/2026, p. 29"
-      }
+      },
+      "dias_para_vencer": 257,
+      "faixa": "181 a 365 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00020/2026",
@@ -24224,8 +24954,9 @@
       "vigencia_inicio": "2026-09-28",
       "vigencia_fim": "2027-09-28",
       "valor_global_teto": 26181.59,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 1034807,
+      "ug_origem": "160529",
       "processo": "64005002849202606",
       "fim_lido": "2027-09-28",
       "controle_pncp": null,
@@ -24237,6 +24968,9 @@
       "fornecedor": "CAMALEAO ENGENHARIA LTDA",
       "documento": "41.569.982/0001-14",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00020/2026"
+      ],
       "ultimo_termo": "2026-09-28",
       "ultimo_ato": [
        "Contrato",
@@ -24298,8 +25032,9 @@
       "vigencia_inicio": "2022-11-10",
       "vigencia_fim": "2027-11-09",
       "valor_global_teto": 1500000.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 167818,
+      "ug_origem": "160529",
       "processo": "64005001712202201",
       "fim_lido": "2027-11-09",
       "controle_pncp": null,
@@ -24400,6 +25135,9 @@
        93561.07
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00029/2022"
+      ],
       "ultimo_termo": "2022-08-01",
       "ultimo_ato": [
        "Contrato",
@@ -24460,8 +25198,9 @@
       "vigencia_inicio": "2022-11-10",
       "vigencia_fim": "2027-11-09",
       "valor_global_teto": 1500000.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 168050,
+      "ug_origem": "160529",
       "processo": "64005001732202273",
       "fim_lido": "2027-11-09",
       "controle_pncp": null,
@@ -24542,6 +25281,9 @@
       "fornecedor": "HRAA SERVICOS MEDICOS LTDA",
       "documento": "19.958.364/0001-07",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00050/2022"
+      ],
       "ultimo_termo": "2022-10-03",
       "ultimo_ato": [
        "Contrato",
@@ -24602,8 +25344,9 @@
       "vigencia_inicio": "2026-11-24",
       "vigencia_fim": "2027-11-24",
       "valor_global_teto": 2335327.8,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 1085594,
+      "ug_origem": "160529",
       "processo": "64005009560202618",
       "fim_lido": "2027-11-24",
       "controle_pncp": "00394452000103-2-010018/2026",
@@ -24615,6 +25358,9 @@
       "fornecedor": "E.S.L.C CONSTRUCAO CIVIL E MANUTENCAO LTDA",
       "documento": "18.387.435/0001-04",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00021/2026"
+      ],
       "ultimo_termo": "2026-11-24",
       "ultimo_ato": [
        "Contrato",
@@ -24677,13 +25423,19 @@
       "vigencia_inicio": "2026-11-26",
       "vigencia_fim": "2027-11-26",
       "valor_global_teto": 789676.56,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 1102042,
+      "ug_origem": "160529",
       "processo": "64005002591202559",
       "fim_lido": "2027-11-26",
       "controle_pncp": "00394452000103-2-010701/2026",
       "notas": [],
-      "marcas": [],
+      "marcas": [
+       [
+        "novo",
+        ""
+       ]
+      ],
       "empenhos": [
        {
         "ug": "160529",
@@ -24695,6 +25447,9 @@
       "fornecedor": "COMPANHIA DE SANEAMENTO BASICO DO ESTADO DE SAO PAULO - SABESP",
       "documento": "43.776.517/0001-80",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00040/2026"
+      ],
       "ultimo_termo": "2026-11-26",
       "ultimo_ato": [
        "Contrato",
@@ -24763,8 +25518,9 @@
       "vigencia_inicio": "2021-12-31",
       "vigencia_fim": "2027-12-30",
       "valor_global_teto": 400000.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 136187,
+      "ug_origem": "160529",
       "processo": "64005008766202027",
       "fim_lido": "2027-12-30",
       "controle_pncp": null,
@@ -24857,6 +25613,10 @@
        4847.73
       ],
       "indicios_valor": [],
+      "termos": [
+       "Credenciamento 00006/2021",
+       "Termo Aditivo 00001/2026"
+      ],
       "ultimo_termo": "2026-10-29",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -24905,9 +25665,6 @@
        "Sem fiscal ativo"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 371,
-      "faixa": "mais de 365 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 400000.0,
        "data": "2026-12-14",
@@ -24920,7 +25677,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: termo aditivo 00001/2026 no DOU de 14/12/2026, p. 29"
-      }
+      },
+      "dias_para_vencer": 371,
+      "faixa": "mais de 365 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00011/2022",
@@ -24929,8 +25689,9 @@
       "vigencia_inicio": "2021-12-31",
       "vigencia_fim": "2027-12-30",
       "valor_global_teto": 600000.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 144710,
+      "ug_origem": "160529",
       "processo": "64005008955202008",
       "fim_lido": "2027-12-30",
       "controle_pncp": null,
@@ -25251,6 +26012,10 @@
        64497.91
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00011/2022",
+       "Termo Aditivo 00001/2026"
+      ],
       "ultimo_termo": "2026-10-29",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -25300,9 +26065,6 @@
        "Sem fiscal ativo"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 371,
-      "faixa": "mais de 365 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 600000.0,
        "data": "2026-12-14",
@@ -25315,7 +26077,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: termo aditivo 00001/2026 no DOU de 14/12/2026, p. 29"
-      }
+      },
+      "dias_para_vencer": 371,
+      "faixa": "mais de 365 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00014/2021",
@@ -25324,8 +26089,9 @@
       "vigencia_inicio": "2021-12-31",
       "vigencia_fim": "2027-12-30",
       "valor_global_teto": 1800000.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 148844,
+      "ug_origem": "160529",
       "processo": "64005010967202094",
       "fim_lido": "2027-12-30",
       "controle_pncp": null,
@@ -25654,6 +26420,11 @@
        553827.08
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00014/2021",
+       "Termo Aditivo 00001/2022",
+       "Termo Aditivo 00001/2026"
+      ],
       "ultimo_termo": "2026-10-29",
       "ultimo_ato": [
        "Termo Aditivo",
@@ -25703,9 +26474,6 @@
        "Sem fiscal ativo"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 371,
-      "faixa": "mais de 365 dias",
-      "valor_provado": "DOU",
       "valor_dou": {
        "valor": 1800000.0,
        "data": "2026-12-14",
@@ -25718,7 +26486,10 @@
        "ultimo": true,
        "conferir": false,
        "texto": "Publicado: termo aditivo 00001/2026 no DOU de 14/12/2026, p. 29"
-      }
+      },
+      "dias_para_vencer": 371,
+      "faixa": "mais de 365 dias",
+      "valor_provado": "DOU"
      },
      {
       "numero": "00004/2024",
@@ -25727,8 +26498,9 @@
       "vigencia_inicio": "2023-12-27",
       "vigencia_fim": "2028-12-27",
       "valor_global_teto": 1500000.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 329470,
+      "ug_origem": "160529",
       "processo": "64005001451202211",
       "fim_lido": "2028-12-27",
       "controle_pncp": null,
@@ -25740,6 +26512,9 @@
       "fornecedor": "NOTRE DAME INTERMEDICA SAUDE S.A.",
       "documento": "44.649.812/0258-07",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00004/2024"
+      ],
       "ultimo_termo": "2023-12-27",
       "ultimo_ato": [
        "Contrato",
@@ -25802,8 +26577,9 @@
       "vigencia_inicio": "2024-05-15",
       "vigencia_fim": "2029-05-15",
       "valor_global_teto": 1500000.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 283985,
+      "ug_origem": "160529",
       "processo": "64005010399202293",
       "fim_lido": "2029-05-15",
       "controle_pncp": null,
@@ -26176,6 +26952,9 @@
        268034.17
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00012/2023"
+      ],
       "ultimo_termo": "2024-05-15",
       "ultimo_ato": [
        "Contrato",
@@ -26239,12 +27018,15 @@
       "vigencia_inicio": "2025-06-25",
       "vigencia_fim": "2030-06-25",
       "valor_global_teto": 30000.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 584111,
+      "ug_origem": "160529",
       "processo": "64005003750202532",
       "fim_lido": "2030-06-25",
       "controle_pncp": "00394452000103-2-005512/2025",
-      "notas": [],
+      "notas": [
+       "O último registro do histórico traz valor global de R$ 15.000,00."
+      ],
       "marcas": [],
       "empenhos": [
        {
@@ -26313,6 +27095,9 @@
        6011.68
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00014/2025"
+      ],
       "ultimo_termo": "2025-06-25",
       "ultimo_ato": [
        "Contrato",
@@ -26374,8 +27159,9 @@
       "vigencia_inicio": "2025-06-18",
       "vigencia_fim": "2030-12-18",
       "valor_global_teto": 1635959.64,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 672226,
+      "ug_origem": "160529",
       "processo": "64287003340202572",
       "fim_lido": "2030-12-18",
       "controle_pncp": "00394452000103-2-008131/2025",
@@ -26440,6 +27226,10 @@
        255957.29
       ],
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00016/2025",
+       "Termo de Apostilamento 00001/2026"
+      ],
       "ultimo_termo": "2026-12-15",
       "ultimo_ato": [
        "Termo de Apostilamento",
@@ -26503,8 +27293,9 @@
       "vigencia_inicio": "2025-11-27",
       "vigencia_fim": "2026-11-27",
       "valor_global_teto": 88000.0,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 811339,
+      "ug_origem": "167529",
       "processo": "64005004520202591",
       "fim_lido": "2026-11-27",
       "controle_pncp": "00394452054700-2-000449/2025",
@@ -26521,6 +27312,9 @@
       "fornecedor": "GTF INDUSTRIA, COMERCIO E SERVICOS LTDA",
       "documento": "07.758.095/0001-56",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00041/2025"
+      ],
       "ultimo_termo": "2025-11-27",
       "ultimo_ato": [
        "Contrato",
@@ -26585,8 +27379,9 @@
       "vigencia_inicio": "2025-12-19",
       "vigencia_fim": "2026-12-19",
       "valor_global_teto": 1503.45,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 813754,
+      "ug_origem": "160529",
       "processo": "64005008258202553",
       "fim_lido": "2026-12-19",
       "controle_pncp": "00394452000103-2-011035/2025",
@@ -26598,6 +27393,9 @@
       "fornecedor": "K7 SOLUCOES - LTDA",
       "documento": "47.436.319/0001-28",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00033/2025"
+      ],
       "ultimo_termo": "2025-12-19",
       "ultimo_ato": [
        "Contrato",
@@ -26660,8 +27458,9 @@
       "vigencia_inicio": "2025-12-19",
       "vigencia_fim": "2026-12-19",
       "valor_global_teto": 56769.95,
-      "situacao_api": null,
+      "situacao_api": "Ativo",
       "id_api": 814128,
+      "ug_origem": "160529",
       "processo": "64005004730202589",
       "fim_lido": "2026-12-19",
       "controle_pncp": "00394452000103-2-011048/2025",
@@ -26673,6 +27472,9 @@
       "fornecedor": "LAP FERRAMENTARIA E USINAGEM LTDA",
       "documento": "28.496.801/0001-09",
       "indicios_valor": [],
+      "termos": [
+       "Contrato 00050/2025"
+      ],
       "ultimo_termo": "2025-12-19",
       "ultimo_ato": [
        "Contrato",
@@ -26758,10 +27560,7 @@
     "so_no_compras": []
    }
   ],
-  "ressalvas": [
-   "DF, AGR, AGSP: a página pública do Contratos.gov.br não foi lida nesta montagem; valem os dados de 24/12/2026, com prazos e contratos novos conferidos no Compras.gov.br e no PNCP.",
-   "PNCP: 53 consulta(s) sem resposta nesta montagem."
-  ],
+  "ressalvas": [],
   "fonte": "página pública de Transparência do Contratos.gov.br; conferência no Compras.gov.br e no PNCP",
   "regra": "vigente = situação «Ativo» e fim da vigência hoje ou depois; prazo vencido ou indeterminado fica em «a conferir», sem baixa, salvo se o contrato assinado provar que está em vigor; valor global como teto do instrumento; com fornecedor e documento (CPF mascarado); valor de empenho não exibido (a execução vem do TG)",
   "dou": {
