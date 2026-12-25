@@ -43,7 +43,7 @@
     "bloco": "contratos",
     "caminho": "dados/contratos/contratos.json",
     "arquivo": "contratos.json",
-    "sha256": "e64bada30bee2d828dc4d37719a20a24b025dfb724cfa7508890f1878bfb7d76",
+    "sha256": "01d0b2bae84a474164bfcd14429f8d416ac8571fc585b5a8aa5ccc2cd8fe25f2",
     "data_dado": "2026-12-25"
    },
    {
@@ -63,12 +63,12 @@
   "data_portal": "2026-12-16",
   "data_tg": "2026-12-24",
   "vigia": {
-   "hora": "2026-12-25 05:13",
-   "estado": "AGUARDANDO_MONTAGEM",
-   "nivel": "AVISO",
+   "hora": "2026-12-25 13:13",
+   "estado": "OK",
+   "nivel": "OK",
    "atrasado": false
   },
-  "commit": "172339eb7185",
+  "commit": "f559607fcbb7",
   "rodape": {
    "dado_pessoal": "Favorecido identificado; CPF de pessoa física mascarado.",
    "fontes": [
@@ -105,7 +105,7 @@
      "bloco": "contratos",
      "caminho": "dados/contratos/contratos.json",
      "data_dado": "2026-12-25",
-     "sha256": "e64bada30bee2d828dc4d37719a20a24b025dfb724cfa7508890f1878bfb7d76"
+     "sha256": "01d0b2bae84a474164bfcd14429f8d416ac8571fc585b5a8aa5ccc2cd8fe25f2"
     },
     {
      "nome": "vedados_rpnp",
@@ -119,9 +119,9 @@
     "Crédito em tela e RPNP: TG, assinaturas entregues em 25/12 (dados até 24/12). Vencido = saldo da célula coberto por NC de outra UG com prazo escrito anterior a 25/12; NC de «empenho imediato» conta como vencida; piso e teto porque o TG não dá saldo por NC; ajuste de ND da própria UG não é rastreado à NC de origem (piso conservador). Etiqueta pela Portaria: a UGR recolhe todo o crédito em tela em 26/11; depois disso, saldo sem prazo escrito futuro (ou prorrogação registrada) fica «fora da Portaria»; menos de R$ 10 é resíduo.",
     "Empenho e liquidação: TG, assinatura «PAINEL-DF-CONF-Emissao 5229 x execucao 6229 por NE» (contas 6229201xx), pela «Ponte TG DF»; a liquidar = 622920101 + 622920102; liquidado = 622920103 + 622920104; idade em dias corridos desde a emissão."
    ],
-   "vigia": "Vigia da ponte: última conferência em 25/12/2026 às 05h13 (AGUARDANDO_MONTAGEM).",
+   "vigia": "Vigia da ponte: última conferência em 25/12/2026 às 13h13 (OK).",
    "vigia_atrasado": false,
-   "versao": "Motor v0.5 · código 172339eb7185"
+   "versao": "Motor v0.5 · código f559607fcbb7"
   }
  },
  "b1": {
@@ -25628,6 +25628,10 @@
       "artigo": " - Artigo: 74 - Inciso: I",
       "fornecedor": "COMPANHIA DE SANEAMENTO BASICO DO ESTADO DE SAO PAULO - SABESP",
       "documento": "43.776.517/0001-80",
+      "ne_maior_ano": [
+       "2026",
+       366450.0
+      ],
       "indicios_valor": [],
       "termos": [
        "Contrato 00040/2026"
@@ -25687,10 +25691,6 @@
       "dias_para_vencer": 336,
       "faixa": "181 a 365 dias",
       "valor_provado": "NE parcial",
-      "ne_maior_ano": [
-       "2026",
-       366450.0
-      ],
       "conferido": [
        "Valor conferido em 24/12/2026: estimativa do contrato assinado no PNCP, cláusula 13.1.",
        "Em vigor, conferido em 24/12/2026: contrato assinado no PNCP em 26/11/2026, cláusula 3.1, 12 meses com prorrogação automática. O 00002/2022, do mesmo serviço, vai até 04/01/2027 no cadastro e não é somado."
@@ -27752,9 +27752,11 @@
   "dou": {
    "estado": "lido",
    "de": "2026-08-27",
-   "ate": "2026-12-24",
+   "ate": "2026-12-25",
    "ultima_lida": "2026-12-24",
-   "nao_lidas": []
+   "nao_lidas": [
+    "2026-12-25"
+   ]
   }
  },
  "avisos": {

@@ -15862,6 +15862,10 @@
      "artigo": " - Artigo: 74 - Inciso: I",
      "fornecedor": "COMPANHIA DE SANEAMENTO BASICO DO ESTADO DE SAO PAULO - SABESP",
      "documento": "43.776.517/0001-80",
+     "ne_maior_ano": [
+      "2026",
+      366450.0
+     ],
      "indicios_valor": [],
      "termos": [
       "Contrato 00040/2026"
@@ -15921,10 +15925,6 @@
      "dias_para_vencer": 336,
      "faixa": "181 a 365 dias",
      "valor_provado": "NE parcial",
-     "ne_maior_ano": [
-      "2026",
-      366450.0
-     ],
      "conferido": [
       "Valor conferido em 24/12/2026: estimativa do contrato assinado no PNCP, cláusula 13.1.",
       "Em vigor, conferido em 24/12/2026: contrato assinado no PNCP em 26/11/2026, cláusula 3.1, 12 meses com prorrogação automática. O 00002/2022, do mesmo serviço, vai até 04/01/2027 no cadastro e não é somado."
@@ -17986,8 +17986,10 @@
  "dou": {
   "estado": "lido",
   "de": "2026-08-27",
-  "ate": "2026-12-24",
+  "ate": "2026-12-25",
   "ultima_lida": "2026-12-24",
-  "nao_lidas": []
+  "nao_lidas": [
+   "2026-12-25"
+  ]
  }
 }
