@@ -10,7 +10,7 @@
     "bloco": "execução (B1, TG)",
     "caminho": "dados/execucao/ultimo.json",
     "arquivo": "ultimo.json",
-    "sha256": "215846c4f57f7adbf640039db5e66e7b1c7ee6e7bd1ca9948b8821eb2ea19cb5",
+    "sha256": "35852d4b908eb4b8c9207f40b1a93dae236ec42900aa9e6c833a0b17dab3a5e9",
     "data_dado": "2026-12-24",
     "nota": "extrato sem pessoa"
    },
@@ -68,7 +68,7 @@
    "nivel": "OK",
    "atrasado": false
   },
-  "commit": "a859e0231c95",
+  "commit": "1690a1d925ea",
   "rodape": {
    "dado_pessoal": "Favorecido identificado; CPF de pessoa física mascarado.",
    "fontes": [
@@ -77,7 +77,7 @@
      "bloco": "execução (B1, TG)",
      "caminho": "dados/execucao/ultimo.json",
      "data_dado": "2026-12-24",
-     "sha256": "215846c4f57f7adbf640039db5e66e7b1c7ee6e7bd1ca9948b8821eb2ea19cb5"
+     "sha256": "35852d4b908eb4b8c9207f40b1a93dae236ec42900aa9e6c833a0b17dab3a5e9"
     },
     {
      "nome": "liquidacao",
@@ -121,7 +121,7 @@
    ],
    "vigia": "Vigia da ponte: última conferência em 25/12/2026 às 13h13 (OK).",
    "vigia_atrasado": false,
-   "versao": "Motor v0.5 · código a859e0231c95"
+   "versao": "Motor v0.5 · código 1690a1d925ea"
   }
  },
  "b1": {

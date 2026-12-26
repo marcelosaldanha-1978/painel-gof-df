@@ -9,6 +9,10 @@
 {
 "arquivo": "2026-12-25_info_complementar.tsv (assinatura do TG via ponte)",
 "sha256": "25ae89202b8a90aafce8d2cb5e11ddd689b2446ab420057feff08adf6071815f"
+},
+{
+"arquivo": "2026-12-25_regua_por_ug.csv",
+"sha256": "99e6395d0e24af863c1734929dffae8a48d1be65bb45437654e5ecb804dac63e"
 }
 ],
 "base": "liquido_6229201",

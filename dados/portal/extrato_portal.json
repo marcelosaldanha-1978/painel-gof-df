@@ -1,7 +1,7 @@
 {
 "versao": 1,
 "data_execucao": "2026-12-16",
-"origem": "Portal da Transparência, API despesas/documentos fase 1, coleta de 2026-12-11 a 2026-12-25 em 2026-12-25",
+"origem": "Portal da Transparência, API despesas/documentos fase 1, coleta de 2026-12-14 a 2026-12-26 em 2026-12-26",
 "campos": [
 "documento",
 "ug",
@@ -1870,13 +1870,13 @@
 ],
 "meta": {
 "janela": [
-"2026-12-11",
-"2026-12-25"
+"2026-12-14",
+"2026-12-26"
 ],
-"ne_na_janela": 32,
+"ne_na_janela": 22,
 "ne_zero_retiradas": 15,
-"ne_fora_da_janela_mantidas": 226,
+"ne_fora_da_janela_mantidas": 236,
 "pares_falhos": [],
-"coletado_em": "2026-12-25T20:53:19"
+"coletado_em": "2026-12-26T00:59:07"
 }
 }
