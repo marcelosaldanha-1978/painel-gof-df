@@ -163,7 +163,7 @@ function triagemLQ(LQ){
  return h;}
 var LQ=D.liquidacao;
 if(LQ&&LQ.por_ne){var el2=sec("aliqne","taliqne");
- var q='<p class="kicker">Execução do exercício · TG, contas 6229201xx</p><h2 id="taliqne">Empenhos a liquidar por favorecido</h2><p class="sub">Dados até '+dbr(LQ.data_dado)+'. CPF de pessoa física mascarado.</p>'+((LQ.ressalva_favorecido||(LQ.fonte_favorecido&&LQ.fonte_favorecido.ressalva))?'<p class="note orange">'+esc(LQ.ressalva_favorecido||LQ.fonte_favorecido.ressalva)+'</p>':'');
+ var q='<p class="kicker">Execução do exercício · TG, contas 6229201xx</p><h2 id="taliqne">Empenhos a liquidar por favorecido</h2><p class="sub">Dados até '+dbr(LQ.data_dado)+'. CPF de pessoa física mascarado.</p>'+((LQ.ressalva_favorecido||(LQ.fonte_favorecido&&LQ.fonte_favorecido.ressalva))?'<p class="note orange">'+esc(LQ.ressalva_favorecido||LQ.fonte_favorecido.ressalva)+'</p>':'')+(LQ.ressalva_contas?'<p class="note orange">Ressalva: '+esc(LQ.ressalva_contas)+'.</p>':'')+(LQ.ressalva_identidade?'<p class="note orange">Ressalva: '+esc(LQ.ressalva_identidade)+'.</p>':'');
  if(!LQ.por_ne.length){q+='<div class="card"><p class="note">Nenhum empenho do exercício a liquidar.</p></div>';}
  else{q+=triagemLQ(LQ);}
  el2.innerHTML=q;if(nv)nv.innerHTML+='<a href="#aliqne">A liquidar por favorecido</a>';}

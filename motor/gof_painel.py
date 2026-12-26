@@ -336,6 +336,9 @@ def rodape(dados, c=None):
         linhas.append(t)
     if lq:
         linhas.append("Empenho e liquidação: %s; %s." % (lq.get("fonte") or "", lq.get("regra") or ""))
+        for k in ("ressalva_contas", "ressalva_identidade"):  # conta nova sem papel; NE que não fecha 5229 x 6229 (P-019)
+            if lq.get(k):
+                linhas.append("Ressalva da liquidação: %s." % lq[k])
     commit = m.get("commit")
     return {"dado_pessoal": cfg.frase_dado_pessoal(c),
             "fontes": [{k: f.get(k) for k in ("nome", "bloco", "caminho", "data_dado", "sha256")} for f in m.get("fontes") or []],

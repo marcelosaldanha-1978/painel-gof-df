@@ -1,5 +1,6 @@
 /**
- * PonteTG.gs (v1.7, 03dez2026: alerta da troca de etiqueta por e-mail privado ao dono — opção ETIQUETA da OM; confere
+ * PonteTG.gs (v1.8, 25dez2026: Emissão com as contas 5229201xx/6229201xx que vierem, em qualquer ordem e quantidade,
+ *   sem recusar conta nova (P-019, virada do exercício: 622920105/106/107), e MIN_NE baixo respeitado; v1.7, 03dez2026: alerta da troca de etiqueta por e-mail privado ao dono — opção ETIQUETA da OM; confere
  *   em ordem cada entrega nova do «Crédito e empenho por UG PI ND e UGR» contra a anterior, célula UG × UGR × PI × GND,
  *   desvio = item 15 − item 19 − item 23; PAINEL GOF DF, LOG-200 a 203; v1.6, 03dez2026: o lote anterior que faltou e não foi coberto segue em alarme no dia seguinte — sem falso
  *   «voltou ao normal» na segunda depois de um sábado sem lote; PAINEL GOF DF, LOG-194; v1.5, 03dez2026: VIGIA ÚNICO dentro da ponte — acionador de hora em hora com janela 05h–13h no código,
@@ -21,11 +22,11 @@
  *   - o favorecido da Emissão sai pelo NOME do cabeçalho («NE CCor - Favorecido» e a coluna companheira sem rótulo,
  *     que traz o CPF/CNPJ), não mais pela posição (slice(0,3)+slice(5)); sem a coluna, nada é gravado (P-090);
  *   - o corte pelo cabeçalho leva também as colunas companheiras (cabeçalho vazio logo à direita do rótulo de pessoa);
- *   - o leiaute da Emissão sem pessoa é conferido antes de gravar (UG, nome, NE, dia e as 7 contas na ordem do motor);
+ *   - o leiaute da Emissão sem pessoa é conferido antes de gravar (UG, nome, NE, dia e as contas, pelo código; v1.8);
  *   - REGRA do favorecido: os dados seguem como vêm do TG, só com o CPF mascarado (***.ddd.ddd-**, padrão do Portal da
  *     Transparência; decisão do usuário, 01/12/2026: o painel é ferramenta de gestão de quem o opera). É o modo
  *     «mascarar», que vale sem o campo FAVORECIDO; «cortar» (sai de tudo) é exceção declarada, com MOTIVO_CORTAR;
- *     na Emissão, com «mascarar», o favorecido vai num arquivo à parte porque o motor lê o par no leiaute de 11 colunas;
+ *     na Emissão, com «mascarar», o favorecido vai num arquivo à parte porque o motor lê o par no leiaute sem pessoa;
  *   - trava de isolamento genérica: a configuração declara as outras OM da mesma conta Google, e a ponte recusa
  *     rodar se pasta, prefixo, repositório ou conta de serviço colidirem; todo assunto tem o prefixo da OM e versão fixa.
  *
@@ -53,7 +54,7 @@
  * versão do topo deste cabeçalho é a de PONTE_TG_VERSAO (tests/test_ponte_padrao.py).
  */
 
-var PONTE_TG_VERSAO = 'PonteTG v1.7 (03dez2026)';
+var PONTE_TG_VERSAO = 'PonteTG v1.8 (25dez2026)';
 var PONTE_TG_REMETENTE = 'naoresponda@serpro.gov.br';
 var PONTE_TG_FUSO = 'America/Sao_Paulo';
 /** Rótulos de pessoa no cabeçalho do TG. Igual ao RE_PESSOA do motor (gof_rp_por_ano.py). */
@@ -61,8 +62,10 @@ var PONTE_TG_RE_PESSOA = /favorecido|credor|\bcpf\b|\bcnpj\b|raz[aã]o social/i;
 /** Handlers de versões anteriores, removidos na instalação (a DF usava v2PonteTGDF; a BaApLog, v2PonteTG; até a v1.4, o
  *  próprio ponteTG às 06h e 11h). */
 var PONTE_TG_HANDLERS_ANTIGOS = ['v2PonteTGDF', 'v2PonteTG', 'ponteTG'];
-/** Leiaute da Emissão SEM pessoa que o motor lê (gof_ponte_tg.agregar_emissao): 11 colunas. */
-var PONTE_TG_EMISSAO_CONTAS = ['522920101', '522920102', '522920104', '622920101', '622920102', '622920103', '622920104'];
+/** Leiaute da Emissão SEM pessoa que o motor lê (gof_ponte_tg.agregar_emissao): UG, nome da UG, NE, dia e uma coluna
+ *  por conta 5229201xx/6229201xx, em qualquer ordem e quantidade. O motor lê cada conta pelo CÓDIGO do cabeçalho (P-019):
+ *  o TG só traz coluna de conta com valor, e no encerramento do exercício aparecem as 622920105, 106 e 107. */
+var PONTE_TG_RE_CONTA_EMISSAO = /^[56]229201\d{2}$/;
 
 /** O que a ponte faz com cada chave. A chave é o contrato com o motor (nome do arquivo na pasta). */
 var PONTE_TG_TIPOS = {
@@ -121,11 +124,12 @@ function ponteTGTsv_(linhas) {
   }).join('\n') + '\n';
 }
 
-/** PURA: índice da 1ª linha de cabeçalho (a que tem ao menos 2 contas contábeis de 9 dígitos); -1 se não houver. */
+/** PURA: índice da 1ª linha de cabeçalho (duas contas ou Emissão com uma conta de execução); -1 se não houver. */
 function ponteTGCabecalho_(linhas) {
   for (var i = 0; i < linhas.length; i++) {
     var n = linhas[i].filter(function (c) { return /^\s*"?\d{9}"?\s*$/.test(String(c)); }).length;
-    if (n >= 2) return i;
+    if (n >= 2 || (n === 1 && String(linhas[i][2]).trim() === 'NE CCor' &&
+        linhas[i].some(function (c) { return /^6229201\d{2}$/.test(String(c).trim()); }))) return i;
   }
   return -1;
 }
@@ -187,16 +191,22 @@ function ponteTGCopiarTexto_(texto) {
 }
 
 /** PURA: Emissão 5229 x execução 6229 (linhas lidas do CSV) -> {semPessoa, favorecidos, nNe, cortadas}.
- *  semPessoa: leiaute de 11 colunas do motor (UG, nome da UG, NE, dia, 3 contas 5229, 4 contas 6229), conferido aqui.
+ *  semPessoa: leiaute do motor (UG, nome da UG, NE, dia e as contas 5229201xx/6229201xx que vierem), conferido aqui:
+ *  as 3 primeiras colunas pelo rótulo, e da 5ª em diante só código de conta, sem repetição e com ao menos uma 6229201xx.
+ *  Conta nova não é recusada (v1.8, P-019): quem decide se a soma fecha é a conferência com o item 23, no motor.
  *  favorecidos: [[NE, favorecido, documento]] com CPF mascarado, só com modo 'mascarar' (senão null). */
 function ponteTGEmissao_(linhas, modo) {
   var r = ponteTGCortarPessoa_(linhas), h = r.cabecalho;
   if (!r.cortadas.length) throw new Error('Emissão: coluna do favorecido não encontrada no cabeçalho; nada gravado');
   var cab = r.linhas[h].map(function (c) { return String(c).trim(); });
-  var esperado = ['UG Executora', '', 'NE CCor', ''].concat(PONTE_TG_EMISSAO_CONTAS);
-  var achado = cab.slice(0, 3).concat(['']).concat(cab.slice(4));
   // a coluna 3 (dia) tem rótulo «Conta Contábil» na 1ª linha do cabeçalho e «NE - Dia Emissão» na 3ª: não se confere
-  if (cab.length !== 11 || JSON.stringify(achado) !== JSON.stringify(esperado)) {
+  var contas = cab.slice(4), vistas = {};
+  var contasOk = contas.length > 0 && contas.every(function (c) {
+    var ok = PONTE_TG_RE_CONTA_EMISSAO.test(c) && !vistas[c];
+    vistas[c] = true;
+    return ok;
+  }) && contas.some(function (c) { return c.indexOf('6229201') === 0; });
+  if (JSON.stringify(cab.slice(0, 3)) !== JSON.stringify(['UG Executora', '', 'NE CCor']) || !contasOk) {
     throw new Error('Emissão: leiaute sem pessoa diferente do esperado pelo motor (' + JSON.stringify(cab) + '); nada gravado');
   }
   var semPessoa = ponteTGMascararTudo_(r.linhas);
@@ -246,6 +256,35 @@ function ponteTGProjetoSa_(sa) {
   return m ? m[1] : '';
 }
 
+/** PURA: piso de NE do par do B1. MIN_NE declarado (inteiro de 1 em diante) vale como está, inclusive baixo (janeiro,
+ *  com a Emissão do exercício novo; v1.8); sem o campo, 100. Valor inválido é recusado pela trava de configuração. */
+function ponteTGMinNe_(c) {
+  var v = c && c.MIN_NE;
+  return (typeof v === 'number' && isFinite(v) && v >= 1 && Math.floor(v) === v) ? v : 100;
+}
+
+/** PURA: contar notas distintas, sem confundir títulos, totais, -9 ou linhas de movimento com notas.
+ *  A ponte só transporta. O motor decide pelo item 23 por NE e também pela régua da entrega. */
+function ponteTGParSuficiente_(c, em, info) {
+  function ne(linhas, i) {
+    var vistas = {};
+    linhas.forEach(function (r) {
+      var chave = String(r[i] || '').trim();
+      if (/^\d{15}NE\d{6}$/.test(chave)) vistas[chave] = true;
+    });
+    return Object.keys(vistas).length;
+  }
+  var a = ne(em, 2), b = ne(info, 5), minimo = ponteTGMinNe_(c);
+  if (a || b) return a >= minimo && b >= minimo;
+  if (c.ZERO_COM_TOTAIS !== true || minimo !== 1) return false;
+  function zero(x) { return /^0(?:,0{1,2})?$/.test(String(x).trim()); }
+  var totais = em.filter(function (r) { return String(r[2]).trim() === 'Total'; });
+  var finalInfo = info.filter(function (r) { return String(r[0]).trim() === 'Total'; });
+  return totais.length > 0 && totais.every(function (r) {
+    return /^\d{6}$/.test(String(r[0]).trim()) && r.length > 4 && r.slice(4).every(zero);
+  }) && finalInfo.length === 1 && zero(finalInfo[0][8]);
+}
+
 /** PURA: TRAVA DE ISOLAMENTO E DE CONFIGURAÇÃO. Devolve [] se a configuração está completa e separada das outras OM
  *  da mesma conta Google; senão, a lista de motivos. Roda na instalação e em cada execução. */
 function ponteTGConferirConfig_(c) {
@@ -284,6 +323,8 @@ function ponteTGConferirConfig_(c) {
     // versão fixa: o assunto termina em «(vN.N»; casa só a versão vigente, não a de teste nem a superada
     if (!/\(v\d+\.\d+$/.test(String(s.assunto))) m.push('assunto sem versão fixa «(vN.N»: ' + s.assunto);
   });
+  if (c.ZERO_COM_TOTAIS !== undefined && typeof c.ZERO_COM_TOTAIS !== 'boolean') m.push('ZERO_COM_TOTAIS tem de ser booleano');
+  if (c.MIN_NE !== undefined && ponteTGMinNe_(c) !== c.MIN_NE) m.push('MIN_NE tem de ser número inteiro de 1 em diante');
   if (!!vistas.emissao !== !!vistas.info) m.push('emissão e informação complementar andam juntas (par do B1)');
   // vigia (v1.5): a página vigiada é a do repositório da OM, e os blocos vigiados vêm de assinaturas da OM
   if (!/^https:\/\/\S+\/dados\.json$/.test(String(c.SITE_DADOS || ''))) m.push('SITE_DADOS tem de ser o endereço https do dados.json publicado');
@@ -430,8 +471,7 @@ function ponteTGEmpenho_() {
   var r = ponteTGEmissao_(Utilities.parseCsv(ponteTGTexto_(em.anexo.copyBlob()), '\t'), ponteTGModo_(PONTE_TG_CONFIG));
   // Informação complementar: vírgula, sem coluna de favorecido, mas o «Item Informação» é texto livre com CPF: máscara.
   var linhasInf = ponteTGInfo_(Utilities.parseCsv(ponteTGTexto_(inf.anexo.copyBlob()), ','));
-  var minimo = PONTE_TG_CONFIG.MIN_NE || 100;
-  if (r.nNe < minimo || linhasInf.length < minimo) return ponteTGLog_('anexos de ' + dEm + ' pequenos demais (NE ' + r.nNe + ', linhas ' + linhasInf.length + '); nada gravado');
+  if (!ponteTGParSuficiente_(PONTE_TG_CONFIG, r.semPessoa, linhasInf)) return ponteTGLog_('anexos de ' + dEm + ' pequenos demais (NE ' + r.nNe + ', linhas ' + linhasInf.length + '); nada gravado');
 
   // grava primeiro o favorecido e a informação e por último a emissão (a montagem só usa o par completo)
   var arquivos = [];
@@ -968,7 +1008,7 @@ function ponteTGLembretes_(hoje) {
     out.push('Fim de ano: o vigia espera lote do TG em ' + (dia === 23 ? '25/12' : '01/01') + ' (dia seguinte a dia útil; em 20/11/2026, feriado, o TG entregou às 03h). Se não vier, conferir as assinaturas e usar «Enviar agora» no TG no dia útil seguinte; o alarme fica aberto até um lote mais novo cobrir o que faltou.');
   }
   if (mes === '01' && dia <= 9) {
-    out.push('Virada do ano: trocar o ano nos assuntos «RPNP por NE» e «A liquidar» (P-017), conferir a Emissão pelas contas 105 e 107 (P-019) e os feriados do vigia (PONTE_TG_FERIADOS).');
+    out.push('Virada do ano: trocar o ano nos assuntos «RPNP por NE» e «A liquidar» (P-017), conferir a Emissão pelas contas 105, 106 e 107 (P-019) e os feriados do vigia (PONTE_TG_FERIADOS).');
   }
   return out;
 }
