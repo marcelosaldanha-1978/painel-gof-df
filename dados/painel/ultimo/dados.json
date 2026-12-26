@@ -27,7 +27,7 @@
     "bloco": "régua (crédito em tela e RPNP)",
     "caminho": "dados/encerramento/regua.json",
     "arquivo": "regua.json",
-    "sha256": "a9c09023a88e1ca75ba87bd8634e2b217de2ee84d3a3801a20e9e0d93a9c8ca4",
+    "sha256": "3303f0309badda8d96181314d8a26d6311bff3a7ae07bb39513010b72b2f7e22",
     "data_dado": "2026-12-24"
    },
    {
@@ -35,7 +35,7 @@
     "bloco": "restos a pagar por ano",
     "caminho": "dados/encerramento/rp_por_ano.json",
     "arquivo": "rp_por_ano.json",
-    "sha256": "bfbe769e3e383ef56297ff6e6a44a610498e05441ccdc8b796f6ba41809896b4",
+    "sha256": "419d4bef7fe7de466172eed2a43d980efb5809e4fec3b10d8b7e4050fa71b46f",
     "data_dado": "2026-12-24"
    },
    {
@@ -43,7 +43,7 @@
     "bloco": "contratos",
     "caminho": "dados/contratos/contratos.json",
     "arquivo": "contratos.json",
-    "sha256": "25b75cb4ee6bc915cecac96c1c28632df864bce61566b29d98953045aa36fce4",
+    "sha256": "d40d2265e2b1dd983d5733bd74c052b2d54a84c5dd951d952a53e24105d88809",
     "data_dado": "2026-12-26"
    },
    {
@@ -56,10 +56,10 @@
    }
   ],
   "fonte_b1": "tg",
-  "idade_b1_dias_uteis": 1,
+  "idade_b1_dias_uteis": 0,
   "b1_fresco": true,
   "dias_uteis_fresco": 2,
-  "fonte_b1_motivo": "TG fresco (1 dias uteis)",
+  "fonte_b1_motivo": "TG fresco (0 dias uteis)",
   "data_portal": "2026-12-16",
   "data_tg": "2026-12-24",
   "vigia": {
@@ -68,7 +68,7 @@
    "nivel": "OK",
    "atrasado": false
   },
-  "commit": "57c78d038f34",
+  "commit": "afcb70da4e3f",
   "rodape": {
    "dado_pessoal": "Favorecido identificado; CPF de pessoa física mascarado.",
    "fontes": [
@@ -91,21 +91,21 @@
      "bloco": "régua (crédito em tela e RPNP)",
      "caminho": "dados/encerramento/regua.json",
      "data_dado": "2026-12-24",
-     "sha256": "a9c09023a88e1ca75ba87bd8634e2b217de2ee84d3a3801a20e9e0d93a9c8ca4"
+     "sha256": "3303f0309badda8d96181314d8a26d6311bff3a7ae07bb39513010b72b2f7e22"
     },
     {
      "nome": "rp_por_ano",
      "bloco": "restos a pagar por ano",
      "caminho": "dados/encerramento/rp_por_ano.json",
      "data_dado": "2026-12-24",
-     "sha256": "bfbe769e3e383ef56297ff6e6a44a610498e05441ccdc8b796f6ba41809896b4"
+     "sha256": "419d4bef7fe7de466172eed2a43d980efb5809e4fec3b10d8b7e4050fa71b46f"
     },
     {
      "nome": "contratos",
      "bloco": "contratos",
      "caminho": "dados/contratos/contratos.json",
      "data_dado": "2026-12-26",
-     "sha256": "25b75cb4ee6bc915cecac96c1c28632df864bce61566b29d98953045aa36fce4"
+     "sha256": "d40d2265e2b1dd983d5733bd74c052b2d54a84c5dd951d952a53e24105d88809"
     },
     {
      "nome": "vedados_rpnp",
@@ -121,7 +121,7 @@
    ],
    "vigia": "Vigia da ponte: última conferência em 26/12/2026 às 13h13 (OK).",
    "vigia_atrasado": false,
-   "versao": "Motor v0.5 · código 57c78d038f34"
+   "versao": "Motor v0.5 · código afcb70da4e3f"
   }
  },
  "b1": {
@@ -8019,7 +8019,7 @@
       "pct_empenhado": 100.0,
       "pct_liquidado": 3.32,
       "rpnp_a_liquidar": 130272707.16,
-      "rpnp_bloqueado": 0.0,
+      "rpnp_bloqueado": null,
       "liquidado_a_pagar": 2462947.17,
       "rpnp_liquidado_a_pagar": 0.0,
       "vencido_piso": 0.0,
@@ -8027,6 +8027,20 @@
       "celulas_em_tela": 898.12,
       "tela_no_prazo": 0.0,
       "prazo_ate": null,
+      "rpnp_total_informado": 130272707.16,
+      "rp": {
+       "estados": {
+        "26": "informado",
+        "43": "informado",
+        "45": "zero",
+        "47": "informado",
+        "48": "branco"
+       },
+       "conferencia": "não verificável",
+       "anterior": null,
+       "par_r6": true,
+       "bloqueio_r6": null
+      },
       "estado": {
        "cod": "FORA",
        "nivel": 5,
@@ -8045,15 +8059,29 @@
       "em_tela": 1340.94,
       "pct_empenhado": 99.47,
       "pct_liquidado": 76.89,
-      "rpnp_a_liquidar": 0.0,
-      "rpnp_bloqueado": 0.0,
+      "rpnp_a_liquidar": null,
+      "rpnp_bloqueado": null,
       "liquidado_a_pagar": 249.01,
-      "rpnp_liquidado_a_pagar": 0.0,
+      "rpnp_liquidado_a_pagar": null,
       "vencido_piso": 0.0,
       "vencido_teto": 725.0,
       "celulas_em_tela": 1340.94,
       "tela_no_prazo": 0.0,
       "prazo_ate": null,
+      "rpnp_total_informado": null,
+      "rp": {
+       "estados": {
+        "26": "informado",
+        "43": "branco",
+        "45": "branco",
+        "47": "branco",
+        "48": "branco"
+       },
+       "conferencia": "não verificável",
+       "anterior": null,
+       "par_r6": false,
+       "bloqueio_r6": null
+      },
       "estado": {
        "cod": "FORA",
        "nivel": 5,
@@ -8070,15 +8098,16 @@
     "liquidado": 8653720.93,
     "a_liquidar": 246441775.48,
     "em_tela": 2239.06,
-    "rpnp_a_liquidar": 130272707.16,
-    "rpnp_bloqueado": 0.0,
+    "rpnp_a_liquidar": null,
+    "rpnp_bloqueado": null,
     "vencido_piso": 0.0,
     "vencido_teto": 938.38,
     "liquidado_a_pagar": 2463196.18,
-    "rpnp_liquidado_a_pagar": 0.0,
+    "rpnp_liquidado_a_pagar": null,
     "pct_empenhado": 100.0,
     "pct_liquidado": 3.39,
     "semaforo": "VERMELHO",
+    "rpnp_total_informado": null,
     "estado": {
      "cod": "FORA",
      "nivel": 5,
@@ -8110,6 +8139,20 @@
       "celulas_em_tela": 222.8,
       "tela_no_prazo": 0.0,
       "prazo_ate": null,
+      "rpnp_total_informado": 1277628.79,
+      "rp": {
+       "estados": {
+        "26": "informado",
+        "43": "informado",
+        "45": "informado",
+        "47": "informado",
+        "48": "zero"
+       },
+       "conferencia": "confere",
+       "anterior": null,
+       "par_r6": true,
+       "bloqueio_r6": 0.0
+      },
       "estado": {
        "cod": "FORA",
        "nivel": 5,
@@ -8137,6 +8180,20 @@
       "celulas_em_tela": 24937.16,
       "tela_no_prazo": 0.0,
       "prazo_ate": null,
+      "rpnp_total_informado": 5486338.63,
+      "rp": {
+       "estados": {
+        "26": "informado",
+        "43": "informado",
+        "45": "informado",
+        "47": "informado",
+        "48": "zero"
+       },
+       "conferencia": "confere",
+       "anterior": null,
+       "par_r6": true,
+       "bloqueio_r6": 0.0
+      },
       "estado": {
        "cod": "FORA",
        "nivel": 5,
@@ -8162,6 +8219,7 @@
     "pct_empenhado": 99.8,
     "pct_liquidado": 39.24,
     "semaforo": "VERMELHO",
+    "rpnp_total_informado": 6763967.42,
     "estado": {
      "cod": "FORA",
      "nivel": 5,
@@ -8185,7 +8243,7 @@
       "pct_empenhado": 100.0,
       "pct_liquidado": 37.92,
       "rpnp_a_liquidar": 224305.41,
-      "rpnp_bloqueado": 0.0,
+      "rpnp_bloqueado": null,
       "liquidado_a_pagar": 85330.52,
       "rpnp_liquidado_a_pagar": 0.0,
       "vencido_piso": 0.0,
@@ -8193,6 +8251,20 @@
       "celulas_em_tela": 43.5,
       "tela_no_prazo": 0.0,
       "prazo_ate": null,
+      "rpnp_total_informado": 224305.41,
+      "rp": {
+       "estados": {
+        "26": "informado",
+        "43": "informado",
+        "45": "zero",
+        "47": "informado",
+        "48": "branco"
+       },
+       "conferencia": "não verificável",
+       "anterior": null,
+       "par_r6": true,
+       "bloqueio_r6": null
+      },
       "estado": {
        "cod": "FORA",
        "nivel": 5,
@@ -8212,7 +8284,7 @@
       "pct_empenhado": 100.0,
       "pct_liquidado": 86.21,
       "rpnp_a_liquidar": 1509.6,
-      "rpnp_bloqueado": 0.0,
+      "rpnp_bloqueado": null,
       "liquidado_a_pagar": 9814.73,
       "rpnp_liquidado_a_pagar": 80836.89,
       "vencido_piso": 0.26,
@@ -8220,6 +8292,20 @@
       "celulas_em_tela": 5.06,
       "tela_no_prazo": 0.0,
       "prazo_ate": null,
+      "rpnp_total_informado": 82346.49,
+      "rp": {
+       "estados": {
+        "26": "informado",
+        "43": "informado",
+        "45": "informado",
+        "47": "informado",
+        "48": "branco"
+       },
+       "conferencia": "não verificável",
+       "anterior": null,
+       "par_r6": true,
+       "bloqueio_r6": null
+      },
       "estado": {
        "cod": "RESIDUO",
        "nivel": 1,
@@ -8236,7 +8322,7 @@
     "a_liquidar": 7996875.58,
     "em_tela": 48.56,
     "rpnp_a_liquidar": 225815.01,
-    "rpnp_bloqueado": 0.0,
+    "rpnp_bloqueado": null,
     "vencido_piso": 0.26,
     "vencido_teto": 0.26,
     "liquidado_a_pagar": 95145.25,
@@ -8244,6 +8330,7 @@
     "pct_empenhado": 100.0,
     "pct_liquidado": 47.83,
     "semaforo": "VERMELHO",
+    "rpnp_total_informado": 306651.9,
     "estado": {
      "cod": "FORA",
      "nivel": 5,
@@ -8263,14 +8350,15 @@
    "liquidado": 20952659.57,
    "a_liquidar": 262107148.94,
    "em_tela": 27447.58,
-   "rpnp_a_liquidar": 137228684.86,
-   "rpnp_bloqueado": 0.0,
+   "rpnp_a_liquidar": null,
+   "rpnp_bloqueado": null,
    "vencido_piso": 0.26,
    "vencido_teto": 1163.64,
    "liquidado_a_pagar": 2661164.13,
-   "rpnp_liquidado_a_pagar": 114641.62,
+   "rpnp_liquidado_a_pagar": null,
    "pct_empenhado": 99.99,
    "pct_liquidado": 7.4,
+   "rpnp_total_informado": null,
    "fora_portaria": 27442.52
   },
   "recolhido_no_ano": {
@@ -8278,11 +8366,41 @@
    "valor": 336387614.43
   },
   "data_dado": "2026-12-24",
+  "controle_rp": {
+   "corte": "2026-12-24",
+   "fonte": "TG • assinatura da régua por UG via ponte",
+   "revisao": "99e6395d0e24af863c1734929dffae8a48d1be65bb45437654e5ecb804dac63e",
+   "revisao_arquivo": "99e6395d0e24af863c1734929dffae8a48d1be65bb45437654e5ecb804dac63e"
+  },
   "posicao_siafi": "TG, assinaturas entregues em 25/12 (dados até 24/12)",
   "fonte": "TG, assinaturas «Execução Crédito e RPNP por UG», «Crédito e empenho por UG, PI, ND e UGR» e «NC recebidas documento», pela ponte; NC ligadas às células pelo endereço (UG, PI, grupo da ND, UGR)",
   "regra_vencido": "vencido = saldo da célula coberto por NC de outra UG com prazo escrito anterior a 25/12; NC de «empenho imediato» conta como vencida; piso e teto porque o TG não dá saldo por NC; ajuste de ND da própria UG não é rastreado à NC de origem (piso conservador)",
   "atualizacao": "diária (assinaturas do TG, pela ponte)",
-  "regra_estado": "a UGR recolhe todo o crédito em tela em 26/11; depois disso, saldo sem prazo escrito futuro (ou prorrogação registrada) fica «fora da Portaria»; menos de R$ 10 é resíduo"
+  "regra_estado": "a UGR recolhe todo o crédito em tela em 26/11; depois disso, saldo sem prazo escrito futuro (ou prorrogação registrada) fica «fora da Portaria»; menos de R$ 10 é resíduo",
+  "cobertura_rp": {
+   "26": {
+    "informadas": 6,
+    "subtotal": 2661164.13
+   },
+   "43": {
+    "informadas": 5,
+    "subtotal": 137228684.86
+   },
+   "45": {
+    "informadas": 5,
+    "subtotal": 114641.62
+   },
+   "47": {
+    "informadas": 5,
+    "subtotal": 137343326.48
+   },
+   "48": {
+    "informadas": 2,
+    "subtotal": 0.0
+   },
+   "esperadas": 6,
+   "sem_bloqueio": false
+  }
  },
  "concentracao": {
   "limiar_pct": 40.0,
@@ -8315,7 +8433,10 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": 100.0
+    "indice": 100.0,
+    "sem_6315": true,
+    "sem_6311": false,
+    "sem_6319": true
    },
    {
     "omds": "DF",
@@ -8331,7 +8452,10 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": 77.61
+    "indice": 77.61,
+    "sem_6315": true,
+    "sem_6311": false,
+    "sem_6319": true
    },
    {
     "omds": "DF",
@@ -8347,7 +8471,10 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": 16.58
+    "indice": 16.58,
+    "sem_6315": true,
+    "sem_6311": false,
+    "sem_6319": true
    },
    {
     "omds": "DF",
@@ -8363,7 +8490,11 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": null
+    "indice": null,
+    "sem_linha": true,
+    "sem_6315": true,
+    "sem_6311": true,
+    "sem_6319": true
    },
    {
     "omds": "DF",
@@ -8379,7 +8510,11 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": null
+    "indice": null,
+    "sem_linha": true,
+    "sem_6315": true,
+    "sem_6311": true,
+    "sem_6319": true
    },
    {
     "omds": "DF",
@@ -8395,7 +8530,11 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": null
+    "indice": null,
+    "sem_linha": true,
+    "sem_6315": true,
+    "sem_6311": true,
+    "sem_6319": true
    },
    {
     "omds": "AGR",
@@ -8411,7 +8550,11 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": null
+    "indice": null,
+    "sem_linha": true,
+    "sem_6315": true,
+    "sem_6311": true,
+    "sem_6319": true
    },
    {
     "omds": "AGR",
@@ -8427,7 +8570,10 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": 93.97
+    "indice": 93.97,
+    "sem_6315": false,
+    "sem_6311": false,
+    "sem_6319": false
    },
    {
     "omds": "AGR",
@@ -8443,7 +8589,10 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": 88.29
+    "indice": 88.29,
+    "sem_6315": true,
+    "sem_6311": false,
+    "sem_6319": false
    },
    {
     "omds": "AGR",
@@ -8459,7 +8608,10 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": 99.96
+    "indice": 99.96,
+    "sem_6315": true,
+    "sem_6311": false,
+    "sem_6319": false
    },
    {
     "omds": "AGR",
@@ -8475,7 +8627,10 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": 84.45
+    "indice": 84.45,
+    "sem_6315": false,
+    "sem_6311": false,
+    "sem_6319": true
    },
    {
     "omds": "AGR",
@@ -8491,7 +8646,10 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": 64.69
+    "indice": 64.69,
+    "sem_6315": true,
+    "sem_6311": false,
+    "sem_6319": true
    },
    {
     "omds": "AGSP",
@@ -8507,7 +8665,11 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": null
+    "indice": null,
+    "sem_linha": true,
+    "sem_6315": true,
+    "sem_6311": true,
+    "sem_6319": true
    },
    {
     "omds": "AGSP",
@@ -8523,7 +8685,10 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": 100.0
+    "indice": 100.0,
+    "sem_6315": true,
+    "sem_6311": false,
+    "sem_6319": true
    },
    {
     "omds": "AGSP",
@@ -8539,7 +8704,10 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": 96.33
+    "indice": 96.33,
+    "sem_6315": true,
+    "sem_6311": false,
+    "sem_6319": false
    },
    {
     "omds": "AGSP",
@@ -8555,7 +8723,11 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": null
+    "indice": null,
+    "sem_linha": true,
+    "sem_6315": true,
+    "sem_6311": true,
+    "sem_6319": true
    },
    {
     "omds": "AGSP",
@@ -8571,7 +8743,10 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": 100.0
+    "indice": 100.0,
+    "sem_6315": true,
+    "sem_6311": false,
+    "sem_6319": true
    },
    {
     "omds": "AGSP",
@@ -8587,7 +8762,10 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": 99.88
+    "indice": 99.88,
+    "sem_6315": true,
+    "sem_6311": false,
+    "sem_6319": false
    }
   ],
   "por_omds": [
@@ -8605,7 +8783,10 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": 100.0
+    "indice": 100.0,
+    "sem_6311": false,
+    "sem_6315": true,
+    "sem_6319": true
    },
    {
     "omds": "DF",
@@ -8621,7 +8802,10 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": 77.61
+    "indice": 77.61,
+    "sem_6311": false,
+    "sem_6315": true,
+    "sem_6319": true
    },
    {
     "omds": "DF",
@@ -8637,7 +8821,10 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": 16.58
+    "indice": 16.58,
+    "sem_6311": false,
+    "sem_6315": true,
+    "sem_6319": true
    },
    {
     "omds": "DF",
@@ -8651,7 +8838,10 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": 41.13
+    "indice": 41.13,
+    "sem_6311": false,
+    "sem_6315": true,
+    "sem_6319": true
    },
    {
     "omds": "AGR",
@@ -8667,7 +8857,10 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": 99.96
+    "indice": 99.96,
+    "sem_6311": false,
+    "sem_6315": true,
+    "sem_6319": false
    },
    {
     "omds": "AGR",
@@ -8683,7 +8876,10 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": 93.39
+    "indice": 93.39,
+    "sem_6311": false,
+    "sem_6315": false,
+    "sem_6319": true
    },
    {
     "omds": "AGR",
@@ -8699,7 +8895,10 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": 69.74
+    "indice": 69.74,
+    "sem_6311": false,
+    "sem_6315": true,
+    "sem_6319": true
    },
    {
     "omds": "AGR",
@@ -8713,7 +8912,10 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": 80.57
+    "indice": 80.57,
+    "sem_6311": false,
+    "sem_6315": true,
+    "sem_6319": true
    },
    {
     "omds": "AGSP",
@@ -8729,7 +8931,11 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": null
+    "indice": null,
+    "sem_linha": true,
+    "sem_6311": true,
+    "sem_6315": true,
+    "sem_6319": true
    },
    {
     "omds": "AGSP",
@@ -8745,7 +8951,10 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": 100.0
+    "indice": 100.0,
+    "sem_6311": false,
+    "sem_6315": true,
+    "sem_6319": true
    },
    {
     "omds": "AGSP",
@@ -8761,7 +8970,10 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": 96.92
+    "indice": 96.92,
+    "sem_6311": false,
+    "sem_6315": true,
+    "sem_6319": false
    },
    {
     "omds": "AGSP",
@@ -8775,7 +8987,10 @@
     "bloqueado": 0.0,
     "excetuado": 0.0,
     "a_classificar": 0.0,
-    "indice": 96.93
+    "indice": 96.93,
+    "sem_6311": false,
+    "sem_6315": true,
+    "sem_6319": true
    }
   ],
   "alertas": [
@@ -8789,6 +9004,841 @@
     "texto": "RPNP de 2023 com saldo: liquidar até 30/12 (até 29/12 para pagar ainda em 2026; Portaria 399, ev. 26 e 27). O que restar é cancelado em 31/12/2026 (Dec. 93.872, art. 68, § 7º) e a UGE justifica à UGR (Dtz 6.b.1)"
    }
   ],
+  "controle": {
+   "cancelamentos_movimento": [
+    {
+     "ne": "160285000012024NE000323",
+     "centavos": 195988
+    },
+    {
+     "ne": "160285000012024NE000382",
+     "centavos": 1246800
+    },
+    {
+     "ne": "160285000012024NE000421",
+     "centavos": 45908
+    },
+    {
+     "ne": "160285000012025NE000113",
+     "centavos": 143940
+    },
+    {
+     "ne": "160285000012025NE000278",
+     "centavos": 25350
+    },
+    {
+     "ne": "160285000012025NE000291",
+     "centavos": 499400
+    },
+    {
+     "ne": "160285000012025NE000306",
+     "centavos": 1152800
+    },
+    {
+     "ne": "160529000012025NE000538",
+     "centavos": 1
+    },
+    {
+     "ne": "160529000012025NE000600",
+     "centavos": 122500
+    },
+    {
+     "ne": "160529000012025NE000601",
+     "centavos": 5
+    },
+    {
+     "ne": "160529000012025NE000609",
+     "centavos": 200000
+    },
+    {
+     "ne": "160529000012025NE000619",
+     "centavos": 1000
+    },
+    {
+     "ne": "160529000012025NE000626",
+     "centavos": 127310
+    },
+    {
+     "ne": "160529000012025NE000648",
+     "centavos": 3818979
+    },
+    {
+     "ne": "160529000012025NE000649",
+     "centavos": 554
+    },
+    {
+     "ne": "160529000012025NE000650",
+     "centavos": 1117
+    },
+    {
+     "ne": "160529000012025NE000651",
+     "centavos": 53
+    },
+    {
+     "ne": "167285000012023NE000016",
+     "centavos": 20007000
+    },
+    {
+     "ne": "167285000012023NE000043",
+     "centavos": 12480000
+    },
+    {
+     "ne": "167529000012025NE000125",
+     "centavos": 59800
+    },
+    {
+     "ne": "167529000012025NE000405",
+     "centavos": 202200
+    },
+    {
+     "ne": "167529000012025NE000445",
+     "centavos": 38
+    },
+    {
+     "ne": "167529000012025NE000474",
+     "centavos": 180000
+    },
+    {
+     "ne": "167529000012025NE000509",
+     "centavos": 149
+    }
+   ],
+   "observado_48": [
+    "160285",
+    "167285"
+   ],
+   "cobertura_6312": {
+    "branco": 43,
+    "zero": 461,
+    "misto": 11
+   },
+   "lacunas_6312": {
+    "160285000012024NE000057": "branco",
+    "160285000012024NE000287": "branco",
+    "160285000012024NE000323": "branco",
+    "160285000012024NE000382": "branco",
+    "160285000012024NE000421": "branco",
+    "160285000012025NE000029": "branco",
+    "160285000012025NE000113": "branco",
+    "160285000012025NE000179": "branco",
+    "160285000012025NE000278": "misto",
+    "160285000012025NE000291": "branco",
+    "160285000012025NE000306": "branco",
+    "160285000012025NE000343": "branco",
+    "160336000012024NE000049": "branco",
+    "160336000012024NE000222": "branco",
+    "160336000012024NE000377": "branco",
+    "160336000012025NE000181": "branco",
+    "160336000012025NE000183": "branco",
+    "160336000012025NE000262": "branco",
+    "160336000012025NE000264": "branco",
+    "160336000012025NE000276": "branco",
+    "160336000012025NE000310": "branco",
+    "160336000012025NE000311": "branco",
+    "160336000012025NE000423": "branco",
+    "160336000012025NE000425": "branco",
+    "160336000012025NE000431": "branco",
+    "160336000012025NE000470": "branco",
+    "160336000012025NE000485": "branco",
+    "160336000012025NE000496": "branco",
+    "160529000012025NE000493": "branco",
+    "160529000012025NE000538": "misto",
+    "160529000012025NE000585": "branco",
+    "160529000012025NE000600": "branco",
+    "160529000012025NE000601": "misto",
+    "160529000012025NE000609": "branco",
+    "160529000012025NE000619": "misto",
+    "160529000012025NE000626": "branco",
+    "160529000012025NE000648": "misto",
+    "160529000012025NE000649": "misto",
+    "160529000012025NE000650": "misto",
+    "160529000012025NE000651": "misto",
+    "167285000012023NE000016": "branco",
+    "167285000012023NE000043": "branco",
+    "167285000012025NE000005": "branco",
+    "167285000012025NE000081": "branco",
+    "167285000012025NE000089": "branco",
+    "167285000012025NE000091": "branco",
+    "167285000012025NE000125": "branco",
+    "167285000012025NE000149": "branco",
+    "167285000012025NE000161": "branco",
+    "167529000012025NE000125": "misto",
+    "167529000012025NE000405": "branco",
+    "167529000012025NE000445": "misto",
+    "167529000012025NE000474": "branco",
+    "167529000012025NE000509": "misto"
+   },
+   "revisao_regua": "99e6395d0e24af863c1734929dffae8a48d1be65bb45437654e5ecb804dac63e",
+   "revisao": "405454d4f4e691235f0caf03658d23f7c6827f6eebc1d2d605ddcb199e0b637d",
+   "por_ano": [
+    {
+     "ug": "160285",
+     "ano": 2024,
+     "tem_6315": true,
+     "tem_6311": true,
+     "tem_6319": true,
+     "itens": {
+      "43": 792980.14,
+      "45": 195.33,
+      "48": 0.0
+     }
+    },
+    {
+     "ug": "160285",
+     "ano": 2025,
+     "tem_6315": false,
+     "tem_6311": true,
+     "tem_6319": true,
+     "itens": {
+      "43": 479762.88,
+      "45": 4690.44,
+      "48": 0.0
+     }
+    },
+    {
+     "ug": "160336",
+     "ano": 2023,
+     "tem_6315": false,
+     "tem_6311": true,
+     "tem_6319": false,
+     "itens": {
+      "43": 0.0,
+      "45": 0.0,
+      "48": 0.0
+     }
+    },
+    {
+     "ug": "160336",
+     "ano": 2024,
+     "tem_6315": false,
+     "tem_6311": true,
+     "tem_6319": false,
+     "itens": {
+      "43": 19234250.57,
+      "45": 0.0,
+      "48": 0.0
+     }
+    },
+    {
+     "ug": "160336",
+     "ano": 2025,
+     "tem_6315": false,
+     "tem_6311": true,
+     "tem_6319": false,
+     "itens": {
+      "43": 111038456.59,
+      "45": 0.0,
+      "48": 0.0
+     }
+    },
+    {
+     "ug": "160529",
+     "ano": 2024,
+     "tem_6315": false,
+     "tem_6311": true,
+     "tem_6319": false,
+     "itens": {
+      "43": 0.0,
+      "45": 0.0,
+      "48": 0.0
+     }
+    },
+    {
+     "ug": "160529",
+     "ano": 2025,
+     "tem_6315": false,
+     "tem_6311": true,
+     "tem_6319": true,
+     "itens": {
+      "43": 224305.41,
+      "45": 0.0,
+      "48": 0.0
+     }
+    },
+    {
+     "ug": "167285",
+     "ano": 2023,
+     "tem_6315": false,
+     "tem_6311": true,
+     "tem_6319": true,
+     "itens": {
+      "43": 533.77,
+      "45": 25596.16,
+      "48": 0.0
+     }
+    },
+    {
+     "ug": "167285",
+     "ano": 2024,
+     "tem_6315": true,
+     "tem_6311": true,
+     "tem_6319": false,
+     "itens": {
+      "43": 132000.0,
+      "45": 0.0,
+      "48": 0.0
+     }
+    },
+    {
+     "ug": "167285",
+     "ano": 2025,
+     "tem_6315": false,
+     "tem_6311": true,
+     "tem_6319": false,
+     "itens": {
+      "43": 5324885.9,
+      "45": 3322.8,
+      "48": 0.0
+     }
+    },
+    {
+     "ug": "167529",
+     "ano": 2024,
+     "tem_6315": false,
+     "tem_6311": true,
+     "tem_6319": false,
+     "itens": {
+      "43": 0.0,
+      "45": 0.0,
+      "48": 0.0
+     }
+    },
+    {
+     "ug": "167529",
+     "ano": 2025,
+     "tem_6315": false,
+     "tem_6311": true,
+     "tem_6319": true,
+     "itens": {
+      "43": 1509.6,
+      "45": 80836.89,
+      "48": 0.0
+     }
+    }
+   ],
+   "detalhe": [
+    {
+     "ne": "160285000012024NE000057",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 1060.78,
+     "liquidado_a_pagar": null,
+     "bloqueado": 0.0
+    },
+    {
+     "ne": "160285000012024NE000204",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 958.9,
+     "liquidado_a_pagar": 195.33,
+     "bloqueado": 0.0
+    },
+    {
+     "ne": "160285000012024NE000287",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 1052.46,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "160285000012024NE000350",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 780740.0,
+     "liquidado_a_pagar": 0.0,
+     "bloqueado": null
+    },
+    {
+     "ne": "160285000012024NE000359",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 9168.0,
+     "liquidado_a_pagar": 0.0,
+     "bloqueado": null
+    },
+    {
+     "ne": "160285000012025NE000016",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 44575.61,
+     "liquidado_a_pagar": 1635.85,
+     "bloqueado": null
+    },
+    {
+     "ne": "160285000012025NE000029",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 95114.0,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "160285000012025NE000104",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 3110.64,
+     "liquidado_a_pagar": 0.0,
+     "bloqueado": null
+    },
+    {
+     "ne": "160285000012025NE000179",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 180720.0,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "160285000012025NE000256",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 1358.72,
+     "liquidado_a_pagar": 0.0,
+     "bloqueado": null
+    },
+    {
+     "ne": "160285000012025NE000267",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 27789.51,
+     "liquidado_a_pagar": 1105.72,
+     "bloqueado": null
+    },
+    {
+     "ne": "160285000012025NE000278",
+     "estado_6312": "misto",
+     "sem_6319": false,
+     "a_liquidar": 0.0,
+     "liquidado_a_pagar": 530.3,
+     "bloqueado": null
+    },
+    {
+     "ne": "160285000012025NE000342",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 0.0,
+     "liquidado_a_pagar": 1418.57,
+     "bloqueado": null
+    },
+    {
+     "ne": "160285000012025NE000343",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 127094.4,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "160336000012024NE000049",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 285972.03,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "160336000012024NE000125",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 15779400.52,
+     "liquidado_a_pagar": 0.0,
+     "bloqueado": null
+    },
+    {
+     "ne": "160336000012024NE000222",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 5669.4,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "160336000012024NE000341",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 2169079.5,
+     "liquidado_a_pagar": 0.0,
+     "bloqueado": null
+    },
+    {
+     "ne": "160336000012024NE000377",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 79289.37,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "160336000012024NE000455",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 914839.75,
+     "liquidado_a_pagar": 0.0,
+     "bloqueado": null
+    },
+    {
+     "ne": "160336000012025NE000181",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 1000000.0,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "160336000012025NE000183",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 848128.0,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "160336000012025NE000262",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 142.5,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "160336000012025NE000264",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 1050000.0,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "160336000012025NE000276",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 500000.0,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "160336000012025NE000310",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 1293000.0,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "160336000012025NE000311",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 15873789.76,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "160336000012025NE000420",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 769.07,
+     "liquidado_a_pagar": 0.0,
+     "bloqueado": null
+    },
+    {
+     "ne": "160336000012025NE000423",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 86895.21,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "160336000012025NE000424",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 18442414.88,
+     "liquidado_a_pagar": 0.0,
+     "bloqueado": null
+    },
+    {
+     "ne": "160336000012025NE000425",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 13987.84,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "160336000012025NE000426",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 2697963.08,
+     "liquidado_a_pagar": 0.0,
+     "bloqueado": null
+    },
+    {
+     "ne": "160336000012025NE000431",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 771186.54,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "160336000012025NE000470",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 575809.0,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "160336000012025NE000485",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 3232553.43,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "160336000012025NE000489",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 0.4,
+     "liquidado_a_pagar": 0.0,
+     "bloqueado": null
+    },
+    {
+     "ne": "160336000012025NE000496",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 64651068.6,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "160336000012025NE000504",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 748.28,
+     "liquidado_a_pagar": 0.0,
+     "bloqueado": null
+    },
+    {
+     "ne": "160529000012025NE000345",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 557.8,
+     "liquidado_a_pagar": 0.0,
+     "bloqueado": null
+    },
+    {
+     "ne": "160529000012025NE000443",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 14317.48,
+     "liquidado_a_pagar": 0.0,
+     "bloqueado": null
+    },
+    {
+     "ne": "160529000012025NE000493",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 420.0,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "160529000012025NE000507",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 4935.5,
+     "liquidado_a_pagar": 0.0,
+     "bloqueado": null
+    },
+    {
+     "ne": "160529000012025NE000564",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 42240.0,
+     "liquidado_a_pagar": 0.0,
+     "bloqueado": null
+    },
+    {
+     "ne": "160529000012025NE000585",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 420.0,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "160529000012025NE000653",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 37402.41,
+     "liquidado_a_pagar": 0.0,
+     "bloqueado": null
+    },
+    {
+     "ne": "160529000012025NE000654",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 18309.48,
+     "liquidado_a_pagar": 0.0,
+     "bloqueado": null
+    },
+    {
+     "ne": "160529000012025NE000657",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 105702.74,
+     "liquidado_a_pagar": 0.0,
+     "bloqueado": null
+    },
+    {
+     "ne": "167285000012023NE000007",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 533.77,
+     "liquidado_a_pagar": 10.6,
+     "bloqueado": null
+    },
+    {
+     "ne": "167285000012023NE000152",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 0.0,
+     "liquidado_a_pagar": 25585.56,
+     "bloqueado": null
+    },
+    {
+     "ne": "167285000012024NE000008",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 132000.0,
+     "liquidado_a_pagar": 0.0,
+     "bloqueado": 0.0
+    },
+    {
+     "ne": "167285000012025NE000005",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 3207.8,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "167285000012025NE000015",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 0.0,
+     "liquidado_a_pagar": 3322.8,
+     "bloqueado": null
+    },
+    {
+     "ne": "167285000012025NE000041",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 578154.0,
+     "liquidado_a_pagar": 0.0,
+     "bloqueado": null
+    },
+    {
+     "ne": "167285000012025NE000081",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 17879.4,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "167285000012025NE000089",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 68537.7,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "167285000012025NE000091",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 357588.0,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "167285000012025NE000092",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 2021195.0,
+     "liquidado_a_pagar": 0.0,
+     "bloqueado": null
+    },
+    {
+     "ne": "167285000012025NE000125",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 45870.0,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "167285000012025NE000126",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 80080.0,
+     "liquidado_a_pagar": 0.0,
+     "bloqueado": null
+    },
+    {
+     "ne": "167285000012025NE000142",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 71632.0,
+     "liquidado_a_pagar": 0.0,
+     "bloqueado": null
+    },
+    {
+     "ne": "167285000012025NE000149",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 1995000.0,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "167285000012025NE000152",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 39872.0,
+     "liquidado_a_pagar": 0.0,
+     "bloqueado": null
+    },
+    {
+     "ne": "167285000012025NE000161",
+     "estado_6312": "branco",
+     "sem_6319": true,
+     "a_liquidar": 45870.0,
+     "liquidado_a_pagar": null,
+     "bloqueado": null
+    },
+    {
+     "ne": "167529000012025NE000009",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 0.0,
+     "liquidado_a_pagar": 79537.29,
+     "bloqueado": null
+    },
+    {
+     "ne": "167529000012025NE000404",
+     "estado_6312": "zero",
+     "sem_6319": true,
+     "a_liquidar": 1509.6,
+     "liquidado_a_pagar": 1299.6,
+     "bloqueado": null
+    }
+   ]
+  },
   "por_ne": [
    {
     "omds": "DF",
@@ -8804,7 +9854,10 @@
     "em_liquidacao": 0.0,
     "objeto": "44.90.52.53 CARRO DE COMBATE. 20 (VINTE) VIATURAS BLINDADA MULTITAREFA - LEVE SOBRE RODAS (VBMT - LSR) 4X4 PARCELA MAT 4 ENTREG (05) E PARCELA MAT 5 ENTREG (15). CTR Nº 05/2024-DF. VBMT-LSR 4X4 GUAICURUS. DFD Nº 147/2024 (PCA 2025). CONF DIEX SIMPL Nº 1882-SGC/DO/SUBDIR/DF, DE 17DEZ25. 2025NC002144 EME, DE 16DEZ25.",
     "chave": "16033606000052024 - UASG MINUTA: 160336",
-    "modalidade": "06 · DISPENSA DE LICITACAO"
+    "modalidade": "06 · DISPENSA DE LICITACAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "DF",
@@ -8820,7 +9873,10 @@
     "em_liquidacao": 0.0,
     "objeto": "44.90.39.05 SERVICOS TECNICOS PROFISSIONAIS. ATUALIZACAO TECNOLOGICA SARC UT30BR PARA A VERSAO UT30BR22 (PROTOTIPOS).  CTT 01/2023-DF. INEX Nº 01/2023-DF. DIEX Nº 1548 SGC/DO/SUBDIR/DF, DE 30OUT25. 2025NC403953 DCT, DE 29OUT25.",
     "chave": "16033607000012023 - UASG MINUTA: 160336",
-    "modalidade": "07 · INEXIGIBILIDADE"
+    "modalidade": "07 · INEXIGIBILIDADE",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "DF",
@@ -8836,7 +9892,10 @@
     "em_liquidacao": 0.0,
     "objeto": "44.90.39.05. SERVICOS TECNICOS PROFISSIONAIS. CONTRATACAO DE LOTE PILOTO 03 (TRES UNIDADES) VIATURAS BLINDADAS DE RECONHECIMENTO MEDIA SOBRE RODAS - EE-9 CASCAVEL, DE ACORDO COM CONTRATO 03/2022-DF. CONF DIEX 11254 PRG EE F BLD/EPEX/EME, DE 12AGO25, DIEX SIMPLIFICADO Nº 11414 SERGER/6 SCH/EME, DE 14AGO25 E DIEX Nº 2967 SGC/DO/SUBDIR/DF, DE 20AGO25. 2025NC402631 DCT, DE 15AGO25.",
     "chave": "16033603000032022 - UASG MINUTA: 160336",
-    "modalidade": "04 · CONCORRENCIA"
+    "modalidade": "04 · CONCORRENCIA",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "DF",
@@ -8852,7 +9911,10 @@
     "em_liquidacao": 0.0,
     "objeto": "44.90.39.05 - SERVICOS TECNICOS PROFISSIONAIS - SERVICO DE MODERNIZACAO DE 04 (QUATRO) VIATURAS BLINDADAS DE RECONHECIMENTO MEDIA SOBRE RODAS - EE-9 CASCAVEL. CONTRATO 03/2022-DF. CONF DIEX 2752-PRG EE F BLD/EPEX/EME, 04ABR24, DIEX Nº 2760-SEGER/6 SCH/EME DE 09ABR24 E DIEX Nº 29-SGC/DO/SUBDIR/DF, DE 17ABR24 DO MDNZ CASC GESTOR 03/22. 2024NC401012 DE 15ABR24 DO DCT (160035).",
     "chave": "16033603000032022 - UASG MINUTA: 160336",
-    "modalidade": "04 · CONCORRENCIA"
+    "modalidade": "04 · CONCORRENCIA",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "DF",
@@ -8868,7 +9930,10 @@
     "em_liquidacao": 0.0,
     "objeto": "44.90.52.53 - CARRO DE COMBATE - 01 (UMA) VIATURA BLINDADA MULTITAREFA - LEVE SOBRE RODAS (VBMT - LSR) 4X4 PARC MAT 4 ENTREG (15) CTT Nº 05/2024-DF. VBMT-LSR 4X4 GUAICURUS. DFD Nº 147/2024 (PCA 2025) . CONF SOL DIEX SIMPL Nº 1828-SGC/DO/SUBDIR/DF DE 10DEZ25. 2025NC002036 , DE 09DEZ25 DO EME (160507).",
     "chave": "16033606000052024 - UASG MINUTA: 160336",
-    "modalidade": "06 · DISPENSA DE LICITACAO"
+    "modalidade": "06 · DISPENSA DE LICITACAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "DF",
@@ -8884,7 +9949,10 @@
     "em_liquidacao": 0.0,
     "objeto": "33.90.39.05 SERVICOS TECNICOS PROFISSIONAIS. CONTRATACAO DE SUPORTE LOGISTICO INICIAL PARA AS VBMT-LSR 4X4. REF CONTRATO Nº 04/2023-DF. CONF DIEX SIMPLIFICADO Nº 1549 DO/SUBDIR/DF/DIRECAO, DE 30OUT25. 2025NC403950 DCT, DE 29OUT25.",
     "chave": "16033607000042023 - UASG MINUTA: 160336",
-    "modalidade": "07 · INEXIGIBILIDADE"
+    "modalidade": "07 · INEXIGIBILIDADE",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "DF",
@@ -8900,7 +9968,10 @@
     "em_liquidacao": 0.0,
     "objeto": "44.90.39.05 SERVICOS TECNICOS PROFISSIONAIS - PAGAMENTO DE ETAPAS DO DESENVOLVIMENTO DO SIMULADOR DE PROCEDIMENTO PARA MOTORISTA (SPM) GUARANI - CTT Nº 06/2020-DF. CONF DIEX Nº 1471 PRG EE F BLD/EPEX/EME, DE 31JUL24 E DIEX SIMPLIFICADO Nº 90 SGC/DO/SUBDIR/DF, DE 15AGO24. 2024NC402945 DCT, DE 13AGO24.",
     "chave": "16033606000062020 - UASG MINUTA: 160336",
-    "modalidade": "06 · DISPENSA DE LICITACAO"
+    "modalidade": "06 · DISPENSA DE LICITACAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "AGR",
@@ -8916,7 +9987,10 @@
     "em_liquidacao": 0.0,
     "objeto": "2025NC400006 DE 29JAN25/DCT 30/FINALIDADE: (PDT1.5) AQUISICAO DE PECAS, COMPONENTES E MATERIAIS PARA FABRICACAO DE MRT 60 MM (AGR). ATENDE DIEX SIMPLIFICADO Nº 741-SGO/4 SCH/EME 23 JAN 25.SI 37:SOBRESSALENTES DE ARMAMENTO.PREGAO Nº 90001/2025-AGR. REQUISICAO Nº 55-GERENCIA DE PROJETOS DE 20 DE AGOSTO DE 2025. NUP:64004.004358/2025-11. PDR CONF NR NE SETEMBRO DE 2025.",
     "chave": "16028505900012025 - UASG MINUTA: 160285",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "AGR",
@@ -8932,7 +10006,10 @@
     "em_liquidacao": 0.0,
     "objeto": "2025NC400006 DE 29JAN25/167035-DCT/ FINALIDADE: (PDT1.5) AQUISICAO DE PECAS, COMPONENTES E MATERIAIS PARA FABRICACAO DE MRT 60 MM (AGR). ATENDE DIEX SIMPLIFICADO Nº 741-SGO/4 SCH/EME 23 JAN25. SI 37: SOBRESSALENTES DE ARMAMENTO. NUP: 64004.001343/2025-09. INEXIGIBILIDADE 120/2025 DO AGR. PDR CONF NR NE DEZEMBRO DE 2025.",
     "chave": "16028507001202025 - UASG MINUTA: 160285",
-    "modalidade": "07 · INEXIGIBILIDADE"
+    "modalidade": "07 · INEXIGIBILIDADE",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "DF",
@@ -8948,7 +10025,10 @@
     "em_liquidacao": 0.0,
     "objeto": "44.90.39.05. SERVICOS TECNICOS PROFISSIONAIS. REAJUSTE RELATIVO AO CONTRATO Nº 03/2022-DF. MODERNIZACAO DA VIATURA BLINDADA DE RECONHECIMENTO MEDIA SOBRE RODAS EE-9 CASCAVEL. CONF DIEX SIMPLIFICADO Nº 2967 SGC/DO/SUBDIR/DF, DE 20AGO25. 2025NC402627 DCT, DE 15AGO25.",
     "chave": "16033603000032022 - UASG MINUTA: 160336",
-    "modalidade": "04 · CONCORRENCIA"
+    "modalidade": "04 · CONCORRENCIA",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "DF",
@@ -8964,7 +10044,10 @@
     "em_liquidacao": 0.0,
     "objeto": "44.90.39.05. SERVICOS TECNICOS PROFISSIONAIS. PAGAMENTO DA PARCELA DO CONTRATO Nº 03/2024-DF, ATUALIZACAO TECNOLOGICA DO RADAR SABER M60. CONF SOL DIEX SIMPL Nº 1068-SGC/DO/SUBDIR/DF DE 12AGO25. 2025NC402284 DCT, DE 11AGO25.",
     "chave": "16033607000032024 - UASG MINUTA: 160336",
-    "modalidade": "07 · INEXIGIBILIDADE"
+    "modalidade": "07 · INEXIGIBILIDADE",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "DF",
@@ -8980,7 +10063,10 @@
     "em_liquidacao": 0.0,
     "objeto": "44.90.39.05 - SERVICOS TECNICOS PROFISSIONAIS - REAJUSTE DA PARCELA DO CONTRATO Nº 03/2024-DF,  ATUALIZACAO TECNOLOGICA DO RADAR SABER M60. CONF SOL DIEX SIMPL Nº 773-SGC/DO/SUBDIR/DF DE 23JUN25. 2025NC401642 DE 23JUN25 DO DCT. (160035).",
     "chave": "16033607000032024 - UASG MINUTA: 160336",
-    "modalidade": "07 · INEXIGIBILIDADE"
+    "modalidade": "07 · INEXIGIBILIDADE",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "DF",
@@ -8996,7 +10082,10 @@
     "em_liquidacao": 0.0,
     "objeto": "44.90.39.05 SERVICOS TECNICOS PROFISSIONAIS. MELHORIA/MODERNIZACAO DO RADAR SABER M60 (ATUALIZACAO TECNOLOGICA). CONF DIEX SIMPLIFICADO Nº 1374 PRG EE ASTROS/EPEX/EME, DE 13JUN24, DIEX SIMPLIFICADO Nº 53 SGC/DO/SUBDIR/DF, DE 19JUN24 E DIEX SIMPLIFICADO Nº 165-SGC/DO/SUBDIR/DF, DE 31OUT24. 2024NC000677 EME, DE 14JUN24.",
     "chave": "16033607000032024 - UASG MINUTA: 160336",
-    "modalidade": "07 · INEXIGIBILIDADE"
+    "modalidade": "07 · INEXIGIBILIDADE",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "DF",
@@ -9012,7 +10101,10 @@
     "em_liquidacao": 0.0,
     "objeto": "44.90.39.05 - SERVICOS TECNICOS PROFISSIONAIS - PAGAMENTO  DA PARCELA DO CONTRATO Nº 03/2024-DF,  ATUALIZACAO TECNOLOGICA DO RADAR SABER M60. CONF SOL DIEX SIMPL Nº 773-SGC/DO/SUBDIR/DF DE 23JUN25. 2025NC401643 DE 23JUN25 DO DCT. (160035).",
     "chave": "16033607000032024 - UASG MINUTA: 160336",
-    "modalidade": "07 · INEXIGIBILIDADE"
+    "modalidade": "07 · INEXIGIBILIDADE",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "AGR",
@@ -9028,7 +10120,10 @@
     "em_liquidacao": 0.0,
     "objeto": "2024NC002266 DE 28NOV24/EME 30/FINALIDADE: AQUISICAO DE MATERIAL PARA FABRICACAO E APOIO A FABRICACAO DE MRT 81 MM.ATENDE DIEX Nº 1620-PRG EE F BLD/EPEX/EME, DE 27 NOV 24.SI 37:SOBRESSALENTES DE ARMAMENTO.PREGAO Nº 90005/2024-AGR.DIEX REQ Nº 36-DI/SUBDIR/DIR DE 28 DE NOVEMBRO DE 2024.PDR CONF NR NE DE NOVEMBRO DE 2024.",
     "chave": "16028505900052024 - UASG MINUTA: 160285",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "DF",
@@ -9044,7 +10139,10 @@
     "em_liquidacao": 0.0,
     "objeto": "44.90.39.05 - SERVICOS TECNICOS PROFISSIONAIS - PAGAMENTO DA PARCELA REFERENTE AO CONTRATO Nº 03/2024-DF, ATUALIZACAO TECNOLOGICA DO RADAR SABER M60, CONF DIEX Nº 1576- SGC/DO/SUBDIR/DF, DE 04NOV25. 2025NC404030 DE 03NOV25 DO DCT.",
     "chave": "16033607000032024 - UASG MINUTA: 160336",
-    "modalidade": "07 · INEXIGIBILIDADE"
+    "modalidade": "07 · INEXIGIBILIDADE",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "AGR",
@@ -9060,7 +10158,10 @@
     "em_liquidacao": 0.0,
     "objeto": "2025NC400005 DE 29JAN25/DCT 30/FINALIDADE: (PDT1.5) AQUISICAO DE PECAS, COMPONENTES E MATERIAIS PARA FABRICACAO DE MRT 81 MM (AGR).GR) ATENDE DIEX SIMPLIFICADO Nº 741-SGO/4 SCH/EME 23 JAN25.SI 37:SOBRESSALENTES DE ARMAMENTO.PREGAO Nº 90012/2024-AGR.DIEX REQ Nº830-GERENCIA DE PROJETOS/SPE/DI DE 09 DE ABRIL DE 2025.PDR CONF NR NE ABRIL DE 2025.",
     "chave": "16028505900122024 - UASG MINUTA: 160285",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "DF",
@@ -9076,7 +10177,10 @@
     "em_liquidacao": 0.0,
     "objeto": "44.90.39.05 - SERVICOS TECNICOS PROFISSIONAIS - PAGAMENTO DA PARCELA REFERENTE AO CONTRATO Nº 03/2024-DF, ATUALIZACAO TECNOLOGICA DO RADAR SABER M60, CONF SOL DIEX Nº 1752-SGC/DO/SUBDIR/DF, DE 29NOV25. 2025NC001963 EME DE 29NOV25.",
     "chave": "16033607000032024 - UASG MINUTA: 160336",
-    "modalidade": "07 · INEXIGIBILIDADE"
+    "modalidade": "07 · INEXIGIBILIDADE",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "DF",
@@ -9092,7 +10196,10 @@
     "em_liquidacao": 0.0,
     "objeto": "44.90.39.05. SERVICOS TECNICOS PROFISSIONAIS. PAGAMENTO DE ETAPAS DO DESENVOLVIMENTO DO SIMULADOR DE PROCEDIMENTO PARA MOTORISTA (SPM) GUARANI - CTR Nº 06/2020-DF. CONF DIEX Nº 11254 PRG EE F BLD/EPEX/EME, DE 12AGO25 E DIEX SIMPLIFICADO Nº 1103 SGC/DO/SUBDIR/DF, DE 18AGO25. 2025NC402626 DCT, DE 15AGO25.",
     "chave": "16033606000062020 - UASG MINUTA: 160336",
-    "modalidade": "06 · DISPENSA DE LICITACAO"
+    "modalidade": "06 · DISPENSA DE LICITACAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "AGR",
@@ -9108,7 +10215,10 @@
     "em_liquidacao": 0.0,
     "objeto": "2025NC400312 DE 22AGO25/DCT 39/ FINALIDADE: (PDT 1.5) SERVICO EM APOIO A ATIVIDADE INDUSTRIAL AGR. (ADIANTAMENTO PDR 2026). - ATENDE DIEX SIMPLIFICADO Nº 11562-SGO/4 SCH/EME, DE 18 AGO 25.SI 62:SERVICOS DE PRODUCAO INDUSTRIAL.PREGAO Nº 90007/2024-AGR.REQUISICAO Nº 64-GERENCIA DE PROJETOS DE 28 DE AGOSTO DE 2025.NUP:64004.004501/2025-74.PDR CONF NR NE SETEMBRO DE 2025.",
     "chave": "16028505900072024 - UASG MINUTA: 160285",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "DF",
@@ -9124,7 +10234,10 @@
     "em_liquidacao": 0.0,
     "objeto": "44.90.52.18 ¿ COLECOES E MATERIAIS BIBLIOGRAFICOS ¿ MANUAIS DE OPERACAO, MANUTENCAO DE 1º E 2º ESCALAO E CATALOGO DE PECAS DO SARC UT30BR2. REFERENTE AO ITEM Nº 6 DO CONTRATO Nº 01/2023-DF (ATT. TEC. DE 08 SISTEMAS DE ARMAS REMOTAMENTE CONTROLADOS UT30BR PARA UT30BR2), INEXIGIBILIDADE DE LICITACAO Nº 01/2023-DF. DIEX Nº 2719-PRG EE F BLD/EPEX/EME, DE 27FEV24. CONFORME DIEX Nº 2 - SGC/DO/SUBDIR/DF DE 04MAR24. 2024NC000111 DE 29FEV24 DO EME (160507).",
     "chave": "16033607000012023 - UASG MINUTA: 160336",
-    "modalidade": "07 · INEXIGIBILIDADE"
+    "modalidade": "07 · INEXIGIBILIDADE",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "AGR",
@@ -9140,7 +10253,10 @@
     "em_liquidacao": 0.0,
     "objeto": "2025NC417510 DE 16OUT25/CMAT,ARMT-DF. AQUISICAO DE INSUMOS E SUPRIMENTOS PARA MANUTENCAO DE MORTEIROS. CFM REDAG 2025.SI 37: SOBRESSALENTES DE ARMAMENTO. PREGAO Nº 90006/2025 DO AGR. REQUISICAO Nº 96-GERENCIA DE PROJETOS/SPE/DI, 64004.005400/2025-11, DE 17OUT25. PDR CONF NR NE OUTUBRO DE 2025.",
     "chave": "16028505900062025 - UASG MINUTA: 160285",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "AGR",
@@ -9156,7 +10272,10 @@
     "em_liquidacao": 0.0,
     "objeto": "2024NC400134 DE 17ABR24/167035/ SI: 37-SOBRESSALENTES DE ARMAMENTO/PR 30-2023. CONF DIEX 13-DI/SUBDIR/DIR DE 18ABR24/64004.002028/2024-18. CONF NR NE ABR24.",
     "chave": "16028505000302023 - UASG MINUTA: 160285",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": false,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "AGR",
@@ -9172,7 +10291,10 @@
     "em_liquidacao": 0.0,
     "objeto": "2025NC404918 DE 08AGO25/160502-DEC 30.B6MNTCLVI-ENG COMPONENTES E ACESSSORIOS PARA EQUIPAGENS DE PORTADA TATICA LEVE E PASSADEIRA DE ALUMINIO. NC EME 2025NC002906 SI 33: MATERIAL P/ PRODUCAO INDUSTRIAL /REQUISICAO NR 206-GERENCIA DE PROJETOS/SPE/DI 64004.006869/2025-77 DE 23DEZ25. PREGAO NR 90009/2025 PDR CONF NR NE DEZ25.",
     "chave": "16028505900092025 - UASG MINUTA: 160285",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "AGSP",
@@ -9188,7 +10310,10 @@
     "em_liquidacao": 0.0,
     "objeto": "CONTRATACAO DE SERVICO DE ADEQUACAO DO LAYOUT E REDE ELETRICA DO SETOR DE APROVISIONAMENTO - 2025NC422654 - 2025NC422655 CONF DIEX REQ Nº 97  (APROVISIONAMENTO) - PE 90002/2025 - 160491 UGP",
     "chave": "16049105900022025 - UASG MINUTA: 160529",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "AGR",
@@ -9204,7 +10329,10 @@
     "em_liquidacao": 0.0,
     "objeto": "CMAT/ARMT -AQS KIT SUP MNT DO MRT ME ACG 81MM. CFM PIT 2025.SI 37:SOBRESSALENTES DE ARMAMENTO. PREGAO Nº 90012/2024-AGR.DIEX REQ Nº 990-GERENCIA DE PROJETOS/SPE/DI, DE 24 DE ABRIL DE 2025. PDR CONF NR NE ABRIL DE 2025.",
     "chave": "16028505900122024 - UASG MINUTA: 160285",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "DF",
@@ -9220,7 +10348,10 @@
     "em_liquidacao": 0.0,
     "objeto": "33.90.39.05 SERVICOS TECNICOS PROFISSIONAIS.  INTEGRACAO DOS PROTOTIPOS SARC UT30BR2 A VBTP-MSR 6X6.  CTT 01/2023-DF. INEX Nº 01/2023-DF. DIEX Nº 1548 SGC/DO/SUBDIR/DF, DE 3030OUT25. 2025NC403963 DCT, DE 29OUT25.",
     "chave": "16033607000012023 - UASG MINUTA: 160336",
-    "modalidade": "07 · INEXIGIBILIDADE"
+    "modalidade": "07 · INEXIGIBILIDADE",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "AGR",
@@ -9236,7 +10367,10 @@
     "em_liquidacao": 0.0,
     "objeto": "2025NC400198 DE 16JUN25/DCT 30/(PDT 1.5) AQUISICAO DE PECAS, COMPONENTES E MATERIAIS PARA REVITALIZACAO - MRT 120.-ATENDE DIEX SIMPLIFICADO Nº 7494-SGO/4 SCH/EME, DE 9 JUN 25.SI 37:SOBRESSALENTES DE ARMAMENTO.PREGAO Nº 90006/2025-AGR. REQUISICAO Nº 89-GERENCIA DE PROJETOS, 64004.005100/2025-31, DE 27JUN25. PDR CONF NR NE OUTUBRO DE 2025.",
     "chave": "16028505900062025 - UASG MINUTA: 160285",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "DF",
@@ -9252,7 +10386,10 @@
     "em_liquidacao": 0.0,
     "objeto": "33.90.39.05 SERVICOS TECNICOS PROFISSIONAIS. INTEGRACAO DE 03 TORRES SARC UT30BR2 A VBTP-MSR 6X6. REFERENTE AO ITEM Nº 5 DO CONTRATO Nº 01/2023-DF (ATUALIZACAO TECNOLOGICA DE 08 SISTEMAS DE ARMAS REMOTAMENTE CONTROLADOS UT30BR PARA UT30BR2), INEXIGIBILIDADE DE LICITACAO Nº 01/2023-DF. DIEX Nº 1498-PRG EE F BLD/EPEX/EME, DE 27AGO24. DIEX SIMPLIFICADO Nº 1723 - SEGER/6 SCH/EME DE 27AGO24. CONF DIEX Nº 165 SGC/DO/SUBDIR/DF, DE 3SET24. 2024NC403096 DCT, DE 29AGO24.",
     "chave": "16033607000012023 - UASG MINUTA: 160336",
-    "modalidade": "07 · INEXIGIBILIDADE"
+    "modalidade": "07 · INEXIGIBILIDADE",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "AGR",
@@ -9268,7 +10405,10 @@
     "em_liquidacao": 0.0,
     "objeto": "2025NC000201 DE 29NOV25/EME 30/ - FINALIDADE: (PDT 1.1) AQUISICAO DE INSUMOS P/ FABRICACAO DE MORTEIRO 81MM -ADIANTAMENTO DO PDR 2026.SI 37:SOBRESSALENTES DE ARMAMENTO.PREGAO Nº 90012/2024-AGR.REQUISICAO Nº 135-GERENCIA DE PROJETOS/SPE/DI DE 27 DE NOVEMBRO DE 2025.NUP:64004.006340/2025-53.PDR CONF NR NE NOVEMBRO DE 2025.",
     "chave": "16028505900122024 - UASG MINUTA: 160285",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "AGR",
@@ -9284,7 +10424,10 @@
     "em_liquidacao": 0.0,
     "objeto": "2025NC400312 DE 22AGO25/DCT 39/ FINALIDADE: (PDT 1.5) SERVICO EM APOIO A ATIVIDADE INDUSTRIAL AGR. (ADIANTAMENTO PDR 2026). - ATENDE DIEX SIMPLIFICADO Nº 11562-SGO/4 SCH/EME, DE 18 AGO 25.SI 62:SERVICOS DE PRODUCAO INDUSTRIAL.PREGAO Nº 90007/2024-AGR.REQUISICAO Nº 65-GERENCIA DE PROJETOS DE 28 DE AGOSTO DE 2025.NUP:64004.004502/2025-19.PDR CONF NR NE SETEMBRO DE 2025.",
     "chave": "16028505900072024 - UASG MINUTA: 160285",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "AGR",
@@ -9300,7 +10443,10 @@
     "em_liquidacao": 0.0,
     "objeto": "2025NC400198 DE 16JUN25/DCT 30/(PDT 1.5) AQUISICAO DE PECAS, COMPONENTES E MATERIAIS PARA REVITALIZACAO - MRT 120.-ATENDE DIEX SIMPLIFICADO Nº 7494-SGO/4 SCH/EME, DE 9 JUN 25. SI 37:SOBRESSALENTES DE ARMAMENTO. PREGAO Nº 90006/2025-AGR. REQUISICAO Nº 89-GERENCIA DE PROJETOS, 64004.005100/2025-31, DE 27JUN25. PDR CONF NR NE OUTUBRO DE 2025.",
     "chave": "16028505900062025 - UASG MINUTA: 160285",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "AGR",
@@ -9316,7 +10462,10 @@
     "em_liquidacao": 0.0,
     "objeto": "2025NC400536 DE 23DEZ25/167035. FINALIDADE (PDT 1.5) AQUISICAO DE INSUMOS MRT 120MM. ATENDE DIEX SIMPLIFICADO Nº 19200-PRG ESTRT/4 SCH/EME, DE 23 DEZ 25. SI 37: SOBRESSALENTES DE ARMAMENTO. REQ 202-GERENCIA DE PROJETOS/SPE/DI/64004.006839/2025-61. PR 90006/2025 DO AGR. PDR CONF NR NE DEZ25.",
     "chave": "16028505900062025 - UASG MINUTA: 160285",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "AGR",
@@ -9332,7 +10481,10 @@
     "em_liquidacao": 0.0,
     "objeto": "2025NC004745 DE 18FEV25/DGO 39/ATD COMPLEMENTO DE CONCESSIONARIAS DE AGUA E ESGOTO.DOC DE REFERENCIA  DIEX NR 1209 SPAA SGS SDIR DE 14 NOV.SI 44:SERVICO DE AGUA E ESGOTO.INEXIGIBILIDADE Nº 09/2021.CONTRATO Nº 140/2021.TERMO ADITIVO Nº 01/2024.DIEX REQ Nº 415-MNT/DA/SUBDIR DE 19 FEVEREIRO DE 2025.PDR CONF NR NE FEV DE 2025.",
     "chave": "16028507001402021 - UASG MINUTA: 160285",
-    "modalidade": "07 · INEXIGIBILIDADE"
+    "modalidade": "07 · INEXIGIBILIDADE",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "AGSP",
@@ -9348,7 +10500,10 @@
     "em_liquidacao": 0.0,
     "objeto": "SERVICO DE RECUPERACAO DO MECANISMO DE DISPARO ELETRICO L2A1 - 2025NC001768 - CONF DIEX REQ N º 29 DE 18 NOV 25 (SUPRIMENTO) PE 90018/2025 - 160529 UG",
     "chave": "16052905900182025 - UASG MINUTA: 160529",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "AGR",
@@ -9364,7 +10519,10 @@
     "em_liquidacao": 0.0,
     "objeto": "2025NC400201 DE 16JUN25/167035-DCT/ FINALIDADE: (PDT1.5) AQUISICAO DE PECAS, COMPONENTES E MATERIAIS PARA FABRICACAO DE MRT 60 MM (AGR). ATENDE DIEX SIMPLIFICADO Nº 7494-SGO/4 SCH/EME 09JUN25. SI 37: SOBRESSALENTES DE ARMAMENTO. REQ NR 190 GERENCIA DE PROJETOS/SPE/DI/64004.006762/2025-29 DE 17DEZ25. PREGAO N° 90001/2025 - UG GERENCIADORA. PDR CONF NR NE DEZEMBRO DE 2025.",
     "chave": "16028505900012025 - UASG MINUTA: 160285",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "AGSP",
@@ -9380,7 +10538,10 @@
     "em_liquidacao": 0.0,
     "objeto": "CONTRATACAO DE SERVICO DE ADEQUACAO DO ALOJAMENTO DE OFICIAIS SEG-FEM - 2025NC411660 - CONF DIEX REQ Nº 74 (SECAO DE MANUTENCAO) - PE 90002/2025 - 160491 UGP",
     "chave": "16049105900022025 - UASG MINUTA: 160529",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "AGR",
@@ -9396,7 +10557,10 @@
     "em_liquidacao": 0.0,
     "objeto": "2025NC020313 DE 07NOV25/DGO 39/ATD DESP ENERGIA ELETRICA EXCLUSIVAMENTE CONTRATO MERC LIVRE ENERGIA.DOC DE REFERENCIA DIEX NR 1209 SPAA SGS SDIR DE 14 NOV 24.SI 43:SERVICO DE ENERGIA ELETRICA.PREGAO Nº 90004/2025-AGR.CONTRATO Nº 39/2025-AGR.REQUISICAO Nº 172-DA/SUBDIR/DIR DE 02 DE DEZEMBRO DE 2025.NUP:64004.001607/2025-16.PDR CONF NR NE DEZEMBRO DE 2025.",
     "chave": "16028505900042025 - UASG MINUTA: 160285",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "AGSP",
@@ -9412,7 +10576,10 @@
     "em_liquidacao": 0.0,
     "objeto": "CONTRATACAO DE SERVICO DE ADEQUACAO DO ALOJAMENTO DE SGT FEM - 2025NC411661 - CONF DIEX REQ Nº 74 (SECAO DE MANUTENCAO) - PE 90002/2025 - 160491 UGP",
     "chave": "16049105900022025 - UASG MINUTA: 160529",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "AGR",
@@ -9428,7 +10595,10 @@
     "em_liquidacao": 0.0,
     "objeto": "2025NC400012 DE 04FEV25/DCT 39/FINALIDADE:(PDT1.5) CONTRATACAO DE SERVICOS PARA FABRICACAO DE MRT 81 MM (AGR) ATENDE DIEX SIMPLIFICADO Nº 741-SGO/4 SCH/EME 23 JAN 25.SI 62:SERVICOS DE PRODUCAO INDUSTIAL.PREGAO Nº 90007/2024-AGR.REQUISICAO Nº 42-GERENCIA DE PROJETOS/SPE/DI DE 06 DE AGOSTO DE 2025.NUP:64004.003919/2025-64.PDR CONF NR NE AGOSTO DE 2025.",
     "chave": "16028505900072024 - UASG MINUTA: 160285",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "AGSP",
@@ -9444,7 +10614,10 @@
     "em_liquidacao": 0.0,
     "objeto": "CONTRATACAO DE SERVICOS DE ENGENHARIA - 2025NC400559 DE 16JAN25 CONF DIEX REQ Nº 91 APROVISIONAMENTO - PE 90002/2025 - UGP 160491",
     "chave": "16049105900022025 - UASG MINUTA: 160529",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "DF",
@@ -9460,7 +10633,10 @@
     "em_liquidacao": 0.0,
     "objeto": "44.90.52.18 -  COLECOES E MATERIAIS BIBLIOGRAFICOS.  MANUAIS DE OPERACAO, MANUTENCAO (1º E 2º ESCALAO) E CATALOGO DE PECAS DO SARCUT30BR2.  CTT 01/2023-DF. INEX Nº 01/2023-DF. DIEX Nº 1548 SGC/DO/SUBDIR/DF, DE 30OUT25. 2025NC403954 DCT, DE 29OUT25.",
     "chave": "16033607000012023 - UASG MINUTA: 160336",
-    "modalidade": "07 · INEXIGIBILIDADE"
+    "modalidade": "07 · INEXIGIBILIDADE",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "AGR",
@@ -9476,7 +10652,10 @@
     "em_liquidacao": 0.0,
     "objeto": "2024NC002266 DE 28NOV24/EME 30/FINALIDADE: AQUISICAO DE MATERIAL PARA FABRICACAO E APOIO A FABRICACAO DE MRT 81 MM.ATENDE DIEX Nº 1620-PRG EE F BLD/EPEX/EME, DE 27 NOV 24.SI 37:SOBRESSALENTES DE ARMAMENTO.PREGAO Nº 90005/2024-AGR.DIEX REQ Nº 36-DI/SUBDIR/DIR DE 28 DE NOVEMBRO DE 2024.PDR CONF NR NE DE NOVEMBRO DE 2024.",
     "chave": "16028505900052024 - UASG MINUTA: 160285",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "DF",
@@ -9492,7 +10671,10 @@
     "em_liquidacao": 0.0,
     "objeto": "44.90.52.18 COLECOES E MATERIAIS BIBLIOGRAFICOS. COMPL MANUAIS DE OPERACAO, MANUTENCAO DE 1º E 2º ESCALAO E CATALOGO DE PECAS DO SARC UT30BR2. REF AO ITEM Nº 6 DO CONTRATO Nº 01/2023-DF (ATT TEC DE 08 SARC UT30BR PARA UT30BR2), INEXIGIBILIDADE DE LICITACAO Nº 01/2023-DF. DIEX Nº 2792 PRG EE F BLD/EPEX/EME, DE 22MAIO24. DIEX Nº 2796 SEGER/6 SCH/EME, DE 22MAIO24. CONF DIEX SIMPLIFICADO Nº 51 SGC/DO/SUBDIR/DF, DE 18JUN24. 2024NC401862 DCT, DE 10JUN24.",
     "chave": "16033607000012023 - UASG MINUTA: 160336",
-    "modalidade": "07 · INEXIGIBILIDADE"
+    "modalidade": "07 · INEXIGIBILIDADE",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "AGSP",
@@ -9508,7 +10690,10 @@
     "em_liquidacao": 0.0,
     "objeto": "AQUISICAO DE GAS LIQUEFEITO PARA O SETOR DE APROVISIONAMENTO - 2025NC418526 DE 23OUT25 - DIEX 101 DE 27OUT25  - SETOR DE APROVISIONAMENTO - PE 90018/2024 - 160488 - UGP",
     "chave": "16048805900182025 - UASG MINUTA: 160529",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "AGR",
@@ -9524,7 +10709,10 @@
     "em_liquidacao": 0.0,
     "objeto": "2025NC400003 DE 29JAN25/DCT 30/FINALIDADE: (PDT1.5) AQUISICAO DE PECAS, COMPONENTES E MATERIAIS PARA_REVITA DE MRT 120 MM (AGR) ATENDE DIEX SIMPLIFICADO Nº 741-SGO/4 SCH/EME 23 JAN 25.SI 37:SOBRESSALENTES DE ARMAMENTO.PREGAO Nº 30/2023-AGR.DIEX Nº 331-DI/SUBDIR/DIR DE 11 DE FEVEREIRO DE 2025.PDR CONF NR NE FEVEREIRO DE 2025.",
     "chave": "16028505000302023 - UASG MINUTA: 160285",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "AGR",
@@ -9540,7 +10728,10 @@
     "em_liquidacao": 0.0,
     "objeto": "2025NC401710 DE 25JUN25/DCT 39/DF. CONTRATACAO DE SV DE PUBLICACAO DE EDITAIS, CONFORME ITEM 4.A DO PDR DF/DCT.SI 90:SERVICOS DE PUBLICIDADE LEGAL.NUMERO DA CONTRATACAO:57/2025-PNCP.INEXIGIBILIDADE Nº 04/2025-AGR.CONFORME DESPACHO Nº 151-SECPAG/DP/SUBDIR DE 30 DE JULHO DE 2025.PDR CONF NR NE AGO 2025.",
     "chave": "16028507000572025 - UASG MINUTA: 160285",
-    "modalidade": "07 · INEXIGIBILIDADE"
+    "modalidade": "07 · INEXIGIBILIDADE",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "AGSP",
@@ -9556,7 +10747,10 @@
     "em_liquidacao": 0.0,
     "objeto": "CONTRATACAO DE SERVICO DE LAVANDERIA - 2025NC419015 - CONF TERMO DE ABERTURA NUP 64005.006590/2025-83 - DI 35/2025 UG 160529",
     "chave": "16052906000352025 - UASG MINUTA: 160529",
-    "modalidade": "06 · DISPENSA DE LICITACAO"
+    "modalidade": "06 · DISPENSA DE LICITACAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "AGR",
@@ -9572,7 +10766,10 @@
     "em_liquidacao": 0.0,
     "objeto": "B4DOM25RMD219D002*/2025NC410173 DE 26NOV25/DEC 39/ SV MNT BENS IMOVEIS BNH GDA.SI 16:MANUTENCAO E CONSERVACAO DE BENS IMOVEIS.PREGAO Nº 90002/2025-CRO/2 (160491)-UG NAO PARTICIPANTE.REQUISICAO Nº 139-MNT/DA/SUBDIR DE 27 DE NOVEMBRO DE 2025.NUP:64004.006169/2025-82.PDR CONF NR NE NOVEMBRO DE 2025.",
     "chave": "16049105900022025 - UASG MINUTA: 160285",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "AGR",
@@ -9588,7 +10785,10 @@
     "em_liquidacao": 0.0,
     "objeto": "2023NC006280 DE 08ABR24/DGO 39/ ATD COMPLEMENTO CORREIOS DE JUL ATE DEZ 24. DOC REFERENCIA: DIEX NR 904 SGS/SDIR/DIR DE 15 SET 2023.SI 47:SERVICOS DE COMUNICACAO EM GERAL. INEXIGIBILIDADE N° 02/2022. CONTRATO N° 99914/2022-AGR. PDR CONF NR NE ABR2024.",
     "chave": "16028507999142022 - UASG MINUTA: 160285",
-    "modalidade": "07 · INEXIGIBILIDADE"
+    "modalidade": "07 · INEXIGIBILIDADE",
+    "sem_6315": false,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "AGR",
@@ -9604,7 +10804,10 @@
     "em_liquidacao": 0.0,
     "objeto": "2024NC001404 DE 17SET24/160507/FINALIDADE: FABRICACAO DE KITS PARA TRANSPORTE DO MRT 81MM E MUNICAO(ATMM) NA VBTP GUARANI. ATENDE DIEX N 1514-PRG EE F BLD/EPEX/EME, DE 11SET24. SI 33: MATERIAL P/PRODUCAO INDUSTRIAL. DIEX Nº 30-DI-SUBDIR/DIR/64004.004696/2024-71 DE 19SET24. PREGAO 33/2023-AGR. PDR CONF NR NE SET24.",
     "chave": "16028505000332023 - UASG MINUTA: 160285",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "AGR",
@@ -9620,7 +10823,10 @@
     "em_liquidacao": 0.0,
     "objeto": "*CMAT*ARMT/ 2024NC409773 DE 13MAI24/COEX 30/ AQS FERRAMENTAL AVULSO PARA MNT MRT 120MM A SER REMETIDO AOS PQ R MNT E B LOG. CFM PIT REDAG 2024.SI 37: SOBRESSALENTES DE ARMAMENTO.PREGAO Nº 30/2023-AGR.CONFORME DIEX Nº 22-DI/SUBDIR/DIR DE 14 DE JUNHO DE 2024.PDR CONF NR NE JUN 2024.",
     "chave": "16028505000302023 - UASG MINUTA: 160285",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": false,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "DF",
@@ -9636,7 +10842,10 @@
     "em_liquidacao": 0.0,
     "objeto": "33.90.40.16 OUTSOURCING DE IMPRESSAO. REF TERMO ADITIVO 01/2025 DO CONTRATO Nº 06/2024. CONF DIEX SIMPLIFICADO Nº 1533 OD/DIRECAO, DE 28OUT25. UASG 168008. PR 90014/2024. PARTICIPANTE. 2025NC010761 DGO, DE 12JUN25 E 2025NC016456 DGO, DE 11AGO25.",
     "chave": "16800805000062024 - UASG MINUTA: 160336",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "DF",
@@ -9652,7 +10861,10 @@
     "em_liquidacao": 0.0,
     "objeto": "33.90.30.15 MATERIAL PARA FESTIVIDADES E HOMENAGENS. AQUISICAO DE MATERIAL DE CONSUMO (PLACAS DE DESPEDIDA) EM APOIO A EVENTOS INSTITUCIONAIS DA DIRETORIA DE FABRICACAO, ENTREGA POR DEMANDA. NUP: 64473.002021/2025-42 DE 29ABR25. DFD 098/2024 (PCA 2025). CONF DIEX SIMPL Nº 1904 OD/DIRECAO, DE 22DEZ25. DISP ELET 90022/2025. 2025NC405052 DCT, DE 22DEZ25.",
     "chave": "16033606900222025 - UASG MINUTA: 160336",
-    "modalidade": "06 · DISPENSA DE LICITACAO"
+    "modalidade": "06 · DISPENSA DE LICITACAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "AGSP",
@@ -9668,7 +10880,10 @@
     "em_liquidacao": 0.0,
     "objeto": "DESP CONCESSIONARIA - 2025NC015647 DE 11AGO25/ CONF DIEX 04/2025 DE 14AGO25 - FISCAL DE CONTRATO - CONTRATO 0004/2023 - 160529 - UG",
     "chave": "20105705000042023 - UASG MINUTA: 160529",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "AGR",
@@ -9684,7 +10899,10 @@
     "em_liquidacao": 0.0,
     "objeto": "2023NC000337 DE 10FEV23/FEX 39/ ATENDER AQUISICAO SERVICOS DE APOIO ADMINISTRATIVO. CONFORME DIEX Nº 236-SECCOMPRAS/DA/SUBDIR, DE 09 FEV 23.SI 47:SERVICOS DE COMUNICACAO EM GERAL.INEXIGIBILIDADE N° 02/2022.CONTRATO N° 99914/2022-AGR.PDR CONF NR NE FEV2023.",
     "chave": "16028507999142022 - UASG MINUTA: 160285",
-    "modalidade": "07 · INEXIGIBILIDADE"
+    "modalidade": "07 · INEXIGIBILIDADE",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    },
    {
     "omds": "AGSP",
@@ -9700,7 +10918,10 @@
     "em_liquidacao": 0.0,
     "objeto": "DESP CONCESSIONARIA - 2025NC018887 DE 14OUT25/ CONF DIEX 05/2025 DE 15OUT25 - FISCAL DE CONTRATO - CONTRATO 0004/2023 - 160529 - UG",
     "chave": "20105705000042023 - UASG MINUTA: 160529",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "AGSP",
@@ -9716,7 +10937,10 @@
     "em_liquidacao": 0.0,
     "objeto": "DESP CONCESSIONARIA - 2025NC024103 / CONF DIEX 06/2025 DE 29NOV25 - FISCAL DE CONTRATO - CONTRATO 0004/2023 - 160529 - UG",
     "chave": "20105705000042023 - UASG MINUTA: 160529",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "DF",
@@ -9732,7 +10956,10 @@
     "em_liquidacao": 0.0,
     "objeto": "33.90.30.15. MATERIAL PARA FESTIVIDADES E HOMENAGENS. AQUISICAO DE BOTOES DE ROSA PARA EVENTOS INSTITUCIONAIS (POR DEMANDA). NUP: 64473.002018/2025-29. CONF DFD 96/2025. DISP ELET 90023/2025. 2025NC015122 DGO, DE 11AGO25.",
     "chave": "16033606900232025 - UASG MINUTA: 160336",
-    "modalidade": "06 · DISPENSA DE LICITACAO"
+    "modalidade": "06 · DISPENSA DE LICITACAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "Não informado"
    },
    {
     "omds": "DF",
@@ -9748,13 +10975,16 @@
     "em_liquidacao": 0.0,
     "objeto": "33.90.39.19 MANUTENCAO E CONSERVACAO DE VEICULOS. CONTRATACAO DE SERVICO DE MANUTENCAO DE VIATURAS NAO BLINDADAS DA DF. CONTRATO Nº 02/2025-DF. CONF DIEX SIMPLIFICADO Nº 1831 OD/DIRECAO, DE 10DEZ25. 2025NC404765 DCT, DE 11DEZ25.",
     "chave": "16006805000022025 - UASG MINUTA: 160336",
-    "modalidade": "12 · PREGAO"
+    "modalidade": "12 · PREGAO",
+    "sem_6315": true,
+    "sem_6319": true,
+    "estado_6312": "R$ 0,00"
    }
   ],
   "data_dado": "2026-12-24",
   "avisos": {},
   "nes": 515,
-  "conferencia": "Σ 631100000 por NE = item 43 da régua em todas as UG; Σ531 = Σ631 em cada NE",
+  "conferencia": "Conferência por UG disponível na régua.",
   "criterio_indice": "(liquidado + cancelado) ÷ (inscrito + reinscrito), Diretriz 26-27",
   "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-25_rpnp_por_ne.csv (assinatura do TG via ponte))",
   "anos": [
@@ -27750,6 +28980,88 @@
   "fonte": "página pública de Transparência do Contratos.gov.br; conferência no Compras.gov.br e no PNCP",
   "regra": "vigente = situação «Ativo» e fim da vigência hoje ou depois; prazo vencido ou indeterminado fica em «a conferir», sem baixa, salvo se o contrato assinado provar que está em vigor; valor global como teto do instrumento; com fornecedor e documento (CPF mascarado); valor de empenho não exibido (a execução vem do TG)",
   "dou": {
+   "lidas": [
+    "2026-08-28",
+    "2026-08-31",
+    "2026-09-01",
+    "2026-09-02",
+    "2026-09-03",
+    "2026-09-04",
+    "2026-09-08",
+    "2026-09-09",
+    "2026-09-10",
+    "2026-09-11",
+    "2026-09-14",
+    "2026-09-15",
+    "2026-09-16",
+    "2026-09-17",
+    "2026-09-18",
+    "2026-09-21",
+    "2026-09-22",
+    "2026-09-23",
+    "2026-09-24",
+    "2026-09-25",
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01",
+    "2026-10-02",
+    "2026-10-05",
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-13",
+    "2026-10-14",
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24"
+   ],
    "estado": "lido",
    "de": "2026-08-28",
    "ate": "2026-12-26",
@@ -27906,10 +29218,10 @@
     {
      "ug": "160336",
      "cor": "orange",
-     "titulo": "Liquidado e não pago",
-     "texto": "Pagar ainda em 2026: ordem bancária até 14h de 30/12 (liquidação até 29/12).",
+     "titulo": "Liquidado a pagar • parcela 26",
+     "texto": "Conferência dos RPNP incompleta. Parcelas apresentadas separadamente.",
      "valor": 2462947.17,
-     "fundamento": "Portaria 399, ev. 27 e 28; Dtz 4.c.1"
+     "fundamento": "TG • item 26"
     },
     {
      "ug": "167336",
@@ -27937,10 +29249,10 @@
     {
      "ug": "167336",
      "cor": "orange",
-     "titulo": "Liquidado e não pago",
-     "texto": "Pagar ainda em 2026: ordem bancária até 14h de 30/12 (liquidação até 29/12).",
+     "titulo": "Liquidado a pagar • parcela 26",
+     "texto": "Item 45 sem valor confirmado.",
      "valor": 249.01,
-     "fundamento": "Portaria 399, ev. 27 e 28; Dtz 4.c.1"
+     "fundamento": "TG • item 26"
     },
     {
      "ug": "160336",
@@ -28946,7 +30258,7 @@
     {
      "ug": "160285",
      "cor": "orange",
-     "titulo": "Liquidado e não pago",
+     "titulo": "Liquidado e não pago • 26 + 45",
      "texto": "Pagar ainda em 2026: ordem bancária até 14h de 30/12 (liquidação até 29/12).",
      "valor": 106120.6,
      "fundamento": "Portaria 399, ev. 27 e 28; Dtz 4.c.1"
@@ -29289,7 +30601,7 @@
     {
      "ug": "167285",
      "cor": "orange",
-     "titulo": "Liquidado e não pago",
+     "titulo": "Liquidado e não pago • 26 + 45",
      "texto": "Pagar ainda em 2026: ordem bancária até 14h de 30/12 (liquidação até 29/12).",
      "valor": 30506.83,
      "fundamento": "Portaria 399, ev. 27 e 28; Dtz 4.c.1"
@@ -30711,10 +32023,10 @@
     {
      "ug": "160529",
      "cor": "orange",
-     "titulo": "Liquidado e não pago",
-     "texto": "Pagar ainda em 2026: ordem bancária até 14h de 30/12 (liquidação até 29/12).",
+     "titulo": "Liquidado a pagar • parcela 26",
+     "texto": "Conferência dos RPNP incompleta. Parcelas apresentadas separadamente.",
      "valor": 85330.52,
-     "fundamento": "Portaria 399, ev. 27 e 28; Dtz 4.c.1"
+     "fundamento": "TG • item 26"
     },
     {
      "ug": "167529",
@@ -30766,10 +32078,18 @@
     {
      "ug": "167529",
      "cor": "orange",
-     "titulo": "Liquidado e não pago",
-     "texto": "Pagar ainda em 2026: ordem bancária até 14h de 30/12 (liquidação até 29/12).",
-     "valor": 90651.62,
-     "fundamento": "Portaria 399, ev. 27 e 28; Dtz 4.c.1"
+     "titulo": "Liquidado a pagar • parcela 45",
+     "texto": "Conferência dos RPNP incompleta. Parcelas apresentadas separadamente.",
+     "valor": 80836.89,
+     "fundamento": "TG • item 45"
+    },
+    {
+     "ug": "167529",
+     "cor": "orange",
+     "titulo": "Liquidado a pagar • parcela 26",
+     "texto": "Conferência dos RPNP incompleta. Parcelas apresentadas separadamente.",
+     "valor": 9814.73,
+     "fundamento": "TG • item 26"
     },
     {
      "ug": "160529",
@@ -31543,7 +32863,7 @@
     }
    ]
   },
-  "n": 33,
+  "n": 34,
   "regra": "Avisos recalculados a cada publicação pela Portaria SEF/C Ex nº 399/2026 e pelo Dec. 93.872/1986, art. 68; somem quando a situação se resolve."
  }
 }
