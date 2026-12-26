@@ -225,18 +225,22 @@ class Transparencia:
                 raise
             except Exception as e:  # noqa: BLE001 (rede pública instável; repete com espera)
                 self.sessao = None
-                codigo, espera = cap.codigo_do_site(e, PAGINA), 2 * (i + 1)
+                codigo, espera = cap.codigo_do_site(e, PAGINA, registrar=False), 2 * (i + 1)
                 if codigo == 429:
                     pedida = espera_pedida(e)
                     espera = 15 * (i + 1) if pedida is None else pedida
                 ultima = i == self.tentativas - 1
                 if codigo in (401, 403) or codigo == 429 and (ultima or espera > cap.ESPERA_MAXIMA):
+                    cap.RECUSOU.add(cap.site_de(PAGINA))
                     raise Recusada("Transparência do Contratos.gov.br recusou o acesso (HTTP %s)" % codigo) from e
                 if ultima:
                     raise RuntimeError("Transparência do Contratos.gov.br: %s" % str(e)[-160:]) from e
                 if time.monotonic() + espera >= self.ate:
                     raise SemTempo("Transparência do Contratos.gov.br: prazo das leituras esgotado") from e
                 time.sleep(espera)
+                # Outra leitura pode ter registrado recusa durante a espera.
+                if cap.site_de(PAGINA) in cap.RECUSOU:
+                    raise Recusada("Acesso recusado em outra consulta ao site") from e
 
     def _abrir(self):
         jarro = http.cookiejar.CookieJar()

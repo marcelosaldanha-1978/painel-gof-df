@@ -24,7 +24,7 @@ function listaDisc(L,rp){var id='ld'+(++nLD),R=L.slice().sort(function(a,b){retu
   return '<div class="ner"><button type="button" class="neb" id="'+p+'b" aria-expanded="false" aria-controls="'+p+'"><span class="nen">'+esc(neCurta(x.ne))+'</span><span class="neo">'+esc(NOME[x.omds]||x.omds)+'</span><span class="nef">'+esc(x.favorecido||'')+'</span><span class="ned '+cor+'">'+meta+'</span><span class="nev">'+rs(x.a_liquidar)+'</span><svg class="nec" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nep" id="'+p+'" role="region" aria-labelledby="'+p+'b"><div class="nei"></div></div></div>';}).join('')+'</div>';}
 function neDet(x,rp){function li(k,v){return v==null||v===''?'':'<div class="ndr"><dt>'+k+'</dt><dd>'+v+'</dd></div>';}
  function vv(v){return v==null?null:rs(v);}
- var din=rp?[li('Inscrito em',esc(x.ano)),li('Inscrito + reinscrito',vv(x.inscrito)),li('Liquidado',vv(x.liquidado)),li('Cancelado',vv(x.cancelado)),li('Bloqueado',vv(x.bloqueado))]
+ var din=rp?[li('Inscrito em',esc(x.ano)),li('Inscrito + reinscrito',vv(x.inscrito)),li('Liquidado',vv(x.liquidado)),li('Cancelado',x.sem_6319?'Não informado':vv(x.cancelado)),li('Bloqueado',x.sem_6315?'Não informado':vv(x.bloqueado)),li('Em liquidação',x.estado_6312||vv(x.em_liquidacao))]
   :[li('Emissão',esc(x.dia)),li('Dias desde a emissão','<span class="'+(x.dias>90?'red':(x.dias>60?'orange':''))+'">'+n(x.dias)+'</span>'),li('Empenhado',rs((x.a_liquidar||0)+(x.liquidado||0))),li('Liquidado',rs(x.liquidado))];
  return '<div class="ndb"><p class="nob">'+(x.objeto?esc(x.objeto):'<i>objeto não disponível</i>')+'</p><dl class="ndl">'+li('NE',esc(x.ne))+li('OMDS · UG',esc(NOME[x.omds]||x.omds)+' · '+esc(x.ug))+li('Processo / chave',x.chave?esc(x.chave):null)+li('Modalidade',x.modalidade?esc(x.modalidade):null)+din.join('')+li('A liquidar','<b>'+rs(x.a_liquidar)+'</b>')+li('Favorecido',x.favorecido?esc(x.favorecido):'—')+li('Documento',x.documento?esc(x.documento):null)+'</dl></div>';}
 function neFecha(b,sem){var p=document.getElementById(b.getAttribute('aria-controls'));if(sem&&p){p.style.transition='none';requestAnimationFrame(function(){p.style.transition='';});}b.setAttribute('aria-expanded','false');b.parentNode.classList.remove('open');}
@@ -35,11 +35,36 @@ document.addEventListener('click',function(ev){var b=ev.target&&ev.target.closes
  var p=document.getElementById(b.getAttribute('aria-controls')),k=p.id.split('-'),inn=p.firstChild;if(!inn.innerHTML)inn.innerHTML=neDet(reg.L[+k[1]],reg.rp);
  b.setAttribute('aria-expanded','true');b.parentNode.classList.add('open');});
 var tb='style="width:100%;border-collapse:collapse;font-size:13px;min-width:560px"',th='style="text-align:right;padding:4px 6px;border-bottom:1px solid currentColor;white-space:nowrap"',td='style="text-align:right;padding:4px 6px;white-space:nowrap"',tl='style="text-align:left;padding:4px 6px"';
+function rpExtras(RP){
+ var ctl=RP.controle||{},det=ctl.detalhe||[],z='<div class="card"><h3>O que compõe o saldo</h3>';
+ z+='<p class="note">A tabela usa o total das contas 6311 e 6312. Não some novamente a parcela em liquidação ao item 43. O bloqueio pertence ao 47. Em Bloqueado, o traço indica ausência ou cobertura incompleta da conta 6315. Uma linha ausente não confirma saldo zero. Os totais reúnem apenas as linhas disponíveis.</p>';
+ var extras=det.filter(function(t){return t.liquidado_a_pagar>0||t.bloqueado>0;});
+ if(extras.length)z+='<details><summary>Notas com valor liquidado a pagar ou bloqueado ('+extras.length+')</summary>'+extras.map(function(t){
+   return '<p><b>UG '+esc(t.ne.slice(0,6))+' · '+esc(t.ne.slice(11))+'</b><br>Liquidado a pagar (6313) · '+(t.liquidado_a_pagar==null?"Não informado":rs(t.liquidado_a_pagar))+
+   '<br>Bloqueado (6315) · '+(t.bloqueado==null?"Não informado":rs(t.bloqueado))+'</p>';
+ }).join("")+'</details>';
+ if(D.regua&&D.regua.controle_rp){
+  z+='<p class="note">Fonte das parcelas · '+esc(D.regua.controle_rp.fonte)+' · posição '+esc(D.regua.data_dado)+'. '+esc(RP.conferencia)+'</p><button type="button" id="csv-rp" style="font:inherit;padding:9px 14px;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit;border-radius:8px">Baixar parcelas por UG em CSV</button>';
+ }
+ return z+'</div>';
+}
+function exportaRP(){
+ var g=D.regua,tab=[["UG","Posição","Fonte","26","43","45","47","48","Estado 26","Estado 43","Estado 45","Estado 47","Estado 48","Soma do 47","Par com R6","47 anterior","Corte anterior","Fonte anterior"]];
+ function valor(v){return v==null?"":v.toFixed(2).replace(".",",");}
+ Object.keys(g.por_omds).forEach(function(o){var ugs=g.por_omds[o].por_ug;Object.keys(ugs).forEach(function(u){
+  var x=ugs[u],c=x.rp,a=c.anterior;
+  tab.push([u,g.data_dado,g.controle_rp.fonte].concat([x.liquidado_a_pagar,x.rpnp_a_liquidar,x.rpnp_liquidado_a_pagar,x.rpnp_total_informado,x.rpnp_bloqueado].map(valor),
+    ["26","43","45","47","48"].map(function(k){return c.estados[k];}),[c.conferencia,c.par_r6?"Sim":"Não verificável",a?valor(a.valores["47"]):"",a?a.corte:"",a?a.fonte:""]));
+ });});
+ var csv=tab.map(function(r){return r.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"';}).join(";");}).join("\r\n");
+ var url=URL.createObjectURL(new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"}));
+ var link=document.createElement("a");link.href=url;link.download="restos-por-ug-"+g.data_dado+".csv";link.click();setTimeout(function(){URL.revokeObjectURL(url);},1500);
+}
 var RP=D.rp_por_ano;
 if(RP!==undefined){var el=sec("rpano","trpano");
- var h='<p class="kicker">Restos a pagar · Diretriz e Dec. 93.872/1986, art. 68</p><h2 id="trpano">Restos a pagar por ano de inscrição</h2>';
+ var h='<p class="kicker">Restos a pagar · Diretriz e Dec. 93.872/1986, art. 68</p><h2 id="trpano">Restos a pagar não processados (RPNP) por ano de inscrição</h2>';
  if(!RP||RP.ausente){h+='<div class="card"><p class="note orange">'+esc((RP&&RP.ressalva)||"Leitura do TG por NE ainda não disponível.")+'</p></div>';}
- else{h+='<p class="sub">Dados do TG até '+dbr(RP.data_dado)+'. Índice = (liquidado + cancelado) ÷ (inscrito + reinscrito). Conferido: soma por NE = restos a pagar da régua, UG a UG. Cada ano abre nas duas UG da OMDS (160 e 167); a UG sem restos a pagar no ano aparece zerada.</p>';
+ else{h+='<p class="sub">Dados do TG até '+dbr(RP.data_dado)+'. Índice = (liquidado + cancelado) ÷ (inscrito + reinscrito). A cobertura varia por UG e ano.</p>'+rpExtras(RP);
   function alertaRP(a){return '<p class="note '+(a.evento==="cancelamento"?"red":"orange")+'" style="margin:16px 0 0"><b>UG '+esc(a.ug)+' · '+esc(a.ano)+':</b> '+esc(a.texto)+' — '+rs(a.saldo)+'</p>';}  // alerta vai ao fim do quadro da própria OM (26/11)
   // com os avisos do encerramento (gof_avisos) o alerta antigo sairia em dobro: só aparece se eles faltarem (26/11)
   var AL=(D.avisos&&D.avisos.por_omds)?[]:(RP.alertas||[]);
@@ -49,41 +74,43 @@ if(RP!==undefined){var el=sec("rpano","trpano");
    h+='<div class="card"><h3 class="cb">'+brasao(o,"brm")+'<span>'+esc(L[0].rotulo||o)+'</span></h3><div class="rpt" style="overflow-x:auto"><table '+tb+'><thead><tr><th '+tl.replace("padding","font-weight:600;padding")+'>Ano</th><th '+th+'>Inscrito + reinscrito</th><th '+th+'>Liquidado</th><th '+th+'>Cancelado</th><th '+th+'>A liquidar</th><th '+th+'>Bloqueado</th><th '+th+'>Índice</th><th '+th+'>Prazo legal</th></tr></thead><tbody>';
    // cada ano (e o total) aberto nas UG da OMDS, 160xxx e 167xxx (pedido do usuário, 26/11)
    var U=(RP.por_ug||[]).filter(function(u){return u.omds===o;}),ugs=[];U.forEach(function(u){if(ugs.indexOf(u.ug)<0)ugs.push(u.ug);});Object.keys((((D.regua||{}).por_omds||{})[o]||{}).por_ug||{}).forEach(function(g){if(ugs.indexOf(g)<0)ugs.push(g);});ugs.sort();
-   function linhaUG(u,rot){var s='style="text-align:right;padding:2px 6px 4px;white-space:nowrap;font-size:12px;opacity:.75"';
-    return '<tr><td style="text-align:left;padding:2px 6px 4px 18px;font-size:12px;opacity:.75;white-space:nowrap">'+rot+'</td><td '+s+'>'+rs(u.inscrito)+'</td><td '+s+'>'+rs(u.liquidado)+'</td><td '+s+'>'+rs(u.cancelado)+'</td><td '+s+'>'+rs(u.a_liquidar+(u.em_liquidacao||0))+'</td><td '+s+'>'+rs(u.bloqueado)+'</td><td '+s+'>'+(ix(u)==null?"—":pc(ix(u)))+'</td><td '+s+'></td></tr>';}
+   function exibeRP(x,k){var v=k?x[k]:x.a_liquidar+(x.em_liquidacao||0);if((k==="bloqueado"&&x.sem_6315)||(k==="cancelado"&&x.sem_6319)||(!k&&x.sem_6311))return v>0?rs(v)+" (parcial)":"—";return rs(v);}
+   function linhaUG(u,rot){if(u.sem_linha)return '<tr><td style="padding-left:18px">'+rot+'</td><td colspan="7">Sem linha na fonte</td></tr>'; var s='style="text-align:right;padding:2px 6px 4px;white-space:nowrap;font-size:12px;opacity:.75"';
+    return '<tr><td style="text-align:left;padding:2px 6px 4px 18px;font-size:12px;opacity:.75;white-space:nowrap">'+rot+'</td><td '+s+'>'+rs(u.inscrito)+'</td><td '+s+'>'+rs(u.liquidado)+'</td><td '+s+'>'+exibeRP(u,"cancelado")+'</td><td '+s+'>'+exibeRP(u,null)+'</td><td '+s+'>'+exibeRP(u,"bloqueado")+'</td><td '+s+'>'+(ix(u)==null?"—":pc(ix(u)))+'</td><td '+s+'></td></tr>';}
    function somaUG(ug){var z={inscrito:0,liquidado:0,cancelado:0,a_liquidar:0,em_liquidacao:0,bloqueado:0};U.forEach(function(u){if(u.ug===ug)for(var k in z)z[k]+=u[k]||0;});
-    z.indice=z.inscrito>0.005?Math.round((z.liquidado+z.cancelado)/z.inscrito*1000)/10:null;return z;}
+    ["6311","6319"].forEach(function(k){z["sem_"+k]=U.some(function(v){return v.ug===ug&&!v.sem_linha&&v["sem_"+k];});});z.sem_6315=U.some(function(v){return v.ug===ug&&!v.sem_linha&&v.sem_6315;});z.sem_linha=!U.some(function(u){return u.ug===ug&&!u.sem_linha;});z.indice=z.inscrito>0.005?Math.round((z.liquidado+z.cancelado)/z.inscrito*1000)/10:null;return z;}
    function ix(x){return x.inscrito>0.005?(x.liquidado+x.cancelado)/x.inscrito*100:null;}
    L.forEach(function(x){x.indice=ix(x);});
    L.forEach(function(x){var tot=x.ano==="total";
-    h+='<tr'+(tot?' style="font-weight:600"':'')+'><td '+tl+'>'+(tot?"Total":esc(x.ano))+'</td><td '+td+'>'+rs(x.inscrito)+'</td><td '+td+'>'+rs(x.liquidado)+'</td><td '+td+'>'+rs(x.cancelado)+'</td><td '+td+'>'+rs(x.a_liquidar+(x.em_liquidacao||0))+'</td><td '+td+'>'+rs(x.bloqueado)+'</td><td '+td+'>'+(x.indice==null?"—":pc(x.indice))+'</td><td '+td+'>'+(tot?"":"bloq. "+esc(String(x.bloqueio).split("-").reverse().join("/"))+"<br>canc. "+esc(String(x.cancelamento).split("-").reverse().join("/")))+'</td></tr>';
+    if(x.sem_linha){h+='<tr><td>'+(tot?"Total":esc(x.ano))+'</td><td colspan="7">Sem linha na fonte</td></tr>';return;}
+    h+='<tr'+(tot?' style="font-weight:600"':'')+'><td '+tl+'>'+(tot?"Total":esc(x.ano))+'</td><td '+td+'>'+rs(x.inscrito)+'</td><td '+td+'>'+rs(x.liquidado)+'</td><td '+td+'>'+exibeRP(x,"cancelado")+'</td><td '+td+'>'+exibeRP(x,null)+'</td><td '+td+'>'+exibeRP(x,"bloqueado")+'</td><td '+td+'>'+(x.indice==null?"—":pc(x.indice))+'</td><td '+td+'>'+(tot?"":"bloq. "+esc(String(x.bloqueio).split("-").reverse().join("/"))+"<br>canc. "+esc(String(x.cancelamento).split("-").reverse().join("/")))+'</td></tr>';
     if(ugs.length){if(tot)ugs.forEach(function(g){h+=linhaUG(somaUG(g),'UG '+esc(g));});
      else ugs.forEach(function(g){var u=U.filter(function(z){return z.ano===x.ano&&z.ug===g;})[0]||{inscrito:0,liquidado:0,cancelado:0,a_liquidar:0,em_liquidacao:0,bloqueado:0,indice:null};h+=linhaUG(u,'UG '+esc(g));});}});
    h+='</tbody></table></div>';
    // celular (30/11): só o total da OMDS; um toque abre cada ano e, dentro dele, as UG 160 e 167
    var cam=[['Inscrito + reinscrito','inscrito'],['Liquidado','liquidado'],['Cancelado','cancelado'],['A liquidar',null],['Bloqueado','bloqueado']];
    function val(x,k){return k?x[k]:x.a_liquidar+(x.em_liquidacao||0);}
-   function linhas(x,cl){return cam.map(function(c){return '<div class="avr'+cl+'"><span>'+c[0]+'</span><span class="vl">'+rs(val(x,c[1]))+'</span></div>';}).join('')+'<div class="avr'+cl+'"><span>Índice</span><span class="vl">'+(x.indice==null?"—":pc(x.indice))+'</span></div>';}
+   function linhas(x,cl){return cam.map(function(c){return '<div class="avr'+cl+'"><span>'+c[0]+'</span><span class="vl">'+exibeRP(x,c[1])+'</span></div>';}).join('')+'<div class="avr'+cl+'"><span>Índice</span><span class="vl">'+(x.indice==null?"—":pc(x.indice))+'</span></div>';}
    function vazio(){return {inscrito:0,liquidado:0,cancelado:0,a_liquidar:0,em_liquidacao:0,bloqueado:0,indice:null};}
    var T=L.filter(function(x){return x.ano==="total";})[0],A=L.filter(function(x){return x.ano!=="total";});
-   if(T){h+='<div class="rpm">'+cam.map(function(c){return '<div class="kv"><span>'+c[0]+'</span><b>'+rs(val(T,c[1]))+'</b></div>';}).join('')+'<div class="kv"><span>Índice</span><b>'+(T.indice==null?"—":pc(T.indice))+'</b></div>';
+   if(T){h+='<div class="rpm">'+cam.map(function(c){return '<div class="kv"><span>'+c[0]+'</span><b>'+exibeRP(T,c[1])+'</b></div>';}).join('')+'<div class="kv"><span>Índice</span><b>'+(T.indice==null?"—":pc(T.indice))+'</b></div>';
     // o que abre no toque (reanálise de 30/11): cada ano só com o prazo e as UG que têm saldo, sem repetir o total do ano;
     // a UG sem restos no ano fica numa linha; o total por UG só aparece quando o saldo está em mais de uma UG
     function corA(x){if(val(x,null)<0.005||!x.cancelamento)return '';var d=Math.round((new Date(x.cancelamento+"T00:00:00")-hoje)/864e5);return d<=90?'red':(d<=180?'orange':'');}
     function dt(v){return esc(String(v).split("-").reverse().join("/"));}
     function tem(u){return u.inscrito>0.005||val(u,null)>0.005;}
-    function blocoUG(par){return tem(par[1])?'<p class="rpu">UG '+esc(par[0])+'</p>'+linhas(par[1],' rps'):'<p class="rpu">UG '+esc(par[0])+' <i>· sem restos a pagar</i></p>';}
+    function blocoUG(par){return !par[1].sem_linha?'<p class="rpu">UG '+esc(par[0])+'</p>'+linhas(par[1],' rps'):'<p class="rpu">UG '+esc(par[0])+' <i>· Sem linha na fonte</i></p>';}
     h+='<details class="rpd"><summary>Ver por ano e por UG</summary><div class="avd ctr">';
     A.forEach(function(x){var c=corA(x);
      var P=ugs.map(function(g){var u=U.filter(function(z){return z.ano===x.ano&&z.ug===g;})[0]||vazio();u.indice=ix(u);return [g,u];});
-     h+='<details class="ctc"><summary><div class="cth"><span class="ne">'+esc(x.ano)+'</span><span class="vl">'+rs(val(x,null))+'</span></div><small>a liquidar · índice '+(x.indice==null?"—":pc(x.indice))+'</small><small class="'+c+'">cancelamento em '+dt(x.cancelamento)+'</small></summary><div class="ctb"><div class="avr"><span>Bloqueio</span><span class="vl">'+dt(x.bloqueio)+'</span></div>'+P.filter(function(z){return tem(z[1]);}).concat(P.filter(function(z){return !tem(z[1]);})).map(blocoUG).join('')+'</div></details>';});
+     h+='<details class="ctc"><summary><div class="cth"><span class="ne">'+esc(x.ano)+'</span><span class="vl">'+(x.sem_linha?'Sem linha na fonte':rs(val(x,null)))+'</span></div><small>a liquidar · índice '+(x.indice==null?"—":pc(x.indice))+'</small><small class="'+c+'">cancelamento em '+dt(x.cancelamento)+'</small></summary><div class="ctb"><div class="avr"><span>Bloqueio</span><span class="vl">'+dt(x.bloqueio)+'</span></div>'+P.filter(function(z){return tem(z[1]);}).concat(P.filter(function(z){return !tem(z[1]);})).map(blocoUG).join('')+'</div></details>';});
     var PT=ugs.map(function(g){var u=somaUG(g);return [g,u];}),comT=PT.filter(function(z){return tem(z[1]);});
-    if(comT.length>1)h+='<details class="ctc"><summary><div class="cth"><span class="ne">Total por UG</span><span class="vl">'+rs(val(T,null))+'</span></div><small>a liquidar · índice '+(T.indice==null?"—":pc(T.indice))+'</small></summary><div class="ctb">'+PT.map(blocoUG).join('')+'</div></details>';
-    else if(comT.length===1)h+='<p class="rpn">Todo o saldo da OM está na UG '+esc(comT[0][0])+(PT.length>1?'; a UG '+PT.filter(function(z){return !tem(z[1]);}).map(function(z){return esc(z[0]);}).join(', ')+' não tem restos a pagar':'')+'.</p>';
+    if(PT.length)h+='<details class="ctc"><summary><div class="cth"><span class="ne">Total por UG</span><span class="vl">'+rs(val(T,null))+'</span></div><small>a liquidar · índice '+(T.indice==null?"—":pc(T.indice))+'</small></summary><div class="ctb">'+PT.map(blocoUG).join('')+'</div></details>';
+
     h+='</div></details></div>';}
    h+=(L.some(function(x){return x.excetuado>0.005;})?'<p class="note">Inclui saldo excetuado do cancelamento (Lei 14.133/2021, art. 105).</p>':'')+AL.filter(function(a){return a.omds===o;}).map(alertaRP).join("")+'</div>';});
-  if(RP.por_ne&&RP.por_ne.length){h+='<div class="card"><details><summary>Restos a pagar a liquidar por NE e favorecido ('+n(RP.por_ne.length)+' NE)</summary>'+listaDisc(RP.por_ne,true)+'</details></div>';}}
- el.innerHTML=h;if(nv)nv.innerHTML+='<a href="#rpano">Restos a pagar</a>';}
+  if(RP.por_ne&&RP.por_ne.length){h+='<div class="card"><details><summary>RPNP com 6311 a liquidar por NE e favorecido ('+n(RP.por_ne.length)+' NE)</summary>'+listaDisc(RP.por_ne,true)+'</details></div>';}}
+ el.innerHTML=h;var baixarRP=document.getElementById("csv-rp");if(baixarRP)baixarRP.addEventListener("click",exportaRP);if(nv)nv.innerHTML+='<a href="#rpano">Restos a pagar</a>';}
 // triagem dos empenhos a liquidar (02/12/2026): onde está o saldo, o que pede ação, as NE que decidem o número, cada OMDS
 function triagemLQ(LQ){
  var P=LQ.por_ne,TT=LQ.total||{},PO=LQ.por_omds||{},T=0,F={};
@@ -177,7 +204,7 @@ function garDias(g,ref){return Math.round((Date.parse(g.fim)-Date.parse(ref))/86
 function dataBR(s){return String(s||'').split('-').reverse().join('/');}
 function garHTML(k){var G=garVer(k),E=k.empenhos||[],h='';
  if(G.L.length)h+='<span class="rl"><i>Garantia</i> · '+G.L.map(function(g){var d=garDias(g,G.ref);return esc(g.tipo)+(g.valor?' '+rs(g.valor):'')+' até '+dataBR(g.fim)+(G.perto.indexOf(g)>=0?' <b class="'+(d<=30?'red':'orange')+'">(vence em '+n(d)+' dia'+(d===1?'':'s')+')</b>':'');}).join('; ')+(G.vencida?'<em class="red">Vencida no cadastro'+(k.motivo?'':', com o contrato em vigor')+'</em>':G.curta?'<em class="orange">Vence antes do fim do contrato, pelo cadastro</em>':'')+'</span>';
- if(E.length){var S=E.map(function(e){return [e,NEV[e.ug+'00001'+e.ne]||0];}).filter(function(z){return z[1]>0;});h+='<span class="rl"><i>Empenhos vinculados</i> · '+n(E.length)+(S.length?'<em>A liquidar no TG: '+S.map(function(z){return esc(z[0].ug.slice(0,3)==='167'?z[0].ug+' '+z[0].ne:z[0].ne)+' '+rs(z[1]);}).join('; ')+'</em>':'<em>Nenhum com saldo a liquidar no TG</em>')+'</span>';}
+ if(E.length){var S=E.map(function(e){return [e,NEV[e.ug+'00001'+e.ne]||0];}).filter(function(z){return z[1]>0;});h+='<span class="rl"><i>Empenhos vinculados</i> · '+n(E.length)+(S.length?'<em>A liquidar no TG: '+S.map(function(z){return esc(z[0].ug.slice(0,3)==='167'?z[0].ug+' '+z[0].ne:z[0].ne)+' '+rs(z[1]);}).join('; ')+'</em>':'<em>Sem saldo a liquidar identificado no detalhe disponível. A ausência de uma nota não confirma saldo zero.</em>')+'</span>';}
  return h?'<span class="rsp">'+h+'</span>':'';}
 function ctrHTML(k){var d=k.dias_para_vencer,sp=d==null,cor=sp?"":d<=90?"red":(d<=180?"orange":"");var fim=String(k.vigencia_fim).split("-").reverse().join("/");var quem=[k.fornecedor,k.documento].filter(function(s){return s;}).map(esc).join(' · ');var V=k.vigencia||{},mk=[];if(V.acao)mk.push(['limite legal de vigência',V.cor||'orange']);if(V.alerta)mk.push(['amparo a conferir','red']);if(V.presumida)mk.push(['natureza presumida','orange']);if(k.valor_conferir)mk.push(['valor a conferir','red']);var GV=garVer(k);if(GV.vencida)mk.push(['garantia vencida no cadastro','orange']);else if(GV.perto.length)mk.push(['garantia a vencer','orange']);if(k.valor_cadastro!=null||k.valor_base)mk.push([(k.valor_cadastro!=null?'valor corrigido':'valor')+(k.valor_base?' '+esc(k.valor_base):''),'']);if(k.ne_acima)mk.push(['empenhado acima do valor','orange']);(k.marcas||[]).forEach(function(z){mk.push(z);});if(k.dou&&k.dou.conferir)mk.push(['DOU a conferir','orange']);
      return '<details class="ctc"><summary><div class="cth"><span class="ne">'+esc(k.tipo||'Contrato')+' '+esc(k.numero)+'</span><span class="vl'+(k.valor_conferir?' red':'')+'">'+rs(k.valor_global_teto)+'</span></div>'+(k.fornecedor?'<small class="ctf">'+esc(k.fornecedor)+'</small>':'')+'<small class="'+cor+'">'+(sp?esc(k.prazo_texto||'prazo indeterminado'):(d<0?'prazo até ':'vence em ')+esc(fim)+' · '+(d<0?'prazo vencido':'faltam\u00a0'+n(d)+'\u00a0dias'))+'</small>'+(mk.length?'<small class="ctk">'+mk.map(function(z){return '<span class="'+z[1]+'">'+z[0]+'</span>';}).join(' · ')+'</small>':'')+'</summary><div class="ctb">'+(k.documento?'<small>'+esc(k.documento)+'</small>':'')+'<small class="cto">'+esc(k.objeto)+'</small>'+(k.motivo?'<small class="cf">A conferir: '+esc(k.motivo)+'</small>':'')+(k.valor_conferir?'<small class="cf">'+esc(k.valor_conferir)+'</small>':'')+(k.conferido||[]).concat(k.notas||[]).map(function(t){return '<small>'+esc(t)+'</small>';}).join('')+(k.dou?'<small>'+esc(k.dou.texto)+'.</small>':'')+vigHTML(k)+garHTML(k)+rspHTML(k)+'</div></details>';}
@@ -186,7 +213,7 @@ if(CT!==undefined){var ec=sec("contratos","tcontratos");
  if(!CT||CT.ausente){c+='<div class="card"><p class="note orange">'+esc((CT&&CT.ressalva)||"Coleta de contratos ainda não disponível.")+'</p></div>';}
  else{c+='<p class="sub">Situação, prazos, valores e aditivos: página pública do Contratos.gov.br, lida em '+dbr(CT.data_coleta)+'; conferência no Compras.gov.br e no PNCP.'+' Valor global é o teto do instrumento, não o executado; a execução vem do TG. Quando o contrato assinado prova outro valor ou prazo, vale o provado, e o cartão mostra os dois. O teto soma valores por contrato, por ano ou por mês, como cada instrumento fixa.</p>';
   // publicação no DOU: dia não lido é dito como «não lido», nunca como «nada publicado» (24/12/2026)
-  var DO=CT.dou;if(DO){if(DO.estado!=='lido')c+='<p class="note orange">Diário Oficial (DOU): não lido nesta montagem.</p>';else{c+='<p class="sub">Publicação conferida no Diário Oficial (DOU), Seção 3, de '+dbr(DO.de)+' a '+dbr(DO.ate)+'.</p>';if((DO.nao_lidas||[]).length)c+='<p class="note orange">DOU não lido em: '+DO.nao_lidas.map(dbr).join(', ')+'.</p>';}}
+  var DO=CT.dou;if(DO){if(DO.estado!=='lido')c+='<p class="note orange">Diário Oficial (DOU): não lido nesta montagem.</p>';else{c+='<p class="sub">Diário Oficial (DOU), Seção 3. '+(DO.ultima_lida?'Última edição lida em '+dbr(DO.ultima_lida)+'. ':'')+'Janela consultada de '+dbr(DO.de)+' a '+dbr(DO.ate)+'.</p>';if((DO.nao_lidas||[]).length)c+='<p class="note orange">DOU não lido em: '+DO.nao_lidas.map(dbr).join(', ')+'.</p>';}}
   (CT.ressalvas||[]).forEach(function(r){c+='<p class="note orange">'+esc(r)+'</p>';});
   (CT.por_omds||[]).forEach(function(o){c+='<div class="card"><h3 class="cb">'+brasao(o.omds||o.rotulo,"brm")+'<span>'+esc(o.rotulo)+' <span class="un">· UG '+esc(o.ug)+'</span></span></h3>';
    if(o.indisponivel){c+='<p class="note orange">Fonte indisponível na coleta.</p></div>';return;}

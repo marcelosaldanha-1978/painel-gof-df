@@ -44,6 +44,11 @@ def mesclar(antigas, novas):
     return list(por.values())
 
 
+def _agora_brasilia():
+    # Fuso vigente do painel de 2026. O executor da montagem roda em UTC.
+    return dt.datetime.now(dt.timezone(dt.timedelta(hours=-3)))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--saida", default="dados/portal")
@@ -51,7 +56,8 @@ def main(argv=None):
     ap.add_argument("--desde", default=None, help="início fixo (carga inicial); ignora --dias-uteis")
     ap.add_argument("--ate", default=None)
     o = ap.parse_args(argv)
-    ate = dt.date.fromisoformat(o.ate) if o.ate else dt.date.today()
+    inicio = _agora_brasilia()
+    ate = dt.date.fromisoformat(o.ate) if o.ate else inicio.date()
     desde = dt.date.fromisoformat(o.desde) if o.desde else janela(ate, o.dias_uteis)
     try:
         regs, falhas = tr.coletar(desde, ate)
@@ -80,8 +86,9 @@ def main(argv=None):
         r["modalidade"] = ""
     zero = [r for r in regs if round(tr._num(r.get("valor")), 2) == 0.0]
     regs = [r for r in regs if round(tr._num(r.get("valor")), 2) != 0.0]
+    fim = _agora_brasilia()
     novo = gp.gerar_extrato(regs, None, "Portal da Transparência, API despesas/documentos fase 1, coleta de %s a %s em %s"
-                            % (desde.isoformat(), ate.isoformat(), dt.date.today().isoformat()))
+                            % (desde.isoformat(), ate.isoformat(), fim.date().isoformat()))
     # mescla com o extrato anterior: fora da janela fica o que havia
     s = Path(o.saida)
     s.mkdir(parents=True, exist_ok=True)
@@ -92,7 +99,7 @@ def main(argv=None):
     datas = [tr._data(x["data"]) for x in novo["ne"] if tr._data(x["data"])]
     novo["data_execucao"] = max(datas).isoformat() if datas else None
     novo["meta"] = {"janela": [desde.isoformat(), ate.isoformat()], "ne_na_janela": len(regs), "ne_zero_retiradas": len(zero),
-                    "ne_fora_da_janela_mantidas": len(fora), "pares_falhos": sorted("%s %s" % k for k in falhos), "coletado_em": dt.datetime.now().isoformat(timespec="seconds")}
+                    "ne_fora_da_janela_mantidas": len(fora), "pares_falhos": sorted("%s %s" % k for k in falhos), "coletado_em": fim.isoformat(timespec="seconds")}
     json.dump(novo, open(s / ARQ, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     dia = s / ate.isoformat()
     dia.mkdir(exist_ok=True)

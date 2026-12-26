@@ -100,7 +100,8 @@ def pessoa_fisica(c):
         return False
     tipo = str(f.get("tipo") or "").upper()
     doc = re.sub(r"\D", "", str(f.get("cnpj_cpf_idgener") or ""))
-    return "FISICA" in tipo.replace("Í", "I") or len(doc) == 11
+    mascarado = re.fullmatch(r"\*{3}\.?\d{3}\.?\d{3}-?\*{2}", str(f.get("cnpj_cpf_idgener") or "").strip())
+    return "FISICA" in tipo.replace("Í", "I") or len(doc) == 11 or bool(mascarado)
 
 
 def objeto_publico(c):
@@ -356,7 +357,7 @@ def montar_registro(r, o, hoje, ctx, antes, artigo):
          "garantias": [g for g in r["garantias"] if g.get("fim")], "artigo": artigo}
     c["fornecedor"], c["documento"] = fornecedor(r, pessoais["cpf"])
     # do DOU e do PNCP: valem até a próxima leitura da mesma fonte; valor a conferir: até o cadastro mudar ou ser confirmado
-    for k in ("trava", "dou", "valor_dou", "valor_conferir", "valor_conferir_de", "valor_conferir_ano", "ne_maior_ano"):
+    for k in ("trava", "trava_dou", "dou", "valor_dou", "valor_conferir", "valor_conferir_de", "valor_conferir_ano", "ne_maior_ano"):
         if (antes or {}).get(k):
             c[k] = antes[k]
     if n in ((ctx["tab"].get("sobreposicao_conferida") or {}).get(ug) or {}):
@@ -397,7 +398,7 @@ def por_gestores(c, r, ctx, hoje):
     """Gestor e fiscais: leitura com situação (quando houver), a de 09/12 ou, no contrato novo, os nomes da página pública."""
     chave, lidos, guardado = str(c["id_api"]), ctx["resp"], ctx["guardado"]["contratos"]
     if lidos and chave in lidos["contratos"]:
-        lista = lidos["contratos"][chave]
+        lista = [x for x in lidos["contratos"][chave] if not x.get("data_inicio") or str(x["data_inicio"])[:10] <= hoje.isoformat()]
         passadas = [x for x in lista if x.get("data_fim") and str(x["data_fim"])[:10] < hoje.isoformat()]
         atuais, do_boletim = com_boletim([x for x in lista if x not in passadas],
                                          (ctx["boletim"] or {"contratos": {}})["contratos"].get(chave))
@@ -533,12 +534,12 @@ def valores_tg(raiz=None):
         for x in json.loads((pasta / "encerramento" / "rp_por_ano.json").read_text(encoding="utf-8"))["por_ne"]:
             out[x["ne"]] = out.get(x["ne"], 0.0) + float(x["inscrito"])
     except ERROS as e:
-        print("CONTRATOS: restos a pagar do TG não lidos (%s)" % str(e)[-80:])
+        print("CONTRATOS: restos a pagar do TG não lidos (%s)" % type(e).__name__)
     try:
         ext = json.loads((pasta / "execucao" / "ultimo.json").read_text(encoding="utf-8"))
         out.update({x["documento"]: float(x["valor"]) for x in ext["ne"]})
     except ERROS as e:
-        print("CONTRATOS: extrato do TG não lido (%s)" % str(e)[-80:])
+        print("CONTRATOS: extrato do TG não lido (%s)" % type(e).__name__)
     return out
 
 
@@ -570,7 +571,7 @@ def conferir_valor(c, tg, hoje):
     d = c.get("valor_dou")
     if d and (c.get("ultimo_termo") or "") > (d.get("data") or ""):
         d = None  # termo posterior ao extrato pode ter mudado o valor
-    if d and abs(d["valor"] - v) > 0.01:
+    if d and round(d["valor"] * 100) != round(v * 100):
         provas.insert(0, "%s traz R$ %s" % (d["texto"][0].upper() + d["texto"][1:], reais(d["valor"])))
     por_ano = {}
     for e in c.get("empenhos") or []:
@@ -578,8 +579,8 @@ def conferir_valor(c, tg, hoje):
         if x > 0:
             por_ano.setdefault(e["ne"][:4], []).append(x)
     nes = [x for xs in por_ano.values() for x in xs]
-    soma, igual = sum(nes), any(abs(x - v) <= 0.01 for x in [sum(nes), *nes, *map(sum, por_ano.values())] if x)
-    c["valor_provado"] = "DOU" if d and abs(d["valor"] - v) <= 0.01 else "NE" if igual else "NE parcial" if nes else None
+    soma, igual = sum(nes), any(round(x * 100) == round(v * 100) for x in [sum(nes), *nes, *map(sum, por_ano.values())] if x)
+    c["valor_provado"] = "DOU" if d and round(d["valor"] * 100) == round(v * 100) else "NE" if igual else "NE parcial" if nes else None
     ano, maior = max(((a, sum(xs)) for a, xs in por_ano.items()), key=lambda z: z[1], default=(None, 0))
     if maior > 0:
         c["ne_maior_ano"] = [ano, round(maior, 2)]
@@ -1004,6 +1005,12 @@ def pela_reserva(o, anterior, coleta, compras, fontes, ctx, hoje):
             c["controle_pncp"] = (melhor(do_fornecedor(linhas.get(c["numero"], []), c)) or {}).get("numeroControlePncpContrato")
     termos = termos_de(antes, pncp, hoje, JANELA_RESERVA)
     contratos = [sustentar(c, linhas.get(c["numero"]), termos.get(i), coleta) for i, c in enumerate(antes)]
+    for c in contratos:
+        resp = ctx.get("resp") or {}
+        if (str(c.get("id_api")) in resp.get("contratos", {}) and dia(resp.get("lido_em"))
+                and (c.get("resp_data") or "") <= resp["lido_em"] <= hoje.isoformat()):
+            c.pop("resp_nota", None)
+            por_gestores(c, None, ctx, hoje)
     ficha |= {(c["numero"], "") for c in antes if not c.get("documento")}
     por_chave = {}  # o mesmo número pode ser de dois fornecedores: um contrato para cada
     for n, xs in sorted(linhas.items()):
@@ -1040,7 +1047,7 @@ def uma_omds(o, anterior, data_anterior, fontes, ctx, hoje):
         leituras["contratos"] = len(regs)
     except ERROS as e:
         leituras["motivo"] = mud.motivo(e)
-        print("CONTRATOS: %s sem leitura da Transparência (%s)" % (o["rotulo"], str(e)[-120:]))
+        print("CONTRATOS: %s sem leitura da Transparência (%s)" % (o["rotulo"], type(e).__name__))
         copia = ctx["reserva"]
         if copia and str(o["ug160"]) in copia["contratos"] and copia["lido_em"] >= (coleta or ""):
             regs, lido_em = copia["contratos"][str(o["ug160"])], copia["lido_em"]
@@ -1048,7 +1055,7 @@ def uma_omds(o, anterior, data_anterior, fontes, ctx, hoje):
     try:
         compras = fontes.compras(o["ug160"], o["ug167"], hoje)
     except ERROS as e:
-        print("CONTRATOS: %s sem leitura do Compras (%s)" % (o["rotulo"], str(e)[-120:]))
+        print("CONTRATOS: %s sem leitura do Compras (%s)" % (o["rotulo"], type(e).__name__))
         compras = None
     leituras["compras"] = compras is not None
     if regs is not None:
@@ -1060,7 +1067,7 @@ def uma_omds(o, anterior, data_anterior, fontes, ctx, hoje):
                                         else avisos_em_vigor(anterior, hoje))
             return entrada, leituras, avisos
         except ERROS as e:
-            print("CONTRATOS: %s: leitura da Transparência recusada (%s)" % (o["rotulo"], str(e)[-120:]))
+            print("CONTRATOS: %s: leitura da Transparência recusada (%s)" % (o["rotulo"], type(e).__name__))
             situacao, leituras["motivo"] = "respondeu com a lista incompleta, que foi recusada", mud.motivo(e)
     if not (anterior.get("contratos") or anterior.get("a_conferir") or compras):
         return dict(ident, indisponivel=True, contratos=[]), leituras, [
@@ -1085,7 +1092,7 @@ def ler_json(origem, rotulo, valida):
             raise ValueError("fora do formato ou da validade")
         return d
     except ERROS as e:
-        print("CONTRATOS: %s não usado (%s)" % (rotulo, str(e).replace(str(origem), "endereço do config")[-120:]))
+        print("CONTRATOS: %s não usado (%s)" % (rotulo, type(e).__name__))
         return None
 
 
@@ -1128,7 +1135,9 @@ def montar(hoje, anterior=None, fontes=None, config=None, guardado=None, dou=Non
             fontes.outra_via()
         with ThreadPoolExecutor(3) as ex:
             for i, p in zip(faltam, ex.map(lambda i: uma(omds[i], True), faltam), strict=True):
-                if p[1]["transparencia"] and not p[1]["motivo"]:
+                recuperou_compras = (p[1]["compras"] and not partes[i][1]["compras"]
+                                      and (not partes[i][1]["transparencia"] or p[1]["transparencia"]))
+                if (p[1]["transparencia"] and not p[1]["motivo"]) or recuperou_compras:
                     partes[i] = p
     por_omds = [p[0] for p in partes]
     por_texto = {}
@@ -1268,7 +1277,7 @@ def main(argv=None):
         try:
             anterior = json.loads(saida.read_text(encoding="utf-8"))
         except (OSError, ValueError) as e:
-            print("CONTRATOS: coleta anterior ilegível (%s)" % e)
+            print("CONTRATOS: coleta anterior ilegível (%s)" % type(e).__name__)
 
     def fechada(ug):
         raise RuntimeError("ensaio sem a Transparência")

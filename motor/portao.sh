@@ -26,7 +26,12 @@ FONTE="$(python -c "import json;print(json.load(open('$SAIDA/dados.json'))['meta
 EXTRATO="$EXTRATO_TG"
 if [ "$FONTE" = "portal" ]; then EXTRATO=dados/portal/extrato_portal.json; fi
 echo "fonte do B1: $FONTE ($EXTRATO)"
-python motor/recalculo_independente.py --dados "$SAIDA/dados.json" --extrato "$EXTRATO"
+args_rp=()
+bloco_rp="$(python motor/gof_config.py --bloco rp_por_ano)"
+if [[ "$bloco_rp" == 1 ]]; then
+  args_rp=(--extrato-rp dados/encerramento/rp_por_ano.json --regua-tg dados/encerramento/regua.json --b1-tg "$EXTRATO_TG")
+fi
+python motor/recalculo_independente.py --dados "$SAIDA/dados.json" --extrato "$EXTRATO" "${args_rp[@]}"
 python motor/verificar_saida.py --saida "$SAIDA"
 # rodapé «Fontes e método» gerado dos dados: bloco, data e sha256 de cada fonte, versão do código, nomes do config (P-021)
 python motor/verificar_rodape.py --saida "$SAIDA"

@@ -212,7 +212,7 @@ function pc(v){return Number(v||0).toLocaleString("pt-BR",{minimumFractionDigits
 function n(v){return Number(v||0).toLocaleString("pt-BR");}
 function dbr(iso){if(!iso)return "—";var p=String(iso).slice(0,10).split("-");return p.length===3?p[2]+"/"+p[1]:esc(iso);}
 var hoje=new Date();hoje.setHours(0,0,0,0);
-function uteis(iso){if(!iso)return null;var d=new Date(String(iso).slice(0,10)+"T00:00:00"),k=0;while(d<hoje){d.setDate(d.getDate()+1);if(d.getDay()>0&&d.getDay()<6)k++;}return k;}
+function uteis(iso){if(!iso)return null;var d=new Date(String(iso).slice(0,10)+"T00:00:00"),k=0;while(d<hoje){d.setDate(d.getDate()+1);var id=[d.getFullYear(),("0"+(d.getMonth()+1)).slice(-2),("0"+d.getDate()).slice(-2)].join("-");if(d.getDay()>0&&d.getDay()<6&&id.slice(5)!=="01-01"&&((D.encerramento||{}).feriados_considerados||[]).indexOf(id)<0)k++;}return k;}
 function idadePill(rot,iso,manual){var a=uteis(iso),c=a===null?"orange":(a<=2?"green":(a<=5?"orange":"red"));
  return '<span class="pill '+c+'"><span class="dot"></span>'+esc(rot)+': dados até '+dbr(iso)+(manual?" · atualização manual":" · diário")+'</span>';}
 function semE(s){if(!s||typeof s!=="object")return sem(s);var v=s.nivel>0?' · '+mi(s.valor):"";
@@ -259,7 +259,19 @@ if(G)h+='<div class="tile"><p class="lbl">Crédito em tela</p><div class="mid">'
 var CC=D.concentracao||{};function ccl(c,v){return c?'<br><span class="ccn">sem a NE '+esc(c.ne_curta)+' ('+(c.contrato?esc(c.contrato)+', ':'')+mi(c.valor)+'): '+v+'</span>':'';}
 if(L)h+='<div class="tile"><p class="lbl">Liquidado do empenhado</p><div class="mid">'+pc(L.total.pct_liquidado)+'</div><p class="note">a liquidar '+mi(L.total.a_liquidar)+'<br>liquidar até 29/12 (evento 27)'+ccl(CC.liquidado,CC.liquidado&&pc(CC.liquidado.pct_liquidado_sem))+'</p></div>';
 if(L)h+='<div class="tile"><p class="lbl">A liquidar há mais de 60 dias</p><div class="mid orange">'+mi(L.total.mais60_valor)+'</div><p class="note">'+n(L.total.mais60_ne)+' NE · '+mi(L.total.mais60_sem_nenhuma_liq_valor)+' sem nenhuma liquidação'+ccl(CC.mais60,CC.mais60&&mi(CC.mais60.mais60_sem))+'</p></div>';
-if(G)h+='<div class="tile"><p class="lbl">Restos a pagar a liquidar</p><div class="mid">'+mi(G.total.rpnp_a_liquidar)+'</div><p class="note">'+(G.total.rpnp_bloqueado?'<span class="orange">bloqueado '+mi(G.total.rpnp_bloqueado)+'</span><br>ver os avisos de cada OMDS':'sem RPNP bloqueado')+'</p></div>';
+if(G){
+ var cobRP=G.cobertura_rp,subRP=cobRP&&cobRP["43"],visRP=subRP?subRP.subtotal:G.total.rpnp_a_liquidar;
+ var blRP=[];
+ Object.keys(G.por_omds||{}).forEach(function(o){var us=G.por_omds[o].por_ug||{};Object.keys(us).forEach(function(u){
+  var x=us[u],v=x.rpnp_bloqueado||(x.rp&&x.rp.bloqueio_r6);if(v>0)blRP.push(u+" · "+rs(v));
+ });});
+ var avisoRP=blRP.length?'<span class="orange">Bloqueio informado · '+esc(blRP.join(" / "))+'</span>':
+ (G.total.rpnp_bloqueado>0?'<span class="orange">bloqueado '+mi(G.total.rpnp_bloqueado)+'</span>':
+ (cobRP&&cobRP.sem_bloqueio?'Sem RPNP bloqueado':'Bloqueio não confirmado'));
+ h+='<div class="tile"><p class="lbl">RPNP a liquidar (43)</p><div class="mid">'+(visRP==null?"—":mi(visRP))+'</div><p class="note">'+
+ (cobRP?(subRP.informadas===cobRP.esperadas?'Total':'Subtotal informado')+' · '+subRP.informadas+' de '+cobRP.esperadas+' UG<br>':'')+
+ avisoRP+(cobRP?' · item 48 em '+cobRP["48"].informadas+' de '+cobRP.esperadas+' UG':'')+'</p></div>';
+}
 el.innerHTML=h+'</div>';
 var R=G&&G.referencia_1rm;if(R){el.innerHTML+='<details><summary>Restos a pagar: comparação com a __REF_REGIONAL__</summary><div class="card" style="margin-top:12px"><div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">'+R.indices.map(function(x){return '<div><p class="lbl">'+esc(x.nome)+'</p><div class="mid">'+pc(x.indice)+'</div></div>';}).join("")+'</div><p class="note">'+esc(R.nota)+'</p></div></details>';}
 })();
@@ -288,7 +300,16 @@ ORDEM.forEach(function(o){var g=G&&G.por_omds[o],l=L&&L.por_omds[o],e=b1[o];if(!
   h+='<div class="kv"><span>Empenhado</span><b>'+rs(emp)+'<small>'+(nne!=null?n(nne)+' NE':'')+(gu?(nne!=null?' · ':'')+pc(gu.pct_empenhado)+' do recebido':'')+'</small></b></div>';
   if(lu){h+='<div class="kv"><span>Liquidado</span><b>'+pc(lu.pct_liquidado)+'<small>'+rs(lu.liquidado)+'</small></b></div><div class="track" title="liquidado sobre empenhado"><i style="width:'+Math.min(100,lu.pct_liquidado)+'%"></i></div>';
    h+='<div class="kv"><span>A liquidar</span>'+val(lu.a_liquidar)+(lu.mais60_valor>0.005?'<small class="orange">'+rs(lu.mais60_valor)+' há +60 dias · '+n(lu.mais60_ne)+' NE</small>':'')+(lu.a_liquidar>0.005?'</b>':'')+'</div>';}
-  if(gu)h+='<div class="kv"><span>Restos a pagar</span>'+val(gu.rpnp_a_liquidar)+(gu.rpnp_bloqueado?'<small class="red">bloqueado '+rs(gu.rpnp_bloqueado)+'</small>':'')+(gu.rpnp_a_liquidar>0.005?'</b>':'')+'</div>';
+  if(gu){
+   var ctrl=gu.rp||{},sts=ctrl.estados||{};
+   var rpCampo=function(k,v){return v==null||sts[k]==="legado sem confirmação"?esc(sts[k]==="branco"?"Não informado":sts[k]||"Não verificável"):rs(v);};
+   h+='<div class="kv"><span>RPNP a liquidar (43)</span><b>'+rpCampo("43",gu.rpnp_a_liquidar)+'</b></div>';
+   h+='<div class="kv"><span>RPNP a pagar (47)</span><b>'+rpCampo("47",gu.rpnp_total_informado)+'<small>'+(ctrl.conferencia==="confere"?"Soma confere":"Soma não verificável")+'</small></b></div>';
+   h+='<details><summary>Conferir as parcelas</summary><div class="kv"><span>Liquidado a pagar (45)</span><b>'+rpCampo("45",gu.rpnp_liquidado_a_pagar)+'</b></div>'+
+   '<div class="kv"><span>Bloqueado (48)</span><b>'+rpCampo("48",gu.rpnp_bloqueado)+'</b></div>'+
+   '<p class="note">O 47 reúne 43, 45 e 48. Os processados (39) têm consulta própria. '+(ctrl.par_r6?"Confronto com R6 no mesmo corte.":"R6 sem par verificável.")+'</p>'+
+   (ctrl.anterior?'<p class="note">Último 47 com soma conferida · '+rs(ctrl.anterior.valores["47"])+' · '+esc(ctrl.anterior.corte)+' · '+esc(ctrl.anterior.fonte)+'</p>':'')+'</details>';
+  }
   h+='</div>';});
  h+='</div>';
  var AV=D.avisos&&D.avisos.por_omds&&D.avisos.por_omds[o];  // avisos do encerramento, recalculados a cada publicação

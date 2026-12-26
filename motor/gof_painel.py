@@ -79,7 +79,7 @@ def dias_uteis_com_feriados(desde, ate, feriados=FERIADOS):
     n, d = 0, desde
     while d < ate:
         d += dt.timedelta(days=1)
-        if d.weekday() < 5 and d not in feriados:
+        if d.weekday() < 5 and d not in feriados and (d.month, d.day) != (1, 1):
             n += 1
     return n
 
@@ -349,7 +349,7 @@ def rodape(dados, c=None):
 
 # ------------------------------------------------------------------ montagem e HTML
 def montar(regs, data_execucao, hoje, fontes, base="emissao"):
-    idade_b1 = dias_uteis(dt.date.fromisoformat(data_execucao), hoje)
+    idade_b1 = dias_uteis_com_feriados(dt.date.fromisoformat(data_execucao), hoje)
     return {"meta": {"versao_motor": VERSAO_MOTOR, "base_b1": base, "hoje": hoje.isoformat(), "fase": "A", "fontes": fontes,
                      "fonte_b1": "tg", "idade_b1_dias_uteis": idade_b1, "b1_fresco": idade_b1 <= DIAS_UTEIS_FRESCO,
                      "dias_uteis_fresco": DIAS_UTEIS_FRESCO},
@@ -421,7 +421,7 @@ def main(argv=None):
     if o.extrato_portal and Path(o.extrato_portal).exists():
         ext_p = json.load(open(o.extrato_portal, encoding="utf-8"))
         data_portal = ext_p.get("data_execucao")
-        idade_tg = dias_uteis(dt.date.fromisoformat(data_exec), hoje)
+        idade_tg = dias_uteis_com_feriados(dt.date.fromisoformat(data_exec), hoje)
         if idade_tg > DIAS_UTEIS_FRESCO and data_portal and data_portal > data_exec:
             regs = ler_extrato(ext_p)
             fonte_b1, data_exec, base = "portal", data_portal, "portal"
@@ -478,6 +478,10 @@ def main(argv=None):
             dados["meta"]["fontes"].append(fonte("vedados_rpnp", o.vedados, ved.get("data_dado")))
         except (OSError, ValueError):
             ved = None  # ilegível: o aviso 8 não sai e a página publica
+    if dados.get("regua"):
+        import gof_rp_controle
+
+        gof_rp_controle.preparar(dados["regua"], rp_ok)
     dados["avisos"] = gof_avisos.montar(hoje, cfg.exercicio(), dados.get("regua"), dados.get("liquidacao"), rp_ok,
                                         cfg.calendario(), gof_estado_tela.data_recolhimento(MARCOS_ENCERRAMENTO), ved)
     dados["meta"]["vigia"] = vigia_meta(o.vigia, dt.datetime.now(BRT))

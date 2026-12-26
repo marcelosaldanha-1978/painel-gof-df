@@ -376,6 +376,841 @@
    "texto": "RPNP de 2023 com saldo: liquidar até 30/12 (até 29/12 para pagar ainda em 2026; Portaria 399, ev. 26 e 27). O que restar é cancelado em 31/12/2026 (Dec. 93.872, art. 68, § 7º) e a UGE justifica à UGR (Dtz 6.b.1)"
   }
  ],
+ "controle": {
+  "cancelamentos_movimento": [
+   {
+    "ne": "160285000012024NE000323",
+    "centavos": 195988
+   },
+   {
+    "ne": "160285000012024NE000382",
+    "centavos": 1246800
+   },
+   {
+    "ne": "160285000012024NE000421",
+    "centavos": 45908
+   },
+   {
+    "ne": "160285000012025NE000113",
+    "centavos": 143940
+   },
+   {
+    "ne": "160285000012025NE000278",
+    "centavos": 25350
+   },
+   {
+    "ne": "160285000012025NE000291",
+    "centavos": 499400
+   },
+   {
+    "ne": "160285000012025NE000306",
+    "centavos": 1152800
+   },
+   {
+    "ne": "160529000012025NE000538",
+    "centavos": 1
+   },
+   {
+    "ne": "160529000012025NE000600",
+    "centavos": 122500
+   },
+   {
+    "ne": "160529000012025NE000601",
+    "centavos": 5
+   },
+   {
+    "ne": "160529000012025NE000609",
+    "centavos": 200000
+   },
+   {
+    "ne": "160529000012025NE000619",
+    "centavos": 1000
+   },
+   {
+    "ne": "160529000012025NE000626",
+    "centavos": 127310
+   },
+   {
+    "ne": "160529000012025NE000648",
+    "centavos": 3818979
+   },
+   {
+    "ne": "160529000012025NE000649",
+    "centavos": 554
+   },
+   {
+    "ne": "160529000012025NE000650",
+    "centavos": 1117
+   },
+   {
+    "ne": "160529000012025NE000651",
+    "centavos": 53
+   },
+   {
+    "ne": "167285000012023NE000016",
+    "centavos": 20007000
+   },
+   {
+    "ne": "167285000012023NE000043",
+    "centavos": 12480000
+   },
+   {
+    "ne": "167529000012025NE000125",
+    "centavos": 59800
+   },
+   {
+    "ne": "167529000012025NE000405",
+    "centavos": 202200
+   },
+   {
+    "ne": "167529000012025NE000445",
+    "centavos": 38
+   },
+   {
+    "ne": "167529000012025NE000474",
+    "centavos": 180000
+   },
+   {
+    "ne": "167529000012025NE000509",
+    "centavos": 149
+   }
+  ],
+  "observado_48": [
+   "160285",
+   "167285"
+  ],
+  "cobertura_6312": {
+   "branco": 43,
+   "zero": 461,
+   "misto": 11
+  },
+  "lacunas_6312": {
+   "160285000012024NE000057": "branco",
+   "160285000012024NE000287": "branco",
+   "160285000012024NE000323": "branco",
+   "160285000012024NE000382": "branco",
+   "160285000012024NE000421": "branco",
+   "160285000012025NE000029": "branco",
+   "160285000012025NE000113": "branco",
+   "160285000012025NE000179": "branco",
+   "160285000012025NE000278": "misto",
+   "160285000012025NE000291": "branco",
+   "160285000012025NE000306": "branco",
+   "160285000012025NE000343": "branco",
+   "160336000012024NE000049": "branco",
+   "160336000012024NE000222": "branco",
+   "160336000012024NE000377": "branco",
+   "160336000012025NE000181": "branco",
+   "160336000012025NE000183": "branco",
+   "160336000012025NE000262": "branco",
+   "160336000012025NE000264": "branco",
+   "160336000012025NE000276": "branco",
+   "160336000012025NE000310": "branco",
+   "160336000012025NE000311": "branco",
+   "160336000012025NE000423": "branco",
+   "160336000012025NE000425": "branco",
+   "160336000012025NE000431": "branco",
+   "160336000012025NE000470": "branco",
+   "160336000012025NE000485": "branco",
+   "160336000012025NE000496": "branco",
+   "160529000012025NE000493": "branco",
+   "160529000012025NE000538": "misto",
+   "160529000012025NE000585": "branco",
+   "160529000012025NE000600": "branco",
+   "160529000012025NE000601": "misto",
+   "160529000012025NE000609": "branco",
+   "160529000012025NE000619": "misto",
+   "160529000012025NE000626": "branco",
+   "160529000012025NE000648": "misto",
+   "160529000012025NE000649": "misto",
+   "160529000012025NE000650": "misto",
+   "160529000012025NE000651": "misto",
+   "167285000012023NE000016": "branco",
+   "167285000012023NE000043": "branco",
+   "167285000012025NE000005": "branco",
+   "167285000012025NE000081": "branco",
+   "167285000012025NE000089": "branco",
+   "167285000012025NE000091": "branco",
+   "167285000012025NE000125": "branco",
+   "167285000012025NE000149": "branco",
+   "167285000012025NE000161": "branco",
+   "167529000012025NE000125": "misto",
+   "167529000012025NE000405": "branco",
+   "167529000012025NE000445": "misto",
+   "167529000012025NE000474": "branco",
+   "167529000012025NE000509": "misto"
+  },
+  "revisao_regua": "99e6395d0e24af863c1734929dffae8a48d1be65bb45437654e5ecb804dac63e",
+  "revisao": "405454d4f4e691235f0caf03658d23f7c6827f6eebc1d2d605ddcb199e0b637d",
+  "por_ano": [
+   {
+    "ug": "160285",
+    "ano": 2024,
+    "tem_6315": true,
+    "tem_6311": true,
+    "tem_6319": true,
+    "itens": {
+     "43": 792980.14,
+     "45": 195.33,
+     "48": 0.0
+    }
+   },
+   {
+    "ug": "160285",
+    "ano": 2025,
+    "tem_6315": false,
+    "tem_6311": true,
+    "tem_6319": true,
+    "itens": {
+     "43": 479762.88,
+     "45": 4690.44,
+     "48": 0.0
+    }
+   },
+   {
+    "ug": "160336",
+    "ano": 2023,
+    "tem_6315": false,
+    "tem_6311": true,
+    "tem_6319": false,
+    "itens": {
+     "43": 0.0,
+     "45": 0.0,
+     "48": 0.0
+    }
+   },
+   {
+    "ug": "160336",
+    "ano": 2024,
+    "tem_6315": false,
+    "tem_6311": true,
+    "tem_6319": false,
+    "itens": {
+     "43": 19234250.57,
+     "45": 0.0,
+     "48": 0.0
+    }
+   },
+   {
+    "ug": "160336",
+    "ano": 2025,
+    "tem_6315": false,
+    "tem_6311": true,
+    "tem_6319": false,
+    "itens": {
+     "43": 111038456.59,
+     "45": 0.0,
+     "48": 0.0
+    }
+   },
+   {
+    "ug": "160529",
+    "ano": 2024,
+    "tem_6315": false,
+    "tem_6311": true,
+    "tem_6319": false,
+    "itens": {
+     "43": 0.0,
+     "45": 0.0,
+     "48": 0.0
+    }
+   },
+   {
+    "ug": "160529",
+    "ano": 2025,
+    "tem_6315": false,
+    "tem_6311": true,
+    "tem_6319": true,
+    "itens": {
+     "43": 224305.41,
+     "45": 0.0,
+     "48": 0.0
+    }
+   },
+   {
+    "ug": "167285",
+    "ano": 2023,
+    "tem_6315": false,
+    "tem_6311": true,
+    "tem_6319": true,
+    "itens": {
+     "43": 533.77,
+     "45": 25596.16,
+     "48": 0.0
+    }
+   },
+   {
+    "ug": "167285",
+    "ano": 2024,
+    "tem_6315": true,
+    "tem_6311": true,
+    "tem_6319": false,
+    "itens": {
+     "43": 132000.0,
+     "45": 0.0,
+     "48": 0.0
+    }
+   },
+   {
+    "ug": "167285",
+    "ano": 2025,
+    "tem_6315": false,
+    "tem_6311": true,
+    "tem_6319": false,
+    "itens": {
+     "43": 5324885.9,
+     "45": 3322.8,
+     "48": 0.0
+    }
+   },
+   {
+    "ug": "167529",
+    "ano": 2024,
+    "tem_6315": false,
+    "tem_6311": true,
+    "tem_6319": false,
+    "itens": {
+     "43": 0.0,
+     "45": 0.0,
+     "48": 0.0
+    }
+   },
+   {
+    "ug": "167529",
+    "ano": 2025,
+    "tem_6315": false,
+    "tem_6311": true,
+    "tem_6319": true,
+    "itens": {
+     "43": 1509.6,
+     "45": 80836.89,
+     "48": 0.0
+    }
+   }
+  ],
+  "detalhe": [
+   {
+    "ne": "160285000012024NE000057",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 1060.78,
+    "liquidado_a_pagar": null,
+    "bloqueado": 0.0
+   },
+   {
+    "ne": "160285000012024NE000204",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 958.9,
+    "liquidado_a_pagar": 195.33,
+    "bloqueado": 0.0
+   },
+   {
+    "ne": "160285000012024NE000287",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 1052.46,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "160285000012024NE000350",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 780740.0,
+    "liquidado_a_pagar": 0.0,
+    "bloqueado": null
+   },
+   {
+    "ne": "160285000012024NE000359",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 9168.0,
+    "liquidado_a_pagar": 0.0,
+    "bloqueado": null
+   },
+   {
+    "ne": "160285000012025NE000016",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 44575.61,
+    "liquidado_a_pagar": 1635.85,
+    "bloqueado": null
+   },
+   {
+    "ne": "160285000012025NE000029",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 95114.0,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "160285000012025NE000104",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 3110.64,
+    "liquidado_a_pagar": 0.0,
+    "bloqueado": null
+   },
+   {
+    "ne": "160285000012025NE000179",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 180720.0,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "160285000012025NE000256",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 1358.72,
+    "liquidado_a_pagar": 0.0,
+    "bloqueado": null
+   },
+   {
+    "ne": "160285000012025NE000267",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 27789.51,
+    "liquidado_a_pagar": 1105.72,
+    "bloqueado": null
+   },
+   {
+    "ne": "160285000012025NE000278",
+    "estado_6312": "misto",
+    "sem_6319": false,
+    "a_liquidar": 0.0,
+    "liquidado_a_pagar": 530.3,
+    "bloqueado": null
+   },
+   {
+    "ne": "160285000012025NE000342",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 0.0,
+    "liquidado_a_pagar": 1418.57,
+    "bloqueado": null
+   },
+   {
+    "ne": "160285000012025NE000343",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 127094.4,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "160336000012024NE000049",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 285972.03,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "160336000012024NE000125",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 15779400.52,
+    "liquidado_a_pagar": 0.0,
+    "bloqueado": null
+   },
+   {
+    "ne": "160336000012024NE000222",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 5669.4,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "160336000012024NE000341",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 2169079.5,
+    "liquidado_a_pagar": 0.0,
+    "bloqueado": null
+   },
+   {
+    "ne": "160336000012024NE000377",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 79289.37,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "160336000012024NE000455",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 914839.75,
+    "liquidado_a_pagar": 0.0,
+    "bloqueado": null
+   },
+   {
+    "ne": "160336000012025NE000181",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 1000000.0,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "160336000012025NE000183",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 848128.0,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "160336000012025NE000262",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 142.5,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "160336000012025NE000264",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 1050000.0,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "160336000012025NE000276",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 500000.0,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "160336000012025NE000310",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 1293000.0,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "160336000012025NE000311",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 15873789.76,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "160336000012025NE000420",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 769.07,
+    "liquidado_a_pagar": 0.0,
+    "bloqueado": null
+   },
+   {
+    "ne": "160336000012025NE000423",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 86895.21,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "160336000012025NE000424",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 18442414.88,
+    "liquidado_a_pagar": 0.0,
+    "bloqueado": null
+   },
+   {
+    "ne": "160336000012025NE000425",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 13987.84,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "160336000012025NE000426",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 2697963.08,
+    "liquidado_a_pagar": 0.0,
+    "bloqueado": null
+   },
+   {
+    "ne": "160336000012025NE000431",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 771186.54,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "160336000012025NE000470",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 575809.0,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "160336000012025NE000485",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 3232553.43,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "160336000012025NE000489",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 0.4,
+    "liquidado_a_pagar": 0.0,
+    "bloqueado": null
+   },
+   {
+    "ne": "160336000012025NE000496",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 64651068.6,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "160336000012025NE000504",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 748.28,
+    "liquidado_a_pagar": 0.0,
+    "bloqueado": null
+   },
+   {
+    "ne": "160529000012025NE000345",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 557.8,
+    "liquidado_a_pagar": 0.0,
+    "bloqueado": null
+   },
+   {
+    "ne": "160529000012025NE000443",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 14317.48,
+    "liquidado_a_pagar": 0.0,
+    "bloqueado": null
+   },
+   {
+    "ne": "160529000012025NE000493",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 420.0,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "160529000012025NE000507",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 4935.5,
+    "liquidado_a_pagar": 0.0,
+    "bloqueado": null
+   },
+   {
+    "ne": "160529000012025NE000564",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 42240.0,
+    "liquidado_a_pagar": 0.0,
+    "bloqueado": null
+   },
+   {
+    "ne": "160529000012025NE000585",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 420.0,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "160529000012025NE000653",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 37402.41,
+    "liquidado_a_pagar": 0.0,
+    "bloqueado": null
+   },
+   {
+    "ne": "160529000012025NE000654",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 18309.48,
+    "liquidado_a_pagar": 0.0,
+    "bloqueado": null
+   },
+   {
+    "ne": "160529000012025NE000657",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 105702.74,
+    "liquidado_a_pagar": 0.0,
+    "bloqueado": null
+   },
+   {
+    "ne": "167285000012023NE000007",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 533.77,
+    "liquidado_a_pagar": 10.6,
+    "bloqueado": null
+   },
+   {
+    "ne": "167285000012023NE000152",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 0.0,
+    "liquidado_a_pagar": 25585.56,
+    "bloqueado": null
+   },
+   {
+    "ne": "167285000012024NE000008",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 132000.0,
+    "liquidado_a_pagar": 0.0,
+    "bloqueado": 0.0
+   },
+   {
+    "ne": "167285000012025NE000005",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 3207.8,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "167285000012025NE000015",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 0.0,
+    "liquidado_a_pagar": 3322.8,
+    "bloqueado": null
+   },
+   {
+    "ne": "167285000012025NE000041",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 578154.0,
+    "liquidado_a_pagar": 0.0,
+    "bloqueado": null
+   },
+   {
+    "ne": "167285000012025NE000081",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 17879.4,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "167285000012025NE000089",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 68537.7,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "167285000012025NE000091",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 357588.0,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "167285000012025NE000092",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 2021195.0,
+    "liquidado_a_pagar": 0.0,
+    "bloqueado": null
+   },
+   {
+    "ne": "167285000012025NE000125",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 45870.0,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "167285000012025NE000126",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 80080.0,
+    "liquidado_a_pagar": 0.0,
+    "bloqueado": null
+   },
+   {
+    "ne": "167285000012025NE000142",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 71632.0,
+    "liquidado_a_pagar": 0.0,
+    "bloqueado": null
+   },
+   {
+    "ne": "167285000012025NE000149",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 1995000.0,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "167285000012025NE000152",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 39872.0,
+    "liquidado_a_pagar": 0.0,
+    "bloqueado": null
+   },
+   {
+    "ne": "167285000012025NE000161",
+    "estado_6312": "branco",
+    "sem_6319": true,
+    "a_liquidar": 45870.0,
+    "liquidado_a_pagar": null,
+    "bloqueado": null
+   },
+   {
+    "ne": "167529000012025NE000009",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 0.0,
+    "liquidado_a_pagar": 79537.29,
+    "bloqueado": null
+   },
+   {
+    "ne": "167529000012025NE000404",
+    "estado_6312": "zero",
+    "sem_6319": true,
+    "a_liquidar": 1509.6,
+    "liquidado_a_pagar": 1299.6,
+    "bloqueado": null
+   }
+  ]
+ },
  "por_ne": [
   {
    "omds": "DF",
@@ -1341,7 +2176,7 @@
  "data_dado": "2026-12-24",
  "avisos": {},
  "nes": 515,
- "conferencia": "Σ 631100000 por NE = item 43 da régua em todas as UG; Σ531 = Σ631 em cada NE",
+ "conferencia": "Conferência por UG e por ano, com cobertura indicada na régua.",
  "criterio_indice": "(liquidado + cancelado) ÷ (inscrito + reinscrito), Diretriz 26-27",
  "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-25_rpnp_por_ne.csv (assinatura do TG via ponte))"
 }

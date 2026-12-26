@@ -616,17 +616,20 @@ def test_ler_compras_pagina_consulta_origem_167_e_recusa_total_que_nao_fecha(mon
         C.ler_compras("160285", "167285", HOJE)
 
 
-def test_http_limita_o_retry_after(monkeypatch):
+@pytest.mark.parametrize("status", [401, 403, 429])
+def test_http_nao_repete_recusa_nem_antecipa_retry_after(monkeypatch, status):
     import urllib.error
-    esperas = []
+    esperas, tentativas = [], []
+    monkeypatch.setattr(cap, "RECUSOU", set())
 
     def cai(*a, **k):
-        raise urllib.error.HTTPError("u", 429, "limite", {"Retry-After": "3600"}, None)
+        tentativas.append(status)
+        raise urllib.error.HTTPError("u", status, "limite", {"Retry-After": "3600"}, None)
     monkeypatch.setattr(cap.urllib.request, "urlopen", cai)
     monkeypatch.setattr(cap.time, "sleep", esperas.append)
     with pytest.raises(RuntimeError):
         cap.http("https://exemplo.invalid", tentativas=2)
-    assert esperas == [60]
+    assert esperas == [] and tentativas == [status]
 
 
 def test_main_sem_a_pagina_grava_a_carteira_e_sai_com_2(tmp_path, monkeypatch):

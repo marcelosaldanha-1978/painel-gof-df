@@ -171,10 +171,25 @@ def montar(hoje, exercicio, regua=None, liquidacao=None, rp=None, calendario=Non
                            "Empenhar até %s (créditos remanejados) ou %s, se a UGR autorizou; sem empenho, recolher."
                            % (_br(D["empenho_remanejado"]), _br(D["empenho_autorizado"])),
                            x.get("em_tela") or 0, "Portaria 399, ev. 10 e 12"))
+            controle = x.get("rp")
+            if controle:
+                bloqueio = x.get("rpnp_bloqueado") or controle.get("bloqueio_r6")
+                if bloqueio and bloqueio > TOL:
+                    add(o, _av(ug, "red", "RPNP bloqueado", "Conferir a cobertura e o item 47 do TG. Não somar o bloqueio novamente.",
+                               bloqueio, "TG • item 48" if x.get("rpnp_bloqueado") else "TG • conta 6315"))
+                if controle["conferencia"] != "confere" or not controle.get("par_r6"):
+                    if hoje <= D["prazo_final"]:
+                        for k, nome in (("26", "liquidado_a_pagar"), ("45", "rpnp_liquidado_a_pagar")):
+                            parcela = x.get(nome)
+                            if controle["estados"][k] == "informado" and parcela is not None and parcela > TOL:
+                                motivo = ("Item 45 sem valor confirmado." if x.get("rpnp_liquidado_a_pagar") is None else
+                                          "Conferência dos RPNP incompleta. Parcelas apresentadas separadamente.")
+                                add(o, _av(ug, "orange", "Liquidado a pagar • parcela "+k, motivo, parcela, "TG • item "+k))
+                    continue
             ap = (x.get("liquidado_a_pagar") or 0) + (x.get("rpnp_liquidado_a_pagar") or 0)
             if ap > TOL and hoje <= D["prazo_final"]:
                 cor = "orange" if hoje > D["indicacao_fim"] else "blue"
-                add(o, _av(ug, cor, "Liquidado e não pago",
+                add(o, _av(ug, cor, "Liquidado e não pago • 26 + 45" if controle else "Liquidado e não pago",
                            "Pagar ainda em %d: ordem bancária até 14h de %s (liquidação até %s)."
                            % (exercicio, _br(D["prazo_final"]), _br(D["liquidar_para_pagar"])),
                            ap, "Portaria 399, ev. 27 e 28; Dtz 4.c.1"))

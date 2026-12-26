@@ -71,6 +71,8 @@ def num(s):
         neg, t = not neg, t[1:]
     if not re.fullmatch(r"[\d.,]+", t or "x"):
         raise ValueError("número ilegível no CSV: %r" % s)
+    if not re.fullmatch(r"(?:\d+(?:[.,]\d{1,2})?|\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d{1,3}(?:,\d{3})+\.\d{1,2})", t):
+        raise ValueError("número com separadores ou casas decimais inválidos")
     if "," in t and "." in t:  # o último separador é o decimal
         t = t.replace(".", "").replace(",", ".") if t.rfind(",") > t.rfind(".") else t.replace(",", "")
     elif "," in t:
@@ -248,13 +250,27 @@ def agregar(linhas_ne, exercicio=None, config=None):
 
 
 def identidade_regua(res, regua):
-    """Portão P-RP-1: Σ a_liquidar (631100000) por UG = rpnp_a_liquidar (item 43) da régua. -> lista de divergências."""
+    """Portão P-RP-1: Σ (6311 + 6312) por UG = rpnp_a_liquidar (item 43) da régua. -> lista de divergências."""
     item43 = {ug: u["rpnp_a_liquidar"] for o in (regua.get("por_omds") or {}).values() for ug, u in o["por_ug"].items()}
     nosso = collections.Counter()
     for x in res["por_ug"]:
-        nosso[x["ug"]] += x["a_liquidar"]
+        if not x.get("sem_linha"):
+            nosso[x["ug"]] += x["a_liquidar"] + (x.get("em_liquidacao") or 0)
     div = []
+    if res.get("controle"):
+        pares={(t["ug"],t["ano"]):t["itens"] for t in res["controle"]["por_ano"]}
+        if {(t["ug"],t["ano"]) for t in res["por_ug"] if not t.get("sem_linha")}!=set(pares):
+            return [{"motivo":"anos sem par"}]
+        for t in res["por_ug"]:
+            if t.get("sem_linha"):
+                continue
+            if round(t["a_liquidar"]+t["em_liquidacao"],2)!=pares[(t["ug"],t["ano"])]["43"]:
+                div.append({"ug":t["ug"],"ano":t["ano"],"motivo":"43 anual"})
     for ug in sorted(set(item43) | set(nosso)):
+        if ug in item43 and item43[ug] is None:
+            if nosso.get(ug):
+                div.append({"ug": ug, "motivo": "43 não verificável"})
+            continue
         a, b = round(nosso.get(ug, 0.0), 2), round(item43.get(ug, 0.0), 2)
         if abs(a - b) > TOL:
             div.append({"ug": ug, "rpnp_por_ne": a, "item43": b, "diferenca": round(a - b, 2)})
@@ -319,7 +335,7 @@ def completar_anos(res, ano_inicial=None, config=None):
         for ug in [o["ug160"]] + ([o["ug167"]] if o.get("ug167") else []):
             for a in anos:
                 usados.add((ug, a))
-                por_ug.append(pu.get((ug, a)) or _linha({"omds": o["chave"], "ug": ug, "ano": a, **datas_legais(a)}, zero))
+                por_ug.append(pu.get((ug, a)) or dict(_linha({"omds": o["chave"], "ug": ug, "ano": a, **datas_legais(a)}, zero), sem_linha=True))
     por_ug += [x for k, x in pu.items() if k not in usados]  # UG fora do config: nunca some do dado
     por_omds, usados = [], set()
     for o in os_:
@@ -328,7 +344,7 @@ def completar_anos(res, ano_inicial=None, config=None):
             b = {"omds": o["chave"], "rotulo": rot[o["chave"]], "ano": a}
             if a != "total":
                 b.update(datas_legais(a))
-            por_omds.append(po.get((o["chave"], a)) or _linha(b, zero))
+            por_omds.append(po.get((o["chave"], a)) or dict(_linha(b, zero), sem_linha=True))
     por_omds += [x for k, x in po.items() if k not in usados]
     out = dict(res)
     out.update({"por_ug": por_ug, "por_omds": por_omds, "anos": anos, "ano_inicial": ano_inicial})
@@ -344,17 +360,21 @@ def calcular(b, regua, data_dado, config=None, permitir_favorecido=None):
     linhas_ne, avisos = ler(b, permitir_favorecido=bool(permitir_favorecido) or mostra, config=config,
                             guardar_favorecido=mostra)
     res = agregar(linhas_ne, config=config)
+    if regua.get("controle_rp"):
+        import gof_rp_controle
+
+        res["controle"] = gof_rp_controle.analisar_r6(b, linhas_ne, regua)
     if res["nao_fecham"]:
         raise ValueError("portão P-RP-5: %d NE com Σ531 ≠ Σ631 (diferença total R$ %.2f)"
                          % (len(res["nao_fecham"]), sum(d for _, d in res["nao_fecham"])))
     div = identidade_regua(res, regua)
     if div:
-        raise ValueError("portão P-RP-1: Σ 631100000 por NE ≠ item 43 da régua: %s" % div)
+        raise ValueError("portão P-RP-1: 6311 + 6312 por NE ≠ item 43 da régua: %s" % div)
     del res["nao_fecham"]
     if mostra:
         res["por_ne"] = detalhe_ne(linhas_ne, config=config)
     res.update({"data_dado": data_dado, "avisos": avisos, "nes": len(linhas_ne),
-                "conferencia": "Σ 631100000 por NE = item 43 da régua em todas as UG; Σ531 = Σ631 em cada NE",
+                "conferencia": "Conferência por UG e por ano, com cobertura indicada na régua.",
                 "criterio_indice": "(liquidado + cancelado) ÷ (inscrito + reinscrito), Diretriz 26-27"})
     return res
 
@@ -399,17 +419,25 @@ def main(argv=None):
             print(json.dumps(r, ensure_ascii=False, indent=1))
             return 0  # conferência local não escreve a saída da página
         tok = gof_google.token()
-        arqs = pt.listar_pasta(tok)
+        duplicados = set()
+        arqs = pt.listar_pasta(tok, duplicados=duplicados)
         entrega = escolher(arqs)
         if not entrega:
             print("RP_POR_ANO: nenhum arquivo rpnp_por_ne na pasta; vigente (%s) mantido" % ant.get("data_dado"))
             return 2
         data_dado = pt.dia_util_anterior(dt.date.fromisoformat(entrega)).isoformat()
         vig = ant.get("data_dado") or ""
+        opcoes = [n for n in arqs if RE_ARQ.fullmatch(n) and n.startswith(entrega + "_")]
+        if len(opcoes) != 1 or opcoes[0] in duplicados:
+            raise ValueError("R6 sem arquivo único para o mesmo dia")
+        if not regua.get("controle_rp", {}).get("revisao") or not regua["controle_rp"].get("fonte"):
+            raise ValueError("régua sem identificação")
+        if cfg.recalcular() and data_dado < vig:
+            raise ValueError("Reprocessamento com arquivo anterior ao corte vigente")
         if data_dado < vig or (data_dado == vig and not cfg.recalcular()):
             print("RP_POR_ANO: arquivo de %s não é mais novo que o vigente; nada a fazer" % entrega)
             return 0
-        nome = next(n for n in arqs if RE_ARQ.match(n) and n.startswith(entrega + "_"))
+        nome = opcoes[0]
         b = pt._get("https://www.googleapis.com/drive/v3/files/%s?alt=media" % arqs[nome], tok)
         if nome.endswith(".zip"):
             z = zipfile.ZipFile(io.BytesIO(b))
