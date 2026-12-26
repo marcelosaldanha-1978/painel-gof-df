@@ -14,7 +14,6 @@ import time
 import urllib.error
 import urllib.request
 
-ESPERA_MAXIMA = 60  # segundos: um Retry-After longo não prende a montagem
 PRAZO = None  # time.monotonic() em que toda leitura tem de ter acabado (opcional): protege o tempo do passo da montagem
 VIA = None  # segunda via (Via), ligada só quando a rede deste servidor não chega aos sites
 CACHE = None  # pasta de cache (opcional): cada URL respondida uma vez por coleta
@@ -83,6 +82,7 @@ class Via:
         return self.base + self.CASAS[site] + url[len(site):], {"x-via-comprovante": self.comprovante()}
 
 
+ESPERA_MAXIMA = 60  # limite do leitor de páginas públicas
 RECUSOU = set()  # sites que recusaram uma leitura (401, 403 ou 429) nesta montagem: não passam pela segunda via
 
 
@@ -102,16 +102,19 @@ def ate(fim):
 
 def rota(url):
     """-> (endereço, cabeçalhos) por onde ler: o próprio site ou, se ligada para ele, a segunda via."""
+    site = site_de(url)
+    if site and site in RECUSOU:
+        raise urllib.error.HTTPError(url, 403, "recusa registrada nesta montagem", {"x-via": "site"}, None)
     return VIA.rota(url) if VIA else (url, {})
 
 
-def codigo_do_site(e, url):
+def codigo_do_site(e, url, *, registrar=True):
     """Código HTTP que o site respondeu, e a recusa fica anotada. Pela segunda via, só a resposta com x-via: site é do site;
     as demais são defeito do caminho -> None."""
     codigo = getattr(e, "code", None)
     if codigo and VIA and site_de(url) in VIA.sites and (getattr(e, "headers", None) or {}).get("x-via") != "site":
         return None
-    if codigo in (401, 403, 429):
+    if registrar and codigo in (401, 403, 429):
         RECUSOU.add(site_de(url))
     return codigo
 
@@ -130,6 +133,7 @@ def corpo(r, resta):
     while True:
         resta()
         x = r.read1(1 << 16)
+        resta()
         if not x:
             if getattr(r, "length", None):  # read1 não acusa a conexão que caiu no meio
                 raise OSError("resposta interrompida")
@@ -143,6 +147,8 @@ def http(url, tentativas=8, limite=120):
         if os.path.exists(arq):
             return json.load(open(arq, encoding="utf-8"))
     for i in range(tentativas):
+        if site_de(url) and site_de(url) in RECUSOU:
+            raise RuntimeError("fonte já recusou a leitura nesta montagem")
         try:
             onde, mais = rota(url)
             req = urllib.request.Request(onde, headers={"accept": "application/json", "user-agent": "leitor-de-dados-publicos", **mais})
@@ -156,12 +162,9 @@ def http(url, tentativas=8, limite=120):
             return d
         except Exception as e:  # noqa: BLE001 (rede pública instável; repete com espera)
             codigo = codigo_do_site(e, url)
-            if i == tentativas - 1 or VIA and site_de(url) in VIA.sites & RECUSOU:
+            if codigo in (401, 403, 429) or i == tentativas - 1 or VIA and site_de(url) in VIA.sites & RECUSOU:
                 raise RuntimeError("falha em %s: %s" % (url, e)) from e
             espera = 2 * (i + 1)
-            if codigo == 429:  # limite de taxa da API: respeita Retry-After ou espera crescente
-                ra = (getattr(e, "headers", None) or {}).get("Retry-After")
-                espera = min(int(ra), ESPERA_MAXIMA) if ra and str(ra).isdigit() else 15 * (i + 1)
             if PRAZO is not None and time.monotonic() + espera >= PRAZO:
                 raise RuntimeError("falha em %s: %s" % (url, e)) from e
             time.sleep(espera)

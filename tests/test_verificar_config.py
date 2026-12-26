@@ -61,12 +61,13 @@ def _rodar(args, env):
     return r.stdout
 
 
+# A montagem fictícia do B1 exclui o par R1/R6 inteiro para não ler o extrato real do repositório.
 def test_df_monta_com_dados_ficticios(tmp_path):
     env = {**os.environ, "GOF_CONFIG": str(DF), "PYTHONUTF8": "1"}
     saida = tmp_path / "saida"
     nada = str(tmp_path / "inexistente.json")
     out = _rodar([str(MOTOR / "gof_painel.py"), "--extrato", str(EXTRATO_DF), "--saida", str(saida), "--hoje", HOJE.isoformat(),
-                  "--encerramento", nada, "--liquidacao", nada, "--regua", nada], env)
+                  "--encerramento", nada, "--liquidacao", nada, "--regua", nada, "--rp-por-ano", nada], env)
     assert "B1: 6 NE" in out
     dados = json.loads((saida / "dados.json").read_text(encoding="utf-8"))
     assert not {"b3", "b4", "capacidade", "dispensa"} & set(dados) and "vinculo_gcalc" not in dados["b1"]
@@ -90,7 +91,7 @@ def test_df_monta_com_extrato_vazio_e_mostra_as_6_ug(tmp_path):
     nada = str(tmp_path / "inexistente.json")
     vazio = RAIZ / "tests" / "dados" / "extrato_vazio.json"
     _rodar([str(MOTOR / "gof_painel.py"), "--extrato", str(vazio), "--saida", str(saida), "--hoje", HOJE.isoformat(),
-            "--encerramento", nada, "--liquidacao", nada, "--regua", nada], env)
+            "--encerramento", nada, "--liquidacao", nada, "--regua", nada, "--rp-por-ano", nada], env)
     dados = json.loads((saida / "dados.json").read_text(encoding="utf-8"))
     assert dados["b1"]["total"] == 0 and dados["b1"]["ne"] == 0
     assert [(o["ug160"], o["ug167"]) for o in dados["b1"]["omds"]] == [("160336", "167336"), ("160285", "167285"),

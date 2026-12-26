@@ -19,6 +19,7 @@ import json
 import re
 from pathlib import Path
 
+import gof_config as cfg
 import gof_http as cap
 
 VALIDADE = 5  # dias: cobre fim de semana com feriado encostado; mais velho que isso = não lido
@@ -75,7 +76,13 @@ def ler(origem, hoje):
         gerado = dt.date.fromisoformat(str(d["gerado_em"])[:10])
         if not 0 <= (hoje - gerado).days <= VALIDADE:
             raise ValueError("leitura de %s" % gerado)
-        edicoes = {_data(e["data"]): e["estado"] for e in d["edicoes"]}
+        edicoes = {}
+        for edicao in d["edicoes"]:
+            dia, estado = _data(edicao["data"]), edicao["estado"]
+            if not dia or dia > hoje.isoformat() or estado not in ESTADOS:
+                raise ValueError("estado inválido da edição")
+            if dia not in edicoes or estado == "nao_lido" or edicoes[dia] == "sem_edicao":
+                edicoes[dia] = estado
         if not edicoes or None in edicoes or any(e not in ESTADOS for e in edicoes.values()):
             raise ValueError("edições fora do formato")
         # a leitura pode ter parado sem o arquivo dizer: dia útil depois da última edição informada também é «não lido»
@@ -84,16 +91,18 @@ def ler(origem, hoje):
             raise ValueError("última edição informada é de %s" % ultima)
         for i in range(1, (hoje - ultima).days):
             d_i = ultima + dt.timedelta(days=i)
-            if d_i.weekday() < 5:
+            if d_i.weekday() < 5 and d_i not in cfg.feriados() and (d_i.month, d_i.day) not in ((12, 25), (1, 1)):
                 edicoes[d_i.isoformat()] = "nao_lido"
         lidas = sorted(k for k, e in edicoes.items() if e == "lido")
-        return {"estado": "lido" if lidas else "nao_lido", "de": lidas[0] if lidas else min(edicoes), "ate": max(edicoes),
+        if any(str(x.get("data_dou") or "")[:10] > hoje.isoformat() for x in [*d["extratos"], *(d.get("a_ler") or [])]):
+            raise ValueError("edição futura")
+        return {"lidas":lidas,"estado": "lido" if lidas else "nao_lido", "de": lidas[0] if lidas else min(edicoes), "ate": max(edicoes),
                 "ultima_lida": lidas[-1] if lidas else None,
                 "nao_lidas": sorted(k for k, e in edicoes.items() if e == "nao_lido"),
                 "extratos": [_extrato(x) for x in d["extratos"]],
                 "a_ler": [_a_ler(x) for x in d.get("a_ler") or []]}
     except (RuntimeError, OSError, ValueError, TypeError, KeyError, AttributeError) as e:
-        print("DOU: não lido (%s)" % str(e)[-120:])
+        print("DOU: não lido (%s)" % type(e).__name__)
         return {"estado": "nao_lido", "extratos": [], "nao_lidas": []}
 
 
@@ -131,12 +140,15 @@ def conferir(ug, contratos, fora, dou, hoje):
     Processo diferente num contrato de número único vira marca no contrato, sem tirá-lo das contagens.
     O que foi lido fica guardado (`dou`, `trava`, `valor_dou`): um dia sem leitura do DOU não o apaga, nem o extrato que saiu
     da janela, porque a leitura só cobre os últimos meses."""
+    for contrato in contratos:
+        if contrato.get("trava_dou"):
+            contrato.setdefault("trava", contrato["trava_dou"])
     if dou is False:
         return contratos, []
     lido = bool(dou) and dou["estado"] == "lido"
 
     def fica(x):  # anterior à janela lida, ou de dia que ela não conseguiu reler
-        return bool(x and x.get("data")) and (x["data"] < dou["de"] or x["data"] in dou["nao_lidas"])
+        return bool(x and x.get("data")) and x["data"] not in dou.get("lidas", [])
     for c in contratos:
         if c.get("dou") and (fica(c["dou"]) if lido else dou):
             _anotar(c)
@@ -156,6 +168,8 @@ def conferir(ug, contratos, fora, dou, hoje):
         todos = por.get(c["numero"], [])
         meus = [x for x in todos if do_contrato(x, c)]
         xs = [x for x in meus if sum(do_contrato(x, y) for y in contratos) == 1]
+        if c.get("trava_dou") and not fica(c["trava_dou"]):
+            c.pop("trava_dou")
         if (c.get("trava") or {}).get("fonte") == "DOU" and not fica(c["trava"]):
             c.pop("trava")
         if not fica(c.get("valor_dou")):
@@ -178,7 +192,8 @@ def conferir(ug, contratos, fora, dou, hoje):
         com_fim = [x for x in xs if x["fim"]]
         if resc:
             c["dou"] = {"data": resc["data"], "texto": "Publicado: %s" % _rotulo(resc), "conferir": True}
-            c.setdefault("trava", {"fonte": "DOU", "data": resc["data"], "texto": "rescisão publicada no DOU de %s" % _br(resc["data"])})
+            c["trava_dou"] = {"fonte": "DOU", "data": resc["data"], "texto": "rescisão publicada no DOU de %s" % _br(resc["data"])}
+            c.setdefault("trava", c["trava_dou"])
         elif com_fim:
             x = com_fim[-1]
             c["dou"] = {"data": x["data"], "fim": x["fim"], "rotulo": _rotulo(x), "ultimo": x is xs[-1]}

@@ -58,23 +58,22 @@ jobs:
           zizmor --min-severity low --min-confidence low .github
           ruff check motor tests
           python -m pytest tests -q
-      - name: Ponte do TG - B1 das assinaturas via Drive; falha mantem o extrato anterior
+      - name: Ponte do TG - B1 das assinaturas via Drive; falha impede nova publicacao
         env:
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
         run: |
           cd motor
           set -o pipefail
-          python gof_ponte_tg.py --saida ../dados/execucao 2>&1 | tee -a ../resumo_etapas.log || echo "::warning::ponte do TG sem extrato novo; segue com o vigente"
-      - name: Ponte do TG - regua (credito em tela, vencido, RPNP) por UG; falha mantem a regua anterior
+          python gof_ponte_tg.py --saida ../dados/execucao 2>&1 | tee -a ../resumo_etapas.log || { echo "::error::B1 ou controle da régua recusado. Publicação anterior preservada."; exit 1; }
+      - name: Ponte do TG - regua (credito em tela, vencido, RPNP) por UG; falha impede nova publicacao
         env:
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
         run: |
           cd motor
           set -o pipefail
-          python gof_regua_tg.py --saida ../dados/encerramento/regua.json 2>&1 | tee -a ../resumo_etapas.log || echo "::warning::regua sem trio novo; segue com a vigente"
-      - name: Ponte do TG - RPNP por ano de inscricao (bloco rp_por_ano); falha mantem o anterior
+          python gof_regua_tg.py --saida ../dados/encerramento/regua.json 2>&1 | tee -a ../resumo_etapas.log || { echo "::error::Falha na conferência de RP. Publicação anterior preservada."; exit 1; }
+      - name: Ponte do TG - RPNP por ano de inscricao (bloco rp_por_ano); falha impede nova publicacao
         timeout-minutes: 15
-        continue-on-error: true  # falha do bloco nunca impede a publicacao (segue o arquivo anterior)
         env:
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
         run: |
@@ -82,7 +81,7 @@ jobs:
           ligado="$(python gof_config.py --bloco rp_por_ano)"  # nome errado no config derruba o passo (bash -e), nao vira desligado
           if [ "$ligado" != "1" ]; then echo "bloco rp_por_ano desligado"; exit 0; fi
           set -o pipefail
-          python gof_rp_por_ano.py --regua ../dados/encerramento/regua.json --saida ../dados/encerramento/rp_por_ano.json 2>&1 | tee -a ../resumo_etapas.log || echo "::warning::RPNP por NE sem arquivo novo ou reprovado nos portoes; segue com o anterior"
+          python gof_rp_por_ano.py --regua ../dados/encerramento/regua.json --saida ../dados/encerramento/rp_por_ano.json 2>&1 | tee -a ../resumo_etapas.log || { echo "::error::Falha na conferência de RP. Publicação anterior preservada."; exit 1; }
       - name: Ponte do TG - diarias, ajuda de custo e suprimento a liquidar (aviso 8); falha mantem o anterior
         timeout-minutes: 15
         continue-on-error: true  # falha do bloco nunca impede a publicacao (segue o arquivo anterior)
@@ -141,9 +140,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           mkdir -p "dados/painel/$hoje" dados/painel/ultimo
+          # Referência antes das cópias. O HC02 procura ./index.html mesmo quando o dia é remontado.
+          lista="$(cd saida && sha256sum --text ./dados.json ./index.html)"
           cp saida/dados.json saida/index.html "dados/painel/$hoje/"
           cp saida/dados.json saida/index.html dados/painel/ultimo/
-          (cd "dados/painel/$hoje" && sha256sum ./* > SHA256SUMS)
+          for destino in saida "dados/painel/$hoje" dados/painel/ultimo; do
+            (cd "$destino" && sha256sum --strict --check - <<< "$lista")
+          done
+          printf '%s\n' "$lista" > "dados/painel/$hoje/SHA256SUMS"
           # so o que existe
           git add dados/painel
           for p in dados/execucao dados/liquidacao dados/encerramento/regua.json dados/encerramento/rp_por_ano.json dados/encerramento/vedados_rpnp.json dados/contratos dados/portal dados/vigia; do

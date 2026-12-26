@@ -396,25 +396,41 @@ def main(argv=None):
     ant = json.loads(saida.read_text(encoding="utf-8")) if saida.exists() else {}
     try:
         tok = gof_google.token()
-        arqs = pt.listar_pasta(tok)
+        duplicados = set()
+        arqs = pt.listar_pasta(tok, duplicados=duplicados)
         entrega = escolher_trio(arqs)
         if not entrega:
             print("REGUA: nenhum trio completo na pasta; régua vigente (%s) mantida" % ant.get("data_dado"))
             return 2
         data_dado = pt.dia_util_anterior(dt.date.fromisoformat(entrega)).isoformat()
-        if data_dado <= (ant.get("data_dado") or "") and "assinaturas" in (ant.get("atualizacao") or ""):
+        for chave in CHAVES:
+            opcoes = [n for n in arqs if RE_ARQ.fullmatch(n) and n.startswith("%s_%s." % (entrega, chave))]
+            if len(opcoes) != 1 or opcoes[0] in duplicados:
+                raise ValueError("arquivo ausente ou duplicado na régua: " + chave)
+        vigente = ant.get("data_dado") or ""
+        if cfg.recalcular() and data_dado < vigente:
+            raise ValueError("Reprocessamento com arquivo anterior ao corte vigente")
+        if data_dado < vigente or (data_dado == vigente and not cfg.recalcular() and "assinaturas" in (ant.get("atualizacao") or "")):
             print("REGUA: trio de %s (dados até %s) não é mais novo que o vigente; nada a fazer" % (entrega, data_dado))
             return 0
         b = {}
         for k in CHAVES:
             nome = next(n for n in arqs if RE_ARQ.match(n) and n.startswith("%s_%s." % (entrega, k)))
             bruto = pt._get("https://www.googleapis.com/drive/v3/files/%s?alt=media" % arqs[nome], tok)
+            if k == "regua_por_ug":
+                import hashlib
+                revisao_arquivo = hashlib.sha256(bruto).hexdigest()
             if nome.endswith(".zip"):  # o CSV cruzado vem compactado (assinatura com «Compactar conteúdo»)
                 import zipfile
                 z = zipfile.ZipFile(io.BytesIO(bruto))
                 bruto = z.read(z.namelist()[0])
             b[k] = bruto
+        import gof_rp_controle
+
         r = calcular(b["regua_por_ug"], b["credito_por_nc"], b["credito_movimento"], dt.date.fromisoformat(entrega))
+        r["data_dado"] = data_dado
+        gof_rp_controle.anexar(r, b["regua_por_ug"], ant, fonte="TG • assinatura da régua por UG via ponte")
+        r["controle_rp"]["revisao_arquivo"] = revisao_arquivo
     except (OSError, ValueError, RuntimeError, KeyError, StopIteration) as e:
         print("REGUA: falhou (%s: %s); régua vigente (%s) mantida" % (type(e).__name__, e, ant.get("data_dado")))
         return 2
@@ -432,8 +448,8 @@ def main(argv=None):
     if ant.get("referencia_1rm") and cfg.referencia_regional():  # comparação regional só com o config pedindo (02/12/2026)
         r["referencia_1rm"] = ant["referencia_1rm"]
     saida.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
-    print("REGUA: dados até %s — em tela R$ %.2f, vencido (piso) R$ %.2f, RPNP R$ %.2f"
-          % (data_dado, r["total"]["em_tela"], r["total"]["vencido_piso"], r["total"]["rpnp_a_liquidar"]))
+    print("REGUA: dados até %s — em tela R$ %.2f, vencido (piso) R$ %.2f, RPNP a liquidar %s"
+          % (data_dado, r["total"]["em_tela"], r["total"]["vencido_piso"], r["total"]["rpnp_a_liquidar"] if r["total"]["rpnp_a_liquidar"] is not None else "parcial"))
     return 0
 
 

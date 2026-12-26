@@ -548,6 +548,8 @@ def main(argv=None):
             print("PONTE: nenhum par completo na pasta %s; extrato vigente %s mantido" % (cfg.pasta_ponte(), data_vigente))
             return 2
         data_exec = dia_util_anterior(dt.date.fromisoformat(entrega)).isoformat()
+        if cfg.recalcular() and data_exec < data_vigente:
+            raise ValueError("B1 anterior ao corte vigente")
         if data_exec < data_vigente or (data_exec == data_vigente and not cfg.recalcular()):
             print("PONTE: par de %s (dados até %s) não é mais novo que o vigente (%s); nada a fazer" % (entrega, data_exec, data_vigente))
             return 0
