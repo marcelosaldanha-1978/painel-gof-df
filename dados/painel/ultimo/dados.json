@@ -2,7 +2,7 @@
  "meta": {
   "versao_motor": "0.5",
   "base_b1": "liquido",
-  "hoje": "2026-12-25",
+  "hoje": "2026-12-26",
   "fase": "A",
   "fontes": [
    {
@@ -43,8 +43,8 @@
     "bloco": "contratos",
     "caminho": "dados/contratos/contratos.json",
     "arquivo": "contratos.json",
-    "sha256": "01d0b2bae84a474164bfcd14429f8d416ac8571fc585b5a8aa5ccc2cd8fe25f2",
-    "data_dado": "2026-12-25"
+    "sha256": "25b75cb4ee6bc915cecac96c1c28632df864bce61566b29d98953045aa36fce4",
+    "data_dado": "2026-12-26"
    },
    {
     "nome": "vedados_rpnp",
@@ -63,12 +63,12 @@
   "data_portal": "2026-12-16",
   "data_tg": "2026-12-24",
   "vigia": {
-   "hora": "2026-12-25 13:13",
+   "hora": "2026-12-26 13:13",
    "estado": "OK",
    "nivel": "OK",
    "atrasado": false
   },
-  "commit": "1690a1d925ea",
+  "commit": "240294fc5380",
   "rodape": {
    "dado_pessoal": "Favorecido identificado; CPF de pessoa física mascarado.",
    "fontes": [
@@ -104,8 +104,8 @@
      "nome": "contratos",
      "bloco": "contratos",
      "caminho": "dados/contratos/contratos.json",
-     "data_dado": "2026-12-25",
-     "sha256": "01d0b2bae84a474164bfcd14429f8d416ac8571fc585b5a8aa5ccc2cd8fe25f2"
+     "data_dado": "2026-12-26",
+     "sha256": "25b75cb4ee6bc915cecac96c1c28632df864bce61566b29d98953045aa36fce4"
     },
     {
      "nome": "vedados_rpnp",
@@ -119,9 +119,9 @@
     "Crédito em tela e RPNP: TG, assinaturas entregues em 25/12 (dados até 24/12). Vencido = saldo da célula coberto por NC de outra UG com prazo escrito anterior a 25/12; NC de «empenho imediato» conta como vencida; piso e teto porque o TG não dá saldo por NC; ajuste de ND da própria UG não é rastreado à NC de origem (piso conservador). Etiqueta pela Portaria: a UGR recolhe todo o crédito em tela em 26/11; depois disso, saldo sem prazo escrito futuro (ou prorrogação registrada) fica «fora da Portaria»; menos de R$ 10 é resíduo.",
     "Empenho e liquidação: TG, assinatura «PAINEL-DF-CONF-Emissao 5229 x execucao 6229 por NE» (contas 6229201xx), pela «Ponte TG DF»; a liquidar = 622920101 + 622920102; liquidado = 622920103 + 622920104; idade em dias corridos desde a emissão."
    ],
-   "vigia": "Vigia da ponte: última conferência em 25/12/2026 às 13h13 (OK).",
+   "vigia": "Vigia da ponte: última conferência em 26/12/2026 às 13h13 (OK).",
    "vigia_atrasado": false,
-   "versao": "Motor v0.5 · código 1690a1d925ea"
+   "versao": "Motor v0.5 · código 240294fc5380"
   }
  },
  "b1": {
@@ -235,7 +235,7 @@
     "texto": "Data-limite para a UGE emitir NE (a UGR pode prorrogar, em caráter excepcional) e nomear em BI quem indica RPNP",
     "vencido": true,
     "dias_uteis": 0,
-    "dias_corridos": -30
+    "dias_corridos": -31
    },
    {
     "data": "2026-11-26",
@@ -243,7 +243,7 @@
     "texto": "A UGR recolhe todo o crédito que restar em tela",
     "vencido": true,
     "dias_uteis": 0,
-    "dias_corridos": -29
+    "dias_corridos": -30
    },
    {
     "data": "2026-12-03",
@@ -251,7 +251,7 @@
     "texto": "Data-limite de NE dos créditos remanejados",
     "vencido": true,
     "dias_uteis": 0,
-    "dias_corridos": -22
+    "dias_corridos": -23
    },
    {
     "data": "2026-12-04",
@@ -259,7 +259,7 @@
     "texto": "Última NC do EME ou da UGR",
     "vencido": true,
     "dias_uteis": 0,
-    "dias_corridos": -21
+    "dias_corridos": -22
    },
    {
     "data": "2026-12-15",
@@ -267,7 +267,7 @@
     "texto": "Fase interna das demandas do PCA 2027 concluída",
     "vencido": true,
     "dias_uteis": 0,
-    "dias_corridos": -10
+    "dias_corridos": -11
    },
    {
     "data": "2026-12-23",
@@ -275,7 +275,7 @@
     "texto": "Fim da indicação no SIAFI das NE a inscrever em RPNP (início em 01/12) e desbloqueio de RPNP de 2024",
     "vencido": true,
     "dias_uteis": 0,
-    "dias_corridos": -2
+    "dias_corridos": -3
    },
    {
     "data": "2026-12-30",
@@ -283,7 +283,7 @@
     "texto": "Liquidar RPNP inscrito até 2023; ordens bancárias até 14h; anular NE não indicadas",
     "vencido": false,
     "dias_uteis": 3,
-    "dias_corridos": 5
+    "dias_corridos": 4
    }
   ],
   "feriados_considerados": [
@@ -8031,10 +8031,10 @@
        "cod": "FORA",
        "nivel": 5,
        "cor": "red",
-       "rotulo": "Fora da Portaria há 29 dias",
+       "rotulo": "Fora da Portaria há 30 dias",
        "valor": 898.12,
        "material": false,
-       "dias": 29
+       "dias": 30
       }
      },
      "167336": {
@@ -8058,10 +8058,10 @@
        "cod": "FORA",
        "nivel": 5,
        "cor": "red",
-       "rotulo": "Fora da Portaria há 29 dias",
+       "rotulo": "Fora da Portaria há 30 dias",
        "valor": 1340.94,
        "material": false,
-       "dias": 29
+       "dias": 30
       }
      }
     },
@@ -8083,10 +8083,10 @@
      "cod": "FORA",
      "nivel": 5,
      "cor": "red",
-     "rotulo": "Fora da Portaria há 29 dias",
+     "rotulo": "Fora da Portaria há 30 dias",
      "valor": 2239.06,
      "material": false,
-     "dias": 29,
+     "dias": 30,
      "n_ug": 2,
      "de_ug": 2
     }
@@ -8114,10 +8114,10 @@
        "cod": "FORA",
        "nivel": 5,
        "cor": "red",
-       "rotulo": "Fora da Portaria há 29 dias",
+       "rotulo": "Fora da Portaria há 30 dias",
        "valor": 222.8,
        "material": false,
-       "dias": 29
+       "dias": 30
       }
      },
      "167285": {
@@ -8141,10 +8141,10 @@
        "cod": "FORA",
        "nivel": 5,
        "cor": "red",
-       "rotulo": "Fora da Portaria há 29 dias",
+       "rotulo": "Fora da Portaria há 30 dias",
        "valor": 24937.16,
        "material": false,
-       "dias": 29
+       "dias": 30
       }
      }
     },
@@ -8166,10 +8166,10 @@
      "cod": "FORA",
      "nivel": 5,
      "cor": "red",
-     "rotulo": "Fora da Portaria há 29 dias",
+     "rotulo": "Fora da Portaria há 30 dias",
      "valor": 25159.96,
      "material": false,
-     "dias": 29,
+     "dias": 30,
      "n_ug": 2,
      "de_ug": 2
     }
@@ -8197,10 +8197,10 @@
        "cod": "FORA",
        "nivel": 5,
        "cor": "red",
-       "rotulo": "Fora da Portaria há 29 dias",
+       "rotulo": "Fora da Portaria há 30 dias",
        "valor": 43.5,
        "material": false,
-       "dias": 29
+       "dias": 30
       }
      },
      "167529": {
@@ -8248,10 +8248,10 @@
      "cod": "FORA",
      "nivel": 5,
      "cor": "red",
-     "rotulo": "Fora da Portaria há 29 dias",
+     "rotulo": "Fora da Portaria há 30 dias",
      "valor": 43.5,
      "material": false,
-     "dias": 29,
+     "dias": 30,
      "n_ug": 1,
      "de_ug": 2
     }
@@ -9765,8 +9765,8 @@
   "ano_inicial": 2023
  },
  "contratos": {
-  "data_coleta": "2026-12-25",
-  "contado_em": "2026-12-25",
+  "data_coleta": "2026-12-26",
+  "contado_em": "2026-12-26",
   "por_omds": [
    {
     "omds": "DF",
@@ -9879,7 +9879,7 @@
       ],
       "alertas_resp": [],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 116,
+      "dias_para_vencer": 115,
       "faixa": "91 a 180 dias",
       "valor_provado": "NE parcial"
      },
@@ -11934,7 +11934,7 @@
       "alertas_resp": [],
       "resp_data": "2026-12-24",
       "resp_nota": "Do boletim interno citado, sem titular dessa função no Contratos.gov.br: gestor.",
-      "dias_para_vencer": 130,
+      "dias_para_vencer": 129,
       "faixa": "91 a 180 dias",
       "valor_provado": "NE parcial"
      },
@@ -12205,7 +12205,7 @@
       "alertas_resp": [],
       "resp_data": "2026-12-24",
       "resp_nota": "Do boletim interno citado, sem titular dessa função no Contratos.gov.br: gestor.",
-      "dias_para_vencer": 130,
+      "dias_para_vencer": 129,
       "faixa": "91 a 180 dias",
       "valor_provado": "NE parcial"
      },
@@ -12372,7 +12372,7 @@
        "conferir": false,
        "texto": "Publicado: termo aditivo 00002/2026 no DOU de 03/12/2026, p. 31"
       },
-      "dias_para_vencer": 139,
+      "dias_para_vencer": 138,
       "faixa": "91 a 180 dias",
       "valor_provado": "DOU"
      },
@@ -12465,7 +12465,7 @@
       ],
       "alertas_resp": [],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 262,
+      "dias_para_vencer": 261,
       "faixa": "181 a 365 dias",
       "valor_provado": "NE parcial"
      },
@@ -12566,7 +12566,7 @@
        "conferir": false,
        "texto": "Publicado: contrato no DOU de 02/10/2026, p. 23"
       },
-      "dias_para_vencer": 280,
+      "dias_para_vencer": 279,
       "faixa": "181 a 365 dias",
       "valor_provado": "DOU"
      },
@@ -12701,7 +12701,7 @@
        "conferir": false,
        "texto": "Publicado: termo aditivo 00013/2026 no DOU de 04/11/2026, p. 29"
       },
-      "dias_para_vencer": 311,
+      "dias_para_vencer": 310,
       "faixa": "181 a 365 dias",
       "valor_provado": "DOU"
      },
@@ -12808,7 +12808,7 @@
        "conferir": false,
        "texto": "Publicado: contrato no DOU de 14/12/2026, p. 29"
       },
-      "dias_para_vencer": 351,
+      "dias_para_vencer": 350,
       "faixa": "181 a 365 dias",
       "valor_provado": "DOU"
      },
@@ -12906,7 +12906,7 @@
        "conferir": false,
        "texto": "Publicado: contrato no DOU de 22/12/2026, p. 23"
       },
-      "dias_para_vencer": 357,
+      "dias_para_vencer": 356,
       "faixa": "181 a 365 dias",
       "valor_provado": "DOU"
      },
@@ -13108,7 +13108,7 @@
        "conferir": false,
        "texto": "Publicado: termo aditivo 00004/2026 no DOU de 03/12/2026, p. 31"
       },
-      "dias_para_vencer": 368,
+      "dias_para_vencer": 367,
       "faixa": "mais de 365 dias",
       "valor_provado": "DOU"
      },
@@ -13248,7 +13248,7 @@
       ],
       "resp_data": "2026-12-24",
       "resp_nota": "A conferir: designação com fim já vencido no cadastro: Alessandro Cardoso Brites (gestor), até 12/10/2023. Do boletim interno citado, sem titular dessa função no Contratos.gov.br: fiscal técnico.",
-      "dias_para_vencer": 474,
+      "dias_para_vencer": 473,
       "faixa": "mais de 365 dias",
       "valor_provado": "NE parcial"
      },
@@ -13414,7 +13414,7 @@
       ],
       "alertas_resp": [],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 492,
+      "dias_para_vencer": 491,
       "faixa": "mais de 365 dias",
       "valor_provado": "NE parcial"
      },
@@ -13533,7 +13533,7 @@
        "Sem gestor ativo"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 543,
+      "dias_para_vencer": 542,
       "faixa": "mais de 365 dias",
       "valor_provado": "NE parcial"
      },
@@ -13688,7 +13688,7 @@
        "conferir": false,
        "texto": "Publicado: termo aditivo 00005/2026 no DOU de 29/09/2026, p. 21"
       },
-      "dias_para_vencer": 723,
+      "dias_para_vencer": 722,
       "faixa": "mais de 365 dias",
       "valor_provado": "NE parcial"
      },
@@ -13801,7 +13801,7 @@
       ],
       "alertas_resp": [],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 1087,
+      "dias_para_vencer": 1086,
       "faixa": "mais de 365 dias",
       "valor_provado": "NE parcial"
      },
@@ -13889,7 +13889,7 @@
       ],
       "alertas_resp": [],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 1186,
+      "dias_para_vencer": 1185,
       "faixa": "mais de 365 dias",
       "valor_provado": "NE parcial"
      },
@@ -14010,7 +14010,7 @@
       "alertas_resp": [],
       "resp_data": "2026-12-24",
       "resp_nota": "A conferir: designação com fim já vencido no cadastro: Lorrana de Sousa Cardoso (gestor substituto), até 12/11/2026. Do boletim interno citado, sem titular dessa função no Contratos.gov.br: fiscal.",
-      "dias_para_vencer": 1188,
+      "dias_para_vencer": 1187,
       "faixa": "mais de 365 dias",
       "valor_provado": "NE parcial"
      },
@@ -14173,7 +14173,7 @@
       ],
       "resp_data": "2026-12-24",
       "resp_nota": "A conferir: designação com fim já vencido no cadastro: Alexandre Lyrioviana de Melo (gestor substituto), até 05/03/2025.",
-      "dias_para_vencer": 1439,
+      "dias_para_vencer": 1438,
       "faixa": "mais de 365 dias",
       "valor_provado": "NE parcial"
      },
@@ -14414,7 +14414,7 @@
       ],
       "alertas_resp": [],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 2751,
+      "dias_para_vencer": 2750,
       "faixa": "mais de 365 dias",
       "valor_provado": "NE parcial"
      }
@@ -14432,7 +14432,7 @@
     "resp_antiga": null,
     "mudaram": 0,
     "no_limite": 1,
-    "coleta": "2026-12-25",
+    "coleta": "2026-12-26",
     "so_no_compras": []
    },
    {
@@ -14623,7 +14623,7 @@
        "Fiscal só substituto, sem titular"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 3,
+      "dias_para_vencer": 2,
       "faixa": "até 90 dias",
       "valor_provado": null
      },
@@ -14706,7 +14706,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 4,
+      "dias_para_vencer": 3,
       "faixa": "até 90 dias",
       "valor_provado": null
      },
@@ -14814,7 +14814,7 @@
        "conferir": false,
        "texto": "Publicado: termo aditivo 00004/2026 no DOU de 15/09/2026, p. 21"
       },
-      "dias_para_vencer": 5,
+      "dias_para_vencer": 4,
       "faixa": "até 90 dias",
       "valor_provado": "DOU"
      },
@@ -14911,7 +14911,7 @@
        "conferir": false,
        "texto": "Publicado: termo aditivo 00001/2026 no DOU de 11/11/2026, p. 26"
       },
-      "dias_para_vencer": 5,
+      "dias_para_vencer": 4,
       "faixa": "até 90 dias",
       "valor_provado": "DOU"
      },
@@ -15003,7 +15003,7 @@
        "Fiscal só substituto, sem titular"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 5,
+      "dias_para_vencer": 4,
       "faixa": "até 90 dias",
       "valor_provado": null
      },
@@ -15105,7 +15105,7 @@
        "conferir": false,
        "texto": "Publicado: termo aditivo 00002/2026 no DOU de 29/09/2026, p. 21"
       },
-      "dias_para_vencer": 5,
+      "dias_para_vencer": 4,
       "faixa": "até 90 dias",
       "valor_provado": "DOU"
      },
@@ -15199,7 +15199,7 @@
        "Sem gestor ativo"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 5,
+      "dias_para_vencer": 4,
       "faixa": "até 90 dias",
       "valor_provado": null
      },
@@ -15300,7 +15300,7 @@
        "conferir": false,
        "texto": "Publicado: termo aditivo 00001/2026 no DOU de 01/10/2026, p. 24"
       },
-      "dias_para_vencer": 6,
+      "dias_para_vencer": 5,
       "faixa": "até 90 dias",
       "valor_provado": "DOU"
      },
@@ -15387,7 +15387,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 6,
+      "dias_para_vencer": 5,
       "faixa": "até 90 dias",
       "valor_provado": "NE"
      },
@@ -15470,7 +15470,7 @@
        "Sem gestor ativo"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 8,
+      "dias_para_vencer": 7,
       "faixa": "até 90 dias",
       "valor_provado": null
      },
@@ -15554,7 +15554,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 14,
+      "dias_para_vencer": 13,
       "faixa": "até 90 dias",
       "valor_provado": null
      },
@@ -15637,7 +15637,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 14,
+      "dias_para_vencer": 13,
       "faixa": "até 90 dias",
       "valor_provado": null
      },
@@ -15739,7 +15739,7 @@
        "conferir": false,
        "texto": "Publicado: termo aditivo 00002/2026 no DOU de 16/09/2026, p. 20"
       },
-      "dias_para_vencer": 17,
+      "dias_para_vencer": 16,
       "faixa": "até 90 dias",
       "valor_provado": "DOU"
      },
@@ -15826,7 +15826,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 19,
+      "dias_para_vencer": 18,
       "faixa": "até 90 dias",
       "valor_provado": "NE"
      },
@@ -15926,7 +15926,7 @@
        "Sem gestor ativo"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 26,
+      "dias_para_vencer": 25,
       "faixa": "até 90 dias",
       "valor_provado": "NE parcial"
      },
@@ -16023,7 +16023,7 @@
        "conferir": false,
        "texto": "Publicado: termo aditivo 00001/2026 no DOU de 11/11/2026, p. 26"
       },
-      "dias_para_vencer": 27,
+      "dias_para_vencer": 26,
       "faixa": "até 90 dias",
       "valor_provado": "DOU"
      },
@@ -16107,7 +16107,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 29,
+      "dias_para_vencer": 28,
       "faixa": "até 90 dias",
       "valor_provado": null
      },
@@ -16195,7 +16195,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 32,
+      "dias_para_vencer": 31,
       "faixa": "até 90 dias",
       "valor_provado": "NE parcial"
      },
@@ -16279,7 +16279,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 34,
+      "dias_para_vencer": 33,
       "faixa": "até 90 dias",
       "valor_provado": null
      },
@@ -16384,7 +16384,7 @@
        "conferir": false,
        "texto": "Publicado: termo aditivo 00002/2026 no DOU de 28/09/2026, p. 20"
       },
-      "dias_para_vencer": 36,
+      "dias_para_vencer": 35,
       "faixa": "até 90 dias",
       "valor_provado": "DOU"
      },
@@ -16471,7 +16471,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 56,
+      "dias_para_vencer": 55,
       "faixa": "até 90 dias",
       "valor_provado": "NE"
      },
@@ -16518,7 +16518,7 @@
        "lei_como": "amparo cadastrado sem artigo",
        "inicio": "25/09/2026",
        "meses_total": 5,
-       "meses_corridos": 2,
+       "meses_corridos": 3,
        "termo": "contrato original",
        "natureza": "escopo",
        "limite": "sem teto fixo",
@@ -16571,7 +16571,7 @@
        "conferir": false,
        "texto": "Publicado: contrato no DOU de 01/10/2026, p. 24"
       },
-      "dias_para_vencer": 59,
+      "dias_para_vencer": 58,
       "faixa": "até 90 dias",
       "valor_provado": "DOU"
      },
@@ -16618,7 +16618,7 @@
        "lei_como": "amparo cadastrado sem artigo",
        "inicio": "25/09/2026",
        "meses_total": 5,
-       "meses_corridos": 2,
+       "meses_corridos": 3,
        "termo": "contrato original",
        "natureza": "escopo",
        "limite": "sem teto fixo",
@@ -16671,7 +16671,7 @@
        "conferir": false,
        "texto": "Publicado: contrato no DOU de 01/10/2026, p. 24"
       },
-      "dias_para_vencer": 59,
+      "dias_para_vencer": 58,
       "faixa": "até 90 dias",
       "valor_provado": "DOU"
      },
@@ -16768,7 +16768,7 @@
        "conferir": false,
        "texto": "Publicado: termo aditivo 00001/2026 no DOU de 11/11/2026, p. 26"
       },
-      "dias_para_vencer": 60,
+      "dias_para_vencer": 59,
       "faixa": "até 90 dias",
       "valor_provado": "DOU"
      },
@@ -16855,7 +16855,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 64,
+      "dias_para_vencer": 63,
       "faixa": "até 90 dias",
       "valor_provado": "NE"
      },
@@ -16967,7 +16967,7 @@
        "conferir": false,
        "texto": "Publicado: termo aditivo 00009/2026 no DOU de 24/12/2026, p. 30"
       },
-      "dias_para_vencer": 65,
+      "dias_para_vencer": 64,
       "faixa": "até 90 dias",
       "valor_provado": "DOU"
      },
@@ -17070,7 +17070,7 @@
        "Sem gestor ativo"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 70,
+      "dias_para_vencer": 69,
       "faixa": "até 90 dias",
       "valor_provado": "NE parcial"
      },
@@ -17176,7 +17176,7 @@
        "conferir": false,
        "texto": "Publicado: termo aditivo 00002/2026 no DOU de 04/11/2026, p. 29"
       },
-      "dias_para_vencer": 80,
+      "dias_para_vencer": 79,
       "faixa": "até 90 dias",
       "valor_provado": "DOU"
      },
@@ -17294,7 +17294,7 @@
        "conferir": false,
        "texto": "Publicado: termo aditivo 00002/2026 no DOU de 13/11/2026, p. 23"
       },
-      "dias_para_vencer": 96,
+      "dias_para_vencer": 95,
       "faixa": "91 a 180 dias",
       "valor_provado": "DOU"
      },
@@ -17385,7 +17385,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 109,
+      "dias_para_vencer": 108,
       "faixa": "91 a 180 dias",
       "valor_provado": "NE"
      },
@@ -17473,7 +17473,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 120,
+      "dias_para_vencer": 119,
       "faixa": "91 a 180 dias",
       "valor_provado": "NE"
      },
@@ -17578,7 +17578,7 @@
        "conferir": false,
        "texto": "Publicado: termo aditivo 00001/2026 no DOU de 11/11/2026, p. 26"
       },
-      "dias_para_vencer": 131,
+      "dias_para_vencer": 130,
       "faixa": "91 a 180 dias",
       "valor_provado": "DOU"
      },
@@ -17666,7 +17666,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 133,
+      "dias_para_vencer": 132,
       "faixa": "91 a 180 dias",
       "valor_provado": "NE parcial"
      },
@@ -17768,7 +17768,7 @@
        "conferir": false,
        "texto": "Publicado: termo aditivo 00001/2026 no DOU de 24/12/2026, p. 30"
       },
-      "dias_para_vencer": 136,
+      "dias_para_vencer": 135,
       "faixa": "91 a 180 dias",
       "valor_provado": "DOU"
      },
@@ -17868,7 +17868,7 @@
        "conferir": false,
        "texto": "Publicado: contrato no DOU de 29/09/2026, p. 21"
       },
-      "dias_para_vencer": 137,
+      "dias_para_vencer": 136,
       "faixa": "91 a 180 dias",
       "valor_provado": "NE parcial",
       "conferido": [
@@ -17972,7 +17972,7 @@
        "conferir": false,
        "texto": "Publicado: contrato no DOU de 04/11/2026, p. 29"
       },
-      "dias_para_vencer": 138,
+      "dias_para_vencer": 137,
       "faixa": "91 a 180 dias",
       "valor_provado": "DOU"
      },
@@ -18056,7 +18056,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 150,
+      "dias_para_vencer": 149,
       "faixa": "91 a 180 dias",
       "valor_provado": null
      },
@@ -18150,7 +18150,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 178,
+      "dias_para_vencer": 177,
       "faixa": "91 a 180 dias",
       "valor_provado": null
      },
@@ -18241,7 +18241,7 @@
        "conferir": false,
        "texto": "Publicado: contrato no DOU de 19/11/2026, p. 21"
       },
-      "dias_para_vencer": 187,
+      "dias_para_vencer": 186,
       "faixa": "181 a 365 dias",
       "valor_provado": "DOU"
      },
@@ -18340,7 +18340,7 @@
        "conferir": false,
        "texto": "Publicado: termo aditivo 00001/2026 no DOU de 16/09/2026, p. 20"
       },
-      "dias_para_vencer": 188,
+      "dias_para_vencer": 187,
       "faixa": "181 a 365 dias",
       "valor_provado": "DOU"
      },
@@ -18440,7 +18440,7 @@
        "conferir": false,
        "texto": "Publicado: contrato no DOU de 15/09/2026, p. 21"
       },
-      "dias_para_vencer": 190,
+      "dias_para_vencer": 189,
       "faixa": "181 a 365 dias",
       "valor_provado": "DOU"
      },
@@ -18710,7 +18710,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 192,
+      "dias_para_vencer": 191,
       "faixa": "181 a 365 dias",
       "valor_provado": "NE parcial"
      },
@@ -18810,7 +18810,7 @@
        "conferir": false,
        "texto": "Publicado: contrato no DOU de 25/09/2026, p. 22"
       },
-      "dias_para_vencer": 200,
+      "dias_para_vencer": 199,
       "faixa": "181 a 365 dias",
       "valor_provado": "DOU"
      },
@@ -18897,7 +18897,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 223,
+      "dias_para_vencer": 222,
       "faixa": "181 a 365 dias",
       "valor_provado": "NE parcial"
      },
@@ -19004,7 +19004,7 @@
        "conferir": false,
        "texto": "Publicado: contrato no DOU de 14/12/2026, p. 29"
       },
-      "dias_para_vencer": 349,
+      "dias_para_vencer": 348,
       "faixa": "181 a 365 dias",
       "valor_provado": "DOU"
      },
@@ -19111,7 +19111,7 @@
        "conferir": false,
        "texto": "Publicado: contrato no DOU de 14/12/2026, p. 29"
       },
-      "dias_para_vencer": 350,
+      "dias_para_vencer": 349,
       "faixa": "181 a 365 dias",
       "valor_provado": "DOU"
      },
@@ -19218,7 +19218,7 @@
        "conferir": false,
        "texto": "Publicado: contrato no DOU de 23/12/2026, p. 23"
       },
-      "dias_para_vencer": 359,
+      "dias_para_vencer": 358,
       "faixa": "181 a 365 dias",
       "valor_provado": "DOU",
       "conferido": [
@@ -19345,7 +19345,7 @@
        "conferir": false,
        "texto": "Publicado: termo aditivo 00003/2026 no DOU de 16/12/2026, p. 26"
       },
-      "dias_para_vencer": 363,
+      "dias_para_vencer": 362,
       "faixa": "181 a 365 dias",
       "valor_provado": "DOU"
      },
@@ -19430,7 +19430,7 @@
        "Sem gestor ativo"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 946,
+      "dias_para_vencer": 945,
       "faixa": "mais de 365 dias",
       "valor_provado": "NE"
      },
@@ -19517,7 +19517,7 @@
       ],
       "alertas_resp": [],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 982,
+      "dias_para_vencer": 981,
       "faixa": "mais de 365 dias",
       "valor_provado": "NE parcial"
      },
@@ -19630,7 +19630,7 @@
        "conferir": false,
        "texto": "Publicado: apostila 00001/2026 no DOU de 04/11/2026, p. 29"
       },
-      "dias_para_vencer": 1103,
+      "dias_para_vencer": 1102,
       "faixa": "mais de 365 dias",
       "valor_provado": "DOU",
       "conferido": [
@@ -19734,7 +19734,7 @@
        "Sem gestor ativo"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 1376,
+      "dias_para_vencer": 1375,
       "faixa": "mais de 365 dias",
       "valor_provado": "NE parcial",
       "valor_conferir": "Valor fora do teto: o cadastro traz R$ 1.118,61; o contrato assinado não está publicado. Estimativa do processo no PNCP: R$ 14.889,60 por ano, R$ 74.448,00 em cinco anos."
@@ -19869,7 +19869,7 @@
        "Sem gestor ativo"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 1412,
+      "dias_para_vencer": 1411,
       "faixa": "mais de 365 dias",
       "valor_provado": "NE parcial",
       "valor_conferir": "Valor fora do teto: o cadastro traz R$ 62.999,99; o contrato assinado não está publicado. Estimativa da compra no PNCP: R$ 219.729,72 por ano (12 x R$ 18.310,81)."
@@ -20192,7 +20192,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": -377,
+      "dias_para_vencer": -378,
       "faixa": "até 90 dias",
       "valor_provado": "NE parcial",
       "valor_conferir_ano": "2025",
@@ -20298,7 +20298,7 @@
        "Sem gestor ativo"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": -66,
+      "dias_para_vencer": -67,
       "faixa": "até 90 dias",
       "valor_provado": "NE parcial",
       "motivo": "prazo vencido em 20/10/2026, sem prorrogação localizada, com conta paga em 08/12/2026; o 00046/2026, do mesmo serviço, começou em 19/12/2026 (conferido em 24/12/2026)"
@@ -20389,7 +20389,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": -55,
+      "dias_para_vencer": -56,
       "faixa": "até 90 dias",
       "valor_provado": null,
       "motivo": "prazo vencido em 31/10/2026; entregue e pago pelo Portal da Transparência, falta encerrar no cadastro (conferido em 24/12/2026)"
@@ -20484,7 +20484,7 @@
        "Fiscal só substituto, sem titular"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": -15,
+      "dias_para_vencer": -16,
       "faixa": "até 90 dias",
       "valor_provado": "NE",
       "motivo": "prazo vencido em 10/12/2026, sem termo localizado; nada liquidado, R$ 375.467,40 pendentes. A minuta do edital prevê a prorrogação automática (cláusula 2.2; Lei 14.133, art. 111); falta o contrato assinado (conferido em 24/12/2026)"
@@ -20569,7 +20569,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": -3,
+      "dias_para_vencer": -4,
       "faixa": "até 90 dias",
       "valor_provado": null,
       "motivo": "prazo vencido em 22/12/2026; entregue e pago pelo Portal da Transparência, falta encerrar no cadastro (conferido em 24/12/2026)"
@@ -20691,7 +20691,7 @@
        "Sem gestor ativo"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 50,
+      "dias_para_vencer": 49,
       "faixa": "até 90 dias",
       "valor_provado": "NE parcial",
       "conferido": [
@@ -20931,7 +20931,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-24",
-      "dias_para_vencer": 26669,
+      "dias_para_vencer": 26668,
       "faixa": "mais de 365 dias",
       "valor_provado": null,
       "motivo": "substituído na prática pelo 00037/2025, sem encerramento localizado; o fim em 31/12/2099 não é prazo real (conferido em 24/12/2026)"
@@ -20980,7 +20980,7 @@
     "resp_antiga": null,
     "mudaram": 0,
     "no_limite": 0,
-    "coleta": "2026-12-25",
+    "coleta": "2026-12-26",
     "so_no_compras": [
      {
       "numero": "00065/2025",
@@ -21066,7 +21066,7 @@
        "Sem fiscal ativo"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 5,
+      "dias_para_vencer": 4,
       "faixa": "até 90 dias",
       "valor_provado": null
      },
@@ -21143,7 +21143,7 @@
        "Sem fiscal ativo"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 5,
+      "dias_para_vencer": 4,
       "faixa": "até 90 dias",
       "valor_provado": null
      },
@@ -21230,7 +21230,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 6,
+      "dias_para_vencer": 5,
       "faixa": "até 90 dias",
       "valor_provado": "NE"
      },
@@ -21308,7 +21308,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 6,
+      "dias_para_vencer": 5,
       "faixa": "até 90 dias",
       "valor_provado": null
      },
@@ -21386,7 +21386,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 6,
+      "dias_para_vencer": 5,
       "faixa": "até 90 dias",
       "valor_provado": null
      },
@@ -21473,7 +21473,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 6,
+      "dias_para_vencer": 5,
       "faixa": "até 90 dias",
       "valor_provado": "NE parcial"
      },
@@ -21656,7 +21656,7 @@
        "Sem fiscal ativo"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 10,
+      "dias_para_vencer": 9,
       "faixa": "até 90 dias",
       "valor_provado": "NE parcial",
       "valor_conferir": "Valor fora do teto: o cadastro traz R$ 328.191,56; é o preço de 2022, nunca atualizado, e o serviço é o mesmo do contrato 00040/2026: somar os dois contaria o gasto duas vezes."
@@ -21735,7 +21735,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 12,
+      "dias_para_vencer": 11,
       "faixa": "até 90 dias",
       "valor_provado": null
      },
@@ -21813,7 +21813,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 12,
+      "dias_para_vencer": 11,
       "faixa": "até 90 dias",
       "valor_provado": null
      },
@@ -21891,7 +21891,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 12,
+      "dias_para_vencer": 11,
       "faixa": "até 90 dias",
       "valor_provado": null
      },
@@ -21974,7 +21974,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 25,
+      "dias_para_vencer": 24,
       "faixa": "até 90 dias",
       "valor_provado": null
      },
@@ -22061,7 +22061,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 33,
+      "dias_para_vencer": 32,
       "faixa": "até 90 dias",
       "valor_provado": "NE parcial"
      },
@@ -22139,7 +22139,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 39,
+      "dias_para_vencer": 38,
       "faixa": "até 90 dias",
       "valor_provado": null
      },
@@ -22394,7 +22394,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 40,
+      "dias_para_vencer": 39,
       "faixa": "até 90 dias",
       "valor_provado": "NE parcial"
      },
@@ -22472,7 +22472,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 42,
+      "dias_para_vencer": 41,
       "faixa": "até 90 dias",
       "valor_provado": null
      },
@@ -22557,7 +22557,7 @@
        "Sem gestor ativo"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 70,
+      "dias_para_vencer": 69,
       "faixa": "até 90 dias",
       "valor_provado": "NE parcial"
      },
@@ -22672,7 +22672,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 75,
+      "dias_para_vencer": 74,
       "faixa": "até 90 dias",
       "valor_provado": "NE parcial",
       "conferido": [
@@ -22762,7 +22762,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 77,
+      "dias_para_vencer": 76,
       "faixa": "até 90 dias",
       "valor_provado": null,
       "conferido": [
@@ -22844,7 +22844,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 97,
+      "dias_para_vencer": 96,
       "faixa": "91 a 180 dias",
       "valor_provado": null
      },
@@ -22922,7 +22922,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 97,
+      "dias_para_vencer": 96,
       "faixa": "91 a 180 dias",
       "valor_provado": null
      },
@@ -23000,7 +23000,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 97,
+      "dias_para_vencer": 96,
       "faixa": "91 a 180 dias",
       "valor_provado": null
      },
@@ -23085,7 +23085,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 104,
+      "dias_para_vencer": 103,
       "faixa": "91 a 180 dias",
       "valor_provado": null
      },
@@ -23166,7 +23166,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 113,
+      "dias_para_vencer": 112,
       "faixa": "91 a 180 dias",
       "valor_provado": null,
       "conferido": [
@@ -23250,7 +23250,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 116,
+      "dias_para_vencer": 115,
       "faixa": "91 a 180 dias",
       "valor_provado": null,
       "conferido": [
@@ -23387,7 +23387,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 121,
+      "dias_para_vencer": 120,
       "faixa": "91 a 180 dias",
       "valor_provado": "NE parcial"
      },
@@ -23465,7 +23465,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 132,
+      "dias_para_vencer": 131,
       "faixa": "91 a 180 dias",
       "valor_provado": null
      },
@@ -23543,7 +23543,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 144,
+      "dias_para_vencer": 143,
       "faixa": "91 a 180 dias",
       "valor_provado": null
      },
@@ -23762,7 +23762,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 157,
+      "dias_para_vencer": 156,
       "faixa": "91 a 180 dias",
       "valor_provado": "NE parcial"
      },
@@ -24054,7 +24054,7 @@
        "Fiscal só substituto, sem titular"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 178,
+      "dias_para_vencer": 177,
       "faixa": "91 a 180 dias",
       "valor_provado": "NE parcial"
      },
@@ -24136,7 +24136,7 @@
        "Sem fiscal ativo"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 178,
+      "dias_para_vencer": 177,
       "faixa": "91 a 180 dias",
       "valor_provado": null
      },
@@ -24474,7 +24474,7 @@
        "Sem fiscal ativo"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 178,
+      "dias_para_vencer": 177,
       "faixa": "91 a 180 dias",
       "valor_provado": "NE parcial"
      },
@@ -24556,7 +24556,7 @@
       ],
       "alertas_resp": [],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 201,
+      "dias_para_vencer": 200,
       "faixa": "181 a 365 dias",
       "valor_provado": null
      },
@@ -24634,7 +24634,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 202,
+      "dias_para_vencer": 201,
       "faixa": "181 a 365 dias",
       "valor_provado": null
      },
@@ -24713,7 +24713,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 202,
+      "dias_para_vencer": 201,
       "faixa": "181 a 365 dias",
       "valor_provado": null
      },
@@ -24796,7 +24796,7 @@
       ],
       "resp_data": "2026-12-09",
       "resp_nota": "A página pública lista também Gustavo de Oliveira Menezes (fiscal administrativo), sem dizer se a designação está ativa.",
-      "dias_para_vencer": 232,
+      "dias_para_vencer": 231,
       "faixa": "181 a 365 dias",
       "valor_provado": null
      },
@@ -24875,7 +24875,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 242,
+      "dias_para_vencer": 241,
       "faixa": "181 a 365 dias",
       "valor_provado": null
      },
@@ -24913,7 +24913,7 @@
        "lei_como": "amparo cadastrado sem artigo",
        "inicio": "26/08/2026",
        "meses_total": 12,
-       "meses_corridos": 3,
+       "meses_corridos": 4,
        "termo": "contrato original",
        "natureza": "serviço contínuo",
        "limite": "10 anos em 25/08/2036",
@@ -24954,7 +24954,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 244,
+      "dias_para_vencer": 243,
       "faixa": "181 a 365 dias",
       "valor_provado": null
      },
@@ -25125,7 +25125,7 @@
        "conferir": false,
        "texto": "Publicado: termo aditivo 00001/2026 no DOU de 14/12/2026, p. 29"
       },
-      "dias_para_vencer": 256,
+      "dias_para_vencer": 255,
       "faixa": "181 a 365 dias",
       "valor_provado": "DOU"
      },
@@ -25203,7 +25203,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 277,
+      "dias_para_vencer": 276,
       "faixa": "181 a 365 dias",
       "valor_provado": null
      },
@@ -25369,7 +25369,7 @@
        "Sem fiscal ativo"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 319,
+      "dias_para_vencer": 318,
       "faixa": "181 a 365 dias",
       "valor_provado": "NE parcial"
      },
@@ -25515,7 +25515,7 @@
        "Sem fiscal ativo"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 319,
+      "dias_para_vencer": 318,
       "faixa": "181 a 365 dias",
       "valor_provado": null
      },
@@ -25594,7 +25594,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 334,
+      "dias_para_vencer": 333,
       "faixa": "181 a 365 dias",
       "valor_provado": null
      },
@@ -25687,8 +25687,8 @@
       "alertas_resp": [
        "Sem gestor nem fiscal cadastrado"
       ],
-      "resp_data": "2026-12-25",
-      "dias_para_vencer": 336,
+      "resp_data": "2026-12-26",
+      "dias_para_vencer": 335,
       "faixa": "181 a 365 dias",
       "valor_provado": "NE parcial",
       "conferido": [
@@ -25864,7 +25864,7 @@
        "conferir": false,
        "texto": "Publicado: termo aditivo 00001/2026 no DOU de 14/12/2026, p. 29"
       },
-      "dias_para_vencer": 370,
+      "dias_para_vencer": 369,
       "faixa": "mais de 365 dias",
       "valor_provado": "DOU"
      },
@@ -26264,7 +26264,7 @@
        "conferir": false,
        "texto": "Publicado: termo aditivo 00001/2026 no DOU de 14/12/2026, p. 29"
       },
-      "dias_para_vencer": 370,
+      "dias_para_vencer": 369,
       "faixa": "mais de 365 dias",
       "valor_provado": "DOU"
      },
@@ -26673,7 +26673,7 @@
        "conferir": false,
        "texto": "Publicado: termo aditivo 00001/2026 no DOU de 14/12/2026, p. 29"
       },
-      "dias_para_vencer": 370,
+      "dias_para_vencer": 369,
       "faixa": "mais de 365 dias",
       "valor_provado": "DOU"
      },
@@ -26752,7 +26752,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 733,
+      "dias_para_vencer": 732,
       "faixa": "mais de 365 dias",
       "valor_provado": null
      },
@@ -27193,7 +27193,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 872,
+      "dias_para_vencer": 871,
       "faixa": "mais de 365 dias",
       "valor_provado": "NE parcial"
      },
@@ -27334,7 +27334,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 1278,
+      "dias_para_vencer": 1277,
       "faixa": "mais de 365 dias",
       "valor_provado": "NE parcial"
      },
@@ -27466,7 +27466,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": 1454,
+      "dias_para_vencer": 1453,
       "faixa": "mais de 365 dias",
       "valor_provado": "NE parcial"
      }
@@ -27552,8 +27552,8 @@
       "alertas_resp": [
        "Sem gestor nem fiscal cadastrado"
       ],
-      "resp_data": "2026-12-25",
-      "dias_para_vencer": -28,
+      "resp_data": "2026-12-26",
+      "dias_para_vencer": -29,
       "faixa": "até 90 dias",
       "valor_provado": null,
       "motivo": "prazo vencido em 27/11/2026; entregue e pago pelo Portal da Transparência, falta encerrar no cadastro (conferido em 24/12/2026)"
@@ -27632,7 +27632,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": -6,
+      "dias_para_vencer": -7,
       "faixa": "até 90 dias",
       "valor_provado": null,
       "motivo": "prazo vencido em 19/12/2026; entregue e pago pelo Portal da Transparência, falta encerrar no cadastro (conferido em 24/12/2026)"
@@ -27711,7 +27711,7 @@
        "Sem gestor nem fiscal cadastrado"
       ],
       "resp_data": "2026-12-09",
-      "dias_para_vencer": -6,
+      "dias_para_vencer": -7,
       "faixa": "até 90 dias",
       "valor_provado": null,
       "motivo": "prazo vencido em 19/12/2026, sem termo localizado; R$ 18.276,66 sem empenho localizado. Falta provar se cabe a prorrogação automática do art. 111 da Lei 14.133 (conferido em 24/12/2026)"
@@ -27742,7 +27742,7 @@
     "resp_antiga": null,
     "mudaram": 0,
     "no_limite": 17,
-    "coleta": "2026-12-25",
+    "coleta": "2026-12-26",
     "so_no_compras": []
    }
   ],
@@ -27751,12 +27751,10 @@
   "regra": "vigente = situação «Ativo» e fim da vigência hoje ou depois; prazo vencido ou indeterminado fica em «a conferir», sem baixa, salvo se o contrato assinado provar que está em vigor; valor global como teto do instrumento; com fornecedor e documento (CPF mascarado); valor de empenho não exibido (a execução vem do TG)",
   "dou": {
    "estado": "lido",
-   "de": "2026-08-27",
-   "ate": "2026-12-25",
+   "de": "2026-08-28",
+   "ate": "2026-12-26",
    "ultima_lida": "2026-12-24",
-   "nao_lidas": [
-    "2026-12-25"
-   ]
+   "nao_lidas": []
   }
  },
  "avisos": {
