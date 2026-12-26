@@ -330,7 +330,7 @@ def _csv_regua(nome, bruto):
         return z.read(itens[0])
 
 
-def _item23_regua(bruto):
+def _conferir_regua(bruto, saldos, em):
     """R1 da mesma entrega. O leitor tolerante de exibição aceita vazios. Aqui o controle precisa ser explícito."""
     import gof_regua_tg
 
@@ -338,6 +338,17 @@ def _item23_regua(bruto):
     cab = [r for r in linhas if "15" in r and "19" in r and "23" in r]
     if len(cab) != 1 or cab[0].count("23") != 1 or cab[0][0] != "Item Informação":
         raise ValueError("régua sem cabeçalho único do item 23")
+    # A troca entre contas de execução pode manter o item 23 e alterar a liquidação.
+    # Comparar os demais itens que a R1 efetivamente traz, sem exigir o 27 no ano corrente.
+    contas = {"24": ("c101", "c102"), "25": ("c103", "c104", "c107"),
+              "26": ("c103", "c107"), "27": ("c105",), "28": ("c104",)}
+    if any(cab[0].count(k) > 1 for k in contas):
+        raise ValueError("coluna de controle repetida na régua")
+    indices = {k: cab[0].index(k) for k in contas if k in cab[0]}
+    esperado = {ug: dict.fromkeys(indices, 0) for ug in saldos}
+    for v in em.values():
+        for k in indices:
+            esperado[v["ug"]][k] += sum(round(100 * v[c]) for c in contas[k])
     j = cab[0].index("23")
     valores, totais = {}, []
     inicio = linhas.index(cab[0])
@@ -353,10 +364,20 @@ def _item23_regua(bruto):
             continue
         if totais or r[0] in valores or len(r) != len(cab[0]):
             raise ValueError("UG repetida ou linha incompleta na régua")
-        valores[r[0]] = valor_tg(r[j])
-    if totais and totais[0] != sum(round(100 * v) for v in valores.values()):
+        if r[0] not in esperado:
+            raise ValueError("UG não configurada na régua")
+        valores[r[0]] = round(100 * valor_tg(r[j]))
+        for k, i in indices.items():
+            alvo = esperado[r[0]][k]
+            # Um campo secundário vazio só é tolerado sem saldo comprovado na Emissão.
+            if not r[i].strip() and alvo == 0:
+                continue
+            if round(100 * valor_tg(r[i])) != alvo:
+                raise ValueError(f"item {k} divergente na régua da UG {r[0]}")
+    if totais and totais[0] != sum(valores.values()):
         raise ValueError("total do item 23 da régua divergente")
-    return valores
+    if valores != saldos:
+        raise ValueError("item 23 divergente ou ausente por UG na régua")
 
 
 def _detalhes(texto, rotulo, indice_ne):
@@ -458,8 +479,7 @@ def validar_lote(em, info, emissao, complementar, data_exec, regua):
         saldos[v["ug"]] += round(100 * v["liq"])
     if any(round(100 * valor_tg(c)) != sum(saldos.values()) for c in linhas[-1][8:]):
         raise ValueError("total do item 23 divergente")
-    if {ug: round(100 * valor) for ug, valor in _item23_regua(regua).items()} != saldos:
-        raise ValueError("item 23 divergente ou ausente por UG na régua")
+    _conferir_regua(regua, saldos, em)
     if not em and (info or marcadores != set(saldos)):
         raise ValueError("sem comprovação de movimento zero por UG")
 

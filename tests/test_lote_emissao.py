@@ -234,3 +234,37 @@ def test_ne_sem_nenhum_valor_nao_comprova_zero(tmp_path, monkeypatch):
     info.insert(1, f"2027\t{ug}\tOM\t06\t\t{ne}\t\t\t0,00\t0,00")
     assert rodar(monkeypatch, tmp_path, dados) == 2
     assert not (tmp_path / "execucao/ultimo.json").exists()
+
+
+@pytest.mark.parametrize(("conta", "itens"), [
+    ("101", [1, 0, 0, 0, 0]), ("102", [1, 0, 0, 0, 0]), ("103", [0, 1, 1, 0, 0]),
+    ("104", [0, 1, 0, 0, 1]), ("105", [0, 0, 0, 1, 0]), ("107", [0, 1, 1, 0, 0]),
+])
+def test_regua_confronta_a_classificacao_mesmo_com_23_igual(conta, itens, tmp_path, monkeypatch):
+    dados = lote(1)
+    em, _, reg = dados.values()
+    em[0] = em[0].replace("622920101", "622920" + conta)
+    reg[0] += ",24,25,26,27,28"
+    for i in range(1, len(reg)):
+        reg[i] += "," + ",".join(map(str, itens if i == 1 else [0] * 5))
+    assert rodar(monkeypatch, tmp_path, dados) == 0
+    arquivo = tmp_path / "liquidacao/ultimo.json"
+    original = arquivo.read_bytes()
+    em[0] = em[0].replace("622920" + conta, "622920104" if conta != "104" else "622920101")
+    monkeypatch.setattr(pt.cfg, "recalcular", lambda: True)
+    assert rodar(monkeypatch, tmp_path, dados) == 2
+    assert arquivo.read_bytes() == original
+
+
+@pytest.mark.parametrize("codigo", ["24", "25", "26", "27", "28", "24,24"])
+def test_regua_rejeita_um_centavo_ou_controle_duplicado(codigo, tmp_path, monkeypatch):
+    dados = lote(1)
+    reg = dados["regua_por_ug.csv"]
+    reg[0] += "," + codigo
+    for i in range(1, len(reg)):
+        if codigo == "24,24":
+            reg[i] += ",1,1" if i == 1 else ",0,0"
+        else:
+            reg[i] += ',"0,01"' if i == 2 else (",1" if i == 1 and codigo == "24" else ",0")
+    assert rodar(monkeypatch, tmp_path, dados) == 2
+    assert not list(tmp_path.rglob("*.json"))
