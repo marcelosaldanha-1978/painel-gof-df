@@ -97,6 +97,11 @@ def test_config_df_completa_e_igual_ao_om_json():
     ("PONTE_TG_CONFIG.ASSINATURAS[5].assunto = 'GOF-BaApLog-CONF-RPNP por NE 2026 (v1.1';", "assunto sem o prefixo"),
     ("PONTE_TG_CONFIG.ASSINATURAS.push({chave: 'outra', assunto: 'PAINEL-DF-CONF-X (v1.0'});", "chave desconhecida"),
     ("PONTE_TG_CONFIG.ASSINATURAS.splice(1, 1);", "emissão e informação complementar andam juntas"),
+    ("PONTE_TG_CONFIG.MIN_NE = 0;", "MIN_NE tem de ser"),
+    ("PONTE_TG_CONFIG.MIN_NE = -5;", "MIN_NE tem de ser"),
+    ("PONTE_TG_CONFIG.MIN_NE = '5';", "MIN_NE tem de ser"),
+    ("PONTE_TG_CONFIG.MIN_NE = 2.5;", "MIN_NE tem de ser"),
+    ("PONTE_TG_CONFIG.MIN_NE = NaN;", "MIN_NE tem de ser"),
 ])
 def test_trava_recusa_config_errada(tmp_path, js, motivo):
     problemas = config_alterado(tmp_path, js)
@@ -142,11 +147,107 @@ def test_emissao_sem_rotulo_do_favorecido_nada_gravado(tmp_path):
     assert not (tmp_path / "s").exists()
 
 
-def test_emissao_leiaute_mudado_nada_gravado(tmp_path):
-    """Conta a mais ou a menos no relatório do TG: o leiaute sem pessoa deixa de ser o do motor e nada é gravado."""
-    p = csv_alterado(tmp_path, EMISSAO, lambda t: t.replace('"522920102"\t', '"522920103"\t', 1))
+def _emissao_com_colunas(t, contas=("622920105", "622920107"), valores=None):
+    """Acrescenta colunas de conta ao CSV da Emissão (cabeçalho de 3 linhas + dados), como o TG faz no encerramento."""
+    out, fase = [], 0
+    for ln in t.split("\r\n"):
+        if ln.startswith('"UG Executora"'):
+            ln += "".join('\t"%s"' % c for c in contas)
+            fase = 1
+        elif fase in (1, 2):
+            ln += '\t"x"' * len(contas)
+            fase += 1
+        elif fase == 3 and ln.strip():
+            ne = ln.split("\t")[2]
+            ln += "".join("\t" + v for v in (valores or {}).get(ne, [""] * len(contas)))
+        out.append(ln)
+    return "\r\n".join(out)
+
+
+@pytest.mark.parametrize("troca, motivo", [
+    (lambda t: t.replace('"522920102"\t', '"Outra coisa"\t', 1), "rótulo que não é conta"),
+    (lambda t: t.replace('"522920102"\t', '"522920101"\t', 1), "conta repetida"),
+    (lambda t: t.replace('"UG Executora"', '"UG Emitente"', 1), "primeira coluna trocada"),
+    (lambda t: re.sub(r'"62292010(\d)"', r'"52292019\1"', t), "nenhuma conta 6229201xx"),
+])
+def test_emissao_leiaute_mudado_nada_gravado(tmp_path, troca, motivo):
+    """Cabeçalho que não é o do leiaute sem pessoa (rótulo estranho, conta repetida, sem 6229201xx): nada é gravado."""
+    p = csv_alterado(tmp_path, EMISSAO, troca)
     erro = node("emissao", p, "cortar", tmp_path / "s", ok=False)
-    assert "leiaute sem pessoa diferente" in erro
+    assert "leiaute sem pessoa diferente" in erro, motivo
+    assert not (tmp_path / "s").exists()
+
+
+def test_emissao_com_conta_nova_e_gravada_e_o_motor_le(tmp_path):
+    """P-019 (v1.8): na virada o TG traz as contas 622920105 e 622920107; a ponte grava e o motor soma pelo código."""
+    node("emissao", EMISSAO, "cortar", tmp_path / "a")
+    antes = pt.agregar_emissao((tmp_path / "a" / "emissao_sem_pessoa.tsv").read_text(encoding="utf-8"))
+    ne = sorted(n for n, v in antes.items() if v["c101"] > 100)[0]
+    valores = {ne: ["100,00", ""]}  # R$ 100 a mais na 105, só para provar que a coluna nova entra na soma
+    p = csv_alterado(tmp_path, EMISSAO, lambda t: _emissao_com_colunas(t, valores=valores))
+    r = node("emissao", p, "cortar", tmp_path / "v")
+    texto = (tmp_path / "v" / "emissao_sem_pessoa.tsv").read_text(encoding="utf-8")
+    depois = pt.agregar_emissao(texto)
+    assert r["nNe"] > 0 and set(depois) == set(antes)
+    assert all(len(ln) == 13 for ln in pt._tsv(texto) if len(ln) > 2 and pt.RE_NE.match(ln[2]))
+    assert depois[ne]["c105"] == 100.0 and depois[ne]["liq"] == round(antes[ne]["liq"] + 100, 2)
+    for n in set(antes) - {ne}:
+        assert depois[n] == antes[n]
+
+
+def _sem_ou_trocando_colunas(t, fora=(), troca=None):
+    """Tira colunas de conta (pelo código) e/ou troca duas de lugar no CSV da Emissão, do cabeçalho em diante."""
+    cab = [ln for ln in t.split("\r\n") if ln.startswith('"UG Executora"')][0].split("\t")
+    tirar = {cab.index('"%s"' % c) for c in fora}
+    par = [cab.index('"%s"' % c) for c in troca] if troca else None
+    out, dentro = [], False
+    for ln in t.split("\r\n"):
+        dentro = dentro or ln.startswith('"UG Executora"')
+        c = ln.split("\t")
+        if dentro and len(c) == len(cab):
+            if par:
+                c[par[0]], c[par[1]] = c[par[1]], c[par[0]]
+            ln = "\t".join(x for i, x in enumerate(c) if i not in tirar)
+        out.append(ln)
+    return "\r\n".join(out)
+
+
+@pytest.mark.parametrize("fora, troca", [
+    (("522920102", "522920104", "622920102"), None),          # contas zeradas somem (janeiro)
+    ((), ("622920101", "622920104")),                           # mesmas contas em outra ordem
+    (("522920102", "522920104", "622920102"), ("622920101", "622920103")),
+])
+def test_emissao_com_colunas_a_menos_ou_em_outra_ordem(tmp_path, fora, troca):
+    """O TG só traz coluna de conta com valor: coluna que some ou muda de lugar não derruba a ponte nem muda a leitura."""
+    node("emissao", EMISSAO, "cortar", tmp_path / "a")
+    a = pt.agregar_emissao((tmp_path / "a" / "emissao_sem_pessoa.tsv").read_text(encoding="utf-8"))
+    p = csv_alterado(tmp_path, EMISSAO, lambda t: _sem_ou_trocando_colunas(t, fora, troca))
+    assert node("emissao", p, "cortar", tmp_path / "t")["nNe"] > 0
+    b = pt.agregar_emissao((tmp_path / "t" / "emissao_sem_pessoa.tsv").read_text(encoding="utf-8"))
+    chaves = ("liq", "e101", "c101", "c103", "c104")
+    assert {n: [v[k] for k in chaves] for n, v in a.items()} == {n: [v[k] for k in chaves] for n, v in b.items()}
+    if "622920102" in fora:  # só some porque está zerada na amostra
+        assert all(v["c102"] == 0.0 for v in a.values())
+
+
+def test_min_ne_declarado_vale_e_invalido_volta_ao_padrao(tmp_path):
+    for js, esperado in (("PONTE_TG_CONFIG.MIN_NE = 5;", 5), ("delete PONTE_TG_CONFIG.MIN_NE;", 100),
+                         ("PONTE_TG_CONFIG.MIN_NE = 0;", 100)):
+        p = tmp_path / "cfg.gs"
+        p.write_text(CONFIG_DF.read_text(encoding="utf-8") + "\n" + js + "\n", encoding="utf-8")
+        assert node("chamar", p, "ponteTGMinNe_", '["$CONFIG"]') == esperado
+
+
+def test_emissao_com_conta_trocada_por_outra(tmp_path):
+    """Conta 5229201xx diferente das de hoje é aceita; as 6229201xx seguem iguais."""
+    p = csv_alterado(tmp_path, EMISSAO, lambda t: t.replace('"522920102"\t', '"522920103"\t', 1))
+    r = node("emissao", p, "cortar", tmp_path / "t")
+    assert r["nNe"] > 0
+    node("emissao", EMISSAO, "cortar", tmp_path / "a")
+    a = pt.agregar_emissao((tmp_path / "a" / "emissao_sem_pessoa.tsv").read_text(encoding="utf-8"))
+    b = pt.agregar_emissao((tmp_path / "t" / "emissao_sem_pessoa.tsv").read_text(encoding="utf-8"))
+    assert {n: v["liq"] for n, v in a.items()} == {n: v["liq"] for n, v in b.items()}  # as 6229201xx não mudaram
+    assert all(v["e102"] == 0.0 for v in b.values())
 
 
 # ---------------------------------------------------------------- RPNP por NE (bloco rp_por_ano)
@@ -462,3 +563,24 @@ def test_cabecalho_da_ponte_traz_a_versao_vigente():
     const = re.search(r"PONTE_TG_VERSAO = 'PonteTG v(\d+\.\d+) \((\d{2}[a-z]{3}\d{4})\)'", texto)
     assert topo and const
     assert topo.groups() == const.groups()
+
+
+@pytest.mark.parametrize("n", [0, 1, 99, 100, 101])
+def test_p019_transporte_df_so_com_prova_no_par(n):
+    em, inf = [], []
+    for i in range(n):
+        ne = f"160336000012027NE{i + 1:06}"
+        em.append(["160336", "", ne, "04/01/2027", "1,00", "1,00"])
+        inf.append(["2027", "160336", "", "", "", ne, "", "", "1,00", "1,00"])
+    em.append(["160336", "", "Total", "", f"{n},00", f"{n},00"])
+    inf.append(["Total", "", "", "", "", "", "", "", f"{n},00", f"{n},00"])
+    assert node("chamar", CONFIG_DF, "ponteTGParSuficiente_", json.dumps(["$CONFIG", em, inf]))
+    assert not node("chamar", CONFIG_DF, "ponteTGParSuficiente_", json.dumps(["$CONFIG", em, []]))
+
+
+def test_p019_minimo_por_ne_distinta_sem_contar_movimentos_ou_titulos():
+    ne = "160336000012027NE000001"
+    em = [["160336", "", ne]] * 3
+    inf = [["", "", "", "", "", ne]] * 3
+    assert not node("chamar", CONFIG_DF, "ponteTGParSuficiente_", json.dumps([{"MIN_NE": 2}, em, inf]))
+    assert not node("chamar", CONFIG_DF, "ponteTGParSuficiente_", json.dumps(["$CONFIG", [], []]))

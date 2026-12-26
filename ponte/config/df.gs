@@ -17,7 +17,8 @@ var PONTE_TG_CONFIG = {
   FAVORECIDO: 'mascarar',                     // a regra: dados como vêm do TG, CPF ***.ddd.ddd-** (01/12/2026; LOG-033 e LOG-034)
   EXIGE_REPO: 'df',                           // o nome do repositório tem de conter «df»
   EXIGE_SA: '@painel-df[a-z0-9-]*\\.iam\\.gserviceaccount\\.com$', // conta de serviço de um projeto «painel-df…»
-  MIN_NE: 100,
+  MIN_NE: 1, // transporte. O motor exige o item 23 da régua por UG em cada lote.
+  ZERO_COM_TOTAIS: true, // só transporta par sem NE com totais explícitos. O motor valida as seis UG.
   MANTER_DIAS: 15,
   // Vigia (v1.5; PAINEL GOF DF, LOG-186 e 189 a 191): página vigiada, blocos que cada assinatura alimenta e janela
   // das passadas (de hora em hora, 05h às 13h, todos os dias; D-2 = C). Horários do estudo de horários v0.3.
