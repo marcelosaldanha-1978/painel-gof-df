@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Segunda via da leitura dos contratos: quando liga, por onde vai e o que não pode ser confundido com recusa do site."""
 import email.message
+import errno
 import http.client
 import importlib.util
 import io
@@ -108,7 +109,7 @@ def test_emissor_com_defeito_e_pedido_uma_vez_e_nao_mostra_segredo(github, monke
                                                   (urllib.error.URLError(socket.gaierror(-2, "dns")), False, False), (http.client.BadStatusLine("x"), True, False),
                                                   (urllib.error.URLError(ConnectionResetError()), True, False),
                                                   (urllib.error.URLError(ssl.SSLEOFError(8, "eof")), True, False), (ValueError("location"), True, False),
-                                                  (urllib.error.URLError(OSError(101, "sem rota")), False, False)])
+                                                  (urllib.error.URLError(OSError(errno.ENETUNREACH, "sem rota")), False, False)])
 def test_recusa_do_site_conta_como_rede_boa_e_fica_anotada(monkeypatch, falha, chega, recusa):
     def abrir(*a, **k):
         raise falha

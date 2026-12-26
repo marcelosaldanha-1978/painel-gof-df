@@ -22,11 +22,11 @@ def tela(omds=None, **bloco):
 const document={getElementById:()=>null,querySelector:()=>no(),querySelectorAll:()=>[],addEventListener(){},
  createElement(){const e=no();Object.defineProperty(e,'id',{set(v){feitos[v]=e;}});return e;}};
 const window={innerWidth:1200};const NOME={};function brasao(){return '';}
-const D=JSON.parse(process.argv[1]);
+const D=JSON.parse(process.argv[2]);
 %s
 %s
 process.stdout.write(feitos.contratos.innerHTML);""" % (ajuda, (MOTOR / "gof_painel_v24.js").read_text(encoding="utf-8"))
-    r = subprocess.run(["node", "-e", js, json.dumps({"contratos": ct})], capture_output=True, text=True, encoding="utf-8")
+    r = subprocess.run(["node", "-", json.dumps({"contratos": ct})], input=js, capture_output=True, text=True, encoding="utf-8")
     assert r.returncode == 0, r.stderr[-600:]
     return r.stdout.replace("\u00a0", " ")
 
