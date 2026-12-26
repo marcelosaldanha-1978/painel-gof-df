@@ -399,6 +399,8 @@ def _conferir_subtotais(emissao, em):
             continue
         if ne not in em or (dia != "NAO SE APLICA" and not RE_DIA.fullmatch(dia)) or (ne, dia) in vistas:
             raise ValueError("movimento inválido ou repetido na Emissão")
+        if not any(r[4:]):
+            raise ValueError("movimento de NE sem nenhum valor de conta")
         vistas.add((ne, dia))
         conta = somas.setdefault(ug, [0] * len(col))
         for j, c in enumerate(r[4:]):

@@ -222,3 +222,15 @@ def test_conta_em_branco_no_fechamento(cenario, tmp_path, monkeypatch):
     else:
         em[1] = em[1].removesuffix("0,00")
     assert rodar(monkeypatch, tmp_path, dados) == (0 if cenario == "sem movimento na conta" else 2)
+
+
+def test_ne_sem_nenhum_valor_nao_comprova_zero(tmp_path, monkeypatch):
+    dados = lote(0)
+    em, info, _ = dados.values()
+    ug = UGS[0]
+    ne = ug + "000012027NE000001"
+    em[1] = f"{ug}\tOM\tTotal\t\t\t"
+    em.insert(1, f"{ug}\tOM\t{ne}\t04/01/2027\t\t")
+    info.insert(1, f"2027\t{ug}\tOM\t06\t\t{ne}\t\t\t0,00\t0,00")
+    assert rodar(monkeypatch, tmp_path, dados) == 2
+    assert not (tmp_path / "execucao/ultimo.json").exists()
