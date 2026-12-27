@@ -258,15 +258,15 @@
   "ncs": 345,
   "valor": 336387614.43
  },
- "data_dado": "2026-12-24",
+ "data_dado": "2026-12-25",
  "controle_rp": {
-  "corte": "2026-12-24",
+  "corte": "2026-12-25",
   "fonte": "TG • assinatura da régua por UG via ponte",
   "revisao": "99e6395d0e24af863c1734929dffae8a48d1be65bb45437654e5ecb804dac63e",
   "revisao_arquivo": "99e6395d0e24af863c1734929dffae8a48d1be65bb45437654e5ecb804dac63e"
  },
- "posicao_siafi": "TG, assinaturas entregues em 25/12 (dados até 24/12)",
+ "posicao_siafi": "TG, assinaturas entregues em 27/12 (dados até 25/12)",
  "fonte": "TG, assinaturas «Execução Crédito e RPNP por UG», «Crédito e empenho por UG, PI, ND e UGR» e «NC recebidas documento», pela ponte; NC ligadas às células pelo endereço (UG, PI, grupo da ND, UGR)",
- "regra_vencido": "vencido = saldo da célula coberto por NC de outra UG com prazo escrito anterior a 25/12; NC de «empenho imediato» conta como vencida; piso e teto porque o TG não dá saldo por NC; ajuste de ND da própria UG não é rastreado à NC de origem (piso conservador)",
+ "regra_vencido": "vencido = saldo da célula coberto por NC de outra UG com prazo escrito anterior a 27/12; NC de «empenho imediato» conta como vencida; piso e teto porque o TG não dá saldo por NC; ajuste de ND da própria UG não é rastreado à NC de origem (piso conservador)",
  "atualizacao": "diária (assinaturas do TG, pela ponte)"
 }

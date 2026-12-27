@@ -2173,10 +2173,10 @@
    "modalidade": "12 · PREGAO"
   }
  ],
- "data_dado": "2026-12-24",
+ "data_dado": "2026-12-25",
  "avisos": {},
  "nes": 515,
  "conferencia": "Conferência por UG e por ano, com cobertura indicada na régua.",
  "criterio_indice": "(liquidado + cancelado) ÷ (inscrito + reinscrito), Diretriz 26-27",
- "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-25_rpnp_por_ne.csv (assinatura do TG via ponte))"
+ "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-27_rpnp_por_ne.csv (assinatura do TG via ponte))"
 }
