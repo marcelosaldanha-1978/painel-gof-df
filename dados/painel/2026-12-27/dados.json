@@ -43,7 +43,7 @@
     "bloco": "contratos",
     "caminho": "dados/contratos/contratos.json",
     "arquivo": "contratos.json",
-    "sha256": "b50f591cfe3144a3a1c87a6a437dd5ca1a7736fcbf7fadcdf7ef5ddc34fe157c",
+    "sha256": "d3dd0a22bad64da9948bdb12d580da2c2fded89f222836aae46d1343b1b2f7ed",
     "data_dado": "2026-12-27"
    },
    {
@@ -63,12 +63,12 @@
   "data_portal": "2026-12-16",
   "data_tg": "2026-12-25",
   "vigia": {
-   "hora": "2026-12-27 05:13",
-   "estado": "AGUARDANDO_MONTAGEM",
-   "nivel": "AVISO",
+   "hora": "2026-12-27 13:13",
+   "estado": "OK",
+   "nivel": "OK",
    "atrasado": false
   },
-  "commit": "ae20792ed095",
+  "commit": "9fb4fb47484a",
   "rodape": {
    "dado_pessoal": "Favorecido identificado; CPF de pessoa física mascarado.",
    "fontes": [
@@ -105,7 +105,7 @@
      "bloco": "contratos",
      "caminho": "dados/contratos/contratos.json",
      "data_dado": "2026-12-27",
-     "sha256": "b50f591cfe3144a3a1c87a6a437dd5ca1a7736fcbf7fadcdf7ef5ddc34fe157c"
+     "sha256": "d3dd0a22bad64da9948bdb12d580da2c2fded89f222836aae46d1343b1b2f7ed"
     },
     {
      "nome": "vedados_rpnp",
@@ -119,9 +119,9 @@
     "Crédito em tela e RPNP: TG, assinaturas entregues em 27/12 (dados até 25/12). Vencido = saldo da célula coberto por NC de outra UG com prazo escrito anterior a 27/12; NC de «empenho imediato» conta como vencida; piso e teto porque o TG não dá saldo por NC; ajuste de ND da própria UG não é rastreado à NC de origem (piso conservador). Etiqueta pela Portaria: a UGR recolhe todo o crédito em tela em 26/11; depois disso, saldo sem prazo escrito futuro (ou prorrogação registrada) fica «fora da Portaria»; menos de R$ 10 é resíduo.",
     "Empenho e liquidação: TG, assinatura «PAINEL-DF-CONF-Emissao 5229 x execucao 6229 por NE» (contas 6229201xx), pela «Ponte TG DF»; a liquidar = 622920101 + 622920102; liquidado = 622920103 + 622920104; idade em dias corridos desde a emissão."
    ],
-   "vigia": "Vigia da ponte: última conferência em 27/12/2026 às 05h13 (AGUARDANDO_MONTAGEM).",
+   "vigia": "Vigia da ponte: última conferência em 27/12/2026 às 13h13 (OK).",
    "vigia_atrasado": false,
-   "versao": "Motor v0.5 · código ae20792ed095"
+   "versao": "Motor v0.5 · código 9fb4fb47484a"
   }
  },
  "b1": {
@@ -29063,7 +29063,7 @@
    ],
    "estado": "lido",
    "de": "2026-08-31",
-   "ate": "2026-12-26",
+   "ate": "2026-12-27",
    "ultima_lida": "2026-12-24",
    "nao_lidas": []
   }
