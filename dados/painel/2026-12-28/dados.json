@@ -43,7 +43,7 @@
     "bloco": "contratos",
     "caminho": "dados/contratos/contratos.json",
     "arquivo": "contratos.json",
-    "sha256": "7f6f14f9dad3bb323102c9f96192100850031b7b8a6d5544d9dc442c72081b0d",
+    "sha256": "5883e72bc1e729ecd849dec0db606129fcc961a247b9f0c0e1a200b20fedd872",
     "data_dado": "2026-12-28"
    },
    {
@@ -63,12 +63,12 @@
   "data_portal": "2026-12-16",
   "data_tg": "2026-12-25",
   "vigia": {
-   "hora": "2026-12-28 05:13",
+   "hora": "2026-12-28 13:13",
    "estado": "OK",
    "nivel": "OK",
    "atrasado": false
   },
-  "commit": "b468f53248bb",
+  "commit": "79c0cb5020b5",
   "rodape": {
    "dado_pessoal": "Favorecido identificado; CPF de pessoa física mascarado.",
    "fontes": [
@@ -105,7 +105,7 @@
      "bloco": "contratos",
      "caminho": "dados/contratos/contratos.json",
      "data_dado": "2026-12-28",
-     "sha256": "7f6f14f9dad3bb323102c9f96192100850031b7b8a6d5544d9dc442c72081b0d"
+     "sha256": "5883e72bc1e729ecd849dec0db606129fcc961a247b9f0c0e1a200b20fedd872"
     },
     {
      "nome": "vedados_rpnp",
@@ -119,9 +119,9 @@
     "Crédito em tela e RPNP: TG, assinaturas entregues em 27/12 (dados até 25/12). Vencido = saldo da célula coberto por NC de outra UG com prazo escrito anterior a 27/12; NC de «empenho imediato» conta como vencida; piso e teto porque o TG não dá saldo por NC; ajuste de ND da própria UG não é rastreado à NC de origem (piso conservador). Etiqueta pela Portaria: a UGR recolhe todo o crédito em tela em 26/11; depois disso, saldo sem prazo escrito futuro (ou prorrogação registrada) fica «fora da Portaria»; menos de R$ 10 é resíduo.",
     "Empenho e liquidação: TG, assinatura «PAINEL-DF-CONF-Emissao 5229 x execucao 6229 por NE» (contas 6229201xx), pela «Ponte TG DF»; a liquidar = 622920101 + 622920102; liquidado = 622920103 + 622920104; idade em dias corridos desde a emissão."
    ],
-   "vigia": "Vigia da ponte: última conferência em 28/12/2026 às 05h13 (OK).",
+   "vigia": "Vigia da ponte: última conferência em 28/12/2026 às 13h13 (OK).",
    "vigia_atrasado": false,
-   "versao": "Motor v0.5 · código b468f53248bb"
+   "versao": "Motor v0.5 · código 79c0cb5020b5"
   }
  },
  "b1": {
@@ -15765,99 +15765,6 @@
       "prazo_texto": "prazo prorrogado até a entrega (cláusula 2.2)"
      },
      {
-      "numero": "00019/2025",
-      "tipo": "Contrato",
-      "objeto": "AQUISIÇAO DE PEÇAS E FERRAMENTAS FABRICADAS/ COMPLEXAS PARA MRT 81 MM E MRT 120 MM",
-      "vigencia_inicio": "2025-04-01",
-      "vigencia_fim": "2026-12-28",
-      "valor_global_teto": 709500.0,
-      "situacao_api": "Ativo",
-      "id_api": 502004,
-      "ug_origem": "160285",
-      "processo": "64004006009202371",
-      "fim_lido": "2026-12-28",
-      "controle_pncp": null,
-      "notas": [],
-      "marcas": [],
-      "empenhos": [
-       {
-        "ug": "160285",
-        "ne": "2024NE000202"
-       },
-       {
-        "ug": "167285",
-        "ne": "2025NE000015"
-       }
-      ],
-      "garantias": [],
-      "artigo": "",
-      "fornecedor": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
-      "documento": "02.241.899/0001-60",
-      "indicios_valor": [],
-      "termos": [
-       "Contrato 00019/2025",
-       "Termo Aditivo 00001/2025",
-       "Termo Aditivo 00002/2026",
-       "Termo Aditivo 00003/2026"
-      ],
-      "ultimo_termo": "2026-07-07",
-      "ultimo_ato": [
-       "Termo Aditivo",
-       "00003/2026"
-      ],
-      "vigencia": {
-       "lei": "Lei 8.666/93",
-       "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666; art. 191, parágrafo único: edital do pregão SRP 30/2023 (UASG 160285) de 23/11/2023",
-       "inicio": "01/04/2025",
-       "meses_total": 21,
-       "meses_corridos": 20,
-       "termo": "TA 00003/2026, de 07/07/2026",
-       "natureza": "escopo",
-       "limite": "sem teto fixo",
-       "base": "Lei 8.666, art. 57, §1º; IN 5/2017, Anexo IX, item 2",
-       "situacao": "prorrogação só pelos motivos do §1º, pelo prazo necessário à conclusão",
-       "acao": null,
-       "cor": ""
-      },
-      "entrou_em": null,
-      "responsaveis": [
-       {
-        "papel": "Gestor",
-        "nome": null,
-        "falta": "red",
-        "motivo": "não cadastrado",
-        "subst": [],
-        "bi": ""
-       },
-       {
-        "papel": "Fiscal (tipo não informado)",
-        "nome": null,
-        "falta": "red",
-        "motivo": "sem titular",
-        "subst": [
-         "Elson Luiz Barbosa Filho"
-        ],
-        "bi": "BI NR 156, DE 01/09/2025"
-       },
-       {
-        "papel": "Fiscal administrativo",
-        "nome": null,
-        "falta": "grey",
-        "motivo": "não cadastrado",
-        "subst": [],
-        "bi": ""
-       }
-      ],
-      "alertas_resp": [
-       "Sem gestor ativo",
-       "Fiscal só substituto, sem titular"
-      ],
-      "resp_data": "2026-12-24",
-      "dias_para_vencer": 0,
-      "faixa": "até 90 dias",
-      "valor_provado": null
-     },
-     {
       "numero": "00061/2025",
       "tipo": "Contrato",
       "objeto": "SERVIÇO DE MANUTENÇÃO DO TELHADO DA COMPANHIA DE COMANDO E SERVIÇO ARSENAL DE GUERRA DO RIO",
@@ -15939,114 +15846,6 @@
       "dias_para_vencer": 1,
       "faixa": "até 90 dias",
       "valor_provado": null
-     },
-     {
-      "numero": "00016/2025",
-      "tipo": "Contrato",
-      "objeto": "AQUISIÇÃO DE PEÇAS E FERRAMENTAS FABRICADAS/ COMPLEXAS PARA MRT 81 MM E MRT 120 MM",
-      "vigencia_inicio": "2025-03-31",
-      "vigencia_fim": "2026-12-30",
-      "valor_global_teto": 94628.1,
-      "situacao_api": "Ativo",
-      "id_api": 501937,
-      "ug_origem": "160285",
-      "processo": "64004006009202371",
-      "fim_lido": "2026-12-30",
-      "controle_pncp": null,
-      "notas": [],
-      "marcas": [],
-      "empenhos": [
-       {
-        "ug": "160285",
-        "ne": "2024NE000204"
-       },
-       {
-        "ug": "167285",
-        "ne": "2025NE000005"
-       }
-      ],
-      "garantias": [],
-      "artigo": "",
-      "fornecedor": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
-      "documento": "40.357.735/0001-91",
-      "ne_maior_ano": [
-       "2024",
-       4297.8
-      ],
-      "indicios_valor": [],
-      "termos": [
-       "Contrato 00016/2025",
-       "Termo Aditivo 00001/2026",
-       "Termo Aditivo 00002/2026",
-       "Termo Aditivo 00003/2026",
-       "Termo Aditivo 00004/2026"
-      ],
-      "ultimo_termo": "2026-09-14",
-      "ultimo_ato": [
-       "Termo Aditivo",
-       "00004/2026"
-      ],
-      "vigencia": {
-       "lei": "Lei 8.666/93",
-       "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666; art. 191, parágrafo único: edital do pregão SRP 30/2023 (UASG 160285) de 23/11/2023",
-       "inicio": "31/03/2025",
-       "meses_total": 21,
-       "meses_corridos": 20,
-       "termo": "TA 00004/2026, de 14/09/2026",
-       "natureza": "escopo",
-       "limite": "sem teto fixo",
-       "base": "Lei 8.666, art. 57, §1º; IN 5/2017, Anexo IX, item 2",
-       "situacao": "prorrogação só pelos motivos do §1º, pelo prazo necessário à conclusão",
-       "acao": null,
-       "cor": ""
-      },
-      "entrou_em": null,
-      "responsaveis": [
-       {
-        "papel": "Gestor",
-        "nome": null,
-        "falta": "red",
-        "motivo": "não cadastrado",
-        "subst": [],
-        "bi": ""
-       },
-       {
-        "nome": "Ana Carolina Accioly Monteiro",
-        "bi": "BI Nº 54 DE 25/03/2025",
-        "papel": "Fiscal (tipo não informado)",
-        "subst": [
-         "Lucas Frota Grangeiro"
-        ]
-       },
-       {
-        "papel": "Fiscal administrativo",
-        "nome": null,
-        "falta": "grey",
-        "motivo": "não cadastrado",
-        "subst": [],
-        "bi": ""
-       }
-      ],
-      "alertas_resp": [
-       "Sem gestor ativo"
-      ],
-      "resp_data": "2026-12-24",
-      "valor_dou": {
-       "valor": 94628.1,
-       "data": "2026-09-15",
-       "texto": "DOU de 15/09/2026, p. 21"
-      },
-      "dou": {
-       "data": "2026-09-15",
-       "fim": "2026-12-30",
-       "rotulo": "termo aditivo 00004/2026 no DOU de 15/09/2026, p. 21",
-       "ultimo": true,
-       "conferir": false,
-       "texto": "Publicado: termo aditivo 00004/2026 no DOU de 15/09/2026, p. 21"
-      },
-      "dias_para_vencer": 2,
-      "faixa": "até 90 dias",
-      "valor_provado": "DOU"
      },
      {
       "numero": "00017/2026",
@@ -18411,6 +18210,126 @@
       "valor_provado": "DOU"
      },
      {
+      "numero": "00016/2025",
+      "tipo": "Contrato",
+      "objeto": "AQUISIÇÃO DE PEÇAS E FERRAMENTAS FABRICADAS/ COMPLEXAS PARA MRT 81 MM E MRT 120 MM",
+      "vigencia_inicio": "2025-03-31",
+      "vigencia_fim": "2027-03-30",
+      "valor_global_teto": 94628.1,
+      "situacao_api": "Ativo",
+      "id_api": 501937,
+      "ug_origem": "160285",
+      "processo": "64004006009202371",
+      "fim_lido": "2027-03-30",
+      "controle_pncp": null,
+      "notas": [
+       "Mudou no cadastro, visto em 28/12/2026: fim do prazo, de 30/12/2026 para 30/03/2027 (termo novo no histórico: Termo Aditivo 00005/2026).",
+       "O Compras.gov.br ainda registra fim em 30/12/2026."
+      ],
+      "marcas": [
+       [
+        "mudou no cadastro",
+        "orange"
+       ]
+      ],
+      "empenhos": [
+       {
+        "ug": "160285",
+        "ne": "2024NE000204"
+       },
+       {
+        "ug": "167285",
+        "ne": "2025NE000005"
+       }
+      ],
+      "garantias": [],
+      "artigo": "",
+      "fornecedor": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
+      "documento": "40.357.735/0001-91",
+      "ne_maior_ano": [
+       "2024",
+       4297.8
+      ],
+      "indicios_valor": [],
+      "termos": [
+       "Contrato 00016/2025",
+       "Termo Aditivo 00001/2026",
+       "Termo Aditivo 00002/2026",
+       "Termo Aditivo 00003/2026",
+       "Termo Aditivo 00004/2026",
+       "Termo Aditivo 00005/2026"
+      ],
+      "ultimo_termo": "2026-12-28",
+      "ultimo_ato": [
+       "Termo Aditivo",
+       "00005/2026"
+      ],
+      "vigencia": {
+       "lei": "Lei 8.666/93",
+       "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666; art. 191, parágrafo único: edital do pregão SRP 30/2023 (UASG 160285) de 23/11/2023",
+       "inicio": "31/03/2025",
+       "meses_total": 24,
+       "meses_corridos": 20,
+       "termo": "TA 00005/2026, de 28/12/2026",
+       "natureza": "escopo",
+       "limite": "sem teto fixo",
+       "base": "Lei 8.666, art. 57, §1º; IN 5/2017, Anexo IX, item 2",
+       "situacao": "prorrogação só pelos motivos do §1º, pelo prazo necessário à conclusão",
+       "acao": null,
+       "cor": ""
+      },
+      "entrou_em": null,
+      "responsaveis": [
+       {
+        "papel": "Gestor",
+        "nome": null,
+        "falta": "red",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       },
+       {
+        "nome": "Ana Carolina Accioly Monteiro",
+        "bi": "BI Nº 54 DE 25/03/2025",
+        "papel": "Fiscal (tipo não informado)",
+        "subst": [
+         "Lucas Frota Grangeiro"
+        ]
+       },
+       {
+        "papel": "Fiscal administrativo",
+        "nome": null,
+        "falta": "grey",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       }
+      ],
+      "alertas_resp": [
+       "Sem gestor ativo"
+      ],
+      "resp_data": "2026-12-24",
+      "mudancas": [
+       {
+        "em": "2026-12-28",
+        "campo": "fim_lido",
+        "texto": "fim do prazo, de 30/12/2026 para 30/03/2027",
+        "ato": "Termo Aditivo 00005/2026"
+       }
+      ],
+      "dou": {
+       "data": "2026-09-15",
+       "fim": "2026-12-30",
+       "rotulo": "termo aditivo 00004/2026 no DOU de 15/09/2026, p. 21",
+       "ultimo": true,
+       "conferir": false,
+       "texto": "Publicado: termo aditivo 00004/2026 no DOU de 15/09/2026, p. 21"
+      },
+      "dias_para_vencer": 92,
+      "faixa": "91 a 180 dias",
+      "valor_provado": "NE parcial"
+     },
+     {
       "numero": "00022/2025",
       "tipo": "Contrato",
       "objeto": "AQUISIÇÃO DE CONJUNTOS PRINCIPAIS PARA A FABRICAÇÃO DO MRT ME ACG 81 MM",
@@ -19860,6 +19779,10 @@
        },
        {
         "ug": "167285",
+        "ne": "2026NE000124"
+       },
+       {
+        "ug": "167285",
         "ne": "2026NE000112"
        },
        {
@@ -20130,6 +20053,102 @@
       "dias_para_vencer": 220,
       "faixa": "181 a 365 dias",
       "valor_provado": "NE parcial"
+     },
+     {
+      "numero": "00042/2026",
+      "tipo": "Contrato",
+      "objeto": "AQUISIÇÃO DE ACESSÓRIOS E FERRAMENTAS COMERCIAIS/SIMPLES PARA MORTEIROS",
+      "vigencia_inicio": "2026-12-28",
+      "vigencia_fim": "2027-08-10",
+      "valor_global_teto": 6600.0,
+      "situacao_api": "Ativo",
+      "id_api": 1111727,
+      "ug_origem": "160285",
+      "processo": "64004004381202696",
+      "fim_lido": "2027-08-10",
+      "controle_pncp": "00394452000103-2-011051/2026",
+      "notas": [
+       "Não localizado no Compras.gov.br."
+      ],
+      "marcas": [
+       [
+        "novo",
+        ""
+       ]
+      ],
+      "empenhos": [
+       {
+        "ug": "167285",
+        "ne": "2026NE000070"
+       }
+      ],
+      "garantias": [],
+      "artigo": "",
+      "fornecedor": "R. C. COMERCIO DE PRODUTOS METALURGICOS FERROVIARIOS LTDA",
+      "documento": "31.189.504/0001-25",
+      "indicios_valor": [],
+      "termos": [
+       "Contrato 00042/2026"
+      ],
+      "ultimo_termo": "2026-12-28",
+      "ultimo_ato": [
+       "Contrato",
+       "00042/2026"
+      ],
+      "vigencia": {
+       "lei": "Lei 14.133/21",
+       "lei_como": "amparo cadastrado sem artigo",
+       "inicio": "28/12/2026",
+       "meses_total": 7,
+       "meses_corridos": 0,
+       "termo": "contrato original",
+       "natureza": "escopo (presumida)",
+       "presumida": true,
+       "limite": "sem teto fixo",
+       "base": "Lei 14.133, art. 111",
+       "situacao": "prorrogação automática enquanto o objeto não for concluído",
+       "acao": null,
+       "cor": "",
+       "conferir": "natureza presumida pelo objeto, ainda fora da tabela; a rotina semanal propõe a confirmação"
+      },
+      "entrou_em": "2026-12-28",
+      "responsaveis": [
+       {
+        "papel": "Gestor",
+        "nome": null,
+        "falta": "red",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       },
+       {
+        "papel": "Fiscal técnico",
+        "nome": null,
+        "falta": "red",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       },
+       {
+        "papel": "Fiscal administrativo",
+        "nome": null,
+        "falta": "grey",
+        "motivo": "não cadastrado",
+        "subst": [],
+        "bi": ""
+       }
+      ],
+      "alertas_resp": [
+       "Sem gestor nem fiscal cadastrado"
+      ],
+      "resp_data": "2026-12-28",
+      "dias_para_vencer": 225,
+      "faixa": "181 a 365 dias",
+      "valor_provado": "NE",
+      "ne_maior_ano": [
+       "2026",
+       6600.0
+      ]
      },
      {
       "numero": "00044/2026",
@@ -22175,6 +22194,12 @@
       "visto_em": "2026-12-24"
      },
      {
+      "numero": "00019/2025",
+      "id_api": 502004,
+      "prova": "situação «Encerrado» na ficha pública",
+      "visto_em": "2026-12-28"
+     },
+     {
       "numero": "00050/2025",
       "id_api": 828098,
       "prova": "situação «Encerrado» na ficha pública",
@@ -22201,14 +22226,14 @@
     ],
     "dou_sem_contrato": [],
     "quantidade": 56,
-    "teto_total": 24465678.01,
+    "teto_total": 23762778.01,
     "valor_a_conferir": 3,
-    "vencem_90": 28,
-    "vencem_180": 38,
+    "vencem_90": 26,
+    "vencem_180": 37,
     "vencem_365": 48,
     "resp_data": "2026-12-24",
     "resp_antiga": null,
-    "mudaram": 0,
+    "mudaram": 1,
     "no_limite": 0,
     "coleta": "2026-12-28",
     "so_no_compras": [
@@ -28976,7 +29001,9 @@
     "so_no_compras": []
    }
   ],
-  "ressalvas": [],
+  "ressalvas": [
+   "PNCP: 1 consulta(s) sem resposta nesta montagem."
+  ],
   "fonte": "página pública de Transparência do Contratos.gov.br; conferência no Compras.gov.br e no PNCP",
   "regra": "vigente = situação «Ativo» e fim da vigência hoje ou depois; prazo vencido ou indeterminado fica em «a conferir», sem baixa, salvo se o contrato assinado provar que está em vigor; valor global como teto do instrumento; com fornecedor e documento (CPF mascarado); valor de empenho não exibido (a execução vem do TG)",
   "dou": {
@@ -29059,12 +29086,13 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
    ],
    "estado": "lido",
    "de": "2026-08-31",
-   "ate": "2026-12-27",
-   "ultima_lida": "2026-12-24",
+   "ate": "2026-12-28",
+   "ultima_lida": "2026-12-28",
    "nao_lidas": []
   }
  },
