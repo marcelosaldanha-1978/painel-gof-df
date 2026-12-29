@@ -136,7 +136,7 @@ def conferir_rp(D, g, rp):
         erros.append("RP: anos sem correspondência")
     for key, x in anuais.items():
         if key in pares and (
-            cents(x["a_liquidar"]) + cents(x["em_liquidacao"]) != cents(pares[key]["43"])
+            cents(x["a_liquidar"]) + cents(x["em_liquidacao"]) + cents(x["excetuado"]) != cents(pares[key]["43"])
             or cents(x["bloqueado"]) != cents(pares[key]["48"])
         ):
             erros.append("RP anual da UG " + key[0])
@@ -161,9 +161,9 @@ def conferir_rp(D, g, rp):
                 erros.append("RP: bloqueio por nota ou cobertura 6315 incorretos")
         for (u, a), saldos in pares.items():
             for k, ch in [("43", "a_liquidar"), ("45", "liquidado_a_pagar"), ("48", "bloqueado")]:
-                if sum(cents(x[ch] or 0) for x in fontes if x["ne"][:6] == u and x["ne"][11:15] == str(a)) != cents(
-                    saldos[k]
-                ):
+                da_ug = [x for x in fontes if x["ne"][:6] == u and x["ne"][11:15] == str(a)]
+                soma = sum(cents(x[ch] or 0) + (cents(x.get("excetuado") or 0) if k == "43" else 0) for x in da_ug)
+                if soma != cents(saldos[k]):
                     erros.append("RP: detalhe anual de " + k + " em " + u)
     observados = {(x["ug"], x["ano"]) for x in info.get("por_ano", []) if x.get("tem_6315")}
     if len(rp["por_ug"]) != len({(x["ug"], x["ano"]) for x in rp["por_ug"]}):
@@ -312,7 +312,7 @@ def conferir_v24(D):
             item43 = {u: v["rpnp_a_liquidar"] or 0.0 for o in (g.get("por_omds") or {}).values() for u, v in o["por_ug"].items()}
             aliq = defaultdict(float)
             for x in rp["por_ug"]:
-                aliq[x["ug"]] += x["a_liquidar"]
+                aliq[x["ug"]] += x["a_liquidar"] + x["excetuado"]
             for u in sorted(set(item43) | set(aliq)):
                 if round(item43.get(u, 0.0), 2) != round(aliq.get(u, 0.0), 2):
                     falhas.append("RP UG %s a liquidar: régua %.2f, por NE %.2f" % (u, item43.get(u, 0.0), aliq.get(u, 0.0)))

@@ -12,7 +12,7 @@ na redação vigente — conferir a cada exercício): bloqueio em 30/06/(a+2); o
 31/12/(a+3). Saldo de RPNP excetuado do cancelamento (Lei 14.133/2021, art. 105, contas 63181/63182) não entra no alerta.
 
 Portões (a montagem não escreve se falharem; segue o arquivo anterior):
-  P-RP-1  Σ 631100000 por UG = item 43 da régua (regua.json), mesma data do dado, ao centavo.
+  P-RP-1  Σ (6311 + 6312 + 6318) por UG = item 43 da régua (regua.json), mesma data do dado, ao centavo.
   P-RP-4  arquivo com coluna de favorecido é recusado (a ponte tem de cortar pelo nome do cabeçalho).
   P-RP-5  fechamento por NE: Σ 531xx = Σ 631xx (medido em 24/11/2026: 515 NE, todas fecham ao centavo).
   (leitura) a linha «Total» que o TG põe por UG não é somada: é conferida com a soma das NE, conta a conta.
@@ -250,12 +250,12 @@ def agregar(linhas_ne, exercicio=None, config=None):
 
 
 def identidade_regua(res, regua):
-    """Portão P-RP-1: Σ (6311 + 6312) por UG = rpnp_a_liquidar (item 43) da régua. -> lista de divergências."""
+    """Portão P-RP-1: Σ (6311 + 6312 + 6318) por UG = rpnp_a_liquidar (item 43) da régua. -> lista de divergências."""
     item43 = {ug: u["rpnp_a_liquidar"] for o in (regua.get("por_omds") or {}).values() for ug, u in o["por_ug"].items()}
     nosso = collections.Counter()
     for x in res["por_ug"]:
         if not x.get("sem_linha"):
-            nosso[x["ug"]] += x["a_liquidar"] + (x.get("em_liquidacao") or 0)
+            nosso[x["ug"]] += x["a_liquidar"] + (x.get("em_liquidacao") or 0) + (x.get("excetuado") or 0)
     div = []
     if res.get("controle"):
         pares={(t["ug"],t["ano"]):t["itens"] for t in res["controle"]["por_ano"]}
@@ -264,7 +264,7 @@ def identidade_regua(res, regua):
         for t in res["por_ug"]:
             if t.get("sem_linha"):
                 continue
-            if round(t["a_liquidar"]+t["em_liquidacao"],2)!=pares[(t["ug"],t["ano"])]["43"]:
+            if round(t["a_liquidar"]+t["em_liquidacao"]+t["excetuado"],2)!=pares[(t["ug"],t["ano"])]["43"]:
                 div.append({"ug":t["ug"],"ano":t["ano"],"motivo":"43 anual"})
     for ug in sorted(set(item43) | set(nosso)):
         if ug in item43 and item43[ug] is None:
@@ -280,7 +280,7 @@ def identidade_regua(res, regua):
 def detalhe_ne(linhas_ne, config=None):
     """NE com saldo a liquidar (conta 631100000) e o favorecido, do maior para o menor (só quando o config permite).
     Desde 02/12/2026 cada NE traz também inscrito, liquidado, cancelado, bloqueado e em liquidação (o detalhe que abre
-    no toque); `a_liquidar` continua sendo só a conta 631100000 (a que confere com o item 43 da régua)."""
+    no toque); `a_liquidar` continua sendo só a conta 631100000 (o item 43 da régua soma também 6312 e 6318)."""
     chave = cfg.ug_para_chave_intercalado(config)
     out = []
     for x in linhas_ne:
@@ -369,7 +369,7 @@ def calcular(b, regua, data_dado, config=None, permitir_favorecido=None):
                          % (len(res["nao_fecham"]), sum(d for _, d in res["nao_fecham"])))
     div = identidade_regua(res, regua)
     if div:
-        raise ValueError("portão P-RP-1: 6311 + 6312 por NE ≠ item 43 da régua: %s" % div)
+        raise ValueError("portão P-RP-1: 6311 + 6312 + 6318 por NE ≠ item 43 da régua: %s" % div)
     del res["nao_fecham"]
     if mostra:
         res["por_ne"] = detalhe_ne(linhas_ne, config=config)

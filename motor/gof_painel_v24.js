@@ -37,7 +37,7 @@ document.addEventListener('click',function(ev){var b=ev.target&&ev.target.closes
 var tb='style="width:100%;border-collapse:collapse;font-size:13px;min-width:560px"',th='style="text-align:right;padding:4px 6px;border-bottom:1px solid currentColor;white-space:nowrap"',td='style="text-align:right;padding:4px 6px;white-space:nowrap"',tl='style="text-align:left;padding:4px 6px"';
 function rpExtras(RP){
  var ctl=RP.controle||{},det=ctl.detalhe||[],z='<div class="card"><h3>O que compõe o saldo</h3>';
- z+='<p class="note">A tabela usa o total das contas 6311 e 6312. Não some novamente a parcela em liquidação ao item 43. O bloqueio pertence ao 47. Em Bloqueado, o traço indica ausência ou cobertura incompleta da conta 6315. Uma linha ausente não confirma saldo zero. Os totais reúnem apenas as linhas disponíveis.</p>';
+ z+='<p class="note">A tabela usa o total das contas 6311, 6312 e 6318. Não some novamente a parcela em liquidação ao item 43. O bloqueio pertence ao 47. Em Bloqueado, o traço indica ausência ou cobertura incompleta da conta 6315. Uma linha ausente não confirma saldo zero. Os totais reúnem apenas as linhas disponíveis.</p>';
  var extras=det.filter(function(t){return t.liquidado_a_pagar>0||t.bloqueado>0;});
  if(extras.length)z+='<details><summary>Notas com valor liquidado a pagar ou bloqueado ('+extras.length+')</summary>'+extras.map(function(t){
    return '<p><b>UG '+esc(t.ne.slice(0,6))+' · '+esc(t.ne.slice(11))+'</b><br>Liquidado a pagar (6313) · '+(t.liquidado_a_pagar==null?"Não informado":rs(t.liquidado_a_pagar))+
@@ -74,10 +74,10 @@ if(RP!==undefined){var el=sec("rpano","trpano");
    h+='<div class="card"><h3 class="cb">'+brasao(o,"brm")+'<span>'+esc(L[0].rotulo||o)+'</span></h3><div class="rpt" style="overflow-x:auto"><table '+tb+'><thead><tr><th '+tl.replace("padding","font-weight:600;padding")+'>Ano</th><th '+th+'>Inscrito + reinscrito</th><th '+th+'>Liquidado</th><th '+th+'>Cancelado</th><th '+th+'>A liquidar</th><th '+th+'>Bloqueado</th><th '+th+'>Índice</th><th '+th+'>Prazo legal</th></tr></thead><tbody>';
    // cada ano (e o total) aberto nas UG da OMDS, 160xxx e 167xxx (pedido do usuário, 26/11)
    var U=(RP.por_ug||[]).filter(function(u){return u.omds===o;}),ugs=[];U.forEach(function(u){if(ugs.indexOf(u.ug)<0)ugs.push(u.ug);});Object.keys((((D.regua||{}).por_omds||{})[o]||{}).por_ug||{}).forEach(function(g){if(ugs.indexOf(g)<0)ugs.push(g);});ugs.sort();
-   function exibeRP(x,k){var v=k?x[k]:x.a_liquidar+(x.em_liquidacao||0);if((k==="bloqueado"&&x.sem_6315)||(k==="cancelado"&&x.sem_6319)||(!k&&x.sem_6311))return v>0?rs(v)+" (parcial)":"—";return rs(v);}
+   function exibeRP(x,k){var v=val(x,k);if((k==="bloqueado"&&x.sem_6315)||(k==="cancelado"&&x.sem_6319)||(!k&&x.sem_6311))return v>0?rs(v)+" (parcial)":"—";return rs(v);}
    function linhaUG(u,rot){if(u.sem_linha)return '<tr><td style="padding-left:18px">'+rot+'</td><td colspan="7">Sem linha na fonte</td></tr>'; var s='style="text-align:right;padding:2px 6px 4px;white-space:nowrap;font-size:12px;opacity:.75"';
     return '<tr><td style="text-align:left;padding:2px 6px 4px 18px;font-size:12px;opacity:.75;white-space:nowrap">'+rot+'</td><td '+s+'>'+rs(u.inscrito)+'</td><td '+s+'>'+rs(u.liquidado)+'</td><td '+s+'>'+exibeRP(u,"cancelado")+'</td><td '+s+'>'+exibeRP(u,null)+'</td><td '+s+'>'+exibeRP(u,"bloqueado")+'</td><td '+s+'>'+(ix(u)==null?"—":pc(ix(u)))+'</td><td '+s+'></td></tr>';}
-   function somaUG(ug){var z={inscrito:0,liquidado:0,cancelado:0,a_liquidar:0,em_liquidacao:0,bloqueado:0};U.forEach(function(u){if(u.ug===ug)for(var k in z)z[k]+=u[k]||0;});
+   function somaUG(ug){var z={inscrito:0,liquidado:0,cancelado:0,a_liquidar:0,em_liquidacao:0,excetuado:0,bloqueado:0};U.forEach(function(u){if(u.ug===ug)for(var k in z)z[k]+=u[k]||0;});
     ["6311","6319"].forEach(function(k){z["sem_"+k]=U.some(function(v){return v.ug===ug&&!v.sem_linha&&v["sem_"+k];});});z.sem_6315=U.some(function(v){return v.ug===ug&&!v.sem_linha&&v.sem_6315;});z.sem_linha=!U.some(function(u){return u.ug===ug&&!u.sem_linha;});z.indice=z.inscrito>0.005?Math.round((z.liquidado+z.cancelado)/z.inscrito*1000)/10:null;return z;}
    function ix(x){return x.inscrito>0.005?(x.liquidado+x.cancelado)/x.inscrito*100:null;}
    L.forEach(function(x){x.indice=ix(x);});
@@ -85,13 +85,13 @@ if(RP!==undefined){var el=sec("rpano","trpano");
     if(x.sem_linha){h+='<tr><td>'+(tot?"Total":esc(x.ano))+'</td><td colspan="7">Sem linha na fonte</td></tr>';return;}
     h+='<tr'+(tot?' style="font-weight:600"':'')+'><td '+tl+'>'+(tot?"Total":esc(x.ano))+'</td><td '+td+'>'+rs(x.inscrito)+'</td><td '+td+'>'+rs(x.liquidado)+'</td><td '+td+'>'+exibeRP(x,"cancelado")+'</td><td '+td+'>'+exibeRP(x,null)+'</td><td '+td+'>'+exibeRP(x,"bloqueado")+'</td><td '+td+'>'+(x.indice==null?"—":pc(x.indice))+'</td><td '+td+'>'+(tot?"":"bloq. "+esc(String(x.bloqueio).split("-").reverse().join("/"))+"<br>canc. "+esc(String(x.cancelamento).split("-").reverse().join("/")))+'</td></tr>';
     if(ugs.length){if(tot)ugs.forEach(function(g){h+=linhaUG(somaUG(g),'UG '+esc(g));});
-     else ugs.forEach(function(g){var u=U.filter(function(z){return z.ano===x.ano&&z.ug===g;})[0]||{inscrito:0,liquidado:0,cancelado:0,a_liquidar:0,em_liquidacao:0,bloqueado:0,indice:null};h+=linhaUG(u,'UG '+esc(g));});}});
+     else ugs.forEach(function(g){var u=U.filter(function(z){return z.ano===x.ano&&z.ug===g;})[0]||{inscrito:0,liquidado:0,cancelado:0,a_liquidar:0,em_liquidacao:0,excetuado:0,bloqueado:0,indice:null};h+=linhaUG(u,'UG '+esc(g));});}});
    h+='</tbody></table></div>';
    // celular (30/11): só o total da OMDS; um toque abre cada ano e, dentro dele, as UG 160 e 167
    var cam=[['Inscrito + reinscrito','inscrito'],['Liquidado','liquidado'],['Cancelado','cancelado'],['A liquidar',null],['Bloqueado','bloqueado']];
-   function val(x,k){return k?x[k]:x.a_liquidar+(x.em_liquidacao||0);}
+   function val(x,k){return k?x[k]:x.a_liquidar+(x.em_liquidacao||0)+(x.excetuado||0);}
    function linhas(x,cl){return cam.map(function(c){return '<div class="avr'+cl+'"><span>'+c[0]+'</span><span class="vl">'+exibeRP(x,c[1])+'</span></div>';}).join('')+'<div class="avr'+cl+'"><span>Índice</span><span class="vl">'+(x.indice==null?"—":pc(x.indice))+'</span></div>';}
-   function vazio(){return {inscrito:0,liquidado:0,cancelado:0,a_liquidar:0,em_liquidacao:0,bloqueado:0,indice:null};}
+   function vazio(){return {inscrito:0,liquidado:0,cancelado:0,a_liquidar:0,em_liquidacao:0,excetuado:0,bloqueado:0,indice:null};}
    var T=L.filter(function(x){return x.ano==="total";})[0],A=L.filter(function(x){return x.ano!=="total";});
    if(T){h+='<div class="rpm">'+cam.map(function(c){return '<div class="kv"><span>'+c[0]+'</span><b>'+exibeRP(T,c[1])+'</b></div>';}).join('')+'<div class="kv"><span>Índice</span><b>'+(T.indice==null?"—":pc(T.indice))+'</b></div>';
     // o que abre no toque (reanálise de 30/11): cada ano só com o prazo e as UG que têm saldo, sem repetir o total do ano;
@@ -108,7 +108,7 @@ if(RP!==undefined){var el=sec("rpano","trpano");
     if(PT.length)h+='<details class="ctc"><summary><div class="cth"><span class="ne">Total por UG</span><span class="vl">'+rs(val(T,null))+'</span></div><small>a liquidar · índice '+(T.indice==null?"—":pc(T.indice))+'</small></summary><div class="ctb">'+PT.map(blocoUG).join('')+'</div></details>';
 
     h+='</div></details></div>';}
-   h+=(L.some(function(x){return x.excetuado>0.005;})?'<p class="note">Inclui saldo excetuado do cancelamento (Lei 14.133/2021, art. 105).</p>':'')+AL.filter(function(a){return a.omds===o;}).map(alertaRP).join("")+'</div>';});
+   h+=(function(e){return e>0.005?'<p class="note">Em A liquidar, '+rs(e)+' excetuados do cancelamento automático (conta 6318).</p>':'';})(L.filter(function(x){return x.ano==="total";}).reduce(function(s,x){return s+(x.excetuado||0);},0))+AL.filter(function(a){return a.omds===o;}).map(alertaRP).join("")+'</div>';});
   if(RP.por_ne&&RP.por_ne.length){h+='<div class="card"><details><summary>RPNP com 6311 a liquidar por NE e favorecido ('+n(RP.por_ne.length)+' NE)</summary>'+listaDisc(RP.por_ne,true)+'</details></div>';}}
  el.innerHTML=h;var baixarRP=document.getElementById("csv-rp");if(baixarRP)baixarRP.addEventListener("click",exportaRP);if(nv)nv.innerHTML+='<a href="#rpano">Restos a pagar</a>';}
 // triagem dos empenhos a liquidar (02/12/2026): onde está o saldo, o que pede ação, as NE que decidem o número, cada OMDS
