@@ -68,7 +68,11 @@
    "nivel": "FALHA",
    "atrasado": false
   },
-  "commit": "19e570e17402",
+  "gerado_em": "2026-12-29 19:00",
+  "situacao": null,
+  "exercicio": 2026,
+  "liquidar_ate": "2026-12-29",
+  "commit": "ab9bdb50fc7e",
   "rodape": {
    "dado_pessoal": "Favorecido identificado; CPF de pessoa física mascarado.",
    "fontes": [
@@ -119,9 +123,9 @@
     "Crédito em tela e RPNP: TG, assinaturas entregues em 29/12 (dados até 28/12). Vencido = saldo da célula coberto por NC de outra UG com prazo escrito anterior a 29/12; NC de «empenho imediato» conta como vencida; piso e teto porque o TG não dá saldo por NC; ajuste de ND da própria UG não é rastreado à NC de origem (piso conservador). Etiqueta pela Portaria: a UGR recolhe todo o crédito em tela em 26/11; depois disso, saldo sem prazo escrito futuro (ou prorrogação registrada) fica «fora da Portaria»; menos de R$ 10 é resíduo.",
     "Empenho e liquidação: TG, assinatura «PAINEL-DF-CONF-Emissao 5229 x execucao 6229 por NE» (contas 6229201xx), pela «Ponte TG DF»; a liquidar = 622920101 + 622920102; liquidado = 622920103 + 622920104; idade em dias corridos desde a emissão."
    ],
-   "vigia": "Vigia da ponte: última conferência em 29/12/2026 às 13h13 (MONTAGEM_ATRASADA).",
+   "vigia": "Vigia da ponte: última conferência em 29/12/2026 às 13h13 (a página ainda não tinha o último lote do Tesouro Gerencial). Esta página foi gerada depois dessa conferência.",
    "vigia_atrasado": false,
-   "versao": "Motor v0.5 · código 19e570e17402"
+   "versao": "Motor v0.5 · código ab9bdb50fc7e"
   }
  },
  "b1": {
@@ -29483,7 +29487,7 @@
     {
      "ug": "160336",
      "cor": "orange",
-     "titulo": "22 NE sem liquidação há mais de 60 dias",
+     "titulo": "22 NE com saldo a liquidar há mais de 60 dias",
      "texto": "Avaliar novo fornecedor, devolução do crédito ou anulação, e se cabe inscrever em restos a pagar.",
      "valor": 90600488.05,
      "fundamento": "Dtz 6.d.1 e 6.e.1",
@@ -29626,7 +29630,7 @@
     {
      "ug": "167336",
      "cor": "orange",
-     "titulo": "2 NE sem liquidação há mais de 60 dias",
+     "titulo": "2 NE com saldo a liquidar há mais de 60 dias",
      "texto": "Avaliar novo fornecedor, devolução do crédito ou anulação, e se cabe inscrever em restos a pagar.",
      "valor": 7694.4,
      "fundamento": "Dtz 6.d.1 e 6.e.1",
@@ -30269,7 +30273,7 @@
     {
      "ug": "160285",
      "cor": "orange",
-     "titulo": "124 NE sem liquidação há mais de 60 dias",
+     "titulo": "124 NE com saldo a liquidar há mais de 60 dias",
      "texto": "Avaliar novo fornecedor, devolução do crédito ou anulação, e se cabe inscrever em restos a pagar.",
      "valor": 1323990.33,
      "fundamento": "Dtz 6.d.1 e 6.e.1",
@@ -30648,7 +30652,7 @@
     {
      "ug": "167285",
      "cor": "orange",
-     "titulo": "56 NE sem liquidação há mais de 60 dias",
+     "titulo": "56 NE com saldo a liquidar há mais de 60 dias",
      "texto": "Avaliar novo fornecedor, devolução do crédito ou anulação, e se cabe inscrever em restos a pagar.",
      "valor": 3197863.29,
      "fundamento": "Dtz 6.d.1 e 6.e.1",
@@ -32009,6 +32013,14 @@
     {
      "ug": "167285",
      "cor": "gray",
+     "titulo": "RPNP de 2023 excetuado do cancelamento automático",
+     "texto": "Saldo na conta 6318: não é cancelado sozinho em 31/12. Conferir o motivo da exceção e a previsão de liquidação.",
+     "valor": 533.77,
+     "fundamento": "TG • conta 6318"
+    },
+    {
+     "ug": "167285",
+     "cor": "gray",
      "titulo": "4 NE com saldo residual",
      "texto": "Saldo abaixo de R$ 100 por NE: cancelar.",
      "valor": 178.68,
@@ -32046,7 +32058,7 @@
     {
      "ug": "160529",
      "cor": "orange",
-     "titulo": "72 NE sem liquidação há mais de 60 dias",
+     "titulo": "72 NE com saldo a liquidar há mais de 60 dias",
      "texto": "Avaliar novo fornecedor, devolução do crédito ou anulação, e se cabe inscrever em restos a pagar.",
      "valor": 4327519.54,
      "fundamento": "Dtz 6.d.1 e 6.e.1",
@@ -32418,14 +32430,14 @@
      "ug": "160529",
      "cor": "orange",
      "titulo": "Liquidado a pagar • parcela 26",
-     "texto": "Conferência dos RPNP incompleta. Parcelas apresentadas separadamente.",
+     "texto": "Pagar ainda em 2026: ordem bancária até 14h de 30/12 (liquidação até 29/12). Conferência dos RPNP incompleta. Parcelas apresentadas separadamente.",
      "valor": 85255.0,
-     "fundamento": "TG • item 26"
+     "fundamento": "Portaria 399, ev. 27 e 28; TG • item 26"
     },
     {
      "ug": "167529",
      "cor": "orange",
-     "titulo": "6 NE sem liquidação há mais de 60 dias",
+     "titulo": "6 NE com saldo a liquidar há mais de 60 dias",
      "texto": "Avaliar novo fornecedor, devolução do crédito ou anulação, e se cabe inscrever em restos a pagar.",
      "valor": 100258.1,
      "fundamento": "Dtz 6.d.1 e 6.e.1",
@@ -32473,9 +32485,9 @@
      "ug": "167529",
      "cor": "orange",
      "titulo": "Liquidado a pagar • parcela 26",
-     "texto": "Conferência dos RPNP incompleta. Parcelas apresentadas separadamente.",
+     "texto": "Pagar ainda em 2026: ordem bancária até 14h de 30/12 (liquidação até 29/12). Conferência dos RPNP incompleta. Parcelas apresentadas separadamente.",
      "valor": 57710.32,
-     "fundamento": "TG • item 26"
+     "fundamento": "Portaria 399, ev. 27 e 28; TG • item 26"
     },
     {
      "ug": "160529",
@@ -33309,7 +33321,7 @@
     }
    ]
   },
-  "n": 30,
+  "n": 31,
   "regra": "Avisos recalculados a cada publicação pela Portaria SEF/C Ex nº 399/2026 e pelo Dec. 93.872/1986, art. 68; somem quando a situação se resolve."
  }
 }
