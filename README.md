@@ -214,7 +214,7 @@ Na entrada do Tesouro Gerencial, o motor associa as notas de empenho dos dois ar
   <img src="docs/img/gof-conferencia.svg" alt="Conferência dos empenhos. O item 23 é a referência do lote do TG. O Portal da Transparência oferece a via de reserva. O motor recalcula os totais de cada UG." width="100%">
 </picture></p>
 
-**Fonte de reserva.** O Portal da Transparência da CGU pode fornecer o extrato de empenhos quando a referência do TG tem mais de dois dias úteis e o Portal traz uma data posterior. Nesse caso, a página identifica a origem. O valor das notas no Portal tem base de cálculo diferente do empenho líquido do TG.
+**Fonte de reserva.** O Portal da Transparência da CGU pode fornecer o extrato de empenhos quando a referência do TG tem mais de dois dias úteis e o Portal traz uma data posterior, cobre pelo menos 90% das notas do último lote do TG e o exercício ainda está aberto. Nesse caso, a página identifica a origem. O valor das notas no Portal tem base de cálculo diferente do empenho líquido do TG.
 
 | Verificação | Critério |
 |---|---|
@@ -226,7 +226,7 @@ Na entrada do Tesouro Gerencial, o motor associa as notas de empenho dos dois ar
 
 ## Salvaguardas
 
-Na montagem pública, o sistema trata cada fonte separadamente. Para contratos, pode conservar a última leitura válida de uma unidade, com a respectiva data, enquanto atualiza as demais. A publicação passa por verificações de configuração, cálculo, integridade, privacidade e navegação.
+Na montagem pública, o sistema trata cada fonte separadamente. Para contratos, pode conservar a última leitura válida de uma unidade, com a respectiva data, enquanto atualiza as demais. Se um conjunto novo de dados (o do Tesouro Gerencial ou o das fontes públicas) não passar na conferência, a página sai com a última leitura aprovada desse conjunto, com um aviso no topo, e o outro segue atualizado. A publicação passa por verificações de configuração, cálculo, integridade, privacidade e navegação.
 
 ### Como ler as datas do painel
 
@@ -249,7 +249,7 @@ Uma montagem de hoje pode preservar contratos de uma coleta anterior. Confira a 
 
 ### Conferência complementar dos contratos
 
-Em paralelo, uma rotina interna na nuvem organiza os registros da tabela pública do Contratos.gov.br por unidade prestadora. O Google Apps Script complementa a coleta e cruza os dados com fichas individuais e com o Portal Nacional de Contratações Públicas (PNCP).
+A página pública traz o cadastro de cada contrato. Para apontar cadastro com erro, a montagem compara prazo e valor com o Compras.gov.br, com os termos do Portal Nacional de Contratações Públicas (PNCP), com os extratos do Diário Oficial da União e com as notas de empenho do Tesouro Gerencial. O que diverge fica fora das contagens e dos totais, como «a conferir».
 
 <p align="center"><picture>
   <source media="(prefers-reduced-motion: reduce) and (max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-contratos-fixo-cel-claro.svg">
@@ -263,14 +263,14 @@ Em paralelo, uma rotina interna na nuvem organiza os registros da tabela públic
   <source media="(max-width: 599px)" srcset="docs/img/gof-contratos-cel.svg">
   <source media="(max-width: 1199px)" srcset="docs/img/gof-contratos-tablet.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/img/gof-contratos-claro.svg">
-  <img src="docs/img/gof-contratos.svg" alt="Conferência de contratos. A coleta organiza os contratos por unidade prestadora. A rotina compara identidade, fornecedor, datas e valor. A equipe consulta a análise separadamente da página pública." width="100%">
+  <img src="docs/img/gof-contratos.svg" alt="Conferência de contratos. A montagem lê a página pública do Contratos.gov.br, compara prazo e valor com Compras.gov.br, PNCP e DOU e marca o que diverge, fora das contagens e dos totais." width="100%">
 </picture></p>
 
-A conferência considera unidade de origem, número, fornecedor, datas de início e fim e valor em centavos. Para inclusões, o sistema verifica também o processo e o identificador do PNCP. A rotina gera uma **prévia interna**, separada da publicação oficial.
+A prévia interna que funcionou em paralelo foi encerrada em 24/12/2026. A página não depende dela.
 
 ### Preservação e acompanhamento
 
-O Cloudflare D1 alterna duas versões da prévia. A rotina verifica o conteúdo gravado antes de selecionar a versão de referência. O [documento de segurança](SECURITY.md#continuidade) detalha a preservação dos dados e o monitoramento.
+O [documento de segurança](SECURITY.md#continuidade) detalha a preservação dos dados e o monitoramento.
 
 ## Histórico
 

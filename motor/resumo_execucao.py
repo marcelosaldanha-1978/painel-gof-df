@@ -45,10 +45,13 @@ def montar(textos, dados, evento, resultado):
     b1 = (dados or {}).get("b1", {}) or {}
     rg = (dados or {}).get("regua", {}) or {}
     ok = resultado == "success"
-    out = ["### %s Montagem do painel GOF-%s" % ("✅" if ok else "⛔", sigla_om()), "",
+    partes = (meta.get("situacao") or {}).get("partes") or []
+    liberada = "liberada (todos os portões passaram)" if not partes else (
+        "liberada com a última leitura aprovada de: %s" % ", ".join({"tg": "Tesouro Gerencial", "publicas": "fontes públicas"}[p] for p in partes))
+    out = ["### %s Montagem do painel GOF-%s" % ("⛔" if not ok else "⚠️" if partes else "✅", sigla_om()), "",
            "| Item | Resultado |", "|---|---|",
            "| Origem | %s |" % ORIGEM.get(evento or "", evento or "—"),
-           "| Publicação | %s |" % ("liberada (todos os portões passaram)" if ok else "não publicada; fica a versão anterior"),
+           "| Publicação | %s |" % (liberada if ok else "não publicada; fica a versão anterior"),
            "| Dados do B1 (empenho) | até %s · fonte %s |" % (b1.get("data_dado", "—"), meta.get("fonte_b1", "—")),
            "| Régua (crédito em tela, RPNP) | até %s |" % rg.get("data_dado", "—")]
     for c in CHAVES:

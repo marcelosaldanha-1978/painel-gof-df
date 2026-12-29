@@ -173,7 +173,7 @@ def signal_map(m, dark, monitor, tablet):
     )
     title = "Quem verifica o quê?" if monitor else "Três leituras do painel"
     desc = (
-        "A ponte informa a hora no rodapé. Os monitores do bloco público e da prévia privada enviam sinais separados ao Healthchecks."
+        "A ponte informa a hora no rodapé. O monitor dos contratos avisa pelo Healthchecks e a montagem com falha avisa pelo GitHub, por e-mail."
         if monitor
         else "O horário de execução, a integridade do bloco de contratos e a data da fonte respondem a perguntas diferentes."
     )
@@ -302,7 +302,7 @@ def signal_map(m, dark, monitor, tablet):
         rows = [
             ("Vigia da ponte", "Gmail, Drive e página"),
             ("Contratos públicos · HC02", "Integridade do bloco publicado"),
-            ("Prévia privada", "Entradas e saída da prévia"),
+            ("Montagem · GitHub", "Falha ou uso da última leitura"),
         ]
         for j, (a, b) in enumerate(rows):
             c = [blue, mint, purple][j]
@@ -339,9 +339,9 @@ def signal_map(m, dark, monitor, tablet):
             0.62 if m else 0.81,
         )
         for off, t, size, c in [
-            (0, "Healthchecks", 24, fg),
-            (30, "Dois sinais independentes", 17, muted),
-            (55, "Alertas por e-mail", 17, mint),
+            (0, "E-mail", 24, fg),
+            (30, "Dois avisos separados", 17, muted),
+            (55, "Healthchecks e GitHub", 17, mint),
         ]:
             text(
                 x + 110 if m else x + 162,
@@ -616,12 +616,7 @@ def visual(name, mode, dark):
     elif name in ids:
         i = ids.index(name)
         category, title, desc, _, *rows = sc[i]
-        private = name in ("contratos", "salvaguardas")
-        header(
-            "PRÉVIA INTERNA" if private else "PAINEL PÚBLICO",
-            title,
-            violet if private else blue,
-        )
+        header("PAINEL PÚBLICO", title, blue)
         Y = dim(88, 108, 134)
         step = dim(139, 159, 0)
         h = Y + (3 * step if not wide else 286) + 12

@@ -18,10 +18,11 @@ FLUXO = Path(__file__).resolve().parents[1] / ".github/workflows/montagem.yml"
 
 @pytest.mark.parametrize("codigo", [0, 2, 124])
 @pytest.mark.parametrize("leitor", ["gof_regua_tg.py", "gof_rp_por_ano.py", "gof_ponte_tg.py"])
-def test_erro_interrompe_publicacao(tmp_path, leitor, codigo):
+def test_erro_do_tg_reprova_o_passo_e_aciona_a_reserva(tmp_path, leitor, codigo):
     texto = FLUXO.read_text(encoding="utf8")
     trecho = next(t for t in texto.split("      - name:") if "python " + leitor in t)
-    assert "continue-on-error" not in trecho and "set -o pipefail" in trecho
+    # o passo reprova (outcome = failure) sem parar a execução; a montagem recebe TG_OK=nao e usa a última leitura aprovada
+    assert "continue-on-error: true" in trecho and "set -o pipefail" in trecho and "        id: " in trecho
     comando = next(linha.strip() for linha in trecho.splitlines() if "python " + leitor in linha)
     bash = Path("C:/Program Files/Git/bin/bash.exe")
     sh = str(bash) if bash.exists() else shutil.which("bash")
@@ -32,6 +33,14 @@ def test_erro_interrompe_publicacao(tmp_path, leitor, codigo):
     assert ("LIBERADO" in r.stdout) == (codigo == 0)
     if codigo:
         assert "::error::" in r.stdout
+
+
+def test_falha_do_tg_publica_com_reserva_e_mantem_o_alarme():
+    y = FLUXO.read_text(encoding="utf8")
+    assert "if: steps.b1.outcome == 'success'" in y and "if: steps.regua.outcome == 'success'" in y
+    assert "TG_OK: ${{ steps.rp.outcome == 'success' && 'sim' || 'nao' }}" in y and "extra=(--tg-falhou)" in y
+    alarme = y[y.index("  alarme:"):]
+    assert "needs: [montar, publicar]" in alarme and "outputs.reserva == 'sim'" in alarme and "exit 1" in alarme
 
 
 @pytest.mark.parametrize("dia,erro", [("2026-12-25", True), ("2026-12-25", False), ("2026-12-24", False)])

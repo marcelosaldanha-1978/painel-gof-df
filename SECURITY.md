@@ -146,7 +146,7 @@ As Actions são referenciadas pelo identificador completo da revisão do código
 
 **Painel público.** O sistema registra a data de cada fonte e preserva a referência anterior conforme as regras do bloco. Nos contratos, a preservação pode ocorrer por unidade. Sem a página pública do Contratos.gov.br, a rotina parte da última leitura, confere prazos e contratos novos no Compras.gov.br e no PNCP e avisa na página. Lista incompleta ou que encolha pela metade é recusada. O histórico diário e os manifestos permitem comparar versões.
 
-**Conferência interna.** O Cloudflare Workers organiza as entradas da consulta de contratos. A rotina confere data, unidade, quantidade e integridade antes de cruzar os registros. O Google Apps Script coordena a análise e evita gravações simultâneas.
+**Falha em um conjunto de dados.** Se o lote do Tesouro Gerencial ou a leitura das fontes públicas não passar na conferência, a montagem usa a última leitura aprovada daquele conjunto e refaz todos os controles antes de publicar. A página avisa no topo e a execução termina com falha no GitHub, para que o responsável seja avisado. Se nem a última leitura passar, nada é publicado e a página anterior permanece.
 
 <p align="center"><picture>
   <source media="(prefers-reduced-motion: reduce) and (max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/gof-salvaguardas-fixo-cel-claro.svg">
@@ -160,10 +160,12 @@ As Actions são referenciadas pelo identificador completo da revisão do código
   <source media="(max-width: 599px)" srcset="docs/img/gof-salvaguardas-cel.svg">
   <source media="(max-width: 1199px)" srcset="docs/img/gof-salvaguardas-tablet.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/img/gof-salvaguardas-claro.svg">
-  <img src="docs/img/gof-salvaguardas.svg" alt="Versões protegidas. A gravação alterna entre duas posições para preservar a versão anterior. O sistema relê os dados e verifica a integridade do conteúdo. A rotina seleciona a versão conferida como referência interna." width="100%">
+  <img src="docs/img/gof-salvaguardas.svg" alt="Última leitura aprovada. Cada conjunto de dados tem a própria última leitura aprovada. A troca só vale se a página inteira passar de novo. A página avisa no topo." width="100%">
 </picture></p>
 
-O Cloudflare D1 guarda duas versões alternadas da prévia. A rotina recupera a versão de referência, grava na outra posição e confere a releitura antes da troca. O Google Apps Script também conserva uma cópia compactada do modelo e da proposta. Essa alternância protege a passagem entre versões. O histórico público diário segue um fluxo separado.
+**Página sem atualização.** O navegador compara a hora da montagem com o dia de quem lê. Se a página ficar parada, aparece um aviso no topo, e os prazos são contados a partir do dia da leitura.
+
+A prévia interna de contratos, que usava o Cloudflare D1, foi encerrada em 24/12/2026.
 
 ## Monitoramento
 
@@ -179,14 +181,14 @@ O Cloudflare D1 guarda duas versões alternadas da prévia. A rotina recupera a 
   <source media="(max-width: 599px)" srcset="docs/img/gof-monitoramento-cel.svg">
   <source media="(max-width: 1199px)" srcset="docs/img/gof-monitoramento-tablet.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/img/gof-monitoramento-claro.svg">
-  <img src="docs/img/gof-monitoramento.svg" alt="O vigia da ponte informa a hora no rodapé. O HC02 confere o bloco público de contratos. O monitor da prévia privada verifica as entradas e a saída. Cada monitor envia seu próprio sinal ao Healthchecks." width="100%">
+  <img src="docs/img/gof-monitoramento.svg" alt="O vigia da ponte informa a hora no rodapé. O HC02 confere o bloco público de contratos e avisa pelo Healthchecks. A montagem com falha avisa pelo GitHub. Os dois avisos chegam por e-mail." width="100%">
 </picture></p>
 
 O vigia da ponte acompanha as entregas no Gmail, a gravação no Drive e a página publicada. O rodapé mostra a hora da última conferência.
 
 O monitor independente HC02 confere se a página no ar é a mesma do manifesto da montagem, se as contagens e os totais dos contratos fecham e se a montagem e a coleta são recentes. Para saber de quando são os contratos, consulte a data da coleta de cada unidade.
 
-Na prévia privada, outro Worker confere os registros de entrada e a integridade da saída. O Healthchecks acompanha os sinais dos dois monitores separadamente e envia alertas por e-mail quando o sinal esperado não chega dentro da tolerância.
+O Healthchecks recebe o sinal desse monitor e envia alerta por e-mail quando o sinal esperado não chega dentro da tolerância.
 
 ## Comunicação
 

@@ -424,7 +424,7 @@ def main(argv=None):
         entrega = escolher(arqs)
         if not entrega:
             print("RP_POR_ANO: nenhum arquivo rpnp_por_ne na pasta; vigente (%s) mantido" % ant.get("data_dado"))
-            return 2
+            return 0 if ant.get("data_dado") and getattr(arqs, "so_posterior", False) else 2
         data_dado = pt.dia_util_anterior(dt.date.fromisoformat(entrega)).isoformat()
         vig = ant.get("data_dado") or ""
         opcoes = [n for n in arqs if RE_ARQ.fullmatch(n) and n.startswith(entrega + "_")]

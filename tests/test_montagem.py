@@ -20,9 +20,11 @@ def test_dias_uteis_pula_fim_de_semana():
     assert gp.dias_uteis(seg, sex) == 0  # ordem invertida nao e negativa
 
 
-def _portal(tmp_path, data):
+def _portal(tmp_path, data, n=None):
+    n = n or len(json.loads(EXTRATO.read_text(encoding="utf-8"))["ne"])
     ext = {"versao": 1, "data_execucao": data, "origem": "ficticio", "campos": list(gp.CAMPOS_EXTRATO),
-           "ne": [{"documento": "160336000012026NE900099", "ug": "160336", "data": "24/11/2026", "valor": 1.0, "modalidade": ""}]}
+           "ne": [{"documento": "160336000012026NE9%05d" % i, "ug": "160336", "data": "24/11/2026", "valor": 1.0,
+                   "modalidade": ""} for i in range(n)]}
     p = tmp_path / "portal.json"
     p.write_text(json.dumps(ext), encoding="utf-8")
     return p
@@ -45,7 +47,7 @@ def test_tg_fresco_fica_mesmo_com_portal_mais_novo(tmp_path):
 
 def test_tg_parado_e_portal_mais_atual_entra_a_reserva(tmp_path):
     d = _montar(tmp_path, "2026-11-27", _portal(tmp_path, "2026-11-24"))  # TG com 4 dias úteis
-    assert d["meta"]["fonte_b1"] == "portal" and d["b1"]["base"] == "portal" and d["b1"]["ne"] == 1
+    assert d["meta"]["fonte_b1"] == "portal" and d["b1"]["base"] == "portal"
     assert d["meta"]["fontes"][0]["nome"] == "execucao_portal" and d["meta"]["data_tg"] == "2026-11-23"
 
 
@@ -68,3 +70,19 @@ def test_portal_mesclar_mantem_uma_linha_por_ne():
     r = gpo.mesclar([antiga, outra], [nova])
     assert len(r) == 2
     assert next(x for x in r if x["documento"] == antiga["documento"])["data"] == "09/11/2026"
+
+
+def test_portal_com_poucas_notas_ou_exercicio_encerrado_nao_substitui_o_tg(tmp_path):
+    d = _montar(tmp_path, "2026-11-27", _portal(tmp_path, "2026-11-24", 1))
+    assert d["meta"]["fonte_b1"] == "tg" and "so tem 1 de" in d["meta"]["fonte_b1_motivo"]
+    d = _montar(tmp_path, "2027-01-12", _portal(tmp_path, "2026-12-29"))
+    assert d["meta"]["fonte_b1"] == "tg" and "encerrado" in d["meta"]["fonte_b1_motivo"]
+
+
+def test_situacao_da_montagem(tmp_path):
+    p = tmp_path / "m.json"
+    assert gp.situacao_montagem(p) is None
+    for bruto, esperado in (('{"partes": [], "desde": null}', None), ("[1]", None), ('{"partes": ["x"], "desde": {"tg": "2026-12-30"}}', None), ('{"partes": ["tg"], "desde": "2026-12-30"}', None),
+                            ('{"partes": ["tg"], "desde": {"tg": "2026-12-30"}}', {"partes": ["tg"], "desde": {"tg": "2026-12-30"}})):
+        p.write_text(bruto, encoding="utf-8")
+        assert gp.situacao_montagem(p) == esperado

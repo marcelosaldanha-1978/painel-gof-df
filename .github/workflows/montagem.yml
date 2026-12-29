@@ -2,7 +2,9 @@
 # Disparo por evento da ponte do TG (repository_dispatch csv-chegou) + agenda 07:33 e 12:33 como reserva + manual.
 # Sequencia: portoes 7, 2 e 1 -> fontes (TG, regua, RPNP, aviso 8, contratos, Portal) -> portoes 0, 3, 4, 5 e 6
 # -> grava a montagem em dados/painel/<data> e dados/painel/ultimo (historico, sem force push) -> publica no GitHub Pages.
-# Nada e publicado se um portao reprovar. Somente leitura nas fontes; usa os dois segredos (GOOGLE_SA_JSON e PORTAL_TRANSPARENCIA_API_KEY), ambos de leitura.
+# Leitura nova que nao passa: a pagina sai com a ultima leitura aprovada daquele conjunto (TG ou fontes publicas), com faixa
+# no topo, e a execucao termina em erro no job «alarme», para o aviso por e-mail continuar (montar_com_reserva.py).
+# Nada e publicado se um portao reprovar nas quatro combinacoes. Somente leitura nas fontes; usa os dois segredos (GOOGLE_SA_JSON e PORTAL_TRANSPARENCIA_API_KEY), ambos de leitura.
 name: Montagem e publicacao
 
 on:
@@ -41,6 +43,7 @@ jobs:
       id-token: write  # comprovante da execucao para a segunda via dos contratos (config: contratos_via)
     outputs:
       publicar: ${{ steps.portao.outputs.publicar }}
+      reserva: ${{ steps.portao.outputs.reserva }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -58,21 +61,29 @@ jobs:
           zizmor --min-severity low --min-confidence low .github
           ruff check motor tests
           python -m pytest tests -q
-      - name: Ponte do TG - B1 das assinaturas via Drive; falha impede nova publicacao
+      - name: Ponte do TG - B1 das assinaturas via Drive; falha mantem o conjunto do TG na ultima leitura aprovada
+        id: b1
+        continue-on-error: true  # o erro fica no log e no job «alarme»; a pagina sai com o TG anterior e os contratos de hoje
         env:
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
         run: |
           cd motor
           set -o pipefail
-          python gof_ponte_tg.py --saida ../dados/execucao 2>&1 | tee -a ../resumo_etapas.log || { echo "::error::B1 ou controle da régua recusado. Publicação anterior preservada."; exit 1; }
-      - name: Ponte do TG - regua (credito em tela, vencido, RPNP) por UG; falha impede nova publicacao
+          python gof_ponte_tg.py --saida ../dados/execucao 2>&1 | tee -a ../resumo_etapas.log || { echo "::error::B1 ou controle da régua recusado. TG mantido na última leitura aprovada."; exit 1; }
+      - name: Ponte do TG - regua (credito em tela, vencido, RPNP) por UG; falha mantem o conjunto do TG
+        id: regua
+        if: steps.b1.outcome == 'success'
+        continue-on-error: true
         env:
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
         run: |
           cd motor
           set -o pipefail
-          python gof_regua_tg.py --saida ../dados/encerramento/regua.json 2>&1 | tee -a ../resumo_etapas.log || { echo "::error::Falha na conferência de RP. Publicação anterior preservada."; exit 1; }
-      - name: Ponte do TG - RPNP por ano de inscricao (bloco rp_por_ano); falha impede nova publicacao
+          python gof_regua_tg.py --saida ../dados/encerramento/regua.json 2>&1 | tee -a ../resumo_etapas.log || { echo "::error::Falha na conferência de RP. TG mantido na última leitura aprovada."; exit 1; }
+      - name: Ponte do TG - RPNP por ano de inscricao (bloco rp_por_ano); falha mantem o conjunto do TG
+        id: rp
+        if: steps.regua.outcome == 'success'
+        continue-on-error: true
         timeout-minutes: 15
         env:
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
@@ -81,8 +92,9 @@ jobs:
           ligado="$(python gof_config.py --bloco rp_por_ano)"  # nome errado no config derruba o passo (bash -e), nao vira desligado
           if [ "$ligado" != "1" ]; then echo "bloco rp_por_ano desligado"; exit 0; fi
           set -o pipefail
-          python gof_rp_por_ano.py --regua ../dados/encerramento/regua.json --saida ../dados/encerramento/rp_por_ano.json 2>&1 | tee -a ../resumo_etapas.log || { echo "::error::Falha na conferência de RP. Publicação anterior preservada."; exit 1; }
+          python gof_rp_por_ano.py --regua ../dados/encerramento/regua.json --saida ../dados/encerramento/rp_por_ano.json 2>&1 | tee -a ../resumo_etapas.log || { echo "::error::Falha na conferência de RP. TG mantido na última leitura aprovada."; exit 1; }
       - name: Ponte do TG - diarias, ajuda de custo e suprimento a liquidar (aviso 8); falha mantem o anterior
+        if: steps.rp.outcome == 'success'
         timeout-minutes: 15
         continue-on-error: true  # falha do bloco nunca impede a publicacao (segue o arquivo anterior)
         env:
@@ -122,9 +134,13 @@ jobs:
           python gof_portal.py --saida ../dados/portal $extra || echo "::warning::Portal nao coletado; segue com o extrato anterior"
       - name: Montagem e portoes 0, 3, 4 e 5 (config, recalculo, JSON e hash, dado pessoal)
         id: portao
+        env:
+          TG_OK: ${{ steps.rp.outcome == 'success' && 'sim' || 'nao' }}  # rp so roda se b1 e regua passaram
         run: |
           set -euo pipefail
-          bash motor/portao.sh saida 2>&1 | tee -a resumo_etapas.log
+          extra=()
+          if [ "$TG_OK" != "sim" ]; then extra=(--tg-falhou); fi
+          python motor/montar_com_reserva.py --saida saida "${extra[@]}" 2>&1 | tee -a resumo_etapas.log
           echo "publicar=sim" >> "$GITHUB_OUTPUT"
       - name: Portao 6 (navegador headless)
         run: |
@@ -191,3 +207,15 @@ jobs:
           enablement: true
       - id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  alarme:
+    # a pagina saiu, mas com dado de reserva: a execucao tem de terminar em erro para o GitHub avisar por e-mail
+    needs: [montar, publicar]
+    if: needs.montar.outputs.reserva == 'sim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - run: |
+          echo "::error::Página publicada com a última leitura aprovada de uma das fontes. Ver no job «montar» o passo com erro."
+          exit 1

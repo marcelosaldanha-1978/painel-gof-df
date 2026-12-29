@@ -41,6 +41,7 @@ import gof_transparencia as tr  # noqa: E402
 
 VERSAO_MOTOR = "0.5"  # gravada em meta; o rodapé mostra junto o commit do código (versao_codigo), nunca só este texto
 DIAS_UTEIS_FRESCO = 2  # até 2 dias úteis o dado do TG é fresco; depois, o Portal pode entrar como reserva
+COBERTURA_MIN_PORTAL = 0.9  # o Portal só substitui o TG com pelo menos esta fração das NE dele (em 29/12/2026: 258 de 1.924)
 # OMDS, rótulos, exercício e calendário vêm de config/om.json: nada da OM fica fixo no código
 OMDS = cfg.chaves_omds()
 UG_CONFIG = {o["chave"]: (o["ug160"], o.get("ug167")) for o in cfg.omds()}  # UG sem NE ainda aparece no card
@@ -300,6 +301,29 @@ VIGIA_HORAS_MAX = 24  # batimento do vigia mais velho que isto: o vigia parou (D
 BRT = dt.timezone(dt.timedelta(hours=-3))  # Brasília, sem horário de verão desde 2019
 
 
+# estado do vigia em palavras de leitor (29/12/2026); as chaves são as de gof_batimento.ESTADOS (conferido em teste)
+TEXTO_ESTADO = {
+    "OK": "tudo em dia", "PAGINA_INACESSIVEL": "a página não abriu", "DISPARO_RECUSADO": "a montagem não pôde ser acionada",
+    "MONTAGEM_ATRASADA": "a página ainda não tinha o último lote do Tesouro Gerencial",
+    "BLOCO_PARADO": "parte da página ainda não tinha o último lote do Tesouro Gerencial",
+    "PONTE_NAO_GRAVOU": "um arquivo do Tesouro Gerencial chegou e não foi gravado",
+    "TG_NAO_ENTREGOU": "o Tesouro Gerencial não entregou os arquivos do dia",
+    "TG_INCOMPLETO": "o Tesouro Gerencial entregou só parte dos arquivos",
+    "AGUARDANDO_TG": "aguardando os arquivos do dia", "AGUARDANDO_MONTAGEM": "aguardando a montagem do dia",
+    "DISPARO_SEM_TOKEN": "a montagem segue só pela agenda", "FONTE_PARADA": "uma fonte pública sem leitura nova"}
+
+
+def situacao_montagem(caminho):
+    """dados/vigia/montagem.json (montar_com_reserva.py) -> meta.situacao: partes que ficaram com a última leitura
+    aprovada, e desde quando. Ausente, ilegível ou tudo novo: None."""
+    try:
+        v = json.load(open(caminho, encoding="utf-8"))
+        partes = [p for p in v.get("partes") or [] if p in ("tg", "publicas")]
+        return {"partes": partes, "desde": {p: dt.date.fromisoformat(v["desde"][p]).isoformat() for p in partes}} if partes else None
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return None
+
+
 def vigia_meta(caminho, agora):
     """dados/vigia/estado.json (gof_batimento.py) -> meta.vigia: {hora, estado, nivel, atrasado} ou {ausente: True}.
     `agora`: datetime de Brasília da montagem. Sem a idade em horas: ela mudaria a cada montagem sem mudar o dado."""
@@ -312,12 +336,19 @@ def vigia_meta(caminho, agora):
     return {"hora": v["hora"], "estado": v.get("estado") or "", "nivel": v.get("nivel") or "", "atrasado": idade > VIGIA_HORAS_MAX}
 
 
-def texto_vigia(vg):
-    """Frase do batimento no rodapé (visível, fora de «Fontes e método»)."""
+def texto_vigia(vg, gerado_em=None):
+    """Frase do batimento no rodapé (visível, fora de «Fontes e método»). `gerado_em` 'AAAA-MM-DD HH:MM': se a página saiu
+    depois de uma conferência com falha, diz isso; o vigia só confere de manhã e a correção pode ter vindo à tarde."""
     if not vg or vg.get("ausente"):
         return "Vigia da ponte: batimento não lido nesta montagem."
     d, h = vg["hora"][:10], vg["hora"][11:16]
-    t = "Vigia da ponte: última conferência em %s/%s/%s às %s (%s)." % (d[8:10], d[5:7], d[:4], h.replace(":", "h"), vg["estado"])
+    t = "Vigia da ponte: última conferência em %s/%s/%s às %s (%s)." % (d[8:10], d[5:7], d[:4], h.replace(":", "h"),
+                                                                                TEXTO_ESTADO.get(vg["estado"], vg["estado"]))
+    if vg.get("nivel") == "FALHA" and gerado_em and gerado_em > vg["hora"]:
+        if int(gerado_em[:4]) > EXERCICIO and vg["estado"] in ("MONTAGEM_ATRASADA", "BLOCO_PARADO"):
+            t += " Os lotes com dados do ano novo aguardam a abertura do exercício."  # o vigia segue cobrando até lá
+        else:
+            t += " Esta página foi gerada depois dessa conferência."
     if vg.get("atrasado"):
         t += " Atenção: o vigia não confere há mais de %d horas." % VIGIA_HORAS_MAX
     return t
@@ -343,7 +374,7 @@ def rodape(dados, c=None):
     return {"dado_pessoal": cfg.frase_dado_pessoal(c),
             "fontes": [{k: f.get(k) for k in ("nome", "bloco", "caminho", "data_dado", "sha256")} for f in m.get("fontes") or []],
             "linhas": linhas,
-            "vigia": texto_vigia(m.get("vigia")), "vigia_atrasado": bool((m.get("vigia") or {}).get("atrasado")),
+            "vigia": texto_vigia(m.get("vigia"), m.get("gerado_em")), "vigia_atrasado": bool((m.get("vigia") or {}).get("atrasado")),
             "versao": "Motor v%s · código %s" % (m.get("versao_motor"), commit or "sem commit")}
 
 
@@ -410,6 +441,7 @@ def main(argv=None):
     ap.add_argument("--saida", required=True)
     ap.add_argument("--hoje", default=dt.date.today().isoformat())
     ap.add_argument("--vigia", default="dados/vigia/estado.json", help="batimento do vigia da ponte (gof_batimento.py)")
+    ap.add_argument("--situacao", default="dados/vigia/montagem.json", help="partes mantidas na última leitura (montar_com_reserva.py)")
     o = ap.parse_args(argv)
     hoje = dt.date.fromisoformat(o.hoje)
     ext = json.load(open(o.extrato, encoding="utf-8"))
@@ -417,12 +449,19 @@ def main(argv=None):
     data_exec = ext["data_execucao"]
     fonte_b1, motivo_b1, data_portal, base = "tg", None, None, base_do_extrato(ext)
     fontes = [fonte("execucao_tg", o.extrato, data_exec, nota="extrato sem pessoa")]
-    # o Portal só substitui o TG parado há mais de DIAS_UTEIS_FRESCO dias úteis E mais atual que ele
+    # o Portal só substitui o TG parado há mais de DIAS_UTEIS_FRESCO dias úteis, mais atual que ele, do mesmo exercício e com
+    # quase todas as NE: trocar 1.924 notas por 258 reduziria a página em silêncio (29/12/2026)
     if o.extrato_portal and Path(o.extrato_portal).exists():
         ext_p = json.load(open(o.extrato_portal, encoding="utf-8"))
         data_portal = ext_p.get("data_execucao")
         idade_tg = dias_uteis_com_feriados(dt.date.fromisoformat(data_exec), hoje)
-        if idade_tg > DIAS_UTEIS_FRESCO and data_portal and data_portal > data_exec:
+        n_portal, n_tg = len(ext_p.get("ne") or []), len(ext.get("ne") or [])
+        mais_atual = idade_tg > DIAS_UTEIS_FRESCO and data_portal and data_portal > data_exec
+        if mais_atual and hoje.year > EXERCICIO:
+            motivo_b1 = "exercicio encerrado: vale a ultima posicao do TG"
+        elif mais_atual and n_portal < COBERTURA_MIN_PORTAL * n_tg:
+            motivo_b1 = "TG parado, mas o Portal so tem %d de %d NE" % (n_portal, n_tg)
+        elif mais_atual:
             regs = ler_extrato(ext_p)
             fonte_b1, data_exec, base = "portal", data_portal, "portal"
             motivo_b1 = "TG parado ha %d dias uteis e Portal mais atual (%s > %s)" % (idade_tg, data_portal, ext["data_execucao"])
@@ -481,10 +520,14 @@ def main(argv=None):
     if dados.get("regua"):
         import gof_rp_controle
 
-        gof_rp_controle.preparar(dados["regua"], rp_ok)
+        gof_rp_controle.preparar(dados["regua"], rp_ok, cfg.bloco_ligado("rp_por_ano"))
     dados["avisos"] = gof_avisos.montar(hoje, cfg.exercicio(), dados.get("regua"), dados.get("liquidacao"), rp_ok,
                                         cfg.calendario(), gof_estado_tela.data_recolhimento(MARCOS_ENCERRAMENTO), ved)
-    dados["meta"]["vigia"] = vigia_meta(o.vigia, dt.datetime.now(BRT))
+    agora = dt.datetime.now(BRT)
+    dados["meta"]["vigia"] = vigia_meta(o.vigia, agora)
+    dados["meta"].update({"gerado_em": agora.strftime("%Y-%m-%d %H:%M"), "situacao": situacao_montagem(o.situacao),
+                          "exercicio": EXERCICIO,
+                          "liquidar_ate": gof_avisos.datas(cfg.calendario(), EXERCICIO)["liquidar_para_pagar"].isoformat()})
     dados["meta"]["commit"] = versao_codigo()
     dados["meta"]["rodape"] = rodape(dados)
     s = Path(o.saida)

@@ -8,9 +8,6 @@
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-title" content="__TITULO__">
-<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<meta name="apple-mobile-web-app-title" content="__TITULO__">
 <title>__TITULO__</title>
 <style>
 /* Painel GOF (código comum; OM e OMDS vêm do config) — «Encerramento do exercício». Ordem = Portaria SEF/C Ex nº 399/2026:
@@ -33,6 +30,8 @@ h1{font-size:48px;line-height:1.06;font-weight:700;letter-spacing:-.035em;margin
 .lead{font-size:19px;color:var(--sec);margin:12px 0 0;max-width:780px}
 .status{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:5px 12px;border-radius:999px;background:var(--fill);color:var(--ink);max-width:100%}
+.faixa{margin:20px 0 0;padding:14px 18px;border-radius:14px;font-size:15px;line-height:1.45;max-width:780px;background:var(--bluebg);color:var(--ink)}.faixa b{display:block;font-weight:600}
+.faixa.orange{background:var(--orangebg);color:var(--ink)}.faixa.red{background:var(--redbg);color:var(--ink)}.faixa.orange b{color:var(--orange)}.faixa.red b{color:var(--red)}
 .pill.red{background:var(--redbg);color:var(--red)}.pill.orange{background:var(--orangebg);color:var(--orange)}.pill.green{background:var(--greenbg);color:var(--green)}
 .dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
 section{margin:52px 0 0}
@@ -189,6 +188,7 @@ footer p.vigia-atraso{background:#fff3cd;color:#664d03;padding:6px 10px;border-r
 <h1>__TITULO_H1__</h1>
 <p class="lead" id="lead"></p>
 <div class="status" id="status" role="status"></div>
+<div id="faixas"></div>
 </header>
 <main>
 <section id="prazos" aria-labelledby="tprazos"></section>
@@ -213,7 +213,11 @@ function n(v){return Number(v||0).toLocaleString("pt-BR");}
 function dbr(iso){if(!iso)return "—";var p=String(iso).slice(0,10).split("-");return p.length===3?p[2]+"/"+p[1]:esc(iso);}
 var hoje=new Date();hoje.setHours(0,0,0,0);
 function uteis(iso){if(!iso)return null;var d=new Date(String(iso).slice(0,10)+"T00:00:00"),k=0;while(d<hoje){d.setDate(d.getDate()+1);var id=[d.getFullYear(),("0"+(d.getMonth()+1)).slice(-2),("0"+d.getDate()).slice(-2)].join("-");if(d.getDay()>0&&d.getDay()<6&&id.slice(5)!=="01-01"&&((D.encerramento||{}).feriados_considerados||[]).indexOf(id)<0)k++;}return k;}
-function idadePill(rot,iso,manual){var a=uteis(iso),c=a===null?"orange":(a<=2?"green":(a<=5?"orange":"red"));
+// dias úteis de hoje (dia de quem lê) até a data: prazo não pode ficar parado no dia da montagem (29/12/2026)
+function isoD(d){return [d.getFullYear(),("0"+(d.getMonth()+1)).slice(-2),("0"+d.getDate()).slice(-2)].join("-");}
+var HOJE=isoD(hoje),EXERC=Number((D.meta||{}).exercicio)||hoje.getFullYear(),FECHOU=hoje.getFullYear()>EXERC;
+function faltam(iso){var d=new Date(hoje),k=0,f=(D.encerramento||{}).feriados_considerados||[];while(isoD(d)<iso){d.setDate(d.getDate()+1);var id=isoD(d);if(d.getDay()>0&&d.getDay()<6&&id.slice(5)!=="01-01"&&f.indexOf(id)<0)k++;}return k;}
+function idadePill(rot,iso,manual){if(FECHOU)return '<span class="pill"><span class="dot"></span>'+esc(rot)+': última posição de '+EXERC+', dados até '+dbr(iso)+'</span>';var a=uteis(iso),c=a===null?"orange":(a<=2?"green":(a<=5?"orange":"red"));
  return '<span class="pill '+c+'"><span class="dot"></span>'+esc(rot)+': dados até '+dbr(iso)+(manual?" · atualização manual":" · diário")+'</span>';}
 function semE(s){if(!s||typeof s!=="object")return sem(s);var v=s.nivel>0?' · '+mi(s.valor):"";
  return '<span class="tag '+esc(s.cor)+'" title="'+(s.de_ug?s.n_ug+" de "+s.de_ug+" UG nesta situação":"")+'"><span class="dot"></span>'+esc(s.rotulo)+v+'</span>';}
@@ -233,18 +237,28 @@ function brasao(nome,cls){if(!BR[nome]&&NOME[nome])nome=NOME[nome];return BR[nom
 
 // ---------- cabeçalho
 var tg=(D.meta&&D.meta.fonte_b1==="portal")?"Portal da Transparência (reserva)":"Tesouro Gerencial";
-document.getElementById("lead").innerHTML="O que importa acompanhar até 31/12, na ordem da __NORMA_CURTA__: prazos, crédito em tela, liquidação e restos a pagar, de cada OMDS, nas UG 160 e 167.";
+document.getElementById("lead").innerHTML=FECHOU?"Exercício de "+EXERC+" encerrado. Última posição recebida de crédito em tela, liquidação e restos a pagar de cada OMDS, nas UG 160 e 167. Os contratos vigentes seguem em acompanhamento.":"O que importa acompanhar até 31/12, na ordem da __NORMA_CURTA__: prazos, crédito em tela, liquidação e restos a pagar, de cada OMDS, nas UG 160 e 167.";
 var st='<span class="pill">Fonte: '+esc(tg)+'</span>'+idadePill("Empenho e liquidação",L?L.data_dado:B.data_dado,false);
 var gManual=!!(G&&/MANUAL/i.test(G.atualizacao||""));
 if(G)st+=idadePill("Crédito em tela e RPNP",G.data_dado,gManual);
 document.getElementById("status").innerHTML=st;
+// faixas do topo (29/12/2026): página parada, parte mantida na última leitura aprovada e exercício encerrado
+(function(){var M=D.meta||{},S=M.situacao,h='',p=uteis(M.hoje),dTG=L?L.data_dado:B.data_dado;
+function fx(c,t,x){h+='<div class="faixa '+c+'" role="status"><b>'+t+'</b>'+x+'</div>';}
+if(p>=2||(p===1&&new Date().getHours()>=14))fx("red","Página sem atualização desde "+dbr(M.hoje)+(M.gerado_em?" às "+esc(M.gerado_em.slice(11)).replace(":","h"):""),"Os valores e os avisos abaixo são daquele dia. A contagem dos prazos já considera o dia de hoje.");
+if(S&&S.partes.indexOf("tg")>=0)fx("orange","Dados do Tesouro Gerencial mantidos na última leitura aprovada","O lote mais novo não chegou completo ou não passou na conferência. Crédito em tela, empenho, liquidação e restos a pagar seguem com dados até "+dbr(dTG)+", sem lote novo desde "+dbr(S.desde.tg)+".");
+if(S&&S.partes.indexOf("publicas")>=0)fx("orange","Contratos mantidos na última leitura aprovada","A leitura mais nova não passou na conferência. A data de cada unidade está no quadro de contratos.");
+if(FECHOU)fx("","Última posição de "+EXERC,"Os quadros de crédito, empenho, liquidação e restos a pagar mostram a última posição recebida do Tesouro Gerencial, com dados até "+dbr(dTG)+"/"+String(dTG).slice(0,4)+". Os quadros do novo exercício ainda não foram abertos.");
+document.getElementById("faixas").innerHTML=h;})();
 
 // ---------- 1. PRAZOS (Calendário da Portaria 399)
 (function(){var M=E.marcos||[],el=document.getElementById("prazos");if(!M.length){el.style.display="none";return;}
+M=M.map(function(m){return Object.assign({},m,{vencido:m.data<HOJE,dias_uteis:faltam(m.data)});});
 var fut=M.filter(function(m){return !m.vencido;}),pas=M.filter(function(m){return m.vencido;}),p=fut[0];
 var h='<p class="kicker">Calendário · Portaria 399</p><h2 id="tprazos">Prazos</h2><p class="sub">Dias úteis sem sábados, domingos e feriados nacionais. Datas estimadas no Calendário podem mudar por mensagem da D Cont.</p><div class="card">';
 if(p){var c=p.dias_uteis<=2?"red":(p.dias_uteis<=5?"orange":"");
  h+='<p class="lbl">Próximo prazo · '+dbr(p.data)+'</p><div class="next"><div class="big '+c+'">'+(p.dias_uteis===0?"Hoje":p.dias_uteis+" dia"+(p.dias_uteis===1?"":"s")+" út"+(p.dias_uteis===1?"il":"eis"))+'</div><div class="mid" style="font-weight:500;max-width:600px;font-size:22px;line-height:1.25">'+esc(p.texto)+'</div></div>';}
+else h+='<p class="lbl">Todos os prazos do Calendário de '+EXERC+' venceram</p>';
 h+='<div class="timeline">';
 fut.slice(1).forEach(function(m){h+='<div class="tl"><div class="dt">'+dbr(m.data)+'</div><div>'+esc(m.texto)+'<div class="ev">'+esc(m.evento)+'</div></div><div class="q">'+m.dias_uteis+' dias úteis</div></div>';});
 h+='</div>';
@@ -257,7 +271,7 @@ el.innerHTML=h+'</div>';})();
 if(G)h+='<div class="tile"><p class="lbl">Crédito em tela</p><div class="mid">'+mi(G.total.em_tela)+'</div><p class="note">'+(function(){var fp=G.total.fora_portaria||0,ph=0;Object.keys(G.por_omds||{}).forEach(function(o){var s=G.por_omds[o].estado;if(s&&s.cod==="PRAZO_HOJE")ph+=s.valor;});return fp>0.005?'<span class="red">fora da Portaria: '+mi(fp)+'</span><br>saldo em tela depois do prazo de recolhimento (6.a.3)':(ph>0.005?'<span class="orange">recolher hoje: '+mi(ph)+'</span><br>a UGR recolhe todo o crédito que restar em tela (6.a.3)':'<span class="red">vencido: no mínimo '+mi(G.total.vencido_piso)+'</span><br>tirar da tela; o que sobrar a UGR recolhe (6.a.3)');})()+'</p></div>';
 // nota de concentração (02/12/2026): uma NE com mais do limiar do config (padrão 40%) do total ganha o número sem ela
 var CC=D.concentracao||{};function ccl(c,v){return c?'<br><span class="ccn">sem a NE '+esc(c.ne_curta)+' ('+(c.contrato?esc(c.contrato)+', ':'')+mi(c.valor)+'): '+v+'</span>':'';}
-if(L)h+='<div class="tile"><p class="lbl">Liquidado do empenhado</p><div class="mid">'+pc(L.total.pct_liquidado)+'</div><p class="note">a liquidar '+mi(L.total.a_liquidar)+'<br>liquidar até 29/12 (evento 27)'+ccl(CC.liquidado,CC.liquidado&&pc(CC.liquidado.pct_liquidado_sem))+'</p></div>';
+if(L)h+='<div class="tile"><p class="lbl">Liquidado do empenhado</p><div class="mid">'+pc(L.total.pct_liquidado)+'</div><p class="note">a liquidar '+mi(L.total.a_liquidar)+'<br>'+(function(q){return !q?'':HOJE<=q?'liquidar até '+dbr(q)+' (evento 27)':'o prazo para liquidar e ainda pagar em '+EXERC+' venceu em '+dbr(q)+' (evento 27)';})((D.meta||{}).liquidar_ate)+ccl(CC.liquidado,CC.liquidado&&pc(CC.liquidado.pct_liquidado_sem))+'</p></div>';
 if(L)h+='<div class="tile"><p class="lbl">A liquidar há mais de 60 dias</p><div class="mid orange">'+mi(L.total.mais60_valor)+'</div><p class="note">'+n(L.total.mais60_ne)+' NE · '+mi(L.total.mais60_sem_nenhuma_liq_valor)+' sem nenhuma liquidação'+ccl(CC.mais60,CC.mais60&&mi(CC.mais60.mais60_sem))+'</p></div>';
 if(G){
  var cobRP=G.cobertura_rp,subRP=cobRP&&cobRP["43"],visRP=subRP?subRP.subtotal:G.total.rpnp_a_liquidar;
@@ -279,7 +293,7 @@ var R=G&&G.referencia_1rm;if(R){el.innerHTML+='<details><summary>Restos a pagar:
 // ---------- 3. OMDS UMA A UMA, UG 160 E 167
 (function(){var el=document.getElementById("omds");
 var b1={};B.omds.forEach(function(o){b1[NOME[o.omds]||o.rotulo]=o;});
-var h='<p class="kicker">Uma a uma</p><h2 id="tomds">Cada OMDS, UG 160 e UG\u00a0167</h2><p class="sub">'+(gManual?'Empenho e liquidação são atualizados todo dia útil. Crédito em tela, percentual do crédito recebido e restos a pagar vêm de leitura do TG com data própria.':'Tudo atualizado todo dia útil, direto das assinaturas do Tesouro Gerencial.')+'</p><div class="omds">';
+var h='<p class="kicker">Uma a uma</p><h2 id="tomds">Cada OMDS, UG 160 e UG\u00a0167</h2><p class="sub">'+(gManual?'Empenho e liquidação são atualizados todo dia útil. Crédito em tela, percentual do crédito recebido e restos a pagar vêm de leitura do TG com data própria.':'Direto das assinaturas do Tesouro Gerencial, que chegam nos dias úteis. A data dos dados está no topo da página.')+'</p><div class="omds">';
 ORDEM.forEach(function(o){var g=G&&G.por_omds[o],l=L&&L.por_omds[o],e=b1[o];if(!g&&!l&&!e)return;
  var ugs=[];[g&&g.por_ug,l&&l.por_ug].forEach(function(x){if(x)Object.keys(x).forEach(function(u){if(ugs.indexOf(u)<0)ugs.push(u);});});
  if(!ugs.length&&e)ugs=[e.ug160,e.ug167];ugs.sort();
@@ -322,7 +336,7 @@ el.innerHTML=h;})();
 // rodapé (P-021, 02/12/2026): texto gerado pelo motor em meta.rodape e conferido pelo portão verificar_rodape.py;
 // batimento do vigia da ponte visível fora de «Fontes e método», em amarelo se velho (D-4, 03/12/2026)
 var RD=D.meta.rodape||{};
-var f='<p>Norma balizadora: __NORMA_RODAPE__. '+esc(RD.dado_pessoal||'')+' Gerado em '+dbr(D.meta.hoje)+'.</p>'+(RD.vigia?'<p class="vigia'+(RD.vigia_atrasado?' vigia-atraso':'')+'">'+esc(RD.vigia)+'</p>':'')+'<details><summary>Fontes e método</summary><ul class="rdf">';
+var f='<p>Norma balizadora: __NORMA_RODAPE__. '+esc(RD.dado_pessoal||'')+' Gerado em '+dbr(D.meta.hoje)+(D.meta.gerado_em&&D.meta.gerado_em.slice(0,10)===D.meta.hoje?' às '+esc(D.meta.gerado_em.slice(11)).replace(":","h"):'')+'.</p>'+(RD.vigia?'<p class="vigia'+(RD.vigia_atrasado?' vigia-atraso':'')+'">'+esc(RD.vigia)+'</p>':'')+'<details><summary>Fontes e método</summary><ul class="rdf">';
 (RD.fontes||[]).forEach(function(x){f+='<li><b>'+esc(x.bloco)+'</b>: '+esc(x.caminho)+' ('+dbr(x.data_dado)+', sha256 <code>'+esc(String(x.sha256).slice(0,12))+'</code>)</li>';});
 f+='</ul>'+(RD.linhas||[]).map(function(t){return '<p>'+esc(t)+'</p>';}).join('')+'<p>'+esc(RD.versao||'')+' · hash dos dados <code>__HASH__</code>.</p></details>';
 document.getElementById("rodape").innerHTML=f;
@@ -330,7 +344,7 @@ document.getElementById("rodape").innerHTML=f;
  var L=[["red","Fora da Portaria há N dias","saldo em tela depois da data de recolhimento, sem prazo escrito futuro. Descumprimento: regularizar já."],
   ["orange","Prazo hoje: recolher","hoje é a data em que a UGR recolhe todo o crédito em tela. Último dia."],
   ["orange","Recolher até dd/mm","há crédito com prazo da NC vencido; recolher até a data da Portaria."],
-  ["amber","Verificar","pode haver crédito vencido: o TG não dá saldo por NC, só a faixa."],
+  ["amber","Verificar","pode haver crédito vencido: o TG não dá saldo por NC, só a faixa; ou o prazo da NC venceu depois da última leitura."],
   ["blue","No prazo até dd/mm","saldo dentro do prazo: remanejado até 03/12, NC com prazo futuro ou prorrogação da UGR."],
   ["gray","Resíduo a recolher","menos de R$ 10 em tela."],["green","Tela zerada","cumpre a Portaria."]];
  var d=document.createElement("details");d.className="leg";d.innerHTML='<summary>Como ler as etiquetas</summary><ul>'+L.map(function(x){return '<li><span class="tag '+x[0]+'"><span class="dot"></span>'+x[1]+'</span><span>'+x[2]+'</span></li>';}).join("")+'</ul>';

@@ -62,7 +62,8 @@ def test_aviso8_cor_e_prazo():
     t = [x for x in a if "a liquidar" in x["titulo"] and "NE de" in x["titulo"]]
     assert len(t) == 2 and all(x["cor"] == "orange" for x in t)
     assert av.montar(dt.date(2026, 12, 24), 2026, vedados=ved)["por_omds"]["DF"][0]["cor"] == "red"
-    assert av.montar(dt.date(2026, 12, 31), 2026, vedados=ved)["por_omds"] == {}
+    fim = av.montar(dt.date(2026, 12, 31), 2026, vedados=ved)["por_omds"]["DF"][0]
+    assert fim["cor"] == "red" and "Conferir a anulação" in fim["texto"]
 
 
 def test_detalhe_clicavel_lista_as_ne():
