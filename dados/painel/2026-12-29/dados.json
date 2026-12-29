@@ -43,7 +43,7 @@
     "bloco": "contratos",
     "caminho": "dados/contratos/contratos.json",
     "arquivo": "contratos.json",
-    "sha256": "c30dc20187ea787d4af4bb994cbfa16c9c2d9b3560e45a7d9432e538f9aa88e9",
+    "sha256": "b12610da45408da77156603a540957bd18365c0cccff5791152fc65f6077b2e4",
     "data_dado": "2026-12-29"
    },
    {
@@ -68,7 +68,7 @@
    "nivel": "FALHA",
    "atrasado": false
   },
-  "commit": "67267f10aea8",
+  "commit": "19e570e17402",
   "rodape": {
    "dado_pessoal": "Favorecido identificado; CPF de pessoa física mascarado.",
    "fontes": [
@@ -105,7 +105,7 @@
      "bloco": "contratos",
      "caminho": "dados/contratos/contratos.json",
      "data_dado": "2026-12-29",
-     "sha256": "c30dc20187ea787d4af4bb994cbfa16c9c2d9b3560e45a7d9432e538f9aa88e9"
+     "sha256": "b12610da45408da77156603a540957bd18365c0cccff5791152fc65f6077b2e4"
     },
     {
      "nome": "vedados_rpnp",
@@ -121,7 +121,7 @@
    ],
    "vigia": "Vigia da ponte: última conferência em 29/12/2026 às 13h13 (MONTAGEM_ATRASADA).",
    "vigia_atrasado": false,
-   "versao": "Motor v0.5 · código 67267f10aea8"
+   "versao": "Motor v0.5 · código 19e570e17402"
   }
  },
  "b1": {
@@ -14365,14 +14365,12 @@
        "meses_total": 12,
        "meses_corridos": 0,
        "termo": "contrato original",
-       "natureza": "escopo (presumida)",
-       "presumida": true,
+       "natureza": "escopo",
        "limite": "sem teto fixo",
        "base": "Lei 14.133, art. 111",
        "situacao": "prorrogação automática enquanto o objeto não for concluído",
        "acao": null,
-       "cor": "",
-       "conferir": "natureza presumida pelo objeto, ainda fora da tabela; a rotina semanal propõe a confirmação"
+       "cor": ""
       },
       "entrou_em": "2026-12-24",
       "responsaveis": [
@@ -14463,14 +14461,12 @@
        "meses_total": 12,
        "meses_corridos": 0,
        "termo": "contrato original",
-       "natureza": "serviço contínuo (presumida)",
-       "presumida": true,
+       "natureza": "serviço contínuo",
        "limite": "10 anos em 16/12/2036",
        "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
        "situacao": "cabe prorrogação ordinária",
        "acao": null,
-       "cor": "",
-       "conferir": "natureza presumida pelo objeto, ainda fora da tabela; a rotina semanal propõe a confirmação"
+       "cor": ""
       },
       "entrou_em": "2026-12-24",
       "responsaveis": [
@@ -16096,14 +16092,12 @@
        "meses_total": 7,
        "meses_corridos": 10,
        "termo": "contrato original",
-       "natureza": "escopo (presumida)",
-       "presumida": true,
+       "natureza": "escopo",
        "limite": "sem teto fixo",
        "base": "Lei 14.133, art. 111",
        "situacao": "prorrogação automática enquanto o objeto não for concluído",
        "acao": null,
-       "cor": "",
-       "conferir": "natureza presumida pelo objeto, ainda fora da tabela; a rotina semanal propõe a confirmação"
+       "cor": ""
       },
       "entrou_em": "2026-12-24",
       "responsaveis": [
@@ -20595,14 +20589,12 @@
        "meses_total": 12,
        "meses_corridos": 0,
        "termo": "contrato original",
-       "natureza": "escopo (presumida)",
-       "presumida": true,
+       "natureza": "escopo",
        "limite": "sem teto fixo",
        "base": "Lei 14.133, art. 111",
        "situacao": "prorrogação automática enquanto o objeto não for concluído",
        "acao": null,
-       "cor": "",
-       "conferir": "natureza presumida pelo objeto, ainda fora da tabela; a rotina semanal propõe a confirmação"
+       "cor": ""
       },
       "entrou_em": "2026-12-24",
       "responsaveis": [
@@ -20702,14 +20694,13 @@
        "meses_total": 12,
        "meses_corridos": 0,
        "termo": "contrato original",
-       "natureza": "escopo (presumida)",
-       "presumida": true,
-       "limite": "sem teto fixo",
-       "base": "Lei 14.133, art. 111",
-       "situacao": "prorrogação automática enquanto o objeto não for concluído",
+       "natureza": "serviço contínuo",
+       "limite": "10 anos em 09/12/2036",
+       "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+       "situacao": "cabe prorrogação ordinária",
        "acao": null,
        "cor": "",
-       "conferir": "natureza presumida pelo objeto, ainda fora da tabela; a rotina semanal propõe a confirmação"
+       "conferir": "Manutenção de ar-condicionado: tratada como contínua (necessidade permanente; na dúvida, o limite de 10 anos fica à vista). O objeto fala em «execução unitária», com quantidades fechadas e empenho integral: se for uma rodada única de serviço, é escopo (Lei 14.133, art. 111). Conferir a cláusula de vigência do contrato ou o termo de referência."
       },
       "entrou_em": "2026-12-24",
       "responsaveis": [
@@ -20809,14 +20800,12 @@
        "meses_total": 12,
        "meses_corridos": 0,
        "termo": "contrato original",
-       "natureza": "serviço contínuo (presumida)",
-       "presumida": true,
+       "natureza": "serviço contínuo",
        "limite": "10 anos em 18/12/2036",
        "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
        "situacao": "cabe prorrogação ordinária",
        "acao": null,
-       "cor": "",
-       "conferir": "natureza presumida pelo objeto, ainda fora da tabela; a rotina semanal propõe a confirmação"
+       "cor": ""
       },
       "entrou_em": "2026-12-24",
       "responsaveis": [
@@ -27298,14 +27287,12 @@
        "meses_total": 12,
        "meses_corridos": 1,
        "termo": "contrato original",
-       "natureza": "serviço contínuo (presumida)",
-       "presumida": true,
-       "limite": "10 anos em 25/11/2036",
-       "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
-       "situacao": "cabe prorrogação ordinária",
+       "natureza": "serviço público em monopólio",
+       "limite": "admite prazo indeterminado",
+       "base": "Lei 14.133, art. 109",
+       "situacao": "exige comprovar os créditos a cada exercício",
        "acao": null,
-       "cor": "",
-       "conferir": "natureza presumida pelo objeto, ainda fora da tabela; a rotina semanal propõe a confirmação"
+       "cor": ""
       },
       "entrou_em": "2026-12-24",
       "responsaveis": [

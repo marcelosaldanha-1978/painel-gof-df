@@ -2993,14 +2993,12 @@
       "meses_total": 12,
       "meses_corridos": 0,
       "termo": "contrato original",
-      "natureza": "escopo (presumida)",
-      "presumida": true,
+      "natureza": "escopo",
       "limite": "sem teto fixo",
       "base": "Lei 14.133, art. 111",
       "situacao": "prorrogação automática enquanto o objeto não for concluído",
       "acao": null,
-      "cor": "",
-      "conferir": "natureza presumida pelo objeto, ainda fora da tabela; a rotina semanal propõe a confirmação"
+      "cor": ""
      },
      "entrou_em": "2026-12-24",
      "responsaveis": [
@@ -3091,14 +3089,12 @@
       "meses_total": 12,
       "meses_corridos": 0,
       "termo": "contrato original",
-      "natureza": "serviço contínuo (presumida)",
-      "presumida": true,
+      "natureza": "serviço contínuo",
       "limite": "10 anos em 16/12/2036",
       "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
       "situacao": "cabe prorrogação ordinária",
       "acao": null,
-      "cor": "",
-      "conferir": "natureza presumida pelo objeto, ainda fora da tabela; a rotina semanal propõe a confirmação"
+      "cor": ""
      },
      "entrou_em": "2026-12-24",
      "responsaveis": [
@@ -4724,14 +4720,12 @@
       "meses_total": 7,
       "meses_corridos": 10,
       "termo": "contrato original",
-      "natureza": "escopo (presumida)",
-      "presumida": true,
+      "natureza": "escopo",
       "limite": "sem teto fixo",
       "base": "Lei 14.133, art. 111",
       "situacao": "prorrogação automática enquanto o objeto não for concluído",
       "acao": null,
-      "cor": "",
-      "conferir": "natureza presumida pelo objeto, ainda fora da tabela; a rotina semanal propõe a confirmação"
+      "cor": ""
      },
      "entrou_em": "2026-12-24",
      "responsaveis": [
@@ -9223,14 +9217,12 @@
       "meses_total": 12,
       "meses_corridos": 0,
       "termo": "contrato original",
-      "natureza": "escopo (presumida)",
-      "presumida": true,
+      "natureza": "escopo",
       "limite": "sem teto fixo",
       "base": "Lei 14.133, art. 111",
       "situacao": "prorrogação automática enquanto o objeto não for concluído",
       "acao": null,
-      "cor": "",
-      "conferir": "natureza presumida pelo objeto, ainda fora da tabela; a rotina semanal propõe a confirmação"
+      "cor": ""
      },
      "entrou_em": "2026-12-24",
      "responsaveis": [
@@ -9330,14 +9322,13 @@
       "meses_total": 12,
       "meses_corridos": 0,
       "termo": "contrato original",
-      "natureza": "escopo (presumida)",
-      "presumida": true,
-      "limite": "sem teto fixo",
-      "base": "Lei 14.133, art. 111",
-      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "natureza": "serviço contínuo",
+      "limite": "10 anos em 09/12/2036",
+      "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
+      "situacao": "cabe prorrogação ordinária",
       "acao": null,
       "cor": "",
-      "conferir": "natureza presumida pelo objeto, ainda fora da tabela; a rotina semanal propõe a confirmação"
+      "conferir": "Manutenção de ar-condicionado: tratada como contínua (necessidade permanente; na dúvida, o limite de 10 anos fica à vista). O objeto fala em «execução unitária», com quantidades fechadas e empenho integral: se for uma rodada única de serviço, é escopo (Lei 14.133, art. 111). Conferir a cláusula de vigência do contrato ou o termo de referência."
      },
      "entrou_em": "2026-12-24",
      "responsaveis": [
@@ -9437,14 +9428,12 @@
       "meses_total": 12,
       "meses_corridos": 0,
       "termo": "contrato original",
-      "natureza": "serviço contínuo (presumida)",
-      "presumida": true,
+      "natureza": "serviço contínuo",
       "limite": "10 anos em 18/12/2036",
       "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
       "situacao": "cabe prorrogação ordinária",
       "acao": null,
-      "cor": "",
-      "conferir": "natureza presumida pelo objeto, ainda fora da tabela; a rotina semanal propõe a confirmação"
+      "cor": ""
      },
      "entrou_em": "2026-12-24",
      "responsaveis": [
@@ -15926,14 +15915,12 @@
       "meses_total": 12,
       "meses_corridos": 1,
       "termo": "contrato original",
-      "natureza": "serviço contínuo (presumida)",
-      "presumida": true,
-      "limite": "10 anos em 25/11/2036",
-      "base": "Lei 14.133, arts. 106 e 107; IN 98/2022 c/c IN 5/2017",
-      "situacao": "cabe prorrogação ordinária",
+      "natureza": "serviço público em monopólio",
+      "limite": "admite prazo indeterminado",
+      "base": "Lei 14.133, art. 109",
+      "situacao": "exige comprovar os créditos a cada exercício",
       "acao": null,
-      "cor": "",
-      "conferir": "natureza presumida pelo objeto, ainda fora da tabela; a rotina semanal propõe a confirmação"
+      "cor": ""
      },
      "entrou_em": "2026-12-24",
      "responsaveis": [
