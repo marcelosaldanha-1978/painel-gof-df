@@ -270,21 +270,23 @@ def analisar_r6(b, linhas, regua):
         if sub[u] != 1 or (u, ano) not in anos or not cobertura[ne]:
             raise ValueError("6312 sem subtotal ou sem dado no ano • UG " + u)
         c = nota["contas"]
-        if any(v < -0.005 for k, v in c.items() if k.startswith(("6311", "6312", "6313", "6315"))):
+        if any(v < -0.005 for k, v in c.items() if k.startswith(("6311", "6312", "6313", "6315", "6318"))):
             raise ValueError("saldo negativo na NE")
-        col = {"43": ("6311", "6312"), "45": ("6313",), "48": ("6315",)}
+        # 6318: saldo excetuado do cancelamento automático; a régua o mantém no item 43 (medido na posição de 28/12/2026).
+        col = {"43": ("6311", "6312", "6318"), "45": ("6313",), "48": ("6315",)}
         for k, prefixos in col.items():
             v = sum(centavos(round(valor, 2)) for conta, valor in c.items() if conta.startswith(prefixos))
             grupos[u][k] += v
             por_ano[(u, ano)][k] += v
         estado = "misto" if len(cobertura[ne]) > 1 else next(iter(cobertura[ne]))
-        if any(abs(v) > 0.005 for k, v in c.items() if k.startswith(("6311", "6312", "6313", "6315"))):
+        if any(abs(v) > 0.005 for k, v in c.items() if k.startswith(("6311", "6312", "6313", "6315", "6318"))):
             itens.append(
                 {
                     "ne": ne,
                     "estado_6312": estado,
                     "sem_6319": ne not in ne9,
                     "a_liquidar": round(c["631100000"], 2) if ne in ne1 else None,
+                    "excetuado": round(sum(v for k, v in c.items() if k.startswith("6318")), 2),
                     "liquidado_a_pagar": round(c["631300000"], 2) if ne in ne3 else None,
                     "bloqueado": round(sum(v for k, v in c.items() if k.startswith("6315")), 2) if ne in ne5 else None,
                 }

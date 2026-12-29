@@ -302,3 +302,48 @@ def test_confronto_com_o_extrato_rp(parte):
     else:
         r["data_dado"] = "2026-12-23"
     assert calc.conferir_extrato_rp(d, origem)
+
+def r6_excetuado(g, excetuado="3,00", conta="631810000"):
+    """A nota passa parte do saldo a liquidar para a conta dos excetuados do cancelamento automático."""
+    cab = "UG Executora\tNE CCor\t531110100\t631100000\t631200000\t631300000\t631530000\t" + conta
+    dados = [cab, "", "\t".join(["Movim. Líquido"] * 8)]
+    for u in UGS:
+        valores = "\t".join(["12,00", "7,00", "0,00", "2,00", "0,00", excetuado])
+        dados.append(u + "\t" + u + "000012025NE000001\t" + valores)
+        dados.append(u + "\tTotal\t" + valores)
+    return rp.calcular("\n".join(dados).encode(), g, DATA)
+
+
+@pytest.mark.parametrize("conta", ["631810000", "631820000"])
+def test_excetuado_do_cancelamento_compoe_o_item_43(conta):
+    g = entrada(v48="0,00")
+    r = r6_excetuado(g, conta=conta)
+    c.preparar(g, r)
+    assert all((x["a_liquidar"], x["excetuado"]) == (7.0, 3.0) for x in r["por_ug"])
+    assert not calc.conferir_v24({"regua": g, "rp_por_ano": r})
+
+
+@pytest.mark.parametrize("excetuado", ["2,99", "3,01", "(3,00)"])
+def test_excetuado_errado_e_recusado(excetuado):
+    with pytest.raises(ValueError):
+        r6_excetuado(entrada(v48="0,00"), excetuado=excetuado)
+
+
+@pytest.mark.parametrize("onde", ["por_ug", "detalhe"])
+@pytest.mark.parametrize("delta", [-0.01, 0.01])
+def test_recalculo_acusa_um_centavo_no_excetuado(onde, delta):
+    g = entrada(v48="0,00")
+    r = r6_excetuado(g)
+    c.preparar(g, r)
+    alvo = r["por_ug"] if onde == "por_ug" else r["controle"]["detalhe"]
+    alvo[0]["excetuado"] += delta
+    assert calc.conferir_v24({"regua": g, "rp_por_ano": r})
+
+
+def test_recalculo_acusa_excetuado_trocado_com_outra_parcela():
+    g = entrada(v48="0,00")
+    r = r6_excetuado(g)
+    c.preparar(g, r)
+    alvo = r["por_ug"][0]
+    alvo["excetuado"], alvo["em_liquidacao"] = 0.0, alvo["excetuado"]
+    assert any("excetuado anual" in e for e in calc.conferir_v24({"regua": g, "rp_por_ano": r}))
