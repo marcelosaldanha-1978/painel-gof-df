@@ -98,48 +98,48 @@
   [
     "Contratos",
     "Conferência de contratos",
-    "Uma rotina paralela prepara a análise interna.",
-    "O Cloudflare Workers coleta a tabela pública do Contratos.gov.br por unidade prestadora. O Google Apps Script complementa a coleta e cruza registros com o Portal Nacional de Contratações Públicas (PNCP) e fichas individuais. O resultado é uma prévia interna.",
+    "O cadastro de cada contrato é comparado com outras fontes públicas. O que diverge aparece como «a conferir», fora das contagens e dos totais.",
+    "O cadastro de cada contrato é comparado com outras fontes públicas. O que diverge aparece como «a conferir», fora das contagens e dos totais.",
     [
-      "Cloudflare Workers",
-      "Tabela de contratos",
-      "A coleta organiza os contratos por unidade prestadora.",
+      "Contratos.gov.br",
+      "Cadastro e situação",
+      "A montagem lê a página pública, aberta a qualquer cidadão.",
       "db"
     ],
     [
-      "Google Apps Script",
-      "Fichas e PNCP",
-      "A rotina compara identidade, fornecedor, datas e valor.",
+      "Outras fontes",
+      "Compras, PNCP e DOU",
+      "A rotina compara prazo e valor de cada contrato.",
       "search"
     ],
     [
-      "Prévia interna",
+      "Página pública",
       "Contratos por unidade",
-      "A equipe consulta a análise separadamente da página pública.",
+      "O que diverge sai marcado, fora das contagens e dos totais.",
       "files"
     ]
   ],
   [
     "Salvaguardas",
-    "Versões protegidas",
-    "Cada unidade mantém sua referência.",
-    "O Cloudflare D1 guarda duas versões alternadas da prévia. A rotina lê de volta a versão recém-gravada e confirma sua integridade antes de selecioná-la. O Google Apps Script guarda também uma cópia compactada do modelo e da proposta.",
+    "Última leitura aprovada",
+    "Se um conjunto novo de dados falha na conferência, a página usa a última leitura aprovada daquele conjunto e avisa no topo.",
+    "Se um conjunto novo de dados falha na conferência, a página usa a última leitura aprovada daquele conjunto e avisa no topo.",
     [
-      "Cloudflare D1",
-      "Versões A e B",
-      "A gravação alterna entre duas posições para preservar a versão anterior.",
+      "Dois conjuntos",
+      "Tesouro e contratos",
+      "Cada conjunto tem a própria última leitura aprovada.",
       "stack"
     ],
     [
-      "Leitura de controle",
-      "Conferência de integridade",
-      "O sistema relê os dados e verifica a integridade do conteúdo.",
+      "Nova conferência",
+      "Todos os controles",
+      "A troca só vale se a página inteira passar de novo.",
       "search"
     ],
     [
-      "Versão validada",
-      "Prévia por unidade",
-      "A rotina seleciona a versão conferida como referência interna.",
+      "Página com aviso",
+      "Data da leitura no topo",
+      "O outro conjunto segue atualizado e o responsável é avisado.",
       "shield"
     ]
   ],

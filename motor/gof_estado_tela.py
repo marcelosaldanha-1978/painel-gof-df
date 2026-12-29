@@ -8,7 +8,8 @@ Escala, da mais grave para a mais tranquila (nivel):
   5 FORA          «Fora da Portaria há N dias»   saldo em tela depois da data de recolhimento, sem prazo futuro
   4 PRAZO_HOJE    «Prazo hoje: recolher»         hoje é a data de recolhimento e há saldo sem prazo futuro
   4 RECOLHER_ATE  «Recolher até dd/mm»           há vencido e a data de recolhimento ainda não chegou
-  3 VERIFICAR     «Verificar»                    vencido certo zero, mas o possível (teto) passa de zero
+  3 VERIFICAR     «Verificar»                    vencido certo zero, mas o possível (teto) passa de zero; ou o prazo da NC
+                                                 venceu depois da última leitura do TG («Prazo da NC venceu em dd/mm»)
   2 NO_PRAZO      «No prazo até dd/mm»           há saldo, todo dentro de prazo (escrito, prorrogado ou até o recolhimento)
   1 RESIDUO       «Resíduo a recolher»           menos de R$ 10 em tela
   0 TELA_ZERADA   «Tela zerada»                  cumpre a Portaria
@@ -41,6 +42,11 @@ def estado_ug(x, hoje, data_dado, d_rec, prorrogada_ate=None):
     piso, teto = x.get("vencido_piso") or 0.0, x.get("vencido_teto") or 0.0
     no_prazo = min(s, x.get("tela_no_prazo") or 0.0)
     ate = dt.date.fromisoformat(x["prazo_ate"]) if x.get("prazo_ate") else None
+    # o prazo escrito na NC já passou (29/12/2026): com leitura posterior a ele, o saldo não tem mais prazo; com leitura
+    # anterior, não se sabe se foi empenhado a tempo, e a etiqueta pede conferência em vez de acusar ou seguir «no prazo»
+    passou = ate if ate and ate < hoje and data_dado <= ate else None
+    if ate and ate < hoje and not passou:
+        no_prazo, ate = 0.0, None
 
     def e(cod, nivel, rotulo, valor, faixa=None, **extra):
         r = {"cod": cod, "nivel": nivel, "cor": COR[nivel], "rotulo": rotulo, "valor": round(valor, 2),
@@ -64,6 +70,8 @@ def estado_ug(x, hoje, data_dado, d_rec, prorrogada_ate=None):
             return e("FORA", 5, "Fora da Portaria há %d dia%s" % (dias, "" if dias == 1 else "s"), fora, dias=dias)
         if fora > 0.005:
             return e("RESIDUO", 1, "Resíduo a recolher", fora)
+        if passou:
+            return e("VERIFICAR", 3, "Prazo da NC venceu em %s: conferir" % _dbr(passou), s, (0.0, s))
         return e("NO_PRAZO", 2, "No prazo até %s" % _dbr(ate), s, ate=ate.isoformat(), motivo="prazo escrito na NC")
     if d_rec and hoje >= d_rec:  # dado de antes do prazo, mas o prazo é hoje ou já passou: todo saldo sem prazo futuro
         resta = s - no_prazo
@@ -74,11 +82,15 @@ def estado_ug(x, hoje, data_dado, d_rec, prorrogada_ate=None):
             return e("FORA", 5, "Fora da Portaria há %d dia%s" % (dias, "" if dias == 1 else "s"), resta, dias=dias)
         if resta > 0.005:
             return e("RESIDUO", 1, "Resíduo a recolher", resta)
+        if passou:
+            return e("VERIFICAR", 3, "Prazo da NC venceu em %s: conferir" % _dbr(passou), s, (0.0, s))
         return e("NO_PRAZO", 2, "No prazo até %s" % _dbr(ate), s, ate=ate.isoformat(), motivo="prazo escrito na NC")
     if piso > 0.005:
         return e("RECOLHER_ATE", 4, "Recolher até %s" % _dbr(d_rec) if d_rec else "Recolher", piso, (piso, teto))
     if teto > 0.005:
         return e("VERIFICAR", 3, "Verificar", teto, (0.0, teto))
+    if passou:
+        return e("VERIFICAR", 3, "Prazo da NC venceu em %s: conferir" % _dbr(passou), no_prazo, (0.0, no_prazo))
     lim = min(d for d in (ate, d_rec) if d) if (ate or d_rec) else None
     return e("NO_PRAZO", 2, "No prazo até %s" % _dbr(lim) if lim else "No prazo", s,
              ate=lim.isoformat() if lim else None)

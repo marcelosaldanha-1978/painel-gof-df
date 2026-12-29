@@ -330,8 +330,9 @@ def analisar_r6(b, linhas, regua):
     }
 
 
-def preparar(g, rp):
-    """Explicitar a cobertura no JSON público e distinguir um corte anterior de um par contemporâneo."""
+def preparar(g, rp, bloco_ligado=True):
+    """Explicitar a cobertura no JSON público e distinguir um corte anterior de um par contemporâneo.
+    Com o bloco rp_por_ano desligado no config não há R6 a exigir: a página sai só com a régua, sem par."""
     us = unidades(g)
     controle = g.get("controle_rp") or {}
     ativo = bool(controle.get("revisao") and controle.get("corte") == g["data_dado"])
@@ -341,7 +342,7 @@ def preparar(g, rp):
         and rp.get("data_dado") == g["data_dado"]
         and (rp.get("controle") or {}).get("revisao_regua") == controle["revisao"]
     )
-    if ativo and (not mesmo or not re.fullmatch(r"[0-9a-f]{64}", str(rp["controle"].get("revisao")))):
+    if ativo and bloco_ligado and (not mesmo or not re.fullmatch(r"[0-9a-f]{64}", str(rp["controle"].get("revisao")))):
         raise ValueError("R1 e R6 sem par de corte e revisão • preservar publicação anterior")
     if mesmo:
         observados = {(v["ug"], v["ano"]) for v in rp["controle"]["por_ano"] if v.get("tem_6315")}

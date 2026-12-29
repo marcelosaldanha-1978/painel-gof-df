@@ -29,7 +29,15 @@ def test_meta_e_frase_em_dia(tmp_path):
     p.write_text(json.dumps({"hora": "2026-12-03 06:41", "estado": "OK", "nivel": "OK"}), encoding="utf-8")
     vg = gp.vigia_meta(p, AGORA)
     assert vg == {"hora": "2026-12-03 06:41", "estado": "OK", "nivel": "OK", "atrasado": False}
-    assert gp.texto_vigia(vg) == "Vigia da ponte: última conferência em 03/12/2026 às 06h41 (OK)."
+    assert gp.texto_vigia(vg) == "Vigia da ponte: última conferência em 03/12/2026 às 06h41 (tudo em dia)."
+
+
+def test_todo_estado_do_vigia_tem_frase_e_a_falha_ja_resolvida_e_dita():
+    assert set(gp.TEXTO_ESTADO) == set(gb.ESTADOS)
+    vg = {"hora": "2026-12-29 13:13", "estado": "MONTAGEM_ATRASADA", "nivel": "FALHA"}
+    assert "gerada depois" in gp.texto_vigia(vg, "2026-12-29 17:14") and "gerada depois" not in gp.texto_vigia(vg, "2026-12-29 05:20")
+    assert "MONTAGEM" not in gp.texto_vigia(vg)
+    assert "abertura do exercício" in gp.texto_vigia(vg, "%d-01-04 07:00" % (gp.EXERCICIO + 1))
 
 
 def test_batimento_velho_vira_atencao(tmp_path):

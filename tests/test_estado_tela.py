@@ -74,3 +74,11 @@ def test_omds_pega_a_pior_ug_e_conta():
     assert a["estado"]["valor"] == 23437.14
     assert (d["estado"]["cod"], d["semaforo"]) == ("TELA_ZERADA", "VERDE")
     assert regua["total"]["fora_portaria"] == 23437.14
+
+
+def test_prazo_da_nc_vencido_nao_segue_no_prazo():
+    x = ug(16000.0, no_prazo=16000.0, ate="2026-12-29")
+    assert est(x, D(2026, 12, 29), D(2026, 12, 28))["cod"] == "NO_PRAZO"          # último dia
+    r = est(x, D(2026, 12, 30), D(2026, 12, 28))                                   # leitura anterior ao prazo: conferir
+    assert (r["cod"], r["valor"], r["rotulo"]) == ("VERIFICAR", 16000.0, "Prazo da NC venceu em 29/12: conferir")
+    assert est(x, D(2026, 12, 31), D(2026, 12, 30))["cod"] == "FORA"              # leitura posterior: sem prazo

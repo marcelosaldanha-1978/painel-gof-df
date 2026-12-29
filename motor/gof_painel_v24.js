@@ -44,7 +44,7 @@ function rpExtras(RP){
    '<br>Bloqueado (6315) · '+(t.bloqueado==null?"Não informado":rs(t.bloqueado))+'</p>';
  }).join("")+'</details>';
  if(D.regua&&D.regua.controle_rp){
-  z+='<p class="note">Fonte das parcelas · '+esc(D.regua.controle_rp.fonte)+' · posição '+esc(D.regua.data_dado)+'. '+esc(RP.conferencia)+'</p><button type="button" id="csv-rp" style="font:inherit;padding:9px 14px;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit;border-radius:8px">Baixar parcelas por UG em CSV</button>';
+  z+='<p class="note">Fonte das parcelas · '+esc(D.regua.controle_rp.fonte)+' · posição '+dbr(D.regua.data_dado)+'/'+esc(String(D.regua.data_dado).slice(0,4))+'. '+esc(RP.conferencia)+'</p><button type="button" id="csv-rp" style="font:inherit;font-size:14px;font-weight:500;min-height:36px;padding:8px 16px;cursor:pointer;border:0;background:var(--fill);color:var(--blue);border-radius:999px">Baixar parcelas por UG em CSV</button>';
  }
  return z+'</div>';
 }
@@ -80,7 +80,8 @@ if(RP!==undefined){var el=sec("rpano","trpano");
    function somaUG(ug){var z={inscrito:0,liquidado:0,cancelado:0,a_liquidar:0,em_liquidacao:0,excetuado:0,bloqueado:0};U.forEach(function(u){if(u.ug===ug)for(var k in z)z[k]+=u[k]||0;});
     ["6311","6319"].forEach(function(k){z["sem_"+k]=U.some(function(v){return v.ug===ug&&!v.sem_linha&&v["sem_"+k];});});z.sem_6315=U.some(function(v){return v.ug===ug&&!v.sem_linha&&v.sem_6315;});z.sem_linha=!U.some(function(u){return u.ug===ug&&!u.sem_linha;});z.indice=z.inscrito>0.005?Math.round((z.liquidado+z.cancelado)/z.inscrito*1000)/10:null;return z;}
    // ano cujo saldo a liquidar está todo na conta 6318: não será cancelado no prazo, então não leva a data nem o vermelho
-   function soExc(x){return (x.excetuado||0)>0.005&&x.a_liquidar+(x.em_liquidacao||0)<0.005;}
+   // saldo bloqueado é cancelado no prazo: ano com excetuado e bloqueado mantém a data (29/12/2026)
+   function soExc(x){return (x.excetuado||0)>0.005&&x.a_liquidar+(x.em_liquidacao||0)+(x.bloqueado||0)<0.005;}
    function ix(x){return x.inscrito>0.005?(x.liquidado+x.cancelado)/x.inscrito*100:null;}
    L.forEach(function(x){x.indice=ix(x);});
    L.forEach(function(x){var tot=x.ano==="total";

@@ -491,6 +491,32 @@ def dia_util_anterior(d):
     return d
 
 
+class Pasta(dict):
+    """Arquivos da pasta. `so_posterior`: havia entregas e TODAS são de exercício posterior (a ponte guarda 15 dias, então
+    isso acontece da metade de janeiro em diante). Não é falha: vale a última posição do exercício."""
+    so_posterior = False
+
+
+def do_exercicio(arquivos, exercicio=None):
+    """Arquivos da pasta sem as entregas cujo DADO já é de exercício posterior ao do painel (config `exercicio`).
+    Depois de 31/12 as assinaturas continuam chegando com dado do ano novo. O painel de um exercício encerrado guarda a
+    última posição dele: a entrega do ano seguinte não é dado novo nem falha, é de outro exercício. Nome sem data fica."""
+    ano, fica, datados = exercicio or cfg.exercicio(), Pasta(), 0
+    for n, v in arquivos.items():
+        try:
+            fora = dia_util_anterior(dt.date.fromisoformat(n[:10])).year > ano
+        except ValueError:  # nome sem data (vigia_estado.json)
+            fica[n] = v
+            continue
+        if not fora:
+            fica[n] = v
+            datados += 1
+    fica.so_posterior = len(fica) < len(arquivos) and not datados
+    if len(fica) < len(arquivos):
+        print("PASTA: %d arquivo(s) com dado posterior a %d não usados; vale a última posição do exercício" % (len(arquivos) - len(fica), ano))
+    return fica
+
+
 def escolher_par(nomes):
     """Lista de nomes de arquivo -> data (AAAA-MM-DD) do par completo mais recente, ou None."""
     por_dia = {}
@@ -527,7 +553,7 @@ def listar_pasta(tok, nome=None, *, duplicados=None):
         if duplicados is not None and nome in arquivos:
             duplicados.add(nome)
         arquivos[nome] = f["id"]
-    return arquivos
+    return do_exercicio(arquivos)
 
 
 def main(argv=None):
@@ -546,7 +572,7 @@ def main(argv=None):
         entrega = escolher_par(arquivos)
         if not entrega:
             print("PONTE: nenhum par completo na pasta %s; extrato vigente %s mantido" % (cfg.pasta_ponte(), data_vigente))
-            return 2
+            return 0 if data_vigente and getattr(arquivos, "so_posterior", False) else 2
         data_exec = dia_util_anterior(dt.date.fromisoformat(entrega)).isoformat()
         if cfg.recalcular() and data_exec < data_vigente:
             raise ValueError("B1 anterior ao corte vigente")

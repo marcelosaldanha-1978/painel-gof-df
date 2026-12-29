@@ -42,7 +42,39 @@ def test_indicacao_muda_de_cor_com_a_data():
     lq = {"por_omds": {"DF": {"por_ug": {"160336": {"a_liquidar": 100.0}}}}}
     cores = [tit(A.montar(D(2026, m, d), 2026, liquidacao=lq), "DF")[0][1] for m, d in ((11, 30), (12, 1), (12, 23), (12, 24))]
     assert cores == ["blue", "orange", "orange", "gray"]
-    assert A.montar(D(2026, 12, 31), 2026, liquidacao=lq)["n"] == 0
+    # depois do prazo o saldo não resolvido continua à vista, com outro texto (29/12/2026)
+    a = A.montar(D(2026, 12, 31), 2026, liquidacao=lq)["por_omds"]["DF"][0]
+    assert a["cor"] == "orange" and a["valor"] == 100.0 and a["texto"].startswith("Prazo encerrado em 30/12")
+
+
+def test_avisos_so_somem_quando_o_saldo_zera():
+    ug = {"em_tela": 0.0, "liquidado_a_pagar": 70.0, "rpnp_liquidado_a_pagar": 30.0}
+    antes, depois = (A.montar(d, 2026, regua={"por_omds": {"DF": {"por_ug": {"160336": ug}}}})["por_omds"]["DF"][0]
+                     for d in (D(2026, 12, 30), D(2026, 12, 31)))
+    assert "até 14h de 30/12" in antes["texto"] and "encerrado em 30/12" in depois["texto"]
+    assert antes["valor"] == depois["valor"] == 100.0 and antes["titulo"] == depois["titulo"]
+
+
+def test_parcela_sem_conferencia_tambem_traz_o_prazo_do_pagamento():
+    ug = {"liquidado_a_pagar": 70.0, "rpnp_liquidado_a_pagar": None,
+          "rp": {"conferencia": "não verificável", "par_r6": False, "estados": {"26": "informado", "45": "branco"}}}
+    rg = {"por_omds": {"AGSP": {"por_ug": {"160529": ug}}}}
+    t = {d: A.montar(D(2026, 12, d), 2026, regua=rg)["por_omds"]["AGSP"][0]["texto"] for d in (30, 31)}
+    assert "até 14h de 30/12" in t[30] and "encerrado em 30/12" in t[31]
+    assert all("Item 45 sem valor confirmado." in x for x in t.values())
+
+
+def test_excetuado_tem_aviso_proprio_e_informativo():
+    x = {"por_ug": [{"omds": "AGR", "ug": "167285", "ano": 2023, "a_liquidar": 0.0, "bloqueado": 0.0, "excetuado": 533.77}]}
+    assert tit(A.montar(D(2026, 12, 30), 2026, rp=x), "AGR") == [
+        ("167285", "gray", "RPNP de 2023 excetuado do cancelamento automático")]
+
+
+def test_texto_de_restos_a_pagar_acompanha_a_data():
+    x = rp(("DF", "160336", 2024, 5.0, 0.0), ("DF", "160336", 2025, 10.0, 0.0))
+    dez, jan = (" ".join(a["texto"] for a in A.montar(d, 2026, rp=x)["por_omds"]["DF"]) for d in (D(2026, 12, 30), D(2027, 1, 4)))
+    assert "Priorizar a liquidação até 30/12" in dez and "Será reinscrito" in dez
+    assert "Priorizar" not in jan and "Será reinscrito" not in jan and "cancelado em 31/12/2027" in jan
 
 
 def test_mais_60_dias_e_residual():
@@ -50,7 +82,7 @@ def test_mais_60_dias_e_residual():
           "por_ne": [{"omds": "AGR", "ug": "160285", "ne": "160285x", "a_liquidar": 12.5},
                      {"omds": "AGR", "ug": "160285", "ne": "160285y", "a_liquidar": 150.0}]}
     r = A.montar(D(2026, 11, 26), 2026, liquidacao=lq)
-    assert tit(r, "AGR") == [("160285", "orange", "3 NE sem liquidação há mais de 60 dias"),
+    assert tit(r, "AGR") == [("160285", "orange", "3 NE com saldo a liquidar há mais de 60 dias"),
                              ("160285", "gray", "1 NE com saldo residual")]
     assert r["por_omds"]["AGR"][1]["valor"] == 12.5
 
