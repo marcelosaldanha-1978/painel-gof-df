@@ -49,5 +49,8 @@
   {"em": "2026-12-28T05:16-03:00", "ug": "160285", "omds": "AGR", "resultado": "lida", "motivo": "", "via": "direta", "contratos": 63, "segundos": 64, "repescagem": false},
   {"em": "2026-12-28T18:02-03:00", "ug": "160336", "omds": "DF", "resultado": "lida", "motivo": "", "via": "direta", "contratos": 19, "segundos": 65, "repescagem": false},
   {"em": "2026-12-28T18:02-03:00", "ug": "160529", "omds": "AGSP", "resultado": "lida", "motivo": "", "via": "direta", "contratos": 53, "segundos": 67, "repescagem": false},
-  {"em": "2026-12-28T18:03-03:00", "ug": "160285", "omds": "AGR", "resultado": "lida", "motivo": "", "via": "direta", "contratos": 63, "segundos": 123, "repescagem": false}
+  {"em": "2026-12-28T18:03-03:00", "ug": "160285", "omds": "AGR", "resultado": "lida", "motivo": "", "via": "direta", "contratos": 63, "segundos": 123, "repescagem": false},
+  {"em": "2026-12-28T21:17-03:00", "ug": "160336", "omds": "DF", "resultado": "lida", "motivo": "", "via": "direta", "contratos": 19, "segundos": 24, "repescagem": false},
+  {"em": "2026-12-28T21:18-03:00", "ug": "160529", "omds": "AGSP", "resultado": "lida", "motivo": "", "via": "direta", "contratos": 53, "segundos": 29, "repescagem": false},
+  {"em": "2026-12-28T21:18-03:00", "ug": "160285", "omds": "AGR", "resultado": "lida", "motivo": "", "via": "direta", "contratos": 63, "segundos": 43, "repescagem": false}
 ]}

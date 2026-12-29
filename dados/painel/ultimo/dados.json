@@ -43,7 +43,7 @@
     "bloco": "contratos",
     "caminho": "dados/contratos/contratos.json",
     "arquivo": "contratos.json",
-    "sha256": "5883e72bc1e729ecd849dec0db606129fcc961a247b9f0c0e1a200b20fedd872",
+    "sha256": "198192d45cf560a95812b490c7652c9b8e22d42ff59284cc4870ee4316bb7fae",
     "data_dado": "2026-12-28"
    },
    {
@@ -68,7 +68,7 @@
    "nivel": "OK",
    "atrasado": false
   },
-  "commit": "79c0cb5020b5",
+  "commit": "a856c4b6a9b0",
   "rodape": {
    "dado_pessoal": "Favorecido identificado; CPF de pessoa física mascarado.",
    "fontes": [
@@ -105,7 +105,7 @@
      "bloco": "contratos",
      "caminho": "dados/contratos/contratos.json",
      "data_dado": "2026-12-28",
-     "sha256": "5883e72bc1e729ecd849dec0db606129fcc961a247b9f0c0e1a200b20fedd872"
+     "sha256": "198192d45cf560a95812b490c7652c9b8e22d42ff59284cc4870ee4316bb7fae"
     },
     {
      "nome": "vedados_rpnp",
@@ -121,7 +121,7 @@
    ],
    "vigia": "Vigia da ponte: última conferência em 28/12/2026 às 13h13 (OK).",
    "vigia_atrasado": false,
-   "versao": "Motor v0.5 · código 79c0cb5020b5"
+   "versao": "Motor v0.5 · código a856c4b6a9b0"
   }
  },
  "b1": {
@@ -20083,9 +20083,13 @@
        }
       ],
       "garantias": [],
-      "artigo": "",
+      "artigo": " - Artigo: 28 - Inciso: I",
       "fornecedor": "R. C. COMERCIO DE PRODUTOS METALURGICOS FERROVIARIOS LTDA",
       "documento": "31.189.504/0001-25",
+      "ne_maior_ano": [
+       "2026",
+       6600.0
+      ],
       "indicios_valor": [],
       "termos": [
        "Contrato 00042/2026"
@@ -20097,7 +20101,7 @@
       ],
       "vigencia": {
        "lei": "Lei 14.133/21",
-       "lei_como": "amparo cadastrado sem artigo",
+       "lei_como": "amparo: art. 28, I",
        "inicio": "28/12/2026",
        "meses_total": 7,
        "meses_corridos": 0,
@@ -20144,11 +20148,7 @@
       "resp_data": "2026-12-28",
       "dias_para_vencer": 225,
       "faixa": "181 a 365 dias",
-      "valor_provado": "NE",
-      "ne_maior_ano": [
-       "2026",
-       6600.0
-      ]
+      "valor_provado": "NE"
      },
      {
       "numero": "00044/2026",
@@ -29001,9 +29001,7 @@
     "so_no_compras": []
    }
   ],
-  "ressalvas": [
-   "PNCP: 1 consulta(s) sem resposta nesta montagem."
-  ],
+  "ressalvas": [],
   "fonte": "página pública de Transparência do Contratos.gov.br; conferência no Compras.gov.br e no PNCP",
   "regra": "vigente = situação «Ativo» e fim da vigência hoje ou depois; prazo vencido ou indeterminado fica em «a conferir», sem baixa, salvo se o contrato assinado provar que está em vigor; valor global como teto do instrumento; com fornecedor e documento (CPF mascarado); valor de empenho não exibido (a execução vem do TG)",
   "dou": {
