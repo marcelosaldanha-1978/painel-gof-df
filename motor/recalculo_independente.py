@@ -165,6 +165,10 @@ def conferir_rp(D, g, rp):
                 soma = sum(cents(x[ch] or 0) + (cents(x.get("excetuado") or 0) if k == "43" else 0) for x in da_ug)
                 if soma != cents(saldos[k]):
                     erros.append("RP: detalhe anual de " + k + " em " + u)
+            # a soma do 43 não pega troca entre parcelas: o excetuado do ano tem de sair das próprias notas
+            exc = sum(cents(x.get("excetuado") or 0) for x in fontes if x["ne"][:6] == u and x["ne"][11:15] == str(a))
+            if (u, a) in anuais and exc != cents(anuais[(u, a)]["excetuado"]):
+                erros.append("RP: excetuado anual em " + u)
     observados = {(x["ug"], x["ano"]) for x in info.get("por_ano", []) if x.get("tem_6315")}
     if len(rp["por_ug"]) != len({(x["ug"], x["ano"]) for x in rp["por_ug"]}):
         erros.append("RP: ano da grade repetido")

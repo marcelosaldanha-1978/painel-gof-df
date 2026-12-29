@@ -272,7 +272,7 @@ def analisar_r6(b, linhas, regua):
         c = nota["contas"]
         if any(v < -0.005 for k, v in c.items() if k.startswith(("6311", "6312", "6313", "6315", "6318"))):
             raise ValueError("saldo negativo na NE")
-        # 6318: saldo excetuado do cancelamento automático; a régua o mantém no item 43 (medido em 29/12/2026).
+        # 6318: saldo excetuado do cancelamento automático; a régua o mantém no item 43 (medido na posição de 28/12/2026).
         col = {"43": ("6311", "6312", "6318"), "45": ("6313",), "48": ("6315",)}
         for k, prefixos in col.items():
             v = sum(centavos(round(valor, 2)) for conta, valor in c.items() if conta.startswith(prefixos))

@@ -338,3 +338,12 @@ def test_recalculo_acusa_um_centavo_no_excetuado(onde, delta):
     alvo = r["por_ug"] if onde == "por_ug" else r["controle"]["detalhe"]
     alvo[0]["excetuado"] += delta
     assert calc.conferir_v24({"regua": g, "rp_por_ano": r})
+
+
+def test_recalculo_acusa_excetuado_trocado_com_outra_parcela():
+    g = entrada(v48="0,00")
+    r = r6_excetuado(g)
+    c.preparar(g, r)
+    alvo = r["por_ug"][0]
+    alvo["excetuado"], alvo["em_liquidacao"] = 0.0, alvo["excetuado"]
+    assert any("excetuado anual" in e for e in calc.conferir_v24({"regua": g, "rp_por_ano": r}))
