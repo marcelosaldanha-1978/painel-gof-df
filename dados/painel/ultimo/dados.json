@@ -68,11 +68,11 @@
    "nivel": "OK",
    "atrasado": false
   },
-  "gerado_em": "2026-12-30 14:56",
+  "gerado_em": "2026-12-30 18:40",
   "situacao": null,
   "exercicio": 2026,
   "liquidar_ate": "2026-12-29",
-  "commit": "7274d35b3d8b",
+  "commit": "983568cc7a76",
   "rodape": {
    "dado_pessoal": "Favorecido identificado; CPF de pessoa física mascarado.",
    "fontes": [
@@ -125,7 +125,7 @@
    ],
    "vigia": "Vigia da ponte: última conferência em 30/12/2026 às 13h13 (tudo em dia).",
    "vigia_atrasado": false,
-   "versao": "Motor v0.5 · código 7274d35b3d8b"
+   "versao": "Motor v0.5 · código 983568cc7a76"
   }
  },
  "b1": {
