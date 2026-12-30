@@ -530,7 +530,7 @@
    "167529000012025NE000474": "branco",
    "167529000012025NE000509": "misto"
   },
-  "revisao_regua": "edefae79454ef401acc52343bd4e8ee6dcecb4dd23a81e12bd95f1fc7fddf51a",
+  "revisao_regua": "d9a503f8d6527ee7ff87c02ec1f852be307c0eb7e1d55bf87a456c7d948509f8",
   "revisao": "4d252fa7d8f304ac7971d8d54431910c5be0075642e8442e4f5d935b5a05302d",
   "por_ano": [
    {
@@ -2203,10 +2203,10 @@
    "modalidade": "12 · PREGAO"
   }
  ],
- "data_dado": "2026-12-28",
+ "data_dado": "2026-12-29",
  "avisos": {},
  "nes": 515,
  "conferencia": "Conferência por UG e por ano, com cobertura indicada na régua.",
  "criterio_indice": "(liquidado + cancelado) ÷ (inscrito + reinscrito), Diretriz 26-27",
- "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-29_rpnp_por_ne.csv (assinatura do TG via ponte))"
+ "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-30_rpnp_por_ne.csv (assinatura do TG via ponte))"
 }
