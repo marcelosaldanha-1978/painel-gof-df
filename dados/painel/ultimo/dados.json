@@ -43,7 +43,7 @@
     "bloco": "contratos",
     "caminho": "dados/contratos/contratos.json",
     "arquivo": "contratos.json",
-    "sha256": "6814feb769b2710991dc0ec109b7ebedace3b02f479769eb1880edcad3466d63",
+    "sha256": "850db267ead4974e503c04fb0185b54de7dbdb966fe778909b280e6e8a1afc3a",
     "data_dado": "2026-12-30"
    },
    {
@@ -63,16 +63,16 @@
   "data_portal": "2026-12-16",
   "data_tg": "2026-12-29",
   "vigia": {
-   "hora": "2026-12-30 06:13",
-   "estado": "AGUARDANDO_MONTAGEM",
-   "nivel": "AVISO",
+   "hora": "2026-12-30 13:13",
+   "estado": "OK",
+   "nivel": "OK",
    "atrasado": false
   },
-  "gerado_em": "2026-12-30 06:17",
+  "gerado_em": "2026-12-30 14:56",
   "situacao": null,
   "exercicio": 2026,
   "liquidar_ate": "2026-12-29",
-  "commit": "2e21c8697a38",
+  "commit": "7274d35b3d8b",
   "rodape": {
    "dado_pessoal": "Favorecido identificado; CPF de pessoa física mascarado.",
    "fontes": [
@@ -109,7 +109,7 @@
      "bloco": "contratos",
      "caminho": "dados/contratos/contratos.json",
      "data_dado": "2026-12-30",
-     "sha256": "6814feb769b2710991dc0ec109b7ebedace3b02f479769eb1880edcad3466d63"
+     "sha256": "850db267ead4974e503c04fb0185b54de7dbdb966fe778909b280e6e8a1afc3a"
     },
     {
      "nome": "vedados_rpnp",
@@ -123,9 +123,9 @@
     "Crédito em tela e RPNP: TG, assinaturas entregues em 30/12 (dados até 29/12). Vencido = saldo da célula coberto por NC de outra UG com prazo escrito anterior a 30/12; NC de «empenho imediato» conta como vencida; piso e teto porque o TG não dá saldo por NC; ajuste de ND da própria UG não é rastreado à NC de origem (piso conservador). Etiqueta pela Portaria: a UGR recolhe todo o crédito em tela em 26/11; depois disso, saldo sem prazo escrito futuro (ou prorrogação registrada) fica «fora da Portaria»; menos de R$ 10 é resíduo.",
     "Empenho e liquidação: TG, assinatura «PAINEL-DF-CONF-Emissao 5229 x execucao 6229 por NE» (contas 6229201xx), pela «Ponte TG DF»; a liquidar = 622920101 + 622920102; liquidado = 622920103 + 622920104; idade em dias corridos desde a emissão."
    ],
-   "vigia": "Vigia da ponte: última conferência em 30/12/2026 às 06h13 (aguardando a montagem do dia).",
+   "vigia": "Vigia da ponte: última conferência em 30/12/2026 às 13h13 (tudo em dia).",
    "vigia_atrasado": false,
-   "versao": "Motor v0.5 · código 2e21c8697a38"
+   "versao": "Motor v0.5 · código 7274d35b3d8b"
   }
  },
  "b1": {
@@ -13893,6 +13893,10 @@
        },
        {
         "ug": "167336",
+        "ne": "2026NE000094"
+       },
+       {
+        "ug": "167336",
         "ne": "2026NE000033"
        },
        {
@@ -18307,6 +18311,7 @@
       "fim_lido": "2027-03-05",
       "controle_pncp": null,
       "notas": [
+       "O Compras.gov.br ainda registra fim em 05/11/2025.",
        "As NE de 2026 vinculadas somam R$ 39.014,12, acima do valor global."
       ],
       "marcas": [],
@@ -21438,7 +21443,9 @@
       "processo": "64004001516202581",
       "fim_lido": null,
       "controle_pncp": "21744847000150-2-001692/2025",
-      "notas": [],
+      "notas": [
+       "Não localizado no Compras.gov.br."
+      ],
       "marcas": [],
       "empenhos": [
        {
@@ -21532,7 +21539,9 @@
       "processo": "64004005043202418",
       "fim_lido": null,
       "controle_pncp": "00394452000103-2-010869/2026",
-      "notas": [],
+      "notas": [
+       "Não localizado no Compras.gov.br."
+      ],
       "marcas": [],
       "empenhos": [
        {
@@ -22218,7 +22227,9 @@
       "processo": "64004005443202418",
       "fim_lido": "2027-02-13",
       "controle_pncp": "00394452000103-2-003399/2025",
-      "notas": [],
+      "notas": [
+       "O Compras.gov.br ainda registra fim em 13/02/2026."
+      ],
       "marcas": [],
       "empenhos": [
        {
@@ -23792,6 +23803,7 @@
       "fim_lido": "2027-02-03",
       "controle_pncp": null,
       "notas": [
+       "O Compras.gov.br ainda registra fim em 03/02/2026.",
        "As NE de 2026 vinculadas somam R$ 556.650,00, acima do valor global."
       ],
       "marcas": [],
@@ -25194,7 +25206,9 @@
       "processo": "64005004685202481",
       "fim_lido": "2027-05-31",
       "controle_pncp": "00394452000103-2-002608/2024",
-      "notas": [],
+      "notas": [
+       "O Compras.gov.br ainda registra fim em 31/05/2026."
+      ],
       "marcas": [],
       "empenhos": [
        {
@@ -29376,9 +29390,7 @@
     "so_no_compras": []
    }
   ],
-  "ressalvas": [
-   "Compras.gov.br não respondeu (DF, AGR, AGSP): prazos e valores sem a segunda conferência hoje."
-  ],
+  "ressalvas": [],
   "fonte": "página pública de Transparência do Contratos.gov.br; conferência no Compras.gov.br e no PNCP",
   "regra": "vigente = situação «Ativo» e fim da vigência hoje ou depois; prazo vencido ou indeterminado fica em «a conferir», sem baixa, salvo se o contrato assinado provar que está em vigor; valor global como teto do instrumento; com fornecedor e documento (CPF mascarado); valor de empenho não exibido (a execução vem do TG)",
   "dou": {
@@ -29462,12 +29474,13 @@
     "2026-12-23",
     "2026-12-24",
     "2026-12-28",
-    "2026-12-29"
+    "2026-12-29",
+    "2026-12-30"
    ],
    "estado": "lido",
    "de": "2026-09-01",
-   "ate": "2026-12-29",
-   "ultima_lida": "2026-12-29",
+   "ate": "2026-12-30",
+   "ultima_lida": "2026-12-30",
    "nao_lidas": []
   }
  },

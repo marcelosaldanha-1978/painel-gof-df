@@ -2519,6 +2519,10 @@
       },
       {
        "ug": "167336",
+       "ne": "2026NE000094"
+      },
+      {
+       "ug": "167336",
        "ne": "2026NE000033"
       },
       {
@@ -6933,6 +6937,7 @@
      "fim_lido": "2027-03-05",
      "controle_pncp": null,
      "notas": [
+      "O Compras.gov.br ainda registra fim em 05/11/2025.",
       "As NE de 2026 vinculadas somam R$ 39.014,12, acima do valor global."
      ],
      "marcas": [],
@@ -10064,7 +10069,9 @@
      "processo": "64004001516202581",
      "fim_lido": null,
      "controle_pncp": "21744847000150-2-001692/2025",
-     "notas": [],
+     "notas": [
+      "Não localizado no Compras.gov.br."
+     ],
      "marcas": [],
      "empenhos": [
       {
@@ -10158,7 +10165,9 @@
      "processo": "64004005043202418",
      "fim_lido": null,
      "controle_pncp": "00394452000103-2-010869/2026",
-     "notas": [],
+     "notas": [
+      "Não localizado no Compras.gov.br."
+     ],
      "marcas": [],
      "empenhos": [
       {
@@ -10844,7 +10853,9 @@
      "processo": "64004005443202418",
      "fim_lido": "2027-02-13",
      "controle_pncp": "00394452000103-2-003399/2025",
-     "notas": [],
+     "notas": [
+      "O Compras.gov.br ainda registra fim em 13/02/2026."
+     ],
      "marcas": [],
      "empenhos": [
       {
@@ -12418,6 +12429,7 @@
      "fim_lido": "2027-02-03",
      "controle_pncp": null,
      "notas": [
+      "O Compras.gov.br ainda registra fim em 03/02/2026.",
       "As NE de 2026 vinculadas somam R$ 556.650,00, acima do valor global."
      ],
      "marcas": [],
@@ -13820,7 +13832,9 @@
      "processo": "64005004685202481",
      "fim_lido": "2027-05-31",
      "controle_pncp": "00394452000103-2-002608/2024",
-     "notas": [],
+     "notas": [
+      "O Compras.gov.br ainda registra fim em 31/05/2026."
+     ],
      "marcas": [],
      "empenhos": [
       {
@@ -18002,9 +18016,7 @@
    "so_no_compras": []
   }
  ],
- "ressalvas": [
-  "Compras.gov.br não respondeu (DF, AGR, AGSP): prazos e valores sem a segunda conferência hoje."
- ],
+ "ressalvas": [],
  "fonte": "página pública de Transparência do Contratos.gov.br; conferência no Compras.gov.br e no PNCP",
  "regra": "vigente = situação «Ativo» e fim da vigência hoje ou depois; prazo vencido ou indeterminado fica em «a conferir», sem baixa, salvo se o contrato assinado provar que está em vigor; valor global como teto do instrumento; com fornecedor e documento (CPF mascarado); valor de empenho não exibido (a execução vem do TG)",
  "dou": {
@@ -18088,12 +18100,13 @@
    "2026-12-23",
    "2026-12-24",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "estado": "lido",
   "de": "2026-09-01",
-  "ate": "2026-12-29",
-  "ultima_lida": "2026-12-29",
+  "ate": "2026-12-30",
+  "ultima_lida": "2026-12-30",
   "nao_lidas": []
  }
 }
