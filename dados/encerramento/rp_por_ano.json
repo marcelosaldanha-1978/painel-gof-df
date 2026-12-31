@@ -530,8 +530,8 @@
    "167529000012025NE000474": "branco",
    "167529000012025NE000509": "misto"
   },
-  "revisao_regua": "d9a503f8d6527ee7ff87c02ec1f852be307c0eb7e1d55bf87a456c7d948509f8",
-  "revisao": "4d252fa7d8f304ac7971d8d54431910c5be0075642e8442e4f5d935b5a05302d",
+  "revisao_regua": "c375334d0c26d6b83967b89c7b5e3d98a73791645eb761f89664bcf13d2d1080",
+  "revisao": "b805fa9c6790140fd8646dc6cb670087addd0434c90514e9a776842ebf863a61",
   "por_ano": [
    {
     "ug": "160285",
@@ -541,7 +541,7 @@
     "tem_6319": true,
     "itens": {
      "43": 792980.14,
-     "45": 195.33,
+     "45": 0.0,
      "48": 0.0
     }
    },
@@ -553,7 +553,7 @@
     "tem_6319": true,
     "itens": {
      "43": 479762.88,
-     "45": 4171.8,
+     "45": 0.0,
      "48": 0.0
     }
    },
@@ -625,7 +625,7 @@
     "tem_6319": true,
     "itens": {
      "43": 533.77,
-     "45": 25596.16,
+     "45": 0.0,
      "48": 0.0
     }
    },
@@ -649,7 +649,7 @@
     "tem_6319": false,
     "itens": {
      "43": 5324885.9,
-     "45": 3322.8,
+     "45": 0.0,
      "48": 0.0
     }
    },
@@ -694,7 +694,7 @@
     "sem_6319": true,
     "a_liquidar": 958.9,
     "excetuado": 0.0,
-    "liquidado_a_pagar": 195.33,
+    "liquidado_a_pagar": 0.0,
     "bloqueado": 0.0
    },
    {
@@ -730,7 +730,7 @@
     "sem_6319": true,
     "a_liquidar": 44575.61,
     "excetuado": 0.0,
-    "liquidado_a_pagar": 1635.85,
+    "liquidado_a_pagar": 0.0,
     "bloqueado": null
    },
    {
@@ -775,25 +775,7 @@
     "sem_6319": true,
     "a_liquidar": 27789.51,
     "excetuado": 0.0,
-    "liquidado_a_pagar": 1105.72,
-    "bloqueado": null
-   },
-   {
-    "ne": "160285000012025NE000278",
-    "estado_6312": "misto",
-    "sem_6319": false,
-    "a_liquidar": 0.0,
-    "excetuado": 0.0,
-    "liquidado_a_pagar": 11.66,
-    "bloqueado": null
-   },
-   {
-    "ne": "160285000012025NE000342",
-    "estado_6312": "zero",
-    "sem_6319": true,
-    "a_liquidar": 0.0,
-    "excetuado": 0.0,
-    "liquidado_a_pagar": 1418.57,
+    "liquidado_a_pagar": 0.0,
     "bloqueado": null
    },
    {
@@ -1108,16 +1090,7 @@
     "sem_6319": true,
     "a_liquidar": 0.0,
     "excetuado": 533.77,
-    "liquidado_a_pagar": 10.6,
-    "bloqueado": null
-   },
-   {
-    "ne": "167285000012023NE000152",
-    "estado_6312": "zero",
-    "sem_6319": true,
-    "a_liquidar": 0.0,
-    "excetuado": 0.0,
-    "liquidado_a_pagar": 25585.56,
+    "liquidado_a_pagar": 0.0,
     "bloqueado": null
    },
    {
@@ -1136,15 +1109,6 @@
     "a_liquidar": 3207.8,
     "excetuado": 0.0,
     "liquidado_a_pagar": null,
-    "bloqueado": null
-   },
-   {
-    "ne": "167285000012025NE000015",
-    "estado_6312": "zero",
-    "sem_6319": true,
-    "a_liquidar": 0.0,
-    "excetuado": 0.0,
-    "liquidado_a_pagar": 3322.8,
     "bloqueado": null
    },
    {
@@ -2203,10 +2167,10 @@
    "modalidade": "12 · PREGAO"
   }
  ],
- "data_dado": "2026-12-29",
+ "data_dado": "2026-12-30",
  "avisos": {},
  "nes": 515,
  "conferencia": "Conferência por UG e por ano, com cobertura indicada na régua.",
  "criterio_indice": "(liquidado + cancelado) ÷ (inscrito + reinscrito), Diretriz 26-27",
- "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-30_rpnp_por_ne.csv (assinatura do TG via ponte))"
+ "fonte": "TG, assinatura «PAINEL-DF-CONF-RPNP por NE» (2026-12-31_rpnp_por_ne.csv (assinatura do TG via ponte))"
 }

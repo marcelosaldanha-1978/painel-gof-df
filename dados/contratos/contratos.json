@@ -1,6 +1,6 @@
 {
- "data_coleta": "2026-12-30",
- "contado_em": "2026-12-30",
+ "data_coleta": "2026-12-31",
+ "contado_em": "2026-12-31",
  "por_omds": [
   {
    "omds": "DF",
@@ -113,7 +113,7 @@
      ],
      "alertas_resp": [],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 111,
+     "dias_para_vencer": 110,
      "faixa": "91 a 180 dias",
      "valor_provado": "NE parcial"
     },
@@ -2172,7 +2172,7 @@
      "alertas_resp": [],
      "resp_data": "2026-12-24",
      "resp_nota": "Do boletim interno citado, sem titular dessa função no Contratos.gov.br: gestor.",
-     "dias_para_vencer": 125,
+     "dias_para_vencer": 124,
      "faixa": "91 a 180 dias",
      "valor_provado": "NE parcial"
     },
@@ -2443,7 +2443,7 @@
      "alertas_resp": [],
      "resp_data": "2026-12-24",
      "resp_nota": "Do boletim interno citado, sem titular dessa função no Contratos.gov.br: gestor.",
-     "dias_para_vencer": 125,
+     "dias_para_vencer": 124,
      "faixa": "91 a 180 dias",
      "valor_provado": "NE parcial"
     },
@@ -2461,7 +2461,7 @@
      "fim_lido": "2027-05-13",
      "controle_pncp": "00394452000103-2-004833/2025",
      "notas": [
-      "As NE de 2026 vinculadas somam R$ 80.362,13, acima do valor global."
+      "As NE de 2026 vinculadas somam R$ 82.682,08, acima do valor global."
      ],
      "marcas": [],
      "empenhos": [
@@ -2548,7 +2548,7 @@
      "documento": "13.754.000/0001-29",
      "ne_maior_ano": [
       "2026",
-      80362.13
+      82682.08
      ],
      "indicios_valor": [],
      "termos": [
@@ -2614,7 +2614,7 @@
       "conferir": false,
       "texto": "Publicado: termo aditivo 00002/2026 no DOU de 03/12/2026, p. 31"
      },
-     "dias_para_vencer": 134,
+     "dias_para_vencer": 133,
      "faixa": "91 a 180 dias",
      "valor_provado": "DOU"
     },
@@ -2707,7 +2707,7 @@
      ],
      "alertas_resp": [],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 257,
+     "dias_para_vencer": 256,
      "faixa": "181 a 365 dias",
      "valor_provado": "NE parcial"
     },
@@ -2808,7 +2808,7 @@
       "conferir": false,
       "texto": "Publicado: contrato no DOU de 02/10/2026, p. 23"
      },
-     "dias_para_vencer": 275,
+     "dias_para_vencer": 274,
      "faixa": "181 a 365 dias",
      "valor_provado": "DOU"
     },
@@ -2943,7 +2943,7 @@
       "conferir": false,
       "texto": "Publicado: termo aditivo 00013/2026 no DOU de 04/11/2026, p. 29"
      },
-     "dias_para_vencer": 306,
+     "dias_para_vencer": 305,
      "faixa": "181 a 365 dias",
      "valor_provado": "DOU"
     },
@@ -3048,7 +3048,7 @@
       "conferir": false,
       "texto": "Publicado: contrato no DOU de 14/12/2026, p. 29"
      },
-     "dias_para_vencer": 346,
+     "dias_para_vencer": 345,
      "faixa": "181 a 365 dias",
      "valor_provado": "DOU"
     },
@@ -3144,7 +3144,7 @@
       "conferir": false,
       "texto": "Publicado: contrato no DOU de 22/12/2026, p. 23"
      },
-     "dias_para_vencer": 352,
+     "dias_para_vencer": 351,
      "faixa": "181 a 365 dias",
      "valor_provado": "DOU"
     },
@@ -3346,7 +3346,7 @@
       "conferir": false,
       "texto": "Publicado: termo aditivo 00004/2026 no DOU de 03/12/2026, p. 31"
      },
-     "dias_para_vencer": 363,
+     "dias_para_vencer": 362,
      "faixa": "181 a 365 dias",
      "valor_provado": "DOU"
     },
@@ -3486,7 +3486,7 @@
      ],
      "resp_data": "2026-12-24",
      "resp_nota": "A conferir: designação com fim já vencido no cadastro: Alessandro Cardoso Brites (gestor), até 12/10/2023. Do boletim interno citado, sem titular dessa função no Contratos.gov.br: fiscal técnico.",
-     "dias_para_vencer": 469,
+     "dias_para_vencer": 468,
      "faixa": "mais de 365 dias",
      "valor_provado": "NE parcial"
     },
@@ -3615,7 +3615,7 @@
       "lei_como": "assinado antes da Lei 14.133 (art. 190)",
       "inicio": "30/11/2012",
       "meses_total": 185,
-      "meses_corridos": 168,
+      "meses_corridos": 169,
       "termo": "TA 00013/2026, de 29/04/2026",
       "natureza": "escopo",
       "limite": "sem teto fixo",
@@ -3652,7 +3652,7 @@
      ],
      "alertas_resp": [],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 487,
+     "dias_para_vencer": 486,
      "faixa": "mais de 365 dias",
      "valor_provado": "NE parcial"
     },
@@ -3771,7 +3771,7 @@
       "Sem gestor ativo"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 538,
+     "dias_para_vencer": 537,
      "faixa": "mais de 365 dias",
      "valor_provado": "NE parcial"
     },
@@ -3926,7 +3926,7 @@
       "conferir": false,
       "texto": "Publicado: termo aditivo 00005/2026 no DOU de 29/09/2026, p. 21"
      },
-     "dias_para_vencer": 718,
+     "dias_para_vencer": 717,
      "faixa": "mais de 365 dias",
      "valor_provado": "NE parcial"
     },
@@ -4039,7 +4039,7 @@
      ],
      "alertas_resp": [],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 1082,
+     "dias_para_vencer": 1081,
      "faixa": "mais de 365 dias",
      "valor_provado": "NE parcial"
     },
@@ -4127,7 +4127,7 @@
      ],
      "alertas_resp": [],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 1181,
+     "dias_para_vencer": 1180,
      "faixa": "mais de 365 dias",
      "valor_provado": "NE parcial"
     },
@@ -4248,7 +4248,7 @@
      "alertas_resp": [],
      "resp_data": "2026-12-24",
      "resp_nota": "A conferir: designação com fim já vencido no cadastro: Lorrana de Sousa Cardoso (gestor substituto), até 12/11/2026. Do boletim interno citado, sem titular dessa função no Contratos.gov.br: fiscal.",
-     "dias_para_vencer": 1183,
+     "dias_para_vencer": 1182,
      "faixa": "mais de 365 dias",
      "valor_provado": "NE parcial"
     },
@@ -4411,7 +4411,7 @@
      ],
      "resp_data": "2026-12-24",
      "resp_nota": "A conferir: designação com fim já vencido no cadastro: Alexandre Lyrioviana de Melo (gestor substituto), até 05/03/2025.",
-     "dias_para_vencer": 1434,
+     "dias_para_vencer": 1433,
      "faixa": "mais de 365 dias",
      "valor_provado": "NE parcial"
     },
@@ -4652,7 +4652,7 @@
      ],
      "alertas_resp": [],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 2746,
+     "dias_para_vencer": 2745,
      "faixa": "mais de 365 dias",
      "valor_provado": "NE parcial"
     }
@@ -4670,7 +4670,7 @@
    "resp_antiga": null,
    "mudaram": 0,
    "no_limite": 1,
-   "coleta": "2026-12-30",
+   "coleta": "2026-12-31",
    "so_no_compras": []
   },
   {
@@ -4771,391 +4771,6 @@
      "prazo_texto": "prazo prorrogado até a entrega (cláusula 2.2)"
     },
     {
-     "numero": "00017/2026",
-     "tipo": "Contrato",
-     "objeto": "AQUISIÇÃO DE PEÇAS E INSUMOS PARA PRODUÇÃO E MANUTENÇÃO DE PASSADEIRA FLUTUANTE DE ALUMINIO E PORTADA TÁTICA LEVE",
-     "vigencia_inicio": "2026-03-30",
-     "vigencia_fim": "2026-12-30",
-     "valor_global_teto": 24249.0,
-     "situacao_api": "Ativo",
-     "id_api": 855044,
-     "ug_origem": "160285",
-     "processo": "64004002662202523",
-     "fim_lido": "2026-12-30",
-     "controle_pncp": "00394452000103-2-002520/2026",
-     "notas": [],
-     "marcas": [],
-     "empenhos": [
-      {
-       "ug": "160285",
-       "ne": "2025NE000342"
-      }
-     ],
-     "garantias": [],
-     "artigo": "",
-     "fornecedor": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
-     "documento": "40.357.735/0001-91",
-     "indicios_valor": [],
-     "termos": [
-      "Contrato 00017/2026",
-      "Termo Aditivo 00001/2026"
-     ],
-     "ultimo_termo": "2026-10-04",
-     "ultimo_ato": [
-      "Termo Aditivo",
-      "00001/2026"
-     ],
-     "vigencia": {
-      "lei": "Lei 14.133/21",
-      "lei_como": "amparo cadastrado sem artigo",
-      "inicio": "30/03/2026",
-      "meses_total": 9,
-      "meses_corridos": 9,
-      "termo": "TA 00001/2026, de 04/10/2026",
-      "natureza": "escopo",
-      "limite": "sem teto fixo",
-      "base": "Lei 14.133, art. 111",
-      "situacao": "prorrogação automática enquanto o objeto não for concluído",
-      "acao": null,
-      "cor": ""
-     },
-     "entrou_em": null,
-     "responsaveis": [
-      {
-       "papel": "Gestor",
-       "nome": null,
-       "falta": "red",
-       "motivo": "não cadastrado",
-       "subst": [],
-       "bi": ""
-      },
-      {
-       "papel": "Fiscal técnico",
-       "nome": null,
-       "falta": "red",
-       "motivo": "não cadastrado",
-       "subst": [],
-       "bi": ""
-      },
-      {
-       "papel": "Fiscal administrativo",
-       "nome": null,
-       "falta": "grey",
-       "motivo": "não cadastrado",
-       "subst": [],
-       "bi": ""
-      }
-     ],
-     "alertas_resp": [
-      "Sem gestor nem fiscal cadastrado"
-     ],
-     "resp_data": "2026-12-24",
-     "valor_dou": {
-      "valor": 24249.0,
-      "data": "2026-11-11",
-      "texto": "DOU de 11/11/2026, p. 26"
-     },
-     "dou": {
-      "data": "2026-11-11",
-      "fim": "2026-12-30",
-      "rotulo": "termo aditivo 00001/2026 no DOU de 11/11/2026, p. 26",
-      "ultimo": true,
-      "conferir": false,
-      "texto": "Publicado: termo aditivo 00001/2026 no DOU de 11/11/2026, p. 26"
-     },
-     "dias_para_vencer": 0,
-     "faixa": "até 90 dias",
-     "valor_provado": "DOU"
-    },
-    {
-     "numero": "00021/2025",
-     "tipo": "Contrato",
-     "objeto": "AQUISIÇÃO DE CONJUNTOS PRINCIPAIS DO MRT ME ACG 81 MM",
-     "vigencia_inicio": "2025-06-18",
-     "vigencia_fim": "2026-12-30",
-     "valor_global_teto": 5295680.0,
-     "situacao_api": "Ativo",
-     "id_api": 576744,
-     "ug_origem": "160285",
-     "processo": "64004001345202417",
-     "fim_lido": "2026-12-30",
-     "controle_pncp": "00394452000103-2-005263/2025",
-     "notas": [],
-     "marcas": [],
-     "empenhos": [
-      {
-       "ug": "160285",
-       "ne": "2024NE000351"
-      },
-      {
-       "ug": "160285",
-       "ne": "2024NE000360"
-      }
-     ],
-     "garantias": [],
-     "artigo": " - Artigo: 28 - Inciso: I",
-     "fornecedor": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
-     "documento": "02.241.899/0001-60",
-     "indicios_valor": [],
-     "termos": [
-      "Contrato 00021/2025",
-      "Termo Aditivo 00001/2026",
-      "Termo Aditivo 00002/2026"
-     ],
-     "ultimo_termo": "2026-06-29",
-     "ultimo_ato": [
-      "Termo Aditivo",
-      "00002/2026"
-     ],
-     "vigencia": {
-      "lei": "Lei 14.133/21",
-      "lei_como": "amparo: art. 28, I",
-      "inicio": "18/06/2025",
-      "meses_total": 18,
-      "meses_corridos": 18,
-      "termo": "TA 00002/2026, de 29/06/2026",
-      "natureza": "escopo",
-      "limite": "sem teto fixo",
-      "base": "Lei 14.133, art. 111",
-      "situacao": "prorrogação automática enquanto o objeto não for concluído",
-      "acao": null,
-      "cor": ""
-     },
-     "entrou_em": null,
-     "responsaveis": [
-      {
-       "papel": "Gestor",
-       "nome": null,
-       "falta": "red",
-       "motivo": "não cadastrado",
-       "subst": [],
-       "bi": ""
-      },
-      {
-       "papel": "Fiscal (tipo não informado)",
-       "nome": null,
-       "falta": "red",
-       "motivo": "sem titular",
-       "subst": [
-        "Ana Carolina Accioly Monteiro"
-       ],
-       "bi": "BI Nº 71 DE 24/04/2025"
-      },
-      {
-       "papel": "Fiscal administrativo",
-       "nome": null,
-       "falta": "grey",
-       "motivo": "não cadastrado",
-       "subst": [],
-       "bi": ""
-      }
-     ],
-     "alertas_resp": [
-      "Sem gestor ativo",
-      "Fiscal só substituto, sem titular"
-     ],
-     "resp_data": "2026-12-24",
-     "dias_para_vencer": 0,
-     "faixa": "até 90 dias",
-     "valor_provado": null
-    },
-    {
-     "numero": "00043/2025",
-     "tipo": "Contrato",
-     "objeto": "AQUISIÇÃO DOS CONJUNTOS PRINCIPAIS PARA FABRICAÇÃO DO MRT 60 MM",
-     "vigencia_inicio": "2025-10-14",
-     "vigencia_fim": "2026-12-30",
-     "valor_global_teto": 3073910.0,
-     "situacao_api": "Ativo",
-     "id_api": 679448,
-     "ug_origem": "167285",
-     "processo": "64004001345202590",
-     "fim_lido": "2026-12-30",
-     "controle_pncp": "00394452054700-2-000289/2025",
-     "notas": [],
-     "marcas": [],
-     "empenhos": [
-      {
-       "ug": "167285",
-       "ne": "2025NE000092"
-      }
-     ],
-     "garantias": [],
-     "artigo": " - Artigo: 28 - Inciso: I",
-     "fornecedor": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
-     "documento": "27.497.726/0001-38",
-     "ne_maior_ano": [
-      "2025",
-      3073910.0
-     ],
-     "indicios_valor": [],
-     "termos": [
-      "Contrato 00043/2025",
-      "Termo Aditivo 00001/2026",
-      "Termo Aditivo 00002/2026"
-     ],
-     "ultimo_termo": "2026-09-24",
-     "ultimo_ato": [
-      "Termo Aditivo",
-      "00002/2026"
-     ],
-     "vigencia": {
-      "lei": "Lei 14.133/21",
-      "lei_como": "amparo: art. 28, I",
-      "inicio": "14/10/2025",
-      "meses_total": 15,
-      "meses_corridos": 14,
-      "termo": "TA 00002/2026, de 24/09/2026",
-      "natureza": "escopo",
-      "limite": "sem teto fixo",
-      "base": "Lei 14.133, art. 111",
-      "situacao": "prorrogação automática enquanto o objeto não for concluído",
-      "acao": null,
-      "cor": ""
-     },
-     "entrou_em": null,
-     "responsaveis": [
-      {
-       "papel": "Gestor",
-       "nome": null,
-       "falta": "red",
-       "motivo": "não cadastrado",
-       "subst": [],
-       "bi": ""
-      },
-      {
-       "papel": "Fiscal técnico",
-       "nome": null,
-       "falta": "red",
-       "motivo": "não cadastrado",
-       "subst": [],
-       "bi": ""
-      },
-      {
-       "papel": "Fiscal administrativo",
-       "nome": null,
-       "falta": "grey",
-       "motivo": "não cadastrado",
-       "subst": [],
-       "bi": ""
-      }
-     ],
-     "alertas_resp": [
-      "Sem gestor nem fiscal cadastrado"
-     ],
-     "resp_data": "2026-12-24",
-     "valor_dou": {
-      "valor": 3073910.0,
-      "data": "2026-09-29",
-      "texto": "DOU de 29/09/2026, p. 21"
-     },
-     "dou": {
-      "data": "2026-09-29",
-      "fim": "2026-12-30",
-      "rotulo": "termo aditivo 00002/2026 no DOU de 29/09/2026, p. 21",
-      "ultimo": true,
-      "conferir": false,
-      "texto": "Publicado: termo aditivo 00002/2026 no DOU de 29/09/2026, p. 21"
-     },
-     "dias_para_vencer": 0,
-     "faixa": "até 90 dias",
-     "valor_provado": "DOU"
-    },
-    {
-     "numero": "00103/2023",
-     "tipo": "Contrato",
-     "objeto": "AQUISIÇÃO DE ACESSÓRIOS PARA A PRODUÇÃO DO MRT ME ACG 81 MM",
-     "vigencia_inicio": "2023-12-18",
-     "vigencia_fim": "2026-12-30",
-     "valor_global_teto": 994242.0,
-     "situacao_api": "Ativo",
-     "id_api": 234812,
-     "ug_origem": "160285",
-     "processo": "64004002751202316",
-     "fim_lido": "2026-12-30",
-     "controle_pncp": null,
-     "notas": [],
-     "marcas": [],
-     "empenhos": [
-      {
-       "ug": "167285",
-       "ne": "2023NE000152"
-      },
-      {
-       "ug": "167285",
-       "ne": "2023NE000153"
-      }
-     ],
-     "garantias": [],
-     "artigo": "",
-     "fornecedor": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
-     "documento": "40.357.735/0001-91",
-     "indicios_valor": [],
-     "termos": [
-      "Contrato 00103/2023",
-      "Termo Aditivo 00001/2024",
-      "Termo Aditivo 00002/2024",
-      "Termo Aditivo 00003/2025",
-      "Termo Aditivo 00004/2025",
-      "Termo Aditivo 00005/2025",
-      "Termo Aditivo 00006/2026",
-      "Termo Aditivo 00007/2026"
-     ],
-     "ultimo_termo": "2026-08-14",
-     "ultimo_ato": [
-      "Termo Aditivo",
-      "00007/2026"
-     ],
-     "vigencia": {
-      "lei": "Lei 8.666/93",
-      "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
-      "inicio": "18/12/2023",
-      "meses_total": 36,
-      "meses_corridos": 36,
-      "termo": "TA 00007/2026, de 14/08/2026",
-      "natureza": "escopo",
-      "limite": "sem teto fixo",
-      "base": "Lei 8.666, art. 57, §1º; IN 5/2017, Anexo IX, item 2",
-      "situacao": "prorrogação só pelos motivos do §1º, pelo prazo necessário à conclusão",
-      "acao": null,
-      "cor": ""
-     },
-     "entrou_em": null,
-     "responsaveis": [
-      {
-       "papel": "Gestor",
-       "nome": null,
-       "falta": "red",
-       "motivo": "não cadastrado",
-       "subst": [],
-       "bi": ""
-      },
-      {
-       "nome": "Francisco dos Santos Gama de Araújo Junior",
-       "bi": "BI Nº 220 DE 13/12/2023",
-       "papel": "Fiscal (tipo não informado)",
-       "subst": [
-        "Renato Martins Abreu"
-       ]
-      },
-      {
-       "papel": "Fiscal administrativo",
-       "nome": null,
-       "falta": "grey",
-       "motivo": "não cadastrado",
-       "subst": [],
-       "bi": ""
-      }
-     ],
-     "alertas_resp": [
-      "Sem gestor ativo"
-     ],
-     "resp_data": "2026-12-24",
-     "dias_para_vencer": 0,
-     "faixa": "até 90 dias",
-     "valor_provado": null
-    },
-    {
      "numero": "00011/2026",
      "tipo": "Contrato",
      "objeto": "AQUISIÇÃO DE CONJUNTOS PRINCIPAIS PARA A FABRICAÇÃO E REVITALIZAÇÃO DO MRT P 120 M2A1 R",
@@ -5252,7 +4867,7 @@
       "conferir": false,
       "texto": "Publicado: termo aditivo 00001/2026 no DOU de 01/10/2026, p. 24"
      },
-     "dias_para_vencer": 1,
+     "dias_para_vencer": 0,
      "faixa": "até 90 dias",
      "valor_provado": "DOU"
     },
@@ -5339,7 +4954,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 1,
+     "dias_para_vencer": 0,
      "faixa": "até 90 dias",
      "valor_provado": "NE"
     },
@@ -5422,7 +5037,7 @@
       "Sem gestor ativo"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 3,
+     "dias_para_vencer": 2,
      "faixa": "até 90 dias",
      "valor_provado": null
     },
@@ -5506,7 +5121,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 9,
+     "dias_para_vencer": 8,
      "faixa": "até 90 dias",
      "valor_provado": null
     },
@@ -5589,7 +5204,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 9,
+     "dias_para_vencer": 8,
      "faixa": "até 90 dias",
      "valor_provado": null
     },
@@ -5691,7 +5306,7 @@
       "conferir": false,
       "texto": "Publicado: termo aditivo 00002/2026 no DOU de 16/09/2026, p. 20"
      },
-     "dias_para_vencer": 12,
+     "dias_para_vencer": 11,
      "faixa": "até 90 dias",
      "valor_provado": "DOU"
     },
@@ -5778,7 +5393,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 14,
+     "dias_para_vencer": 13,
      "faixa": "até 90 dias",
      "valor_provado": "NE"
     },
@@ -5878,7 +5493,7 @@
       "Sem gestor ativo"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 21,
+     "dias_para_vencer": 20,
      "faixa": "até 90 dias",
      "valor_provado": "NE parcial"
     },
@@ -5975,7 +5590,7 @@
       "conferir": false,
       "texto": "Publicado: termo aditivo 00001/2026 no DOU de 11/11/2026, p. 26"
      },
-     "dias_para_vencer": 22,
+     "dias_para_vencer": 21,
      "faixa": "até 90 dias",
      "valor_provado": "DOU"
     },
@@ -6059,7 +5674,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 24,
+     "dias_para_vencer": 23,
      "faixa": "até 90 dias",
      "valor_provado": null
     },
@@ -6147,7 +5762,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 27,
+     "dias_para_vencer": 26,
      "faixa": "até 90 dias",
      "valor_provado": "NE parcial"
     },
@@ -6231,7 +5846,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 29,
+     "dias_para_vencer": 28,
      "faixa": "até 90 dias",
      "valor_provado": null
     },
@@ -6336,7 +5951,7 @@
       "conferir": false,
       "texto": "Publicado: termo aditivo 00002/2026 no DOU de 28/09/2026, p. 20"
      },
-     "dias_para_vencer": 31,
+     "dias_para_vencer": 30,
      "faixa": "até 90 dias",
      "valor_provado": "DOU"
     },
@@ -6423,7 +6038,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 51,
+     "dias_para_vencer": 50,
      "faixa": "até 90 dias",
      "valor_provado": "NE"
     },
@@ -6523,7 +6138,7 @@
       "conferir": false,
       "texto": "Publicado: contrato no DOU de 01/10/2026, p. 24"
      },
-     "dias_para_vencer": 54,
+     "dias_para_vencer": 53,
      "faixa": "até 90 dias",
      "valor_provado": "DOU"
     },
@@ -6623,7 +6238,7 @@
       "conferir": false,
       "texto": "Publicado: contrato no DOU de 01/10/2026, p. 24"
      },
-     "dias_para_vencer": 54,
+     "dias_para_vencer": 53,
      "faixa": "até 90 dias",
      "valor_provado": "DOU"
     },
@@ -6720,7 +6335,7 @@
       "conferir": false,
       "texto": "Publicado: termo aditivo 00001/2026 no DOU de 11/11/2026, p. 26"
      },
-     "dias_para_vencer": 55,
+     "dias_para_vencer": 54,
      "faixa": "até 90 dias",
      "valor_provado": "DOU"
     },
@@ -6807,7 +6422,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 59,
+     "dias_para_vencer": 58,
      "faixa": "até 90 dias",
      "valor_provado": "NE"
     },
@@ -6919,7 +6534,7 @@
       "conferir": false,
       "texto": "Publicado: termo aditivo 00009/2026 no DOU de 24/12/2026, p. 30"
      },
-     "dias_para_vencer": 60,
+     "dias_para_vencer": 59,
      "faixa": "até 90 dias",
      "valor_provado": "DOU"
     },
@@ -7022,7 +6637,7 @@
       "Sem gestor ativo"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 65,
+     "dias_para_vencer": 64,
      "faixa": "até 90 dias",
      "valor_provado": "NE parcial"
     },
@@ -7128,7 +6743,7 @@
       "conferir": false,
       "texto": "Publicado: termo aditivo 00002/2026 no DOU de 04/11/2026, p. 29"
      },
-     "dias_para_vencer": 75,
+     "dias_para_vencer": 74,
      "faixa": "até 90 dias",
      "valor_provado": "DOU"
     },
@@ -7191,7 +6806,7 @@
       "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666; art. 191, parágrafo único: edital do pregão SRP 30/2023 (UASG 160285) de 23/11/2023",
       "inicio": "31/03/2025",
       "meses_total": 24,
-      "meses_corridos": 20,
+      "meses_corridos": 21,
       "termo": "TA 00005/2026, de 28/12/2026",
       "natureza": "escopo",
       "limite": "sem teto fixo",
@@ -7252,7 +6867,7 @@
       "conferir": false,
       "texto": "Publicado: termo aditivo 00005/2026 no DOU de 29/12/2026, p. 19"
      },
-     "dias_para_vencer": 90,
+     "dias_para_vencer": 89,
      "faixa": "até 90 dias",
      "valor_provado": "DOU"
     },
@@ -7370,8 +6985,8 @@
       "conferir": false,
       "texto": "Publicado: termo aditivo 00002/2026 no DOU de 13/11/2026, p. 23"
      },
-     "dias_para_vencer": 91,
-     "faixa": "91 a 180 dias",
+     "dias_para_vencer": 90,
+     "faixa": "até 90 dias",
      "valor_provado": "DOU"
     },
     {
@@ -7461,7 +7076,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 104,
+     "dias_para_vencer": 103,
      "faixa": "91 a 180 dias",
      "valor_provado": "NE"
     },
@@ -7549,7 +7164,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 115,
+     "dias_para_vencer": 114,
      "faixa": "91 a 180 dias",
      "valor_provado": "NE"
     },
@@ -7654,7 +7269,7 @@
       "conferir": false,
       "texto": "Publicado: termo aditivo 00001/2026 no DOU de 11/11/2026, p. 26"
      },
-     "dias_para_vencer": 126,
+     "dias_para_vencer": 125,
      "faixa": "91 a 180 dias",
      "valor_provado": "DOU"
     },
@@ -7742,7 +7357,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 128,
+     "dias_para_vencer": 127,
      "faixa": "91 a 180 dias",
      "valor_provado": "NE parcial"
     },
@@ -7844,7 +7459,7 @@
       "conferir": false,
       "texto": "Publicado: termo aditivo 00001/2026 no DOU de 24/12/2026, p. 30"
      },
-     "dias_para_vencer": 131,
+     "dias_para_vencer": 130,
      "faixa": "91 a 180 dias",
      "valor_provado": "DOU"
     },
@@ -7944,7 +7559,7 @@
       "conferir": false,
       "texto": "Publicado: contrato no DOU de 29/09/2026, p. 21"
      },
-     "dias_para_vencer": 132,
+     "dias_para_vencer": 131,
      "faixa": "91 a 180 dias",
      "valor_provado": "NE parcial",
      "conferido": [
@@ -8048,7 +7663,7 @@
       "conferir": false,
       "texto": "Publicado: contrato no DOU de 04/11/2026, p. 29"
      },
-     "dias_para_vencer": 133,
+     "dias_para_vencer": 132,
      "faixa": "91 a 180 dias",
      "valor_provado": "DOU"
     },
@@ -8132,7 +7747,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 145,
+     "dias_para_vencer": 144,
      "faixa": "91 a 180 dias",
      "valor_provado": null
     },
@@ -8226,7 +7841,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 173,
+     "dias_para_vencer": 172,
      "faixa": "91 a 180 dias",
      "valor_provado": null
     },
@@ -8317,7 +7932,7 @@
       "conferir": false,
       "texto": "Publicado: contrato no DOU de 19/11/2026, p. 21"
      },
-     "dias_para_vencer": 182,
+     "dias_para_vencer": 181,
      "faixa": "181 a 365 dias",
      "valor_provado": "DOU"
     },
@@ -8416,7 +8031,7 @@
       "conferir": false,
       "texto": "Publicado: termo aditivo 00001/2026 no DOU de 16/09/2026, p. 20"
      },
-     "dias_para_vencer": 183,
+     "dias_para_vencer": 182,
      "faixa": "181 a 365 dias",
      "valor_provado": "DOU"
     },
@@ -8516,7 +8131,7 @@
       "conferir": false,
       "texto": "Publicado: contrato no DOU de 15/09/2026, p. 21"
      },
-     "dias_para_vencer": 185,
+     "dias_para_vencer": 184,
      "faixa": "181 a 365 dias",
      "valor_provado": "DOU"
     },
@@ -8790,7 +8405,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 187,
+     "dias_para_vencer": 186,
      "faixa": "181 a 365 dias",
      "valor_provado": "NE parcial"
     },
@@ -8890,7 +8505,7 @@
       "conferir": false,
       "texto": "Publicado: contrato no DOU de 25/09/2026, p. 22"
      },
-     "dias_para_vencer": 195,
+     "dias_para_vencer": 194,
      "faixa": "181 a 365 dias",
      "valor_provado": "DOU"
     },
@@ -8977,7 +8592,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 218,
+     "dias_para_vencer": 217,
      "faixa": "181 a 365 dias",
      "valor_provado": "NE parcial"
     },
@@ -9070,7 +8685,7 @@
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ],
-     "resp_data": "2026-12-30",
+     "resp_data": "2026-12-31",
      "valor_dou": {
       "valor": 6600.0,
       "data": "2026-12-29",
@@ -9084,7 +8699,7 @@
       "conferir": false,
       "texto": "Publicado: contrato no DOU de 29/12/2026, p. 19"
      },
-     "dias_para_vencer": 223,
+     "dias_para_vencer": 222,
      "faixa": "181 a 365 dias",
      "valor_provado": "DOU"
     },
@@ -9189,7 +8804,7 @@
       "conferir": false,
       "texto": "Publicado: contrato no DOU de 14/12/2026, p. 29"
      },
-     "dias_para_vencer": 344,
+     "dias_para_vencer": 343,
      "faixa": "181 a 365 dias",
      "valor_provado": "DOU"
     },
@@ -9295,7 +8910,7 @@
       "conferir": false,
       "texto": "Publicado: contrato no DOU de 14/12/2026, p. 29"
      },
-     "dias_para_vencer": 345,
+     "dias_para_vencer": 344,
      "faixa": "181 a 365 dias",
      "valor_provado": "DOU"
     },
@@ -9400,7 +9015,7 @@
       "conferir": false,
       "texto": "Publicado: contrato no DOU de 23/12/2026, p. 23"
      },
-     "dias_para_vencer": 354,
+     "dias_para_vencer": 353,
      "faixa": "181 a 365 dias",
      "valor_provado": "DOU",
      "conferido": [
@@ -9527,7 +9142,7 @@
       "conferir": false,
       "texto": "Publicado: termo aditivo 00003/2026 no DOU de 16/12/2026, p. 26"
      },
-     "dias_para_vencer": 358,
+     "dias_para_vencer": 357,
      "faixa": "181 a 365 dias",
      "valor_provado": "DOU"
     },
@@ -9612,7 +9227,7 @@
       "Sem gestor ativo"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 941,
+     "dias_para_vencer": 940,
      "faixa": "mais de 365 dias",
      "valor_provado": "NE"
     },
@@ -9699,7 +9314,7 @@
      ],
      "alertas_resp": [],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 977,
+     "dias_para_vencer": 976,
      "faixa": "mais de 365 dias",
      "valor_provado": "NE parcial"
     },
@@ -9812,7 +9427,7 @@
       "conferir": false,
       "texto": "Publicado: apostila 00001/2026 no DOU de 04/11/2026, p. 29"
      },
-     "dias_para_vencer": 1098,
+     "dias_para_vencer": 1097,
      "faixa": "mais de 365 dias",
      "valor_provado": "DOU",
      "conferido": [
@@ -9916,7 +9531,7 @@
       "Sem gestor ativo"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 1371,
+     "dias_para_vencer": 1370,
      "faixa": "mais de 365 dias",
      "valor_provado": "NE parcial",
      "valor_conferir": "Valor fora do teto: o cadastro traz R$ 1.118,61; o contrato assinado não está publicado. Estimativa do processo no PNCP: R$ 14.889,60 por ano, R$ 74.448,00 em cinco anos."
@@ -10051,7 +9666,7 @@
       "Sem gestor ativo"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 1407,
+     "dias_para_vencer": 1406,
      "faixa": "mais de 365 dias",
      "valor_provado": "NE parcial",
      "valor_conferir": "Valor fora do teto: o cadastro traz R$ 62.999,99; o contrato assinado não está publicado. Estimativa da compra no PNCP: R$ 219.729,72 por ano (12 x R$ 18.310,81)."
@@ -10091,6 +9706,16 @@
      "artigo": " - Artigo: 74 - Inciso: I",
      "fornecedor": "AGUAS DO RIO 4 SPE S.A",
      "documento": "42.644.220/0001-06",
+     "dou": {
+      "data": "2026-09-01",
+      "texto": "Publicado: contrato no DOU de 01/09/2026, p. 25, sem fim de vigência no extrato",
+      "conferir": false
+     },
+     "valor_dou": {
+      "valor": 1.0,
+      "data": "2026-09-01",
+      "texto": "DOU de 01/09/2026, p. 25"
+     },
      "ne_maior_ano": [
       "2026",
       319411.0
@@ -10133,16 +9758,6 @@
       "Sem gestor ativo"
      ],
      "resp_data": "2026-12-24",
-     "valor_dou": {
-      "valor": 1.0,
-      "data": "2026-09-01",
-      "texto": "DOU de 01/09/2026, p. 25"
-     },
-     "dou": {
-      "data": "2026-09-01",
-      "texto": "Publicado: contrato no DOU de 01/09/2026, p. 25, sem fim de vigência no extrato",
-      "conferir": false
-     },
      "dias_para_vencer": null,
      "faixa": "prazo indeterminado",
      "valor_provado": "DOU",
@@ -10374,7 +9989,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": -382,
+     "dias_para_vencer": -383,
      "faixa": "até 90 dias",
      "valor_provado": "NE parcial",
      "valor_conferir_ano": "2025",
@@ -10480,7 +10095,7 @@
       "Sem gestor ativo"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": -71,
+     "dias_para_vencer": -72,
      "faixa": "até 90 dias",
      "valor_provado": "NE parcial",
      "motivo": "prazo vencido em 20/10/2026, sem prorrogação localizada, com conta paga em 08/12/2026; o 00046/2026, do mesmo serviço, começou em 19/12/2026 (conferido em 24/12/2026)"
@@ -10571,7 +10186,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": -60,
+     "dias_para_vencer": -61,
      "faixa": "até 90 dias",
      "valor_provado": null,
      "motivo": "prazo vencido em 31/10/2026; entregue e pago pelo Portal da Transparência, falta encerrar no cadastro (conferido em 24/12/2026)"
@@ -10666,7 +10281,7 @@
       "Fiscal só substituto, sem titular"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": -20,
+     "dias_para_vencer": -21,
      "faixa": "até 90 dias",
      "valor_provado": "NE",
      "motivo": "prazo vencido em 10/12/2026, sem termo localizado; nada liquidado, R$ 375.467,40 pendentes. A minuta do edital prevê a prorrogação automática (cláusula 2.2; Lei 14.133, art. 111); falta o contrato assinado (conferido em 24/12/2026)"
@@ -10751,7 +10366,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": -8,
+     "dias_para_vencer": -9,
      "faixa": "até 90 dias",
      "valor_provado": null,
      "motivo": "prazo vencido em 22/12/2026; entregue e pago pelo Portal da Transparência, falta encerrar no cadastro (conferido em 24/12/2026)"
@@ -10835,10 +10450,399 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": -1,
+     "dias_para_vencer": -2,
      "faixa": "até 90 dias",
      "valor_provado": null,
      "motivo": "prazo vencido em 29/12/2026 e situação ainda «Ativo», sem prorrogação localizada"
+    },
+    {
+     "numero": "00017/2026",
+     "tipo": "Contrato",
+     "objeto": "AQUISIÇÃO DE PEÇAS E INSUMOS PARA PRODUÇÃO E MANUTENÇÃO DE PASSADEIRA FLUTUANTE DE ALUMINIO E PORTADA TÁTICA LEVE",
+     "vigencia_inicio": "2026-03-30",
+     "vigencia_fim": "2026-12-30",
+     "valor_global_teto": 24249.0,
+     "situacao_api": "Ativo",
+     "id_api": 855044,
+     "ug_origem": "160285",
+     "processo": "64004002662202523",
+     "fim_lido": "2026-12-30",
+     "controle_pncp": "00394452000103-2-002520/2026",
+     "notas": [],
+     "marcas": [],
+     "empenhos": [
+      {
+       "ug": "160285",
+       "ne": "2025NE000342"
+      }
+     ],
+     "garantias": [],
+     "artigo": "",
+     "fornecedor": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
+     "documento": "40.357.735/0001-91",
+     "indicios_valor": [],
+     "termos": [
+      "Contrato 00017/2026",
+      "Termo Aditivo 00001/2026"
+     ],
+     "ultimo_termo": "2026-10-04",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00001/2026"
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo cadastrado sem artigo",
+      "inicio": "30/03/2026",
+      "meses_total": 9,
+      "meses_corridos": 9,
+      "termo": "TA 00001/2026, de 04/10/2026",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     },
+     "entrou_em": null,
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ],
+     "resp_data": "2026-12-24",
+     "valor_dou": {
+      "valor": 24249.0,
+      "data": "2026-11-11",
+      "texto": "DOU de 11/11/2026, p. 26"
+     },
+     "dou": {
+      "data": "2026-11-11",
+      "fim": "2026-12-30",
+      "rotulo": "termo aditivo 00001/2026 no DOU de 11/11/2026, p. 26",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: termo aditivo 00001/2026 no DOU de 11/11/2026, p. 26"
+     },
+     "dias_para_vencer": -1,
+     "faixa": "até 90 dias",
+     "valor_provado": "DOU",
+     "motivo": "prazo vencido em 30/12/2026 e situação ainda «Ativo», sem prorrogação localizada"
+    },
+    {
+     "numero": "00021/2025",
+     "tipo": "Contrato",
+     "objeto": "AQUISIÇÃO DE CONJUNTOS PRINCIPAIS DO MRT ME ACG 81 MM",
+     "vigencia_inicio": "2025-06-18",
+     "vigencia_fim": "2026-12-30",
+     "valor_global_teto": 5295680.0,
+     "situacao_api": "Ativo",
+     "id_api": 576744,
+     "ug_origem": "160285",
+     "processo": "64004001345202417",
+     "fim_lido": "2026-12-30",
+     "controle_pncp": "00394452000103-2-005263/2025",
+     "notas": [],
+     "marcas": [],
+     "empenhos": [
+      {
+       "ug": "160285",
+       "ne": "2024NE000351"
+      },
+      {
+       "ug": "160285",
+       "ne": "2024NE000360"
+      }
+     ],
+     "garantias": [],
+     "artigo": " - Artigo: 28 - Inciso: I",
+     "fornecedor": "ALPHA SERVICE INDUSTRIA E COMERCIO LTDA",
+     "documento": "02.241.899/0001-60",
+     "indicios_valor": [],
+     "termos": [
+      "Contrato 00021/2025",
+      "Termo Aditivo 00001/2026",
+      "Termo Aditivo 00002/2026"
+     ],
+     "ultimo_termo": "2026-06-29",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00002/2026"
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 28, I",
+      "inicio": "18/06/2025",
+      "meses_total": 18,
+      "meses_corridos": 18,
+      "termo": "TA 00002/2026, de 29/06/2026",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     },
+     "entrou_em": null,
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal (tipo não informado)",
+       "nome": null,
+       "falta": "red",
+       "motivo": "sem titular",
+       "subst": [
+        "Ana Carolina Accioly Monteiro"
+       ],
+       "bi": "BI Nº 71 DE 24/04/2025"
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
+     "alertas_resp": [
+      "Sem gestor ativo",
+      "Fiscal só substituto, sem titular"
+     ],
+     "resp_data": "2026-12-24",
+     "dias_para_vencer": -1,
+     "faixa": "até 90 dias",
+     "valor_provado": null,
+     "motivo": "prazo vencido em 30/12/2026 e situação ainda «Ativo», sem prorrogação localizada"
+    },
+    {
+     "numero": "00043/2025",
+     "tipo": "Contrato",
+     "objeto": "AQUISIÇÃO DOS CONJUNTOS PRINCIPAIS PARA FABRICAÇÃO DO MRT 60 MM",
+     "vigencia_inicio": "2025-10-14",
+     "vigencia_fim": "2026-12-30",
+     "valor_global_teto": 3073910.0,
+     "situacao_api": "Ativo",
+     "id_api": 679448,
+     "ug_origem": "167285",
+     "processo": "64004001345202590",
+     "fim_lido": "2026-12-30",
+     "controle_pncp": "00394452054700-2-000289/2025",
+     "notas": [],
+     "marcas": [],
+     "empenhos": [
+      {
+       "ug": "167285",
+       "ne": "2025NE000092"
+      }
+     ],
+     "garantias": [],
+     "artigo": " - Artigo: 28 - Inciso: I",
+     "fornecedor": "SPEED FORM INDUSTRIA E COMERCIO LTDA",
+     "documento": "27.497.726/0001-38",
+     "ne_maior_ano": [
+      "2025",
+      3073910.0
+     ],
+     "indicios_valor": [],
+     "termos": [
+      "Contrato 00043/2025",
+      "Termo Aditivo 00001/2026",
+      "Termo Aditivo 00002/2026"
+     ],
+     "ultimo_termo": "2026-09-24",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00002/2026"
+     ],
+     "vigencia": {
+      "lei": "Lei 14.133/21",
+      "lei_como": "amparo: art. 28, I",
+      "inicio": "14/10/2025",
+      "meses_total": 15,
+      "meses_corridos": 14,
+      "termo": "TA 00002/2026, de 24/09/2026",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 14.133, art. 111",
+      "situacao": "prorrogação automática enquanto o objeto não for concluído",
+      "acao": null,
+      "cor": ""
+     },
+     "entrou_em": null,
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
+     "alertas_resp": [
+      "Sem gestor nem fiscal cadastrado"
+     ],
+     "resp_data": "2026-12-24",
+     "valor_dou": {
+      "valor": 3073910.0,
+      "data": "2026-09-29",
+      "texto": "DOU de 29/09/2026, p. 21"
+     },
+     "dou": {
+      "data": "2026-09-29",
+      "fim": "2026-12-30",
+      "rotulo": "termo aditivo 00002/2026 no DOU de 29/09/2026, p. 21",
+      "ultimo": true,
+      "conferir": false,
+      "texto": "Publicado: termo aditivo 00002/2026 no DOU de 29/09/2026, p. 21"
+     },
+     "dias_para_vencer": -1,
+     "faixa": "até 90 dias",
+     "valor_provado": "DOU",
+     "motivo": "prazo vencido em 30/12/2026 e situação ainda «Ativo», sem prorrogação localizada"
+    },
+    {
+     "numero": "00103/2023",
+     "tipo": "Contrato",
+     "objeto": "AQUISIÇÃO DE ACESSÓRIOS PARA A PRODUÇÃO DO MRT ME ACG 81 MM",
+     "vigencia_inicio": "2023-12-18",
+     "vigencia_fim": "2026-12-30",
+     "valor_global_teto": 994242.0,
+     "situacao_api": "Ativo",
+     "id_api": 234812,
+     "ug_origem": "160285",
+     "processo": "64004002751202316",
+     "fim_lido": "2026-12-30",
+     "controle_pncp": null,
+     "notas": [],
+     "marcas": [],
+     "empenhos": [
+      {
+       "ug": "167285",
+       "ne": "2023NE000152"
+      },
+      {
+       "ug": "167285",
+       "ne": "2023NE000153"
+      }
+     ],
+     "garantias": [],
+     "artigo": "",
+     "fornecedor": "BRASTEC INDUSTRIA COMERCIO E SERVICOS LTDA",
+     "documento": "40.357.735/0001-91",
+     "indicios_valor": [],
+     "termos": [
+      "Contrato 00103/2023",
+      "Termo Aditivo 00001/2024",
+      "Termo Aditivo 00002/2024",
+      "Termo Aditivo 00003/2025",
+      "Termo Aditivo 00004/2025",
+      "Termo Aditivo 00005/2025",
+      "Termo Aditivo 00006/2026",
+      "Termo Aditivo 00007/2026"
+     ],
+     "ultimo_termo": "2026-08-14",
+     "ultimo_ato": [
+      "Termo Aditivo",
+      "00007/2026"
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "pregão (Lei 10.520); o contrato segue a 8.666",
+      "inicio": "18/12/2023",
+      "meses_total": 36,
+      "meses_corridos": 36,
+      "termo": "TA 00007/2026, de 14/08/2026",
+      "natureza": "escopo",
+      "limite": "sem teto fixo",
+      "base": "Lei 8.666, art. 57, §1º; IN 5/2017, Anexo IX, item 2",
+      "situacao": "prorrogação só pelos motivos do §1º, pelo prazo necessário à conclusão",
+      "acao": null,
+      "cor": ""
+     },
+     "entrou_em": null,
+     "responsaveis": [
+      {
+       "papel": "Gestor",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "nome": "Francisco dos Santos Gama de Araújo Junior",
+       "bi": "BI Nº 220 DE 13/12/2023",
+       "papel": "Fiscal (tipo não informado)",
+       "subst": [
+        "Renato Martins Abreu"
+       ]
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
+     "alertas_resp": [
+      "Sem gestor ativo"
+     ],
+     "resp_data": "2026-12-24",
+     "dias_para_vencer": -1,
+     "faixa": "até 90 dias",
+     "valor_provado": null,
+     "motivo": "prazo vencido em 30/12/2026 e situação ainda «Ativo», sem prorrogação localizada"
     },
     {
      "numero": "01954/2025",
@@ -10957,7 +10961,7 @@
       "Sem gestor ativo"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 45,
+     "dias_para_vencer": 44,
      "faixa": "até 90 dias",
      "valor_provado": "NE parcial",
      "conferido": [
@@ -11197,7 +11201,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-24",
-     "dias_para_vencer": 26664,
+     "dias_para_vencer": 26663,
      "faixa": "mais de 365 dias",
      "valor_provado": null,
      "motivo": "substituído na prática pelo 00037/2025, sem encerramento localizado; o fim em 31/12/2099 não é prazo real (conferido em 24/12/2026)"
@@ -11242,17 +11246,17 @@
     }
    ],
    "dou_sem_contrato": [],
-   "quantidade": 55,
-   "teto_total": 23638798.99,
+   "quantidade": 51,
+   "teto_total": 14250717.99,
    "valor_a_conferir": 3,
-   "vencem_90": 26,
-   "vencem_180": 36,
-   "vencem_365": 47,
+   "vencem_90": 23,
+   "vencem_180": 32,
+   "vencem_365": 43,
    "resp_data": "2026-12-24",
    "resp_antiga": null,
    "mudaram": 1,
    "no_limite": 0,
-   "coleta": "2026-12-30",
+   "coleta": "2026-12-31",
    "so_no_compras": [
     {
      "numero": "00065/2025",
@@ -11266,159 +11270,6 @@
    "ug": "160529",
    "indisponivel": false,
    "contratos": [
-    {
-     "numero": "00012/2022",
-     "tipo": "Contrato",
-     "objeto": "CONTRATAÇÃO DE SERVIÇOS MÉDICOS CONSTANTES NO TERMO DE ADESÃO, EM ANEXO, AOS MILITARES E DEPENDENTES QUE TIVEREM DIREITO À ASSISTÊNCIA MÉDICO-HOSPITALAR, NOS TERMOS DA LEI Nº 6.880, DE 1980, E RESPECT",
-     "vigencia_inicio": "2021-12-31",
-     "vigencia_fim": "2026-12-30",
-     "valor_global_teto": 600000.0,
-     "situacao_api": "Ativo",
-     "id_api": 159818,
-     "ug_origem": "160529",
-     "processo": "64005007014202049",
-     "fim_lido": "2026-12-30",
-     "controle_pncp": null,
-     "notas": [],
-     "marcas": [],
-     "empenhos": [],
-     "garantias": [],
-     "artigo": " - Artigo: 25",
-     "fornecedor": "RALPH CARE ATENDIMENTO DOMICILIAR LTDA",
-     "documento": "27.829.335/0001-73",
-     "indicios_valor": [],
-     "termos": [
-      "Contrato 00012/2022"
-     ],
-     "ultimo_termo": "2021-12-30",
-     "ultimo_ato": [
-      "Contrato",
-      "00012/2022"
-     ],
-     "vigencia": {
-      "lei": "Lei 8.666/93",
-      "lei_como": "amparo: art. 25",
-      "inicio": "31/12/2021",
-      "meses_total": 60,
-      "meses_corridos": 59,
-      "termo": "contrato original",
-      "natureza": "serviço contínuo",
-      "limite": "60 meses em 30/12/2026 · excepcional até 30/12/2027",
-      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
-      "situacao": "60 meses ao fim deste termo: depois, só a excepcional (até 12 meses) ou contratação nova",
-      "acao": "excepcional",
-      "cor": "red"
-     },
-     "entrou_em": null,
-     "responsaveis": [
-      {
-       "nome": "Daniel Guedelha da Silveira",
-       "bi": "BI Nº 82/2023 AGSP",
-       "papel": "Gestor",
-       "subst": []
-      },
-      {
-       "papel": "Fiscal técnico",
-       "nome": null,
-       "falta": "red",
-       "motivo": "não cadastrado",
-       "subst": [],
-       "bi": ""
-      },
-      {
-       "papel": "Fiscal administrativo",
-       "nome": null,
-       "falta": "grey",
-       "motivo": "não cadastrado",
-       "subst": [],
-       "bi": ""
-      }
-     ],
-     "alertas_resp": [
-      "Sem fiscal ativo"
-     ],
-     "resp_data": "2026-12-09",
-     "dias_para_vencer": 0,
-     "faixa": "até 90 dias",
-     "valor_provado": null
-    },
-    {
-     "numero": "00015/2022",
-     "tipo": "Contrato",
-     "objeto": "PRESTAÇÃO DE DE SERVIÇOS MÉDICOS AMBULATORIAIS",
-     "vigencia_inicio": "2021-12-31",
-     "vigencia_fim": "2026-12-30",
-     "valor_global_teto": 200000.0,
-     "situacao_api": "Ativo",
-     "id_api": 147910,
-     "ug_origem": "160529",
-     "processo": "64005008373202013",
-     "fim_lido": "2026-12-30",
-     "controle_pncp": null,
-     "notas": [],
-     "marcas": [],
-     "empenhos": [],
-     "garantias": [],
-     "artigo": " - Artigo: 25",
-     "fornecedor": "MATHIAS E SALINA CLINICA DE SERVICOS MEDICOS S/S",
-     "documento": "13.272.309/0001-82",
-     "indicios_valor": [],
-     "termos": [
-      "Contrato 00015/2022"
-     ],
-     "ultimo_termo": "2021-03-01",
-     "ultimo_ato": [
-      "Contrato",
-      "00015/2022"
-     ],
-     "vigencia": {
-      "lei": "Lei 8.666/93",
-      "lei_como": "amparo: art. 25",
-      "inicio": "31/12/2021",
-      "meses_total": 60,
-      "meses_corridos": 59,
-      "termo": "contrato original",
-      "natureza": "serviço contínuo",
-      "limite": "60 meses em 30/12/2026 · excepcional até 30/12/2027",
-      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
-      "situacao": "60 meses ao fim deste termo: depois, só a excepcional (até 12 meses) ou contratação nova",
-      "acao": "excepcional",
-      "cor": "red",
-      "conferir": "Assinado em 01/03/2021, com vigência cadastrada a partir de 31/12/2021: se a execução começou na assinatura, os 60 meses vencem antes. Conferir."
-     },
-     "entrou_em": null,
-     "responsaveis": [
-      {
-       "nome": "Daniel Guedelha da Silveira",
-       "bi": "BI Nº 82/2023 AGSP",
-       "papel": "Gestor",
-       "subst": []
-      },
-      {
-       "papel": "Fiscal técnico",
-       "nome": null,
-       "falta": "red",
-       "motivo": "não cadastrado",
-       "subst": [],
-       "bi": ""
-      },
-      {
-       "papel": "Fiscal administrativo",
-       "nome": null,
-       "falta": "grey",
-       "motivo": "não cadastrado",
-       "subst": [],
-       "bi": ""
-      }
-     ],
-     "alertas_resp": [
-      "Sem fiscal ativo"
-     ],
-     "resp_data": "2026-12-09",
-     "dias_para_vencer": 0,
-     "faixa": "até 90 dias",
-     "valor_provado": null
-    },
     {
      "numero": "00044/2025",
      "tipo": "Outros",
@@ -11502,7 +11353,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 1,
+     "dias_para_vencer": 0,
      "faixa": "até 90 dias",
      "valor_provado": "NE"
     },
@@ -11580,7 +11431,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 1,
+     "dias_para_vencer": 0,
      "faixa": "até 90 dias",
      "valor_provado": null
     },
@@ -11658,7 +11509,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 1,
+     "dias_para_vencer": 0,
      "faixa": "até 90 dias",
      "valor_provado": null
     },
@@ -11745,7 +11596,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 1,
+     "dias_para_vencer": 0,
      "faixa": "até 90 dias",
      "valor_provado": "NE parcial"
     },
@@ -11928,7 +11779,7 @@
       "Sem fiscal ativo"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 5,
+     "dias_para_vencer": 4,
      "faixa": "até 90 dias",
      "valor_provado": "NE parcial",
      "valor_conferir": "Valor fora do teto: o cadastro traz R$ 328.191,56; é o preço de 2022, nunca atualizado, e o serviço é o mesmo do contrato 00040/2026: somar os dois contaria o gasto duas vezes."
@@ -12007,7 +11858,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 7,
+     "dias_para_vencer": 6,
      "faixa": "até 90 dias",
      "valor_provado": null
     },
@@ -12085,7 +11936,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 7,
+     "dias_para_vencer": 6,
      "faixa": "até 90 dias",
      "valor_provado": null
     },
@@ -12163,7 +12014,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 7,
+     "dias_para_vencer": 6,
      "faixa": "até 90 dias",
      "valor_provado": null
     },
@@ -12246,7 +12097,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 20,
+     "dias_para_vencer": 19,
      "faixa": "até 90 dias",
      "valor_provado": null
     },
@@ -12333,7 +12184,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 28,
+     "dias_para_vencer": 27,
      "faixa": "até 90 dias",
      "valor_provado": "NE parcial"
     },
@@ -12411,7 +12262,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 34,
+     "dias_para_vencer": 33,
      "faixa": "até 90 dias",
      "valor_provado": null
     },
@@ -12666,7 +12517,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 35,
+     "dias_para_vencer": 34,
      "faixa": "até 90 dias",
      "valor_provado": "NE parcial"
     },
@@ -12744,7 +12595,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 37,
+     "dias_para_vencer": 36,
      "faixa": "até 90 dias",
      "valor_provado": null
     },
@@ -12829,7 +12680,7 @@
       "Sem gestor ativo"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 65,
+     "dias_para_vencer": 64,
      "faixa": "até 90 dias",
      "valor_provado": "NE parcial"
     },
@@ -12944,7 +12795,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 70,
+     "dias_para_vencer": 69,
      "faixa": "até 90 dias",
      "valor_provado": "NE parcial",
      "conferido": [
@@ -13034,7 +12885,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 72,
+     "dias_para_vencer": 71,
      "faixa": "até 90 dias",
      "valor_provado": null,
      "conferido": [
@@ -13076,7 +12927,7 @@
       "lei_como": "amparo cadastrado sem artigo",
       "inicio": "01/04/2026",
       "meses_total": 12,
-      "meses_corridos": 8,
+      "meses_corridos": 9,
       "termo": "contrato original",
       "natureza": "escopo",
       "limite": "sem teto fixo",
@@ -13116,7 +12967,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 92,
+     "dias_para_vencer": 91,
      "faixa": "91 a 180 dias",
      "valor_provado": null
     },
@@ -13154,7 +13005,7 @@
       "lei_como": "amparo cadastrado sem artigo",
       "inicio": "01/04/2026",
       "meses_total": 12,
-      "meses_corridos": 8,
+      "meses_corridos": 9,
       "termo": "contrato original",
       "natureza": "escopo",
       "limite": "sem teto fixo",
@@ -13194,7 +13045,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 92,
+     "dias_para_vencer": 91,
      "faixa": "91 a 180 dias",
      "valor_provado": null
     },
@@ -13232,7 +13083,7 @@
       "lei_como": "amparo cadastrado sem artigo",
       "inicio": "01/04/2026",
       "meses_total": 12,
-      "meses_corridos": 8,
+      "meses_corridos": 9,
       "termo": "contrato original",
       "natureza": "escopo",
       "limite": "sem teto fixo",
@@ -13272,7 +13123,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 92,
+     "dias_para_vencer": 91,
      "faixa": "91 a 180 dias",
      "valor_provado": null
     },
@@ -13357,7 +13208,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 99,
+     "dias_para_vencer": 98,
      "faixa": "91 a 180 dias",
      "valor_provado": null
     },
@@ -13438,7 +13289,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 108,
+     "dias_para_vencer": 107,
      "faixa": "91 a 180 dias",
      "valor_provado": null,
      "conferido": [
@@ -13522,7 +13373,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 111,
+     "dias_para_vencer": 110,
      "faixa": "91 a 180 dias",
      "valor_provado": null,
      "conferido": [
@@ -13659,7 +13510,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 116,
+     "dias_para_vencer": 115,
      "faixa": "91 a 180 dias",
      "valor_provado": "NE parcial"
     },
@@ -13737,7 +13588,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 127,
+     "dias_para_vencer": 126,
      "faixa": "91 a 180 dias",
      "valor_provado": null
     },
@@ -13815,7 +13666,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 139,
+     "dias_para_vencer": 138,
      "faixa": "91 a 180 dias",
      "valor_provado": null
     },
@@ -13994,7 +13845,7 @@
       "lei_como": "amparo: art. 28, I",
       "inicio": "31/05/2024",
       "meses_total": 36,
-      "meses_corridos": 30,
+      "meses_corridos": 31,
       "termo": "TA 00001/2026, de 17/03/2026",
       "natureza": "serviço contínuo",
       "limite": "10 anos em 30/05/2034",
@@ -14034,7 +13885,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 152,
+     "dias_para_vencer": 151,
      "faixa": "91 a 180 dias",
      "valor_provado": "NE parcial"
     },
@@ -14326,7 +14177,7 @@
       "Fiscal só substituto, sem titular"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 173,
+     "dias_para_vencer": 172,
      "faixa": "91 a 180 dias",
      "valor_provado": "NE parcial"
     },
@@ -14408,7 +14259,7 @@
       "Sem fiscal ativo"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 173,
+     "dias_para_vencer": 172,
      "faixa": "91 a 180 dias",
      "valor_provado": null
     },
@@ -14746,7 +14597,7 @@
       "Sem fiscal ativo"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 173,
+     "dias_para_vencer": 172,
      "faixa": "91 a 180 dias",
      "valor_provado": "NE parcial"
     },
@@ -14828,7 +14679,7 @@
      ],
      "alertas_resp": [],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 196,
+     "dias_para_vencer": 195,
      "faixa": "181 a 365 dias",
      "valor_provado": null
     },
@@ -14906,7 +14757,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 197,
+     "dias_para_vencer": 196,
      "faixa": "181 a 365 dias",
      "valor_provado": null
     },
@@ -14985,7 +14836,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 197,
+     "dias_para_vencer": 196,
      "faixa": "181 a 365 dias",
      "valor_provado": null
     },
@@ -15068,7 +14919,7 @@
      ],
      "resp_data": "2026-12-09",
      "resp_nota": "A página pública lista também Gustavo de Oliveira Menezes (fiscal administrativo), sem dizer se a designação está ativa.",
-     "dias_para_vencer": 227,
+     "dias_para_vencer": 226,
      "faixa": "181 a 365 dias",
      "valor_provado": null
     },
@@ -15147,7 +14998,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 237,
+     "dias_para_vencer": 236,
      "faixa": "181 a 365 dias",
      "valor_provado": null
     },
@@ -15226,7 +15077,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 239,
+     "dias_para_vencer": 238,
      "faixa": "181 a 365 dias",
      "valor_provado": null
     },
@@ -15397,7 +15248,7 @@
       "conferir": false,
       "texto": "Publicado: termo aditivo 00001/2026 no DOU de 14/12/2026, p. 29"
      },
-     "dias_para_vencer": 251,
+     "dias_para_vencer": 250,
      "faixa": "181 a 365 dias",
      "valor_provado": "DOU"
     },
@@ -15475,7 +15326,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 272,
+     "dias_para_vencer": 271,
      "faixa": "181 a 365 dias",
      "valor_provado": null
     },
@@ -15641,7 +15492,7 @@
       "Sem fiscal ativo"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 314,
+     "dias_para_vencer": 313,
      "faixa": "181 a 365 dias",
      "valor_provado": "NE parcial"
     },
@@ -15787,7 +15638,7 @@
       "Sem fiscal ativo"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 314,
+     "dias_para_vencer": 313,
      "faixa": "181 a 365 dias",
      "valor_provado": null
     },
@@ -15866,7 +15717,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 329,
+     "dias_para_vencer": 328,
      "faixa": "181 a 365 dias",
      "valor_provado": null
     },
@@ -15957,8 +15808,8 @@
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ],
-     "resp_data": "2026-12-30",
-     "dias_para_vencer": 331,
+     "resp_data": "2026-12-31",
+     "dias_para_vencer": 330,
      "faixa": "181 a 365 dias",
      "valor_provado": "NE parcial",
      "conferido": [
@@ -16134,7 +15985,7 @@
       "conferir": false,
       "texto": "Publicado: termo aditivo 00001/2026 no DOU de 14/12/2026, p. 29"
      },
-     "dias_para_vencer": 365,
+     "dias_para_vencer": 364,
      "faixa": "181 a 365 dias",
      "valor_provado": "DOU"
     },
@@ -16534,7 +16385,7 @@
       "conferir": false,
       "texto": "Publicado: termo aditivo 00001/2026 no DOU de 14/12/2026, p. 29"
      },
-     "dias_para_vencer": 365,
+     "dias_para_vencer": 364,
      "faixa": "181 a 365 dias",
      "valor_provado": "DOU"
     },
@@ -16943,7 +16794,7 @@
       "conferir": false,
       "texto": "Publicado: termo aditivo 00001/2026 no DOU de 14/12/2026, p. 29"
      },
-     "dias_para_vencer": 365,
+     "dias_para_vencer": 364,
      "faixa": "181 a 365 dias",
      "valor_provado": "DOU"
     },
@@ -17022,7 +16873,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 728,
+     "dias_para_vencer": 727,
      "faixa": "mais de 365 dias",
      "valor_provado": null
     },
@@ -17463,7 +17314,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 867,
+     "dias_para_vencer": 866,
      "faixa": "mais de 365 dias",
      "valor_provado": "NE parcial"
     },
@@ -17604,7 +17455,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 1273,
+     "dias_para_vencer": 1272,
      "faixa": "mais de 365 dias",
      "valor_provado": "NE parcial"
     },
@@ -17736,7 +17587,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": 1449,
+     "dias_para_vencer": 1448,
      "faixa": "mais de 365 dias",
      "valor_provado": "NE parcial"
     }
@@ -17822,8 +17673,8 @@
      "alertas_resp": [
       "Sem gestor nem fiscal cadastrado"
      ],
-     "resp_data": "2026-12-30",
-     "dias_para_vencer": -33,
+     "resp_data": "2026-12-31",
+     "dias_para_vencer": -34,
      "faixa": "até 90 dias",
      "valor_provado": null,
      "motivo": "prazo vencido em 27/11/2026; entregue e pago pelo Portal da Transparência, falta encerrar no cadastro (conferido em 24/12/2026)"
@@ -17902,7 +17753,7 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": -11,
+     "dias_para_vencer": -12,
      "faixa": "até 90 dias",
      "valor_provado": null,
      "motivo": "prazo vencido em 19/12/2026; entregue e pago pelo Portal da Transparência, falta encerrar no cadastro (conferido em 24/12/2026)"
@@ -17981,10 +17832,165 @@
       "Sem gestor nem fiscal cadastrado"
      ],
      "resp_data": "2026-12-09",
-     "dias_para_vencer": -11,
+     "dias_para_vencer": -12,
      "faixa": "até 90 dias",
      "valor_provado": null,
      "motivo": "prazo vencido em 19/12/2026, sem termo localizado; R$ 18.276,66 sem empenho localizado. Falta provar se cabe a prorrogação automática do art. 111 da Lei 14.133 (conferido em 24/12/2026)"
+    },
+    {
+     "numero": "00012/2022",
+     "tipo": "Contrato",
+     "objeto": "CONTRATAÇÃO DE SERVIÇOS MÉDICOS CONSTANTES NO TERMO DE ADESÃO, EM ANEXO, AOS MILITARES E DEPENDENTES QUE TIVEREM DIREITO À ASSISTÊNCIA MÉDICO-HOSPITALAR, NOS TERMOS DA LEI Nº 6.880, DE 1980, E RESPECT",
+     "vigencia_inicio": "2021-12-31",
+     "vigencia_fim": "2026-12-30",
+     "valor_global_teto": 600000.0,
+     "situacao_api": "Ativo",
+     "id_api": 159818,
+     "ug_origem": "160529",
+     "processo": "64005007014202049",
+     "fim_lido": "2026-12-30",
+     "controle_pncp": null,
+     "notas": [],
+     "marcas": [],
+     "empenhos": [],
+     "garantias": [],
+     "artigo": " - Artigo: 25",
+     "fornecedor": "RALPH CARE ATENDIMENTO DOMICILIAR LTDA",
+     "documento": "27.829.335/0001-73",
+     "indicios_valor": [],
+     "termos": [
+      "Contrato 00012/2022"
+     ],
+     "ultimo_termo": "2021-12-30",
+     "ultimo_ato": [
+      "Contrato",
+      "00012/2022"
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "amparo: art. 25",
+      "inicio": "31/12/2021",
+      "meses_total": 60,
+      "meses_corridos": 59,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 30/12/2026 · excepcional até 30/12/2027",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "60 meses ao fim deste termo: depois, só a excepcional (até 12 meses) ou contratação nova",
+      "acao": "excepcional",
+      "cor": "red"
+     },
+     "entrou_em": null,
+     "responsaveis": [
+      {
+       "nome": "Daniel Guedelha da Silveira",
+       "bi": "BI Nº 82/2023 AGSP",
+       "papel": "Gestor",
+       "subst": []
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
+     "alertas_resp": [
+      "Sem fiscal ativo"
+     ],
+     "resp_data": "2026-12-09",
+     "dias_para_vencer": -1,
+     "faixa": "até 90 dias",
+     "valor_provado": null,
+     "motivo": "prazo vencido em 30/12/2026 e situação ainda «Ativo», sem prorrogação localizada"
+    },
+    {
+     "numero": "00015/2022",
+     "tipo": "Contrato",
+     "objeto": "PRESTAÇÃO DE DE SERVIÇOS MÉDICOS AMBULATORIAIS",
+     "vigencia_inicio": "2021-12-31",
+     "vigencia_fim": "2026-12-30",
+     "valor_global_teto": 200000.0,
+     "situacao_api": "Ativo",
+     "id_api": 147910,
+     "ug_origem": "160529",
+     "processo": "64005008373202013",
+     "fim_lido": "2026-12-30",
+     "controle_pncp": null,
+     "notas": [],
+     "marcas": [],
+     "empenhos": [],
+     "garantias": [],
+     "artigo": " - Artigo: 25",
+     "fornecedor": "MATHIAS E SALINA CLINICA DE SERVICOS MEDICOS S/S",
+     "documento": "13.272.309/0001-82",
+     "indicios_valor": [],
+     "termos": [
+      "Contrato 00015/2022"
+     ],
+     "ultimo_termo": "2021-03-01",
+     "ultimo_ato": [
+      "Contrato",
+      "00015/2022"
+     ],
+     "vigencia": {
+      "lei": "Lei 8.666/93",
+      "lei_como": "amparo: art. 25",
+      "inicio": "31/12/2021",
+      "meses_total": 60,
+      "meses_corridos": 59,
+      "termo": "contrato original",
+      "natureza": "serviço contínuo",
+      "limite": "60 meses em 30/12/2026 · excepcional até 30/12/2027",
+      "base": "Lei 8.666, art. 57, II e §4º; IN 5/2017, Anexo IX, itens 3 e 6",
+      "situacao": "60 meses ao fim deste termo: depois, só a excepcional (até 12 meses) ou contratação nova",
+      "acao": "excepcional",
+      "cor": "red",
+      "conferir": "Assinado em 01/03/2021, com vigência cadastrada a partir de 31/12/2021: se a execução começou na assinatura, os 60 meses vencem antes. Conferir."
+     },
+     "entrou_em": null,
+     "responsaveis": [
+      {
+       "nome": "Daniel Guedelha da Silveira",
+       "bi": "BI Nº 82/2023 AGSP",
+       "papel": "Gestor",
+       "subst": []
+      },
+      {
+       "papel": "Fiscal técnico",
+       "nome": null,
+       "falta": "red",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      },
+      {
+       "papel": "Fiscal administrativo",
+       "nome": null,
+       "falta": "grey",
+       "motivo": "não cadastrado",
+       "subst": [],
+       "bi": ""
+      }
+     ],
+     "alertas_resp": [
+      "Sem fiscal ativo"
+     ],
+     "resp_data": "2026-12-09",
+     "dias_para_vencer": -1,
+     "faixa": "até 90 dias",
+     "valor_provado": null,
+     "motivo": "prazo vencido em 30/12/2026 e situação ainda «Ativo», sem prorrogação localizada"
     }
    ],
    "fora": [
@@ -18002,17 +18008,17 @@
     }
    ],
    "dou_sem_contrato": [],
-   "quantidade": 50,
-   "teto_total": 24374272.53,
+   "quantidade": 48,
+   "teto_total": 23574272.53,
    "valor_a_conferir": 1,
-   "vencem_90": 18,
-   "vencem_180": 31,
-   "vencem_365": 46,
+   "vencem_90": 16,
+   "vencem_180": 29,
+   "vencem_365": 44,
    "resp_data": "2026-12-09",
    "resp_antiga": null,
    "mudaram": 0,
-   "no_limite": 17,
-   "coleta": "2026-12-30",
+   "no_limite": 15,
+   "coleta": "2026-12-31",
    "so_no_compras": []
   }
  ],
@@ -18021,7 +18027,6 @@
  "regra": "vigente = situação «Ativo» e fim da vigência hoje ou depois; prazo vencido ou indeterminado fica em «a conferir», sem baixa, salvo se o contrato assinado provar que está em vigor; valor global como teto do instrumento; com fornecedor e documento (CPF mascarado); valor de empenho não exibido (a execução vem do TG)",
  "dou": {
   "lidas": [
-   "2026-09-01",
    "2026-09-02",
    "2026-09-03",
    "2026-09-04",
@@ -18104,7 +18109,7 @@
    "2026-12-30"
   ],
   "estado": "lido",
-  "de": "2026-09-01",
+  "de": "2026-09-02",
   "ate": "2026-12-30",
   "ultima_lida": "2026-12-30",
   "nao_lidas": []

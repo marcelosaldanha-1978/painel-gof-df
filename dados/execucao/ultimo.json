@@ -1,22 +1,22 @@
 {
 "versao": 2,
-"data_execucao": "2026-12-29",
+"data_execucao": "2026-12-30",
 "origem": [
 {
-"arquivo": "2026-12-30_emissao_sem_pessoa.tsv (assinatura do TG via ponte)",
-"sha256": "f9829f25a58a793012581ffb6e3e5941c8924d069254d15b4d95ebccf075888c"
+"arquivo": "2026-12-31_emissao_sem_pessoa.tsv (assinatura do TG via ponte)",
+"sha256": "e0837c1f0952044ed2ea4868e6d03d9fcd9616dead8e0b61d3384c68a4f0d7e0"
 },
 {
-"arquivo": "2026-12-30_info_complementar.tsv (assinatura do TG via ponte)",
-"sha256": "153de089ac90411fd7ba20e2374bc00a3bf504094d9e4c1b6cd1b19cf16238aa"
+"arquivo": "2026-12-31_info_complementar.tsv (assinatura do TG via ponte)",
+"sha256": "570086f240b61e88dcf63fd937eab28078f3d309e0e67d1582dcfcc017b63c3f"
 },
 {
-"arquivo": "2026-12-30_regua_por_ug.csv",
-"sha256": "d9a503f8d6527ee7ff87c02ec1f852be307c0eb7e1d55bf87a456c7d948509f8"
+"arquivo": "2026-12-31_regua_por_ug.csv",
+"sha256": "c375334d0c26d6b83967b89c7b5e3d98a73791645eb761f89664bcf13d2d1080"
 }
 ],
 "base": "liquido_6229201",
-"total_item23": 283101078.85,
+"total_item23": 283103398.8,
 "campos": [
 "documento",
 "ug",
@@ -14048,6 +14048,14 @@
 "data": "29/12/2026",
 "valor": 1767.0,
 "valor_emitido": 1767.0,
+"modalidade": "12"
+},
+{
+"documento": "167336000012026NE000094",
+"ug": "167336",
+"data": "30/12/2026",
+"valor": 2319.95,
+"valor_emitido": 2319.95,
 "modalidade": "12"
 },
 {
