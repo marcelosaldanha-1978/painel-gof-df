@@ -68,7 +68,7 @@
    "nivel": "FALHA",
    "atrasado": false
   },
-  "gerado_em": "2027-01-01 15:28",
+  "gerado_em": "2027-01-01 18:50",
   "situacao": {
    "partes": [
     "tg"
@@ -79,7 +79,7 @@
   },
   "exercicio": 2026,
   "liquidar_ate": "2026-12-29",
-  "commit": "b6b43a4eac47",
+  "commit": "3d451fc17a44",
   "rodape": {
    "dado_pessoal": "Favorecido identificado; CPF de pessoa física mascarado.",
    "fontes": [
@@ -132,7 +132,7 @@
    ],
    "vigia": "Vigia da ponte: última conferência em 01/01/2027 às 13h13 (parte da página ainda não tinha o último lote do Tesouro Gerencial). Os lotes com dados do ano novo aguardam a abertura do exercício.",
    "vigia_atrasado": false,
-   "versao": "Motor v0.5 · código b6b43a4eac47"
+   "versao": "Motor v0.5 · código 3d451fc17a44"
   }
  },
  "b1": {
