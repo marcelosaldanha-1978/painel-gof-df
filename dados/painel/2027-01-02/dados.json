@@ -43,7 +43,7 @@
     "bloco": "contratos",
     "caminho": "dados/contratos/contratos.json",
     "arquivo": "contratos.json",
-    "sha256": "b631fc86ba74df403be39ffd81f9c41a461ff1c02ae547caf0612e784719cdf3",
+    "sha256": "bd14551964661ff61041e01c0274b0c27d139f77435bf363b52b602d1b0891cd",
     "data_dado": "2027-01-02"
    },
    {
@@ -63,12 +63,12 @@
   "data_portal": "2026-12-30",
   "data_tg": "2026-12-30",
   "vigia": {
-   "hora": "2027-01-02 07:13",
-   "estado": "TG_INCOMPLETO",
-   "nivel": "AVISO",
+   "hora": "2027-01-02 13:13",
+   "estado": "MONTAGEM_ATRASADA",
+   "nivel": "FALHA",
    "atrasado": false
   },
-  "gerado_em": "2027-01-02 07:16",
+  "gerado_em": "2027-01-02 14:03",
   "situacao": {
    "partes": [
     "tg"
@@ -79,7 +79,7 @@
   },
   "exercicio": 2026,
   "liquidar_ate": "2026-12-29",
-  "commit": "a4bee4906d7a",
+  "commit": "7dd0fb7da17d",
   "rodape": {
    "dado_pessoal": "Favorecido identificado; CPF de pessoa física mascarado.",
    "fontes": [
@@ -116,7 +116,7 @@
      "bloco": "contratos",
      "caminho": "dados/contratos/contratos.json",
      "data_dado": "2027-01-02",
-     "sha256": "b631fc86ba74df403be39ffd81f9c41a461ff1c02ae547caf0612e784719cdf3"
+     "sha256": "bd14551964661ff61041e01c0274b0c27d139f77435bf363b52b602d1b0891cd"
     },
     {
      "nome": "vedados_rpnp",
@@ -130,9 +130,9 @@
     "Crédito em tela e RPNP: TG, assinaturas entregues em 31/12 (dados até 30/12). Vencido = saldo da célula coberto por NC de outra UG com prazo escrito anterior a 31/12; NC de «empenho imediato» conta como vencida; piso e teto porque o TG não dá saldo por NC; ajuste de ND da própria UG não é rastreado à NC de origem (piso conservador). Etiqueta pela Portaria: a UGR recolhe todo o crédito em tela em 26/11; depois disso, saldo sem prazo escrito futuro (ou prorrogação registrada) fica «fora da Portaria»; menos de R$ 10 é resíduo.",
     "Empenho e liquidação: TG, assinatura «PAINEL-DF-CONF-Emissao 5229 x execucao 6229 por NE» (contas 6229201xx), pela «Ponte TG DF»; a liquidar = 622920101 + 622920102; liquidado = 622920103 + 622920104; idade em dias corridos desde a emissão."
    ],
-   "vigia": "Vigia da ponte: última conferência em 02/01/2027 às 07h13 (o Tesouro Gerencial entregou só parte dos arquivos).",
+   "vigia": "Vigia da ponte: última conferência em 02/01/2027 às 13h13 (a página ainda não tinha o último lote do Tesouro Gerencial). Os lotes com dados do ano novo aguardam a abertura do exercício.",
    "vigia_atrasado": false,
-   "versao": "Motor v0.5 · código a4bee4906d7a"
+   "versao": "Motor v0.5 · código 7dd0fb7da17d"
   }
  },
  "b1": {
@@ -29469,11 +29469,9 @@
    ],
    "estado": "lido",
    "de": "2026-09-04",
-   "ate": "2027-01-01",
+   "ate": "2027-01-02",
    "ultima_lida": "2026-12-31",
-   "nao_lidas": [
-    "2027-01-01"
-   ]
+   "nao_lidas": []
   }
  },
  "avisos": {
